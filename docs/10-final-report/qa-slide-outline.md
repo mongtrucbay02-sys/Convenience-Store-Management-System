@@ -15,18 +15,19 @@
 - App AD/TN/NK authentication khác PostgreSQL effective grants; AS-IS security suite dùng login `smartmart_backend` riêng.
 - Nhãn PASS/FAIL/BLOCKED/NOT RUN gắn đúng test, actor, SHA và artifact.
 
-## Slide 3 — Kết quả đã kiểm tra trước RV304
+## Slide 3 — Implementation đã kiểm tra sau RV304
 
-- Source `dd7d6214d66134da4712058edd806b73022cd346`; [CI 46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892): **889/889 PASS, 0 FAIL, 0 SKIP**, 2 phút 6 giây.
-- [TRX artifact 15272415158](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892/artifacts/15272415158) có NH-02/POS-02/KHO-01/NH-04 named PASS. 889 không có nghĩa 27 Must đã nghiệm thu.
-- Browser [46166373916](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373916): 1/1 happy path, tồn 20 → 19, một hóa đơn, quỹ tăng 20.000; có trace/ảnh.
-- Revision sửa RV304 phải chạy lại; lấy actual totals và final-head table trước khi ghi “revision cuối PASS”.
+- Source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`; [CI 46174016725](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725): **904/904 PASS, 0 FAIL/SKIP/error/timeout**, 2 phút 4 giây.
+- [TRX artifact 15275295350](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725/artifacts/15275295350) có bốn HTTP cases sau sửa và 15 isolation cases named PASS. 904 không có nghĩa 27 Must đã nghiệm thu.
+- Browser [46174016717](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717): 1/1 happy path, tồn 20 → 19, một hóa đơn, quỹ tăng 20.000; có trace/ảnh.
+- [Isolation 46174016819](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819): A2/B5/order-fault15 PASS, baseline fingerprint không đổi, không dư DB/role; không cộng reruns vào 904.
+- Sáu workflow và tám artifacts đã kiểm tra cho implementation 9460e39. Latest documentation HEAD có checks riêng trong PR table; không suy đoán PASS của commit về sau.
 
 ## Slide 4 — NFR và recovery đã làm được
 
-- [NFR run 46166373917](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373917): tạo raw HTTP measurements trên 1.000 SP/10.000 HĐ/5 phiên.
+- [NFR run 46174016720](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720): tạo raw HTTP measurements trên 1.000 SP/10.000 HĐ/5 phiên.
 - HTTP proxies chưa thay user-visible latency, BC-02/03, các list SRS hoặc acceptance HN/BM/TC đầy đủ.
-- [Backup run 46166373934](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373934): baseline schema + reference restore, 31 bảng/3 view/counts.
+- [Backup run 46174016753](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753): baseline schema + reference restore, 31 bảng/3 view/counts.
 - `--no-owner --no-acl`: chưa chứng minh demo/full recovery, ownership/ACL/runtime roles, TO-BE hoặc RPO/RTO.
 
 ## Slide 5 — Nghiệp vụ và scope còn cần nghiệm thu
@@ -45,18 +46,18 @@
 
 ## Slide 7 — Gate merge và gate release
 
-- **Merge QA:** RV304-01…06 — KHO assertion, backup triggers, comment CSRF, docs, fixture order/fault cleanup evidence, develop sync + exact final-head CI/review.
+- **Merge QA:** RV304-01…06 corrections đã có evidence ở 9460e39: KHO assertion, backup triggers, comment CSRF, docs, fixture order/fault proof và develop sync. Latest-head checks theo PR body; reviewer approval vẫn cần.
 - **Release HOLD:** official Must, WR/TO-BE/freeze, browser negative/đổi trả, NFR/UAT, demo recovery, schema/HTTPS, DOCX/PPTX cuối và sign-off.
 - Dependency backend/security có owner riêng; merge đóng góp QA không tự release/migrate/đóng issue.
 
 ## Hỏi đáp dự kiến
 
-- **“100% PASS nghĩa là không còn lỗi?”** Chỉ 889 ca của source/run đã nêu đạt các assertion. Review vẫn phát hiện assertion có thể false-PASS; coverage và acceptance độc lập với số test.
-- **“Đã có browser thật chưa?”** Có một Chromium POS happy path với trace/ảnh/TRX. Các negative/đổi trả/freeze và deployment gate vẫn cần bổ sung/xác minh.
+- **“100% PASS nghĩa là không còn lỗi?”** Chỉ 904 ca của source/run đã nêu đạt các assertion. Lỗi assertion được review chỉ ra đã sửa và retest; coverage và acceptance vẫn độc lập với số test.
+- **“Đã có browser thật chưa?”** Có một Chromium POS happy path với trace/ảnh/TRX và README hướng dẫn chạy. Các negative/đổi trả/freeze và deployment gate vẫn cần bổ sung/xác minh.
 - **“NFR xanh nghĩa hệ thống đáp ứng mọi ngưỡng?”** Chỉ xác nhận benchmark tạo số đo HTTP đúng workflow; còn thiếu metric/phạm vi/môi trường để nghiệm thu đầy đủ.
 - **“Đã backup đầy đủ chưa?”** Đã rehearsal baseline/reference; owner/ACL/runtime role, bộ demo và recovery vận hành chưa được chứng minh.
 - **“CI có tự deploy không?”** Chưa có bằng chứng deploy gate/runtime URL được nghiệm thu. Cần owner cấu hình, chạy và bàn giao theo guide.
 
 ## Ghi chú lịch sử cho người thuyết trình
 
-877 và 885 PASS là các mốc cũ; không dùng làm current count. Lượt 5325248 từng 888 PASS/1 FAIL đã được sửa và xanh ở dd7, nhưng RV304 yêu cầu negative assertion và isolation proof mới. Số đo NFR trong tài liệu nguồn gắn với run riêng; không đổi SHA của số liệu lịch sử. Không trình bày outline draft như PPTX final đã ký nhận.
+877, 885 và dd7/889 PASS là các mốc cũ; không dùng làm current count. Lượt 5325248 từng 888 PASS/1 FAIL đã được sửa và xanh ở dd7; correction negative assertion và isolation proof của RV304 đã được xác minh tại 9460e39/904. Số đo NFR trong tài liệu nguồn gắn với run riêng; không đổi SHA của số liệu lịch sử. Không trình bày outline draft như PPTX final đã ký nhận.

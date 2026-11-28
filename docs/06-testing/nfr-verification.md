@@ -4,7 +4,7 @@
 
 **Đã đo HTTP proxies; chưa nghiệm thu đầy đủ NFR theo SRS.** Nguồn mã/giới hạn: [SRS v1.0.3 crosswalk trên PR #301, SHA ff68536](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). PR #301 còn open/unmerged, chờ final SRS/release review. Không lấy `NFR-02…07` SIMULATED hoặc thời gian chạy toàn bộ CI làm ngưỡng/số đo nghiệp vụ.
 
-Lượt NFR gần nhất đã xác minh trước sửa RV304: source `dd7d6214d66134da4712058edd806b73022cd346`, [run 46166373917](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373917) **PASS chạy benchmark**. Trạng thái trong raw JSON là `MEASURED_HTTP_PROXIES_NOT_FINAL_SRS_ACCEPTANCE`. Revision sửa review phải chạy lại; final source/checkout/run/artifact/checksum và kết quả lưu trong [rolling QA report](test-reports/2026-11-27-qa-regression.md). Số đo lịch sử ở mục 3 thuộc đúng run ghi tại đó, không được gán cho run mới.
+Lượt NFR sau sửa RV304: source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`, base `f102268690e5ae22a571c71e9c4a887ab2258ca9`; [run 46174016720](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720), **1/1 PASS chạy benchmark**. [Artifact 15274599301](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720/artifacts/15274599301) đã được tải/đọc và kiểm SHA256 `5bf1f527d6cb466c1a25bffb53d270dbbed2006120ad57e845552c9e679875c0`. Trạng thái raw JSON vẫn là `MEASURED_HTTP_PROXIES_NOT_FINAL_SRS_ACCEPTANCE`. Bằng chứng thuộc implementation SHA này; latest PR HEAD được theo dõi trong [rolling QA report](test-reports/2026-11-27-qa-regression.md) và bảng final-head ở [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304). Số đo lịch sử ở mục 3 thuộc đúng run ghi tại đó, không được gán cho run mới.
 
 ## 1. HN: phần đã đo và phần còn thiếu
 
@@ -46,7 +46,7 @@ Source `5325248f028af730008db64c2600cd0fd0c2cc62`; [run 46165517092](https://git
 
 ## 4. Security và các nhóm NFR khác
 
-Các probes sau đã nằm trong suite thường có TRX PASS tại source `dd7d6214`, [CI 46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892), [artifact 15272415158](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892/artifacts/15272415158). Chúng là evidence một hành vi; chưa tự map thành toàn bộ NFR-BM-01…09.
+Các probes sau nằm trong suite thường có TRX PASS tại implementation source `9460e39fc46033167e9f3d76d4da0ed0a42c3065`, [CI 46174016725](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725), [artifact 15275295350](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725/artifacts/15275295350), 904/904 PASS. Chúng là evidence một hành vi; chưa tự map thành toàn bộ NFR-BM-01…09.
 
 | Hành vi có test liên quan | Method/class để tra TRX | Giới hạn nghiệm thu |
 |---|---|---|
@@ -55,7 +55,7 @@ Các probes sau đã nằm trong suite thường có TRX PASS tại source `dd7d
 | API đổi trả cần XSRF token | `ReturnOrderHttpTests.ApiRequiresXsrfAndReturnsSharedValidationEnvelope` | Không thay kiểm tra CSRF toàn ứng dụng |
 | Password không lưu plaintext, hash verify được | `DichVuTaiKhoanTests.Tao_ThanhCong_HoatDong_BatBuocDoiMatKhau_MatKhauDaBam` | Chưa thay security design/config review hay audit lịch sử secrets |
 | Tra cứu hóa đơn dùng tham số và phân trang ổn định | `InvoiceLookupPostgreSqlTests.ExactSearchIsParameterizedAndPagedPhoneResultsAreStable` | Probe SQL-injection ở luồng này; không phải pentest toàn hệ thống |
-| AS-IS PostgreSQL login/ACL/RLS/denied write | Suite observed ACL/security + runtime-role trong [test plan](test-plan.md) | TO-BE, WR-06–10 và fixture fault/order proof RV304-05 còn gate riêng |
+| AS-IS PostgreSQL login/ACL/RLS/denied write | Suite observed ACL/security + runtime-role trong [test plan](test-plan.md); [isolation run 46174016819](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819) tại 9460e39 | A 2/2, B 5/5, order/fault 15/15 PASS; hai thứ tự có 33 baseline checks/fingerprint không đổi, không dư DB/role. TO-BE và WR-06–10 vẫn là gate riêng |
 
 | Nhóm tiêu chí | Công việc để nghiệm thu | Trạng thái |
 |---|---|---|
@@ -69,4 +69,4 @@ HTTPS website (NFR-BM-09 theo crosswalk nguồn) khác PostgreSQL TLS `VerifyFul
 
 ## 5. Gate
 
-[QA status](qa-acceptance-status-20261128.md) phân biệt sáu merge requirements RV304 với release HOLD. Chạy lại NFR trên revision cuối chỉ giải quyết tính tái lập của contribution; acceptance NFR-HN/BM/TC và các nhóm còn lại cần phép đo đúng metric, source criteria và reviewer. Không tạo một “final report” khác ngoài rolling report.
+[QA status](qa-acceptance-status-20261128.md) phân biệt sáu merge requirements RV304 với release HOLD. NFR đã được chạy lại và kiểm artifact tại implementation SHA 9460e39; latest-head checks theo PR table chỉ giải quyết tính tái lập của contribution; acceptance NFR-HN/BM/TC và các nhóm còn lại cần phép đo đúng metric, source criteria và reviewer. Không tạo một “final report” khác ngoài rolling report.

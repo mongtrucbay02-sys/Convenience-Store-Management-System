@@ -15,10 +15,10 @@ Hướng dẫn đưa runtime **ASP.NET Core MVC/Razor .NET 10 + PostgreSQL 17/Np
 | [Deployment guide](deployment-guide.md) | Build/publish, cấu hình, reverse proxy HTTPS, smoke và rollback | Đã có quy trình; deployment thực chưa xác minh |
 | [PostgreSQL publish](postgresql-publish.md) | Publish và mốc bàn giao runtime | Có bằng chứng lịch sử được ghi ngày trong tài liệu; không thay final deployment evidence |
 | [Baseline/migrations](../db/POSTGRESQL-MIGRATIONS.md) | PostgreSQL-only, runtime role và adoption schema hiện có | Không auto-apply baseline lên Supabase đang có dữ liệu; cần owner review |
-| [Backup/restore](backup-restore.md) | pg_dump, checksum, restore cô lập và đối soát | Baseline schema + reference rehearsal PASS tại `dd7d6214`; demo/owner/ACL/full recovery chưa nghiệm thu |
+| [Backup/restore](backup-restore.md) | pg_dump, checksum, restore cô lập và đối soát | Baseline schema + reference rehearsal PASS tại `9460e39`; trigger/schema/seed correction đã kiểm tra; demo/owner/ACL/full recovery chưa nghiệm thu |
 | [Supabase read-only smoke](supabase-smoke-ci.md) | SELECT/EF, role guard, PostgreSQL TLS VerifyFull | Dùng bằng chứng có ngày/SHA trong report; không thay nghiệp vụ ghi, web HTTPS hoặc deploy |
 | [Runtime setup](../05-implementation/setup/postgresql-runtime-setup.md) | Cấu hình PostgreSQL/Supabase | Biến runtime `ConnectionStrings__CuaHang`; không đưa credential vào Git |
-| [QA acceptance status](../06-testing/qa-acceptance-status-20261128.md) | Current evidence, lịch sử và merge/release gates | Revision sửa RV304 chờ final CI/review; system release HOLD |
+| [QA acceptance status](../06-testing/qa-acceptance-status-20261128.md) | Implementation evidence, lịch sử và merge/release gates | Sáu workflow PASS tại source `9460e39`; latest-head checks/reviewer decision ở PR body; system release HOLD |
 
 Chưa có các tài liệu độc lập `environments.md`, `configuration.md`, `rollback.md` hoặc thư mục release notes trong snapshot đã rà soát; phần cấu hình/rollback hiện nằm trong guide. Hướng dẫn MySQL cũ được lưu tại `docs/archive/mysql-runtime/`, không phải runtime triển khai hiện tại. Không dùng `ConnectionStrings__DefaultConnection` hoặc tên database Aiven MySQL làm cấu hình PostgreSQL.
 

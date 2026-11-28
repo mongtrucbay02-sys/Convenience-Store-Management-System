@@ -4,20 +4,43 @@
 
 ## 1. Current review and how to read this report
 
-[Yến's re-review RV304-01…06](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099416466) acknowledges the executed QA work and requests six corrections. This revision addresses their source, workflow and reporting scope. **The last verified source before these corrections is dd7d6214; its results are historical evidence for that exact SHA. New RV304 execution is not inferred from them.**
+[Yến's re-review RV304-01…06](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099416466) acknowledges the executed QA work and requests six corrections. The six QA workflows have now passed at implementation source **9460e39fc46033167e9f3d76d4da0ed0a42c3065**, including 904/904 ordinary tests and the explicit isolation/fault runs. All eight evidence ZIPs were independently downloaded, hashed and inspected. This report-only update records that verified implementation source; independent reviewer acceptance remains pending. The pre-correction dd7d6214 results are historical evidence only.
 
 The final source HEAD, actual Actions checkout/base, run IDs, artifact IDs, PASS/FAIL/SKIP counts and ZIP SHA-256 checksums are recorded in the **RV304 final-head validation** table in [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304). Every new QA artifact also carries provenance.json and SHA256SUMS.txt. A report-only commit is a new source HEAD and needs its own checks; results below must not be silently relabelled as that commit.
 
-| Finding | Change in this revision | Acceptance evidence required |
+| Finding | Change in this revision | Verified implementation evidence / remaining review |
 |---|---|---|
-| RV304-01 | KHO-01 decodes the out-of-stock HTML before the negative product assertion, consistently with the low-stock positive assertion | Named KHO-01 result in fresh TRX; an incorrectly included encoded Vietnamese product must be detected |
-| RV304-02 | Backup workflow triggers on baseline schema and reference seed changes; scope explicitly excludes application/security migrations and ownership/ACL recovery | Fresh synthetic and baseline/reference rehearsal artifacts |
-| RV304-03 | POS-02 comment identifies the existing authenticated cashier request missing an anti-forgery token | Existing expected 400 and unchanged cart assertions retained; fresh named test result |
-| RV304-04 | One current status source, distinct historical evidence, and honest E2E/NFR/backup limits across QA/deployment/report docs | Consistent tested-source/run/artifact references; independent review |
-| RV304-05 | Explicit A-only/B-only runs, both suite orders on one fixture, preparation/cleanup fault probes, role/catalog and residue assertions | Dedicated isolation workflow TRX and cluster cleanup output; full suite must also pass |
-| RV304-06 | Incorporate develop f102268690e5ae22a571c71e9c4a887ab2258ca9 and record final-head provenance/checksums | All relevant checks at the final PR HEAD and independent reviewer acceptance |
+| RV304-01 | KHO-01 decodes the out-of-stock HTML before the negative product assertion, consistently with the low-stock positive assertion | Named KHO-01 Passed in the fresh 904-case TRX; HTML-decoded negative assertion is present in the tested source |
+| RV304-02 | Backup workflow triggers on baseline schema and reference seed changes; scope explicitly excludes application/security migrations and ownership/ACL recovery | Both fresh rehearsal artifacts passed; source/reference path filters inspected |
+| RV304-03 | POS-02 comment identifies the existing authenticated cashier request missing an anti-forgery token | Named POS-02 Passed; expected 400 and unchanged cart assertions retained |
+| RV304-04 | One current status source, distinct historical evidence, and honest E2E/NFR/backup limits across QA/deployment/report docs | Historical/current scope reconciled; this report adds verified run/artifact/checksum records; independent review pending |
+| RV304-05 | Explicit A-only/B-only runs, both suite orders on one fixture, preparation/cleanup fault probes, role/catalog and residue assertions | A 2/2, B 5/5, order/faults 15/15; all cleanup audits passed; all 15 new cases also Passed in full CI |
+| RV304-06 | Incorporate develop f102268690e5ae22a571c71e9c4a887ab2258ca9 and record final-head provenance/checksums | All six checks passed at 9460e39; develop is an ancestor. Latest report-only HEAD validation is recorded in the PR table; reviewer acceptance pending |
 
 **Merge gate:** fixes plus reproducible current-head execution and reviewer acceptance. The reviewer REQUEST CHANGES remains active until the reviewer changes it. **Release gate:** separate system requirements in section 6; a QA merge does not approve production deployment or live migration.
+
+### 1.1 Executed RV304 evidence — implementation source 9460e39
+
+**Source HEAD and direct QA checkout:** `9460e39fc46033167e9f3d76d4da0ed0a42c3065`. **Integrated develop:** `f102268690e5ae22a571c71e9c4a887ab2258ca9`; compare reports zero commits behind, with develop as merge base. These are attempt-1 runs for this source, not results for an unspecified later documentation HEAD.
+
+| Evidence | Actual outcome | Run / artifact | Independently computed ZIP SHA-256 |
+|---|---|---|---|
+| Full regression | 904/904; 0 FAIL/SKIP/ERROR/TIMEOUT | [run 46174016725](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725) / [artifact 15275295350](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725/artifacts/15275295350) | `eb0dee886a7c6135b80611ce849a29a9d3de35cecfd593d7c49c64e8f588e941` |
+| ACL/RLS-A alone | 2/2; 0 FAIL/SKIP | [run 46174016819](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819) / [artifact 15275205353](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819/artifacts/15275205353) | `148747f2a8d86e31917948481e28927ee221640759190eb06b9d81d594e0e1c9` |
+| ACL/RLS-B alone | 5/5; 0 FAIL/SKIP | [run 46174016819](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819) / [artifact 15274544346](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819/artifacts/15274544346) | `5e0ece9c95f8edfcb04e333b70e875d6447e5c875344469ceb717fe4cca968d3` |
+| Order and fault cases | 15/15; 0 FAIL/SKIP | [run 46174016819](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819) / [artifact 15275240234](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819/artifacts/15275240234) | `faea92906a1ce58b88583824b98729796d5988dfd7b92d2cb80843e3dfbaf714` |
+| Chromium POS | 1/1; 0 FAIL/SKIP | [run 46174016717](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717) / [artifact 15275111076](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717/artifacts/15275111076) | `5db4ea394ab03e6b82c8d771fb5db487d52cefaa53ec30df127d2328037641be` |
+| NFR HTTP workload | 1/1; measured proxies only | [run 46174016720](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720) / [artifact 15274599301](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720/artifacts/15274599301) | `5bf1f527d6cb466c1a25bffb53d270dbbed2006120ad57e845552c9e679875c0` |
+| Synthetic restore | PASS; source/restored rows equal | [run 46174016753](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753) / [artifact 15274509410](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753/artifacts/15274509410) | `6b5a17996e5e0b7d280b7544c5ee797bfd743fdca4c12b1650c416512183ec51` |
+| Baseline/reference restore | PASS; 31 tables, 3 views; reference counts equal | [run 46174016753](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753) / [artifact 15274762368](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753/artifacts/15274762368) | `a2aaf2adee972fe3a81c2c88c191e6136a108ae4a10d3364e66d03a1f52a6539` |
+
+[Schema/secret guard run 46174016704](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016704) also completed SUCCESS. That guard retained the default PR merge checkout `acd023b35ad975e335d0eedb0e6adef44802f939`; its log identifies the integration of source 9460e39 with develop f1022686. The five QA workflows check out the source HEAD directly, and all eight provenance files confirm it.
+
+**Verification:** every ZIP digest equals the GitHub artifact digest; ZIP integrity and every file listed in SHA256SUMS were checked. TRX counters and all result records agree, with no duplicate test names. Full regression artifact 15275295350 is 234,317 bytes, test duration 2m04s. The four named NH-02/POS-02/KHO-01/NH-04 HTTP cases and all 15 new isolation cases are individually Passed. The 904 cases comprise the prior 889 plus 15 new cases; separate A/B/isolation runs repeat a subset and must not be added to that total. Browser/NFR are separate categories.
+
+**RV304-05 output inspection:** both explicit A→B and B→A cases contain actual start and post-suite invariant output. The 15 order/fault cases contain 15 clean-cluster checks before and 15 after their lifetime, plus 33 real-LOGIN/baseline checks. Every checked baseline fingerprint is `e82934d070905e7ff6c8eee9c3491455b36d20ca9e3f01093f475d96a1dbdc8f`. All three isolated job audits report zero test databases and no smartmart_backend role remaining. Preparation, combined preparation/cleanup, repeated cleanup failure with explicit retry, lifetime cleanup and interrupted business-probe cases are all Passed. These are deterministic test-only faults at the preparation/drop boundaries, not a real network-outage test.
+
+**Decision:** implementation/test/workflow corrections are technically verified at this source. Reviewer acceptance, latest report-only HEAD evidence, and separate release gates remain distinct. [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304) carries the final-head validation table so that documenting a completed run never silently assigns that run to a newer SHA.
 
 ## 2. Last verified baseline before RV304 corrections: dd7d6214
 
@@ -40,7 +63,7 @@ Four named HTTP records are Passed at dd7d6214:
 - Kho01_HttpStockListFiltersAndNoMutation.
 - Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock.
 
-The green historical KHO result does **not** dispose of RV304-01: its negative assertion could miss encoded Vietnamese product text. The stricter assertion introduced by this revision requires a fresh run. These HTTP/browser application tests use application accounts against disposable PG17; they do not prove approved TO-BE business writes under smartmart_backend.
+The green historical KHO result does **not** dispose of RV304-01: its negative assertion could miss encoded Vietnamese product text. The stricter assertion has since Passed in the fresh RV304 run in section 1.1. These HTTP/browser application tests use application accounts against disposable PG17; they do not prove approved TO-BE business writes under smartmart_backend.
 
 ## 3. Historical browser, benchmark and backup evidence
 

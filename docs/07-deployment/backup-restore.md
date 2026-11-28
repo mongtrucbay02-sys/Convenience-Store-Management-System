@@ -2,7 +2,7 @@
 
 ## 1. Trạng thái đã thực thi
 
-**Đã chạy rehearsal baseline schema + reference data trên PostgreSQL 17 cô lập.** Lượt đã xác minh gần nhất trước sửa RV304: source `dd7d6214d66134da4712058edd806b73022cd346`, [run 46166373934](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373934), PASS. Revision sửa review cần CI mới; source/merge checkout/run/artifact/checksum cuối được ghi trong [rolling QA report](../06-testing/test-reports/2026-11-27-qa-regression.md).
+**Đã chạy rehearsal baseline schema + reference data trên PostgreSQL 17 cô lập sau sửa RV304.** Source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`, base `f102268690e5ae22a571c71e9c4a887ab2258ca9`; [run 46174016753](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753), PASS. [Full baseline artifact 15274762368](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753/artifacts/15274762368) SHA256 `a2aaf2adee972fe3a81c2c88c191e6136a108ae4a10d3364e66d03a1f52a6539`; [synthetic artifact 15274509410](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753/artifacts/15274509410) SHA256 `6b5a17996e5e0b7d280b7544c5ee797bfd743fdca4c12b1650c416512183ec51`. Cả hai ZIP đã được tải/đối chiếu độc lập. Bằng chứng thuộc implementation SHA này; latest PR HEAD theo [rolling QA report](../06-testing/test-reports/2026-11-27-qa-regression.md) và bảng final-head ở [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304).
 
 [Workflow qa-backup-rehearsal.yml](../../.github/workflows/qa-backup-rehearsal.yml) có hai phần: synthetic stock drill và Smart Mart baseline/reference drill. Phần thứ hai dùng đúng file [schema_postgresql.sql](../db/schema_postgresql.sql) và [seed_postgresql_reference.sql](../db/seed_postgresql_reference.sql) của checkout, dump schema `smartmart`, kiểm checksum, restore vào DB mới rồi so sánh counts.
 
@@ -17,7 +17,7 @@
 
 ## 2. Trigger và phạm vi gate
 
-RV304-02 yêu cầu workflow theo dõi cả file workflow lẫn hai đầu vào schema/reference seed trên PR. Khi input đổi phải chạy lại, không tái sử dụng artifact cũ. Kiểm tra path filters cùng kết quả CI của revision sửa trong report.
+RV304-02 đã sửa path filters ở 9460e39: workflow theo dõi chính file workflow, `docs/db/schema_postgresql.sql`, `docs/db/seed_postgresql_reference.sql`, script evidence và QA reports. Run 46174016753 đã PASS với source checkout trực tiếp và provenance/checksum. Khi input đổi phải chạy lại, không tái sử dụng artifact cũ.
 
 Quy trình hiện tại không apply EF migration/Up/Down/re-Up và không mô phỏng Supabase schema adoption. Vì vậy không gắn nhãn “migration acceptance”. Nếu sau này dùng làm migration gate, owner phải mở rộng trigger tới migration/contract liên quan và thực thi đúng chuỗi migration, catalog/ACL/role và rollback acceptance; chỉ thêm path filter là chưa đủ.
 
@@ -54,7 +54,7 @@ Không dùng `--clean` hoặc restore/DML/reset/migration lên shared Supabase c
 
 - `baa30035`, [run 46160034432](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034432): chỉ synthetic-table rehearsal. Không gọi đây là full Smart Mart restore.
 - `5325248f028af730008db64c2600cd0fd0c2cc62`, [run 46165517023](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517023), [artifact 15271711914](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517023/artifacts/15271711914): baseline schema/reference restore và count/checksum files đã kiểm tra. Những file đó thuộc run này, không phải revision sửa RV304.
-- Run `dd7d6214` ở mục 1 đã xanh; thay workflow/input hoặc tích hợp develop vẫn cần chạy mới.
+- Source `dd7d6214`, [run 46166373934](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373934), từng PASS trước sửa RV304. Kết quả implementation hiện tại ở mục 1 là run riêng 46174016753 tại 9460e39; không trộn artifacts giữa hai lượt.
 
 ## 5. Acceptance
 

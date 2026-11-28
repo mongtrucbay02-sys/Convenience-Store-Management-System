@@ -32,19 +32,20 @@ GitHub Actions Ubuntu 24.04, .NET 10 và PostgreSQL 17 cô lập. Synthetic data
 
 Không đưa secrets/connection strings/PII/dump vào source hoặc artifact. Shared Supabase không phải đích cho seed, DML, reset, migration, load hoặc checkout; live read-only verification cần đúng quyền/đích được duyệt.
 
-## 3. Bằng chứng đã chạy trước RV304 và việc chạy lại
+## 3. Implementation evidence sau sửa RV304
 
-Source gần nhất được xác minh: `dd7d6214d66134da4712058edd806b73022cd346`. SmartMart CI [46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892), [artifact 15272415158](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892/artifacts/15272415158): **889/889 PASS, 0 FAIL, 0 SKIP**. Suite này loại `BrowserE2E`/`NFRBench`; không cộng hai suite riêng vào 889.
+Source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`, tích hợp develop `f102268690e5ae22a571c71e9c4a887ab2258ca9`. [SmartMart CI 46174016725](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725), [artifact 15275295350](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725/artifacts/15275295350): **904/904 PASS, 0 FAIL/SKIP/error/timeout**, 2 phút 4 giây. ZIP 234.317 bytes, SHA256 `eb0dee886a7c6135b80611ce849a29a9d3de35cecfd593d7c49c64e8f588e941`. TRX xác nhận bốn HTTP cases và 15 isolation cases mới. Suite thường loại `BrowserE2E`/`NFRBench`; dedicated isolation là rerun cùng cases, không cộng thành unique tests mới.
 
-| Coverage | Kết quả đã xác minh tại dd7 | Acceptance chưa hoàn tất |
+| Coverage | Kết quả đã xác minh tại 9460e39 | Acceptance chưa hoàn tất |
 |---|---|---|
-| NH-02 / POS-02 / KHO-01 / NH-04 | Bốn named HTTP tests PASS trong artifact trên | Negative role, race, per-UC review; KHO negative assertion được sửa thêm theo RV304-01 và phải retest |
-| Browser #244 | [46166373916](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373916), 1/1 Chromium happy-path PASS | Negative/đổi trả/freeze và deploy enforcement |
-| NFR | [46166373917](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373917), HTTP proxy benchmark PASS | Full SRS HN/BM/TC và các nhóm khác; UI latency/đúng endpoint/approved convention |
-| Backup | [46166373934](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373934), baseline schema + reference PASS | Demo/full business recovery, ownership/ACL/runtime roles/TO-BE/RPO/RTO |
-| Guard | [46166373922](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373922), PASS | Secret history/deployed config/TLS |
+| NH-02 / POS-02 / KHO-01 / NH-04 | Bốn named HTTP tests PASS; KHO negative HTML decoding và comment CSRF đã sửa | Negative role, race, per-UC review |
+| Browser #244 | [46174016717](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717), 1/1 Chromium happy-path PASS | Negative/đổi trả/freeze và deploy enforcement |
+| NFR | [46174016720](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720), 1/1 HTTP proxy benchmark PASS | Full SRS HN/BM/TC và các nhóm khác; UI latency/đúng endpoint/approved convention |
+| Backup | [46174016753](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753), baseline/reference PASS; triggers theo schema/seed | Demo/full business recovery, ownership/ACL/runtime roles/TO-BE/RPO/RTO |
+| Isolation | [46174016819](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819), A 2/2, B 5/5, order/fault 15/15 PASS | Reviewer chấp thuận; AS-IS fixture proof không thay TO-BE |
+| Guard | [46174016704](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016704), PASS tại merge checkout `acd023b35ad975e335d0eedb0e6adef44802f939` | Secret history/deployed config/TLS |
 
-Revision sửa RV304 chưa được chứng minh bởi các run này. Chạy workflow liên quan trên candidate đã tích hợp develop; ghi test totals thực tế, không cố định kỳ vọng 889 vì suite có thể được bổ sung. Chain bằng chứng cuối ở rolling report và bảng final-head của [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304).
+Tám artifact ZIP đã được tải/đọc độc lập, kiểm ZIP digest, per-file manifest và provenance. [Rolling report](test-reports/2026-11-27-qa-regression.md) giữ chi tiết từng artifact; bảng final-head của [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304) ghi checks cho HEAD mới nhất. PASS tại implementation SHA này không dự đoán kết quả commit tài liệu về sau hoặc thay reviewer approval.
 
 ## 4. Quy trình thực hiện
 
@@ -65,15 +66,15 @@ PR #300 đã merge **tài liệu thiết kế**, không tự triển khai D1–D
 - Service A: fixture nghiệp vụ PG17 loopback; admin được dùng để setup/quản trị và các test hiện có. Kết quả nghiệp vụ không chứng minh quyền runtime.
 - Service B: PG17 riêng cho role probes; admin tạo baseline/observed DB và disposable LOGIN `smartmart_backend`. Probe business/security kết nối thật bằng login đó, xác minh `current_user = session_user = smartmart_backend`, `row_security=on`, không SUPERUSER/BYPASSRLS/CREATEDB/CREATEROLE. `SET ROLE` một mình không đủ bằng chứng.
 - Fixture observed replay đúng table/view/sequence/function ACL từ B02 JSON, bỏ broad baseline grants và thay permissive baseline policy. Fail khi drift/unknown objects; không mở rộng quyền chỉ để làm xanh. Temporary fault-injection grants trong DB riêng phải được nhận diện/thu hồi.
-- RV304-05 yêu cầu ACL class A/B chạy riêng, đổi thứ tự và fault setup/cleanup. Sau lỗi phải chứng minh role an toàn, baseline ACL/RLS không đổi, không còn DB/role do fixture tạo. Evidence này còn chờ revision sửa; không được thay bằng 16 probes PASS ở lượt cũ.
+- RV304-05 đã có [run 46174016819](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819) tại source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`: A-only 2/2, B-only 5/5, order/fault 15/15 PASS. Artifact A [15275205353](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819/artifacts/15275205353), B [15274544346](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819/artifacts/15274544346), order/fault [15275240234](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819/artifacts/15275240234) đã được đọc độc lập: hai thứ tự có 33 baseline checks với fingerprint không đổi; 15 pre/post cleanup checks sạch, không DB/role dư. Đây là evidence mới cho role/baseline isolation, không thay bằng 16 probes lịch sử và không chứng minh TO-BE.
 - Khi có backend/migration được duyệt: tạo fresh baseline và live-like AS-IS → TO-BE, apply Up/Down/re-Up, kiểm catalog/policy/trigger/effective privileges bằng cùng login, rồi chạy nghiệp vụ. Không thực hiện chuỗi này trên shared Supabase.
 
 ### Security IDs và trạng thái
 
 | ID | Setup/action | Expected/evidence | Trạng thái |
 |---|---|---|---|
-| SC-ACL-01 | Recreate AS-IS 31 tables, 3 views, 20 sequences; inspect login/RLS/privileges | Catalog đúng observed contract, không TRUNCATE; guard fail closed | Existing probes PASS trong dd7; RV304-05 isolation proof chờ lượt mới |
-| SC-ACL-02 | Backend insert category trong transaction/rollback; DELETE vai_tro, UPDATE ct_hoa_don | Allowed insert đúng tx; denied 42501; invariants giữ nguyên | Existing probes PASS trong dd7; không là TO-BE acceptance |
+| SC-ACL-01 | Recreate AS-IS 31 tables, 3 views, 20 sequences; inspect login/RLS/privileges | Catalog đúng observed contract, không TRUNCATE; guard fail closed | AS-IS probes và RV304-05 isolation proof PASS tại 9460e39 |
+| SC-ACL-02 | Backend insert category trong transaction/rollback; DELETE vai_tro, UPDATE ct_hoa_don | Allowed insert đúng tx; denied 42501; invariants giữ nguyên | AS-IS probes PASS tại 9460e39; không là TO-BE acceptance |
 | SC-ACL-03 | Reviewed migration trên fresh + live-like; Up/Down/re-Up | Catalog, policy, trigger, ACL và rollback đúng contract | BLOCKED: migration/approval |
 | WR-06 / NH02–04 | Draft add/update/remove, confirm race, terminal edits/reopen | Totals/version đúng; tồn chỉ đổi khi confirm; rollback/race an toàn | Exact-role WR-06 V2 chưa được xác nhận |
 | WR-07 / AU01–04 | Bootstrap Admin/concurrency, vai_tro SELECT-only, role/CSRF negatives | Một Admin; không UPDATE role; denied không mutation | Exact-role acceptance chưa chạy |
@@ -82,14 +83,14 @@ PR #300 đã merge **tài liệu thiết kế**, không tự triển khai D1–D
 | WR-10 / PO03–04 | Cashier hold/recall own order; other actor/expired/race | Ownership/max-five/locks đúng, không UPDATE role | Exact-role acceptance chưa chạy |
 | RG01–03 | Invalid login/privilege/TLS/row_security; EF/raw/bootstrap | Fail closed/no leak; loopback khác remote VerifyFull | Có role-read guard; runtime write/TO-BE proof còn gate |
 | CN01–02 | Last-unit checkout, failure receipt/return/cash/stock | No oversell/partial commit ngoài sequence gaps hợp lệ | Existing ordinary regression; exact-role proof còn thiếu |
-| E2E-244 | Chromium cashier → cart → cash → receipt | Trace/ảnh/TRX và stock/cash assertions | dd7 1/1 PASS cho một happy path; mở rộng/retest còn gate |
-| BACKUP-264 | Baseline/reference dump/checksum/restore | Counts 31 tables/3 views và reference data bằng nhau | dd7 PASS baseline-only; demo/ACL/owner/full recovery còn gate |
+| E2E-244 | Chromium cashier → cart → cash → receipt | Trace/ảnh/TRX và stock/cash assertions | 9460e39 1/1 PASS cho một happy path; mở rộng scope còn gate |
+| BACKUP-264 | Baseline/reference dump/checksum/restore | Counts 31 tables/3 views và reference data bằng nhau | 9460e39 PASS baseline-only; demo/ACL/owner/full recovery còn gate |
 
 Defect rubric: test ID, SHA, actor/login, HTTP/SQLSTATE, repro, expected/actual, redacted log, severity P0/P1/P2, owner/retest. Denied `42501` đúng expected là negative PASS; `42501` bất ngờ trong luồng được phép là FAIL. Phân biệt deadlock `40P01`, stale `409/40001`, constraint `23514`, credential/TLS. Không đổi lỗi thành SKIP/PASS.
 
 ## 6. Official 27 Must traceability
 
-[Matrix 27 dòng](test-cases/candidate-regression.md) dùng `MUST-01…27`/official UC. Tên file giữ để link ổn định. 25/27 ở source PR #301 chỉ là có class liên quan tại baseline 877; không phải 25 UC đã nghiệm thu. Bốn HTTP gaps NH-02/POS-02/KHO-01/NH-04 đã có test PASS tại dd7; vẫn cần evidence/actor/negative/reviewer theo từng UC.
+[Matrix 27 dòng](test-cases/candidate-regression.md) dùng `MUST-01…27`/official UC. Tên file giữ để link ổn định. 25/27 ở source PR #301 chỉ là có class liên quan tại baseline 877; không phải 25 UC đã nghiệm thu. Bốn HTTP gaps NH-02/POS-02/KHO-01/NH-04 đã có test PASS tại 9460e39; vẫn cần evidence/actor/negative/reviewer theo từng UC.
 
 NH-03 chính thức là ngừng hợp tác/xóa NCC; xác nhận nhập kho là NH-06. POS-08 là giữ/gọi đơn; bán đồng thời món cuối thuộc POS-07. Không dùng các nhãn candidate cũ để trace official Must. Bổ sung method, expected, result, SHA/artifact, actor và hai reviewer; row count trùng nhau không chứng minh coverage.
 
@@ -97,12 +98,12 @@ NH-03 chính thức là ngừng hợp tác/xóa NCC; xác nhận nhập kho là 
 
 Tester thực thi/đối soát/report; module owners sửa nghiệp vụ; Yến/Thăng review #264; Trung/Thăng/Hoài chốt source criteria/D1–D7 theo phân công; database/deployment owner phê duyệt thao tác môi trường. Bug dùng [template](../../.github/ISSUE_TEMPLATE/bug_report.md), severity/label/SLA theo #41; không tự coi mục tiêu fix hai ngày là đã đạt.
 
-**Merge PR #304:** sáu yêu cầu RV304-01…06 trong [status](qa-acceptance-status-20261128.md), gồm assertion, trigger, comment, tài liệu, isolation/fault evidence và final-head CI/review. Phần thuộc contribution phải sửa hoặc được reviewer chấp thuận rõ.
+**Merge PR #304:** sáu yêu cầu RV304-01…06 trong [status](qa-acceptance-status-20261128.md), gồm assertion, trigger, comment, tài liệu, isolation/fault evidence và final-head CI/review. Các correction đã được kiểm thử ở 9460e39; latest-head checks theo PR table và reviewer chấp thuận vẫn là điều kiện riêng.
 
 **Release:** HOLD theo SRS/Must, WR-06–10/TO-BE, freeze/LF, browser negative/đổi trả, NFR/UAT, demo recovery, schema adoption/HTTPS và sign-off. Các phụ thuộc ngoài scope QA có owner/issue riêng; merge QA không tự release/migrate/đóng issue.
 
 ## 8. Lịch sử, không thay current validation
 
-- Baseline 877 và source `baa30035` 885/885 (16 security probes, 116 giây) được giữ trong rolling report.
-- Source `5325248`: CI 46165517162 có 888 PASS/1 FAIL/0 SKIP do KHO positive assertion chưa decode HTML. Fix `38aadc5` đã được lượt `9433da3a`/`dd7d6214` xanh; RV304-01 tiếp tục tăng độ chắc của negative assertion.
+- Baseline 877, source `baa30035` 885/885 (16 security probes, 116 giây), và `dd7d6214` 889/889 trước RV304 được giữ trong rolling report.
+- Source `5325248`: CI 46165517162 có 888 PASS/1 FAIL/0 SKIP do KHO positive assertion chưa decode HTML. Fix `38aadc5` đã được lượt `9433da3a`/`dd7d6214` xanh; RV304-01 đã tăng độ chắc negative assertion tại 9460e39 và được retest PASS.
 - Browser/NFR/baseline restore đã được triển khai/chạy trước RV304; không còn trạng thái chung “NOT RUN”. Những scenario/metric không được các test đó bao phủ vẫn được ghi riêng là chưa nghiệm thu.

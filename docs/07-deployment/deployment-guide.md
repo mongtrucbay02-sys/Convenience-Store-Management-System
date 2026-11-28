@@ -6,7 +6,7 @@
 
 Owner xác nhận host/domain, .NET 10 runtime, PostgreSQL 17 private backend login, secret manager, TLS, release SHA, schema/adoption plan và cửa sổ rollout. Xem [PostgreSQL migrations/adoption](../db/POSTGRESQL-MIGRATIONS.md), [publish guide](postgresql-publish.md) và [runtime setup](../05-implementation/setup/postgresql-runtime-setup.md).
 
-PR #304 có bằng chứng trước sửa RV304 tại source `dd7d6214d66134da4712058edd806b73022cd346`: [CI 46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892) 889/889, browser/NFR/baseline restore cũng xanh trong [QA status](../06-testing/qa-acceptance-status-20261128.md). Đây không phải release approval hoặc evidence cho revision sửa mới. Release candidate cần đúng final source/checkout, artifact/checksum và reviewer.
+Implementation sửa RV304 đã được kiểm tại source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`: [CI 46174016725](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725) **904/904 PASS**, [artifact 15275295350](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725/artifacts/15275295350); browser/NFR/baseline restore/isolation/guard cũng PASS trong [QA status](../06-testing/qa-acceptance-status-20261128.md). Đây là evidence cho implementation SHA, không tự là release approval hoặc PASS của commit tài liệu về sau. Latest PR HEAD theo bảng final-head ở [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304); release candidate cần đúng source/checkout, artifact/checksum và reviewer.
 
 ## 2. Build và release
 
@@ -33,6 +33,6 @@ Bằng chứng bàn giao phải gồm release/source/checkout SHA, artifact/chec
 
 ## 4. Gate còn mở
 
-[QA acceptance status](../06-testing/qa-acceptance-status-20261128.md) là điểm đối chiếu merge RV304-01…06 và release. PR QA chờ final-head CI/review; **release HOLD** chờ official Must/WR-06–10/TO-BE/freeze, NFR/UAT, demo recovery, schema adoption, required checks, host/DNS/HTTPS và sign-off. Runbook hoặc CI xanh không tự tạo staging, cho phép migration hay đóng issue.
+[QA acceptance status](../06-testing/qa-acceptance-status-20261128.md) là điểm đối chiếu merge RV304-01…06 và release. Corrections QA đã có CI tại 9460e39; latest-head checks và reviewer decision theo PR body; **release HOLD** chờ official Must/WR-06–10/TO-BE/freeze, NFR/UAT, demo recovery, schema adoption, required checks, host/DNS/HTTPS và sign-off. Runbook hoặc CI xanh không tự tạo staging, cho phép migration hay đóng issue.
 
 Các mốc 877/885 PASS và publish/smoke cũ được giữ ở report có ngày/SHA; không dùng thay kết quả revision/deployment mới. Không có thao tác deploy hoặc ghi shared Supabase được thực hiện bởi tài liệu này.

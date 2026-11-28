@@ -1,29 +1,29 @@
-# D5-07 — Design decision record
+# D5-07 — Hồ sơ quyết định kiến trúc (ADR)
 
-Decision ID D5-V2-ADR-01. Status: PROPOSED / CONDITIONAL DESIGN ACCEPTANCE / HUMAN APPROVAL PENDING / NOT APPLIED. Reviewed design commit 178ad27123e6cfd3ebe2522b1b0e6bff5dce05c4. Refs #293 #257 #266 #305. Supersedes only the loyalty portion of prior D5 after formal approval; preserves #300 historical evidence and all unrelated decisions. Approval SHA: PENDING (do not self-approve). Reviewers: Yến/Thăng and relevant owners, actual signoff pending.
+Mã quyết định D5-V2-ADR-01. Trạng thái: PROPOSED / CONDITIONAL DESIGN ACCEPTANCE / HUMAN APPROVAL PENDING / NOT APPLIED (đề xuất, chấp nhận thiết kế có điều kiện, chờ người có thẩm quyền duyệt, chưa áp dụng). Commit thiết kế đã review: 178ad27123e6cfd3ebe2522b1b0e6bff5dce05c4. Liên quan #293 #257 #266 #305. Chỉ thay thế phần tích điểm của D5 trước đó sau phê duyệt chính thức; giữ bằng chứng lịch sử #300 và mọi quyết định không liên quan. SHA phê duyệt: PENDING (không tự phê duyệt). Reviewer: Yến/Thăng và các phụ trách liên quan, chờ xác nhận thực tế.
 
-| Option | Recommendation | Gate |
+| Phương án | Đề xuất | Điều kiện |
 |---|---|---|
-| A | ACCEPT design; rule SELECT-only | effective privilege and indirect writer assertions |
-| B1 | HOLD; keep sequence ACL | dependency audit and separate approval |
-| B2 | CONDITIONAL ACCEPT; SELECT-only rule RLS | runtime guard/profile compatibility and isolated tests |
-| B3 | HOLD; keep existing ledger RLS | WR-06 scope, cross-table invariants and rollback tests |
+| A | ACCEPT thiết kế; rule SELECT-only | Assertions quyền hiệu lực và đường ghi gián tiếp |
+| B1 | HOLD; giữ ACL sequence | Audit phụ thuộc và phê duyệt riêng |
+| B2 | CONDITIONAL ACCEPT; RLS SELECT-only cho rule | Tương thích guard/hồ sơ runtime và test cô lập |
+| B3 | HOLD; giữ RLS ledger hiện tại | Phạm vi WR-06, bất biến xuyên bảng và test rollback |
 
-Recommended target A+B2 only. No B1/B3 changes in B04 executable target. If B2 cannot pass, stop or explicitly approve A-only variant; no implicit fallback. Expected 31 tables/3 views/20 sequences/3 functions/31 policies/17 triggers; exact allowlist diff required.
+Chỉ đề xuất A+B2. Không thay B1/B3 trong target thực thi B04. Nếu B2 không đạt, dừng hoặc phê duyệt rõ A-only; không tự fallback. Kỳ vọng 31 bảng/3 view/20 sequence/3 function/31 policy/17 trigger; cần diff khớp allowlist chính xác.
 
-## Findings disposition
-| Finding | Severity | Design disposition | Remaining gate |
+## Xử lý findings
+| Finding | Mức độ | Xử lý trong thiết kế | Điều kiện còn lại |
 |---|---|---|---|
-| DR-01 | Medium | CSV direct/effective split; NOT_VERIFIED | B04 fresh effective ACL |
-| DR-02 | Medium | PG17 MAINTAIN included | B04/B05 assertions |
-| DR-03 | High | effective/indirect/grant option requirements | B04/B05 verification |
-| DR-04 | Medium | B1 HOLD | dependency audit, separate approval |
-| DR-05 | Medium | B2 conditional, guard profile requirement | code audit/update and tests |
-| DR-06 | High | B3 HOLD; explicit limits | WR-06 design |
-| DR-07 | High | B3 transaction test criteria | isolated tests if B3 pursued |
-| DR-08 | Medium | canonical fingerprint specification | B04 implementation/validation |
-| DR-09 | Medium | state machine/unknown commit handling | B04/B05 failure tests |
-| DR-10 | High | B02 blocking dependency | backend SHA/CI/seed evidence |
-| DR-11 | Medium | this ADR | human approval and approved SHA |
+| DR-01 | Trung bình | Tách direct/effective ACL trong CSV; NOT_VERIFIED | B04 thu thập ACL hiệu lực mới |
+| DR-02 | Trung bình | Bổ sung MAINTAIN PG17 | Assertions B04/B05 |
+| DR-03 | Cao | Yêu cầu quyền hiệu lực/gián tiếp/grant option | Kiểm chứng B04/B05 |
+| DR-04 | Trung bình | B1 HOLD | Audit phụ thuộc, duyệt riêng |
+| DR-05 | Trung bình | B2 có điều kiện, yêu cầu hồ sơ guard | Audit/cập nhật code và test |
+| DR-06 | Cao | B3 HOLD; nêu rõ giới hạn | Thiết kế WR-06 |
+| DR-07 | Cao | Tiêu chí test transaction B3 | Test cô lập nếu triển khai B3 |
+| DR-08 | Trung bình | Đặc tả fingerprint chuẩn hóa | Hiện thực/kiểm chứng B04 |
+| DR-09 | Trung bình | Máy trạng thái/xử lý COMMIT chưa rõ | Test lỗi B04/B05 |
+| DR-10 | Cao | B02 là phụ thuộc chặn phát hành | SHA/CI/seed evidence backend |
+| DR-11 | Trung bình | ADR này | Người có thẩm quyền duyệt và SHA được duyệt |
 
-Documentation remediation is not closure of unverified technical findings. No migration, rollout, approval, or live writes. B03.8 requires real reviewers to accept exact final SHA and record decisions. B04 implementation on isolated environment only until release gates. AI-assisted drafting/review is not independent human review; record usage per repository policy.
+Sửa tài liệu không đồng nghĩa đóng findings kỹ thuật chưa kiểm chứng. Không migration, rollout, phê duyệt hoặc ghi live. B03.8 cần reviewer thực tế chấp nhận đúng SHA cuối và ghi nhận quyết định. Chỉ triển khai B04 trên môi trường cô lập đến khi đạt điều kiện phát hành. AI hỗ trợ soạn/review không thay thế review độc lập của con người; ghi nhật ký theo quy định repository.

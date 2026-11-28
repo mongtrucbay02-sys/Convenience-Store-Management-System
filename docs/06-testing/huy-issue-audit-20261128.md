@@ -1,60 +1,64 @@
-# Audit 28 Issue được giao cho Huy — 28/11/2026
+# Audit 28 Issue được giao cho Huy
 
-Đã đọc nội dung và comment của 28 Issue giao cho tài khoản tahuy280726-blip. Giữ nguyên lịch sử, assignee, điểm công, hạn, trạng thái và checklist gốc. Không coi hợp nhất backlog hoặc CI xanh là nghiệm thu.
+Bản audit được đối chiếu lại theo [review RV304-01…06 của Yến](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099416466). Đây là inventory công việc/bằng chứng cho tài khoản `tahuy280726-blip`, không thay [test plan](test-plan.md), [QA report](test-reports/2026-11-27-qa-regression.md) hoặc quyết định nghiệm thu. Checkbox chỉ phản ánh đúng yêu cầu có evidence; không tính CI xanh hoặc hợp nhất backlog là hoàn thành toàn issue.
 
-**Bất nhất cần owner xác minh:** 28/28 Issue truy xuất đang hiển thị OPEN, nhiều issue có state_reason=reopened, trong khi comment 28/11 của Yến ghi đã đóng NOT PLANNED để hợp nhất. Không tự đóng hoặc mở lại hàng loạt; Trung cần đọc timeline và chốt trạng thái.
+## 1. Mốc bằng chứng sử dụng
 
-| Issue nguồn | Theo dõi tại | Kết luận rà soát / phần còn thiếu |
+Trước sửa RV304, source `dd7d6214d66134da4712058edd806b73022cd346` có [SmartMart CI 46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892) **889/889 PASS, 0 FAIL/SKIP**, [TRX artifact 15272415158](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892/artifacts/15272415158). Browser Chromium 1/1, HTTP proxy NFR và baseline/reference restore đã chạy xanh; xem run IDs/giới hạn ở [QA status](qa-acceptance-status-20261128.md).
+
+Revision RV304 sửa mới cần CI riêng, kể cả isolation/fault/order proof. Mọi kết quả dưới đây có phạm vi; 889 test không đồng nghĩa 27 Must hay 28 issue được nghiệm thu. Bảng không tự thay trạng thái/assignee/hạn/điểm công hoặc tạo lại các mốc sprint đã qua.
+
+## 2. Đối chiếu từng issue
+
+| Issue nguồn | Theo dõi tại | Đã có / phần còn thiếu |
 |---|---|---|
-| [#13](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/13) | #254 | Bàn giao thiết kế giao diện; cần Trang xác nhận file và quyết định, chưa có evidence |
-| [#14](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/14) | #242 | CI build PASS; required checks main chưa được xác nhận |
-| [#15](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/15) | #264 | Một test plan trên PR304; reviewer approval còn thiếu |
-| [#16](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/16) | #264 | 27 Must theo PR301, không thay thế per-use-case evidence |
-| [#17](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/17) | #293 | Migration/adoption/rollback cần owner duyệt; không chạy tự động trên shared Supabase |
-| [#39](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/39) | #257 | Không tạo GitHub Projects hồi tố; tracking qua Issues/PR |
-| [#40](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/40) | #264 | CI/fixture cũ có evidence; seed demo cuối theo #103 chưa nghiệm thu |
-| [#41](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/41) | #264 | Đã thêm .github/ISSUE_TEMPLATE/bug_report.md trên PR304; cần Trung review severity/nhãn/SLA; chưa xác nhận labels hiện hữu |
-| [#42](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/42) | #264 | AUTH/SP/NH nhà cung cấp/POS: trace đúng official UC, role và CI |
-| [#43](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/43) | #264 | API AUTH/SP cần gắn test ID và kết quả CI tại SHA |
-| [#44](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/44) | #242 | Secret guard không thay scan lịch sử Git, runtime TLS, bootstrap Admin |
-| [#76](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/76) | #257 | ADR-001 là lịch sử; runtime .NET 10 MVC/Razor + Npgsql/PostgreSQL 17 theo ADR-002/003 |
-| [#101](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/101) | #264 | Backup sprint 2 không xác minh; full PG17 restore chưa xong |
-| [#102](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/102) | #264 | NH-KHO-POS giá vốn/thẻ kho/concurrency và defect evidence |
-| [#103](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/103) | #103 | 3 checkbox lịch sử không thay PG17 demo seed/BC-02,03,06 verification |
-| [#104](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/104) | #264 | NH/POS API và test tồn; reviewer chỉ ra thiếu NH-04/POS-02 |
-| [#115](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/115) | #257 | Demo sprint 2 lịch sử, không tạo tag/biên bản hồi tố; seed theo #103 |
-| [#151](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/151) | #264 | Regression chuyển #264; staging hiện tại #242, không nhận PASS giữa kỳ hồi tố |
-| [#164](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/164) | #257 | Báo cáo giữa kỳ là mốc cũ; không tái tạo sprint và tag |
-| [#181](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/181) | #264 | mysqldump cũ không hợp runtime PG17; pg_dump/pg_restore isolated |
-| [#182](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/182) | #264 | KH/KM/DT/POS; KH-06 disabled, KH-08 locked, KH-07 cut theo #257 |
-| [#183](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/183) | #264 | NFR-HN-01…05 chính thức; 1000 sản phẩm/10000 hóa đơn, samples NOT RUN |
-| [#242](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/242) | #242 | HTTPS/deploy, README, required checks, secrets, migration vẫn NOT VERIFIED |
-| [#243](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/243) | #264 | DT/report hợp nhất, browser giữ #244; not planned khác PASS |
-| [#244](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/244) | #244 | Browser automation chưa chứng minh, HTTP test không thay Playwright |
-| [#245](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/245) | #245 | Chương DOC mới draft, chờ Thăng/Yến ghép theo #257, chưa final |
-| [#264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264) | #264 | Source of truth test plan/report, exact-role, 27 Must, browser, NFR, full backup, review |
-| [#265](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/265) | #265 | Slide outline draft không thay PPTX final; #265 cần scope và bàn giao |
+| [#13](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/13) | #254 | Bàn giao thiết kế UI cần Trang xác nhận file/quyết định; chưa có evidence đủ để ghi hoàn thành |
+| [#14](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/14) | #242 | CI build/test/publish đã có PASS; required checks và gate deployment cần owner xác minh/cấu hình |
+| [#15](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/15) | #264 | Canonical test plan đã có; review/acceptance cuối còn thiếu |
+| [#16](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/16) | #264 | 27 Must có nguồn PR #301; per-UC evidence chưa đủ; không xác nhận hồi tố mốc tuần 4 |
+| [#17](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/17) | #293 | Migration/adoption/rollback cần owner duyệt; baseline rehearsal không chứng minh TO-BE migration |
+| [#39](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/39) | #257 | Issues/PR tracking đã có; GitHub Projects và yêu cầu scope/tracking của issue cần xác nhận, không dựng lịch sử hồi tố |
+| [#40](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/40) | #264 | CI/synthetic fixtures có evidence; seed demo cuối #103 chưa nghiệm thu |
+| [#41](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/41) | #264 | Đã có bug template và quy định target sửa lỗi nặng trong hai ngày ở plan; áp dụng nhãn/severity/SLA thực tế và Trung review còn cần xác nhận |
+| [#42](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/42) | #264 | AUTH/SP/NH/POS có test; cần official UC/actor/method/result và per-UC reviewer |
+| [#43](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/43) | #264 | API AUTH/SP có test và TRX; cần gắn từng yêu cầu với evidence đúng SHA, không dùng tổng suite thay coverage |
+| [#44](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/44) | #242 | Guard/role/session/CSRF probes có; secret-history audit, runtime TLS/config và bootstrap exact-role còn gate |
+| [#76](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/76) | #257 | Runtime .NET 10 MVC/Razor + Npgsql/PG17 theo ADR-002/003; ADR-001 React/MySQL là lịch sử; nhóm cần thống nhất tài liệu |
+| [#101](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/101) | #264 | Baseline schema/reference PG17 restore hiện đã PASS; không xác nhận backup/milestone sprint 2 hồi tố hoặc demo/ACL/owner recovery |
+| [#102](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/102) | #264 | Có regression NH-KHO-POS/stock/concurrency; per-case giá vốn/thẻ kho/defect và exact-role acceptance cần đối chiếu |
+| [#103](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/103) | #103 | Fixture thường và NFR seed có; checkbox lịch sử không thay demo seed cuối và đối soát BC-02/03/06 |
+| [#104](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/104) | #264 | NH-04/POS-02 HTTP bổ sung đã PASS tại dd7; role âm/race/official acceptance còn thiếu |
+| [#115](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/115) | #257 | Không tạo tag/biên bản demo sprint 2 hồi tố; seed và bàn giao hiện tại theo #103 |
+| [#151](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/151) | #264 | Regression hiện tại theo #264, staging theo #242; không gán current PASS cho nghiệm thu giữa kỳ cũ |
+| [#164](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/164) | #257 | Các mốc báo cáo giữa kỳ/sprint/tag cần evidence lịch sử hoặc quyết định scope; không tự tái tạo |
+| [#181](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/181) | #264 | Đã có pg_dump/pg_restore baseline/reference cô lập; mysqldump và mốc cũ không tương đương runtime PG17; full recovery còn thiếu |
+| [#182](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/182) | #264 | KH/KM/DT/POS có regression từng phần; KH-08 code/CI riêng PR #305 chưa merge; KH-06 chưa tắt; LF-01…08 cuối chưa chạy |
+| [#183](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/183) | #264 | NFR HTTP đã có raw samples 1.000 SP/10.000 HĐ/5 phiên và basic security probes; full HN/BM/TC, UI latency/đúng endpoints và approved thresholds/convention chưa nghiệm thu |
+| [#242](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/242) | #242 | Deployment guide/README đã có; HTTPS/URL, clean deployment, required checks, secrets/config và schema adoption chưa được xác minh đầy đủ |
+| [#243](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/243) | #264 | DT/report được theo dõi hợp nhất; browser riêng #244; NOT PLANNED không có nghĩa test PASS |
+| [#244](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/244) | #244 | Chromium thật một POS happy path đã PASS, có TRX/trace/ảnh; negative, đổi trả/freeze và enforce-before-deploy chưa hoàn tất |
+| [#245](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/245) | #245 | Chương QA/deploy Markdown draft đã cập nhật; gộp/review Word cuối chưa được xác nhận |
+| [#264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264) | #264 | Canonical plan/report, 27-ID crosswalk, HTTP/browser/NFR/restore contribution đã có; RV304 final CI/review và system acceptance còn gate riêng |
+| [#265](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/265) | #265 | Outline QA/deploy là draft; cần chốt scope theo #257, mẫu #6 và bàn giao/review PPTX cuối; không suy ra hoàn thành từ outline |
 
-## Nhóm ưu tiên
+## 3. Ưu tiên sửa trong contribution QA
 
-1. P0 Test và security: #264 báo cáo/test plan cuối; #244 browser E2E; #293 + PR300 thiết kế ACL TO-BE/WR-06–10. Test bằng login thật smartmart_backend trên PG17 cô lập, không dùng postgres cho nghiệp vụ và không ghi Supabase chung.
-2. P0 Coverage: 27 official Must theo bảng Thăng tại PR301 còn OPEN; bốn nhóm có gap NH-02, POS-02, KHO-01, NH-04. Test bổ sung không ghi PASS trước khi chạy.
-3. P0 Data/recovery: #103 seed/đối soát sản phẩm, phiếu nhập, hóa đơn, tồn và BC-02/03/06; #264 restore đầy đủ schema thực, không lấy synthetic stock drill làm bằng chứng đủ.
-4. P1 NFR: HN-01 tối đa 1s, HN-02 tối đa 2s, HN-03 tối đa 3s, HN-04 tối đa 2s, HN-05 tối thiểu 5 người; yêu cầu quy mô 1000 sản phẩm, 10000 hóa đơn/6 tháng. Measurements NOT RUN.
-5. P1 Release & secrets: #44, #242, #283 phải phân biệt PostgreSQL TLS VerifyFull và HTTPS web, kiểm Git secrets history và required checks. Không deploy hoặc apply migration trên Supabase shared nếu chưa có approval.
-6. P2 DOC/slides: #245/#265 đợi report/test dữ liệu thật và review, không tuyên bố Word/PPTX đã hoàn thành.
+1. Hoàn tất RV304-01…06: assertion KHO và comment CSRF; backup input triggers; docs đồng nhất; A-only/B-only/reverse/fault cleanup evidence; develop sync + six-workflow evidence chain trên revision cuối.
+2. Duy trì 27-ID crosswalk và bốn HTTP case có actor/assertions, đồng thời giữ rõ negative/race/manual/per-UC review chưa hoàn tất.
+3. Gắn đúng giới hạn browser một happy path, NFR HTTP proxies và baseline/reference restore; không để các dòng cũ “NOT RUN tất cả” lấn át kết quả đã có.
+4. Báo dependencies owner: WR-06–10/TO-BE/D1–D7, KH-06/freeze integration, demo/BC reconciliation, NFR/UAT/full recovery, HTTPS/schema adoption và final DOCX/PPTX.
 
-## Căn cứ review của thành viên
+Những dependency hệ thống không được tự gộp thành nhiệm vụ sửa backend của Huy trong PR QA. Chúng vẫn cần owner và acceptance riêng.
 
-- Yến yêu cầu QA-01 đến QA-07 trong [review PR304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6092820134), sau đó [REQUEST CHANGES](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6092830408).
-- Thăng cung cấp [27 Must và ngưỡng NFR](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6094976252); source [PR301](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/301) chưa merge.
-- PR300 đã merge tài liệu security proposal, không tự coi D1–D7/WR-06–10 đã triển khai. #257 đã ghi quyết định scope DISABLE/FREEZE loyalty, không đồng nghĩa code đã nghiệm thu.
-- Các comments backlog ngày 28/11 của Yến nói đóng issue lịch sử theo NOT PLANNED; thực trạng GitHub hiện OPEN/reopened cần nhóm trưởng xác nhận. Không tự ghi DONE/PASS hồi tố.
+## 4. Lịch sử audit/review
 
-## Gate
+- Audit gốc 28/11 ghi nhận 28 issue truy xuất ở trạng thái OPEN, một số reopened, trong khi comment của Yến ghi hợp nhất bằng NOT PLANNED. Đây là mốc quan sát lịch sử; muốn đóng/mở lại cần đọc timeline và quyết định nhóm trưởng, không tự sửa hàng loạt.
+- [Yến QA-01…07](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6092820134) và [REQUEST CHANGES](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6092830408) là review trước; [Thăng QA-02/04](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6094976252) cung cấp 27 Must/NFR nguồn PR #301.
+- PR #300 merge tài liệu security proposal, không tự nghiệm thu D1–D7/WR-06–10. Quyết định #257 về scope cũng không thay implementation proof.
+- Các mốc suite 877/885 và synthetic-only backup được giữ trong rolling report. 889/browser/NFR/baseline restore của dd7 là bước tiến mới; review RV304 tiếp tục yêu cầu sửa contribution trước merge.
 
-Test plan thống nhất trong docs/06-testing/test-plan.md và report duy nhất trong docs/06-testing/test-reports/2026-11-27-qa-regression.md. Release HOLD tới khi CI/TRL đúng SHA, test theo official Must, browser, security TO-BE, NFR, full-schema backup/restore, và reviewer signoff. Chỉ sửa trên PR304 hướng develop, không chạm main hoặc Supabase chung.
+## 5. Gate và checklist
 
-## Sửa trực tiếp từ audit — Issue #41
-- PR304 bổ sung `.github/ISSUE_TEMPLATE/bug_report.md`: reproducible steps, official UC/test ID, expected/actual, SHA/CI/TRX, severity, negative permission, redaction và retest.
-- Đây là bản **đề xuất**, chưa qua reviewer Trung; nhãn `bug` và mức severity thực tế cần owner xác nhận. Không đóng #41 dựa vào file nháp.
+Checkbox yêu cầu đã có template/plan/test chỉ đánh dấu theo đúng evidence của phần đó; không đánh dấu ngược lịch sử, không ghi whole-feature PASS từ một probe. “Đã có quy định xử lý hai ngày” khác “mọi lỗi đã xử lý trong hai ngày”. Không dùng số checkbox để suy ra tỷ lệ hệ thống đạt release.
+
+[QA status](qa-acceptance-status-20261128.md) theo dõi merge gate; final-head results ở report/PR body. System release vẫn HOLD theo các dependency nêu trên. Audit tài liệu này không tự đóng issue, merge PR, deploy hoặc ghi shared Supabase.

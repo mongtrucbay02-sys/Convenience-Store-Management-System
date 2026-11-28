@@ -1,19 +1,38 @@
 # Deployment guide — #242
-Status: procedure ready; actual HTTPS staging/production NOT VERIFIED.
-## Prerequisites
-Approved host/domain, .NET 10 runtime, private PostgreSQL 17 backend role, secret manager, verified TLS, release SHA and CI success. See ../db/POSTGRESQL-MIGRATIONS.md and postgresql-publish.md.
-## Release
-1. Require reviewed release candidate and green SmartMart CI for exact release SHA; verify TRX and publish dependency guard. Run browser E2E gate separately until automated gate exists.
-2. Back up and verify restore per backup-restore.md. Existing Supabase baseline adoption #283 must be approved; never apply initial baseline to existing schema. Application does not auto-migrate; owner applies only reviewed migration plan.
-3. Build/publish Release: dotnet publish src/ConvenienceStore.Web -c Release -o artifacts/publish. Run scripts/ci/verify-postgresql-runtime.ps1 on output.
-4. Set ConnectionStrings__CuaHang using private role and verified TLS, ASPNETCORE_ENVIRONMENT=Production, ASPNETCORE_URLS=http://127.0.0.1:5292. Keep secrets out of Git and wwwroot. Run dotnet ConvenienceStore.Web.dll under nonprivileged service account/process manager.
-5. Configure reverse proxy with valid domain certificate, redirect HTTP to HTTPS, restrict app port to loopback, configure trusted forwarded headers as appropriate and verify secure session cookies. Do not expose database to browsers.
-6. Smoke test login, role denial, POS, return, stock and reports on isolated staging; verify certificate, redirects, logs and health. Share URL and demo accounts through approved channels, not public passwords.
-7. Rollback application to previous immutable publish/config if failure; database recovery only via owner-approved plan. Record SHA, URL, timestamps, test evidence and reviewer.
-## System release gate
-CI pass is not deployment. Host, DNS, credentials, schema approval, backup and restore evidence, E2E and UAT are pending. No deployment performed by this document.
 
-## Gate distinction — PR #304 vs system release
-- **Merge gate (QA contribution):** reviewed QA/test/workflow diff; verified final PR-head CI (expected 885 tests, zero fail/skip), traceable TRX, isolated-only execution, consistent scope/evidence and independent reviewer approval. Unresolved in-scope defects must be fixed or explicitly accepted by reviewers; do not silently waive fixture isolation evidence. Status: PENDING final CI and review.
-- **Release gate (system):** approved SRS/Must mapping, WR-06–10 and TO-BE ACL/RLS, live read-only catalog/runtime verification, #257 freeze implementation and LF tests, browser E2E, NFR/UAT, full-schema restore, schema adoption, HTTPS/staging, release SHA and required sign-offs. Status: HOLD. These outstanding system gates are tracked separately; they do not automatically block merging a correctly scoped QA contribution, nor does QA merge authorize release, migration or issue closure.
-- Evidence: [rolling QA report](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/docs/qa-devops-deliverables-20261127/docs/06-testing/test-reports/2026-11-27-qa-regression.md); last verified case-level evidence at `baa30035`: 885/885, 16 named security cases PASS in isolated PG17. Re-run on final head; do not relabel prior evidence as current-head PASS.
+**Đã có quy trình; deployment HTTPS/staging/production chưa được xác minh.** Tài liệu này không ghi nhận một lần triển khai đã hoàn thành.
+
+## 1. Điều kiện đầu vào
+
+Owner xác nhận host/domain, .NET 10 runtime, PostgreSQL 17 private backend login, secret manager, TLS, release SHA, schema/adoption plan và cửa sổ rollout. Xem [PostgreSQL migrations/adoption](../db/POSTGRESQL-MIGRATIONS.md), [publish guide](postgresql-publish.md) và [runtime setup](../05-implementation/setup/postgresql-runtime-setup.md).
+
+PR #304 có bằng chứng trước sửa RV304 tại source `dd7d6214d66134da4712058edd806b73022cd346`: [CI 46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892) 889/889, browser/NFR/baseline restore cũng xanh trong [QA status](../06-testing/qa-acceptance-status-20261128.md). Đây không phải release approval hoặc evidence cho revision sửa mới. Release candidate cần đúng final source/checkout, artifact/checksum và reviewer.
+
+## 2. Build và release
+
+1. Tích hợp/review candidate, chạy SmartMart CI, schema/secret guard và các workflow QA liên quan trên chính revision đó; kiểm TRX, test totals và artifact. Browser [qa-browser-e2e.yml](../../.github/workflows/qa-browser-e2e.yml) đã tồn tại và chạy một happy path. Owner phải cấu hình/kiểm tra required checks và browser-before-deployment gate; chưa có bằng chứng deploy job đang cưỡng chế gate.
+2. Có backup và restore evidence phù hợp dữ liệu release theo [runbook](backup-restore.md). Rehearsal baseline/reference không đủ thay demo/owner/ACL recovery. Supabase baseline adoption #283 cần approval; không apply initial baseline vào schema hiện có. Ứng dụng không auto-migrate; owner áp dụng migration đã duyệt theo kế hoạch riêng.
+3. Từ checkout sạch đúng SHA, restore/publish Release và kiểm tra dependency/config output:
+
+```sh
+dotnet restore ConvenienceStoreManagement.slnx
+dotnet publish src/ConvenienceStore.Web/ConvenienceStore.Web.csproj -c Release -o artifacts/publish --no-restore
+pwsh -NoProfile -File scripts/ci/verify-postgresql-runtime.ps1 -PublishPath artifacts/publish
+```
+
+4. Đặt `ConnectionStrings__CuaHang` qua secret manager với backend role riêng, xác minh PostgreSQL TLS `VerifyFull`/CA/hostname theo hướng dẫn hiện tại. Đặt `ASPNETCORE_ENVIRONMENT=Production`, `ASPNETCORE_URLS=http://127.0.0.1:5292`; không đưa secret vào Git hoặc `wwwroot`. Chạy `dotnet ConvenienceStore.Web.dll` dưới service account không đặc quyền/process manager.
+5. Cấu hình reverse proxy với domain certificate hợp lệ, redirect HTTP → HTTPS, app port loopback, trusted forwarded headers và secure session cookies phù hợp hosting. Web HTTPS và PostgreSQL TLS là hai kiểm tra khác nhau. Không mở database cho browser.
+6. Smoke/UAT trên staging được duyệt: login/session/role denial, POS, đổi trả trong scope, kho và reports; ghi URL, certificate/redirect, log, expected/actual, source/config SHA và reviewer. Kiểm thử freeze dựa trên code đã tích hợp, không dựa vào quyết định scope hoặc PR còn Draft. Chuyển tài khoản demo qua kênh được duyệt, không ghi mật khẩu công khai.
+7. Chỉ bàn giao/phát hành sau khi tất cả release gates được owner/reviewer chấp thuận.
+
+## 3. Rollback và bàn giao
+
+Nếu lỗi ứng dụng, quay về publish artifact/config bất biến đã lưu của phiên bản trước; ghi thời điểm, SHA và smoke sau rollback. Rollback dữ liệu/migration chỉ theo kế hoạch owner đã duyệt và backup/recovery tương ứng, không tự reset schema.
+
+Bằng chứng bàn giao phải gồm release/source/checkout SHA, artifact/checksum, deployment URL/môi trường, config revision đã redact, timestamps, smoke/UAT, backup/recovery, rollback rehearsal và reviewer. Thành viên chưa tham gia triển khai cần làm theo guide từ checkout sạch và ghi kết quả; tiêu chí này chưa được xác minh.
+
+## 4. Gate còn mở
+
+[QA acceptance status](../06-testing/qa-acceptance-status-20261128.md) là điểm đối chiếu merge RV304-01…06 và release. PR QA chờ final-head CI/review; **release HOLD** chờ official Must/WR-06–10/TO-BE/freeze, NFR/UAT, demo recovery, schema adoption, required checks, host/DNS/HTTPS và sign-off. Runbook hoặc CI xanh không tự tạo staging, cho phép migration hay đóng issue.
+
+Các mốc 877/885 PASS và publish/smoke cũ được giữ ở report có ngày/SHA; không dùng thay kết quả revision/deployment mới. Không có thao tác deploy hoặc ghi shared Supabase được thực hiện bởi tài liệu này.

@@ -10,41 +10,17 @@ namespace ConvenienceStore.Web.Tests.PostgreSql;
 public sealed class ObservedAclPostgreSqlTests(SmokeRolePostgreSqlFixture fixture)
 {
     [Fact]
-    public async Task RealBackendLogin_ObservedAclAndRls_DenyForbiddenWritesAndRollbackAllowedWrite()
-    {
-        var baseline = await fixture.ReadBaselineAclFingerprintAsync();
-        await fixture.PrepareObservedDatabaseAsync();
-        try
+    public Task RealBackendLogin_ObservedAclAndRls_DenyForbiddenWritesAndRollbackAllowedWrite() =>
+        fixture.InObservedDatabaseAsync(async () =>
         {
-            Assert.Equal(baseline, await fixture.ReadBaselineAclFingerprintAsync());
             Assert.NotEqual(new NpgsqlConnectionStringBuilder(fixture.BackendConnection).Database,
                 new NpgsqlConnectionStringBuilder(fixture.ObservedBackendConnection).Database);
             await VerifyObservedAclAsync();
-        }
-        finally
-        {
-            await fixture.DropObservedDatabaseAsync();
-            await fixture.AssertSafeRoleAsync();
-            Assert.Equal(baseline, await fixture.ReadBaselineAclFingerprintAsync());
-        }
-    }
+        });
 
     [Fact]
-    public async Task RealBackendLogin_ObservedCatalog_MatchesExactLocalSecurityContract()
-    {
-        var baseline = await fixture.ReadBaselineAclFingerprintAsync();
-        await fixture.PrepareObservedDatabaseAsync();
-        try
-        {
-            await VerifyCatalogAsync();
-        }
-        finally
-        {
-            await fixture.DropObservedDatabaseAsync();
-            await fixture.AssertSafeRoleAsync();
-            Assert.Equal(baseline, await fixture.ReadBaselineAclFingerprintAsync());
-        }
-    }
+    public Task RealBackendLogin_ObservedCatalog_MatchesExactLocalSecurityContract() =>
+        fixture.InObservedDatabaseAsync(VerifyCatalogAsync);
 
     // Local AS-IS profile only: Supabase-managed roles, incoming platform memberships,
     // public event triggers and live default ACLs are not emulated or certified here.

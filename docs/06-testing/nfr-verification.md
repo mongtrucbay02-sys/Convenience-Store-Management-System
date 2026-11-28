@@ -1,24 +1,72 @@
-# NFR verification — Issue #264 (canonical SRS codes)
+# NFR verification — Issue #264
 
-**Status: NOT VERIFIED for performance thresholds.** Updated after reviews [QA-04 by Yến](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6092820134) and [QA-02/04 by Thăng](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6094976252). Source: [official SRS v1.0.3 traceability draft on PR #301 at ff68536](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). PR #301 is OPEN; final SRS/release review is pending.
+## Trạng thái và nguồn tiêu chí
 
-**Do not use** simulated candidate `NFR-02…07` from `docs/03-requirements/non-functional-requirements.md` as official acceptance thresholds. Do not infer response latency from total CI duration. All performance tests use **isolated PG17**, not shared Supabase.
+**Đã đo HTTP proxies; chưa nghiệm thu đầy đủ NFR theo SRS.** Nguồn mã/giới hạn: [SRS v1.0.3 crosswalk trên PR #301, SHA ff68536](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). PR #301 còn open/unmerged, chờ final SRS/release review. Không lấy `NFR-02…07` SIMULATED hoặc thời gian chạy toàn bộ CI làm ngưỡng/số đo nghiệp vụ.
 
-| Official ID | Request / action | SRS threshold | Measurement method | Actual |
-|---|---|---|---|---|
-| NFR-HN-01 | POS-01 product suggestions while typing | ≤ 1 second | Browser/API measured from input to results rendered; 30 warmed requests, p50/p95/max, errors | NOT RUN |
-| NFR-HN-02 | POS-07 complete payment, persist invoice/stock/points as applicable | ≤ 2 seconds | Browser transaction start to confirmed receipt, reconcile DB, measure failures | NOT RUN |
-| NFR-HN-03 | BC-01…03 dashboard and one-month reports | ≤ 3 seconds | 30 requests after warm-up with one-month filter; record p50/p95/max and status | NOT RUN |
-| NFR-HN-04 | paginated AUTH-05/SP-01/NH-07/POS-10 lists | ≤ 2 seconds per page | Initial and subsequent pages, 30 requests each, page size recorded | NOT RUN |
-| NFR-HN-05 | 5 simultaneous users (3 TN, 1 NK, 1 AD) | ≥ 5 concurrently while HN-01…04 hold | Five isolated sessions with separate synthetic accounts; common workload and per-user latency/error rates | NOT RUN |
+Lượt NFR gần nhất đã xác minh trước sửa RV304: source `dd7d6214d66134da4712058edd806b73022cd346`, [run 46166373917](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373917) **PASS chạy benchmark**. Trạng thái trong raw JSON là `MEASURED_HTTP_PROXIES_NOT_FINAL_SRS_ACCEPTANCE`. Revision sửa review phải chạy lại; final source/checkout/run/artifact/checksum và kết quả lưu trong [rolling QA report](test-reports/2026-11-27-qa-regression.md). Số đo lịch sử ở mục 3 thuộc đúng run ghi tại đó, không được gán cho run mới.
 
-### Required dataset and repeatable procedure
-- 1,000 synthetic products and 10,000 synthetic invoices covering **six months** (approved SRS scale). No production PII or real shared credentials.
-- Seed only disposable PG17 using owner/admin profile; run business and list/report traffic under real `smartmart_backend` login with app AD/TN/NK authentication/authorization. Verify object counts, indexes, migrations/ACL, data distribution and six-month period.
-- Document exact commit SHA, SRS revision, PostgreSQL version, CPU/memory, runner, browser, backend configuration, date/time UTC+07, dataset seed revision and hash, cache warm-up, concurrency model, sampling intervals, network path, raw request timings (ms), HTTP/SQLSTATE and errors.
-- Capture per-request CSV/JSON without secrets, report p50/p95/max and PASS/FAIL against the approved threshold only for the metric defined; do not label PASS just because a sample average passes. If percentile acceptance convention has not been approved, report statistics and **BLOCKED pending interpretation**.
-- Separate security `NFR-BM-01…09` (roles, sessions, CSRF, bcrypt/password hashing design review, denied write, TLS), integrity `NFR-TV-01…08`, calculations `NFR-TT-01…04`, usability `NFR-SD`, compatibility `NFR-TC`, maintenance `NFR-BT`, limits `NFR-GH`, legal `NFR-PL`. Map only exact source criteria before claiming PASS; some prior xUnit code covers sub-behaviors, not whole NFR.
-- HTTPS of deployed website (NFR-BM-09) is **different** from PostgreSQL TLS VerifyFull. Deployment decision/URL #242/#257 remains unverified; never mark HTTPS PASS solely because database TLS works.
+## 1. HN: phần đã đo và phần còn thiếu
 
-### Scope and gates
-PR #304 may be merged only after its own tested diff, required review and accurate evidence; system release remains HOLD until official SRS acceptance, TO-BE role writes/WR-06–10, browser #244, NFR samples, full-schema backup/restore and deployment gates. Store final measurements in the **single rolling QA report** under `docs/06-testing/test-reports/2026-11-27-qa-regression.md`; no parallel final report.
+| Official ID | Tiêu chí được dẫn từ SRS | Proxy hiện có | Phần chưa được xác nhận |
+|---|---|---|---|
+| NFR-HN-01 | Gợi ý sản phẩm POS-01 ≤ 1 giây | HTTP GET `/Pos?search=…`, 5 warm-up + 30 mẫu | Từ nhập phím đến gợi ý thực sự render trên browser; mạng/thiết bị triển khai |
+| NFR-HN-02 | Hoàn tất thanh toán POS-07 ≤ 2 giây | 30 POST `/Pos/CompleteOrder` đến response redirect; đối soát thêm 30 hóa đơn và giảm tồn 30 | Receipt tải/render xong, toàn bộ user-visible transaction, scope freeze cuối |
+| NFR-HN-03 | Dashboard/báo cáo BC-01…03 một tháng ≤ 3 giây | 30 GET `/Dashboard` sau warm-up | BC-02/03 và filter một tháng; đúng số liệu/report render |
+| NFR-HN-04 | AUTH-05/SP-01/NH-07/POS-10 phân trang ≤ 2 giây/trang | 30 GET `/Kho?page=1` sau warm-up | Kho là proxy tham khảo, không thay bốn danh sách SRS; cần trang đầu/sau và page size thực |
+| NFR-HN-05 | ≥ 5 người đồng thời: 3 TN, 1 NK, 1 AD; vẫn giữ HN-01…04 | 30 vòng × 5 phiên đăng nhập riêng, 150 HTTP requests khởi phát đồng thời | Workload hỗn hợp/latency theo người và đầy đủ HN trên môi trường được duyệt |
+
+**Không có dòng HN nào được công nhận full SRS PASS chỉ từ benchmark này.** Workflow xanh chứng minh script hoàn thành, responses/assertions dữ liệu đạt và raw samples được tạo; script chưa áp dụng một statistical acceptance rule được reviewer duyệt.
+
+## 2. Workload tái lập đã triển khai
+
+Source: [PostgreSqlRuntimeTests.NfrBench.cs](../../tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.NfrBench.cs), workflow [qa-nfr-benchmark.yml](../../.github/workflows/qa-nfr-benchmark.yml), category `NFRBench`.
+
+- GitHub Actions Ubuntu 24.04, .NET 10, PostgreSQL 17 riêng; 1.000 sản phẩm, 10.000 hóa đơn synthetic trải trên 180 ngày (xấp xỉ sáu tháng), sau đó 30 checkout tạo thêm hóa đơn.
+- Năm tài khoản ứng dụng riêng: 3 cashier, 1 warehouse, 1 admin. Requests kiểm tra HTTP status/body; checkout xác minh 10.030 hóa đơn và tồn sản phẩm test từ 1.000 xuống 970.
+- Bộ benchmark dùng fixture PostgreSQL nghiệp vụ thông thường với kết nối admin trong môi trường cô lập. **Chưa phải benchmark dưới effective grants của login `smartmart_backend`.** Suite security riêng mới cung cấp AS-IS role evidence; không gộp hai kết quả.
+- Raw JSON `nfr-http-proxies.json` và `nfr.trx` được upload riêng. Các HN-01…04 lưu count/p50/p95/max/samples; HN-05 lưu 150 samples. p50/p95 dùng nearest rank khi tổng hợp; báo cả lỗi và max.
+- Không gửi workload đến shared Supabase; không dùng production PII. Runner hosted và mạng loopback không đại diện cấu hình triển khai.
+
+Lần nghiệm thu tiếp theo cần ghi source/checkout SHA, SRS/seed revision, hash dataset/evidence, PG/SDK/browser, CPU/memory, date range chính xác, account/role, cache warm-up, network path, concurrency model và convention thống kê được duyệt. Nếu ngưỡng quy định mọi request thì không thay bằng p95 mà bỏ qua max.
+
+## 3. Số đo lịch sử đã kiểm tra — không phải số đo revision mới
+
+Source `5325248f028af730008db64c2600cd0fd0c2cc62`; [run 46165517092](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092), [artifact 15271712153](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092/artifacts/15271712153), raw JSON + TRX. Đơn vị: millisecond.
+
+| Proxy | Số mẫu | p50 | p95 | Max |
+|---|---:|---:|---:|---:|
+| HN-01 POS search HTTP | 30 | 105,4 | 131,3 | 140,7 |
+| HN-02 checkout POST | 30 | 62,9 | 78,2 | 109,3 |
+| HN-03 dashboard HTTP | 30 | 33,5 | 48,1 | 48,6 |
+| HN-04 inventory HTTP | 30 | 24,3 | 33,2 | 34,7 |
+| HN-05 5 phiên, gộp 30 vòng | 150 | 171,4 | 217,0 | 233,0 |
+
+Đây là số đo quan sát, không phải phép chứng minh toàn bộ NFR-HN đạt. Không lấy kết quả rất nhanh trên loopback để suy ra browser/HTTPS/deployment cũng đạt.
+
+## 4. Security và các nhóm NFR khác
+
+Các probes sau đã nằm trong suite thường có TRX PASS tại source `dd7d6214`, [CI 46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892), [artifact 15272415158](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892/artifacts/15272415158). Chúng là evidence một hành vi; chưa tự map thành toàn bộ NFR-BM-01…09.
+
+| Hành vi có test liên quan | Method/class để tra TRX | Giới hạn nghiệm thu |
+|---|---|---|
+| Tạo sản phẩm bị từ chối khi chưa xác thực/sai quyền | `Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation` (các biến thể) | Không chứng minh mọi module/endpoint hoặc TO-BE ACL |
+| Session hết hạn sau 30 phút; logout hủy phiên | `DichVuXacThucTests.XacThucPhien_Qua30PhutKhongThaoTac_HetPhien_VaHuyPhien`; `DangXuat_HuyPhien_KhongDungLaiDuoc` | Cần gắn đúng tiêu chí và xác nhận toàn bộ entry points |
+| API đổi trả cần XSRF token | `ReturnOrderHttpTests.ApiRequiresXsrfAndReturnsSharedValidationEnvelope` | Không thay kiểm tra CSRF toàn ứng dụng |
+| Password không lưu plaintext, hash verify được | `DichVuTaiKhoanTests.Tao_ThanhCong_HoatDong_BatBuocDoiMatKhau_MatKhauDaBam` | Chưa thay security design/config review hay audit lịch sử secrets |
+| Tra cứu hóa đơn dùng tham số và phân trang ổn định | `InvoiceLookupPostgreSqlTests.ExactSearchIsParameterizedAndPagedPhoneResultsAreStable` | Probe SQL-injection ở luồng này; không phải pentest toàn hệ thống |
+| AS-IS PostgreSQL login/ACL/RLS/denied write | Suite observed ACL/security + runtime-role trong [test plan](test-plan.md) | TO-BE, WR-06–10 và fixture fault/order proof RV304-05 còn gate riêng |
+
+| Nhóm tiêu chí | Công việc để nghiệm thu | Trạng thái |
+|---|---|---|
+| NFR-BM | Map từng ID nguồn, role/session/CSRF/password/denied write; audit secrets; web TLS và DB TLS tách riêng | Một số probes có PASS; toàn nhóm chưa nghiệm thu |
+| NFR-TV / NFR-TT | Map chính xác atomicity, rollback/concurrency, công thức/rounding và retained loyalty scope; đối soát DB | Có regression liên quan; thiếu per-criterion acceptance cuối |
+| NFR-SD | Người dùng thực hiện tác vụ theo kịch bản/tiêu chí usability được duyệt | Chưa có UAT ký nhận |
+| NFR-TC | Chốt browser/OS/thiết bị được hỗ trợ, chạy cùng tác vụ và ghi lỗi hiển thị/chức năng trên từng môi trường | Chỉ một Chromium CI đã chạy; chưa có ma trận tương thích được nghiệm thu |
+| NFR-BT / NFR-GH / NFR-PL | Lấy đúng yêu cầu SRS, gắn owner và evidence tương ứng; không suy đoán tiêu chí từ tên nhóm | Chưa có mapping/evidence đầy đủ |
+
+HTTPS website (NFR-BM-09 theo crosswalk nguồn) khác PostgreSQL TLS `VerifyFull`. DB TLS không chứng minh certificate/redirect/cookie của web; #242 chưa có deployment evidence đầy đủ.
+
+## 5. Gate
+
+[QA status](qa-acceptance-status-20261128.md) phân biệt sáu merge requirements RV304 với release HOLD. Chạy lại NFR trên revision cuối chỉ giải quyết tính tái lập của contribution; acceptance NFR-HN/BM/TC và các nhóm còn lại cần phép đo đúng metric, source criteria và reviewer. Không tạo một “final report” khác ngoài rolling report.

@@ -1,0 +1,119 @@
+name: QA ACL RLS fixture isolation
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-fixture-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  isolation:
+    name: Isolated PG17 - ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: acl-a-only
+            filter: FullyQualifiedName~ConvenienceStore.Web.Tests.PostgreSql.ObservedAclPostgreSqlTests
+            expected: 2
+          - suite: rls-b-only
+            filter: FullyQualifiedName~ConvenienceStore.Web.Tests.PostgreSql.ObservedSecurityBehaviorPostgreSqlTests
+            expected: 5
+          - suite: order-and-faults
+            filter: FullyQualifiedName~ConvenienceStore.Web.Tests.PostgreSql.ObservedSecurityFixtureIsolationTests
+            expected: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-only-postgres-password
+          POSTGRES_DB: postgres
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd="pg_isready -U postgres -d postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=12
+      postgres-role:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-only-role-fixture-password
+          POSTGRES_DB: postgres
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd="pg_isready -U postgres -d postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=12
+    env:
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore ConvenienceStoreManagement.slnx
+      - name: Build
+        run: dotnet build ConvenienceStoreManagement.slnx -c Release --no-restore
+      - name: Execute the selected suite in its own fresh cluster
+        env:
+          ConnectionStrings__CuaHangPostgreSqlTest: "Host=127.0.0.1;Port=${{ job.services.postgres.ports['5432'] }};Database=postgres;Username=postgres;Password=ci-only-postgres-password;Pooling=false;"
+          ConnectionStrings__CuaHangPostgreSqlRoleTest: "Host=127.0.0.1;Port=${{ job.services.postgres-role.ports['5432'] }};Database=postgres;Username=postgres;Password=ci-only-role-fixture-password;Pooling=false;"
+          TEST_FILTER: ${{ matrix.filter }}
+        run: >-
+          dotnet test tests/ConvenienceStore.Web.Tests/ConvenienceStore.Web.Tests.csproj
+          -c Release --no-build --no-restore
+          --filter "$TEST_FILTER"
+          --results-directory artifacts/fixture-isolation
+          --logger "trx;LogFileName=isolation.trx"
+      - name: Verify no failed or skipped cases
+        shell: pwsh
+        run: ./scripts/ci/verify-trx.ps1 -Path artifacts/fixture-isolation/isolation.trx -ExpectedTotal ${{ matrix.expected }}
+      - name: Verify cluster has no test databases or runtime role after teardown
+        if: always()
+        env:
+          ROLE_CONTAINER: ${{ job.services.postgres-role.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/fixture-isolation
+          docker exec -i "$ROLE_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres <<'SQL' | tee artifacts/fixture-isolation/cluster-cleanup.txt
+          SELECT current_setting('server_version') AS postgres_version;
+          DO $$
+          BEGIN
+            IF EXISTS (SELECT 1 FROM pg_database WHERE datname NOT IN ('postgres', 'template0', 'template1')) THEN
+              RAISE EXCEPTION 'Fixture left a database in the disposable role-test cluster';
+            END IF;
+            IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'smartmart_backend') THEN
+              RAISE EXCEPTION 'Fixture left the runtime role in the disposable role-test cluster';
+            END IF;
+          END $$;
+          SELECT 'PASS: no fixture databases and no smartmart_backend role remain' AS cleanup_result;
+          SQL
+      - name: Record tested source and evidence checksums
+        if: always()
+        run: python3 scripts/ci/write-qa-evidence.py artifacts/fixture-isolation
+      - name: Upload isolation TRX, output and cleanup evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rv304-isolation-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/fixture-isolation/**
+          if-no-files-found: warn
+          retention-days: 7

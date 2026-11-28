@@ -1,29 +1,33 @@
 # 07 — Triển khai
 
-> **Trục chính:** 01 Khảo sát → 02 Định nghĩa sản phẩm → 03 Yêu cầu → 04 Thiết kế → 05 Hiện thực → 06 Kiểm thử → **07 Triển khai** → 08 Nghiệm thu
+> 01 Khảo sát → 02 Định nghĩa sản phẩm → 03 Yêu cầu → 04 Thiết kế → 05 Hiện thực → 06 Kiểm thử → **07 Triển khai** → 08 Nghiệm thu
 
-## Mục đích
-Hướng dẫn **đưa hệ thống lên môi trường chạy** (demo/staging/production) và ghi nhận từng lần phát hành.
+## Mục đích và trạng thái
 
-## Đầu vào → Đầu ra
-- **Đầu vào:** bản build đã qua kiểm thử (`06`), cấu hình CSDL (`05-implementation/setup/`).
-- **Đầu ra cho `08`:** hệ thống đang chạy, địa chỉ truy cập, tài khoản demo để nghiệm thu.
+Hướng dẫn đưa runtime **ASP.NET Core MVC/Razor .NET 10 + PostgreSQL 17/Npgsql** lên môi trường chạy và lưu bằng chứng từng lần phát hành. Các runbook đã có; **chưa xác nhận deployment HTTPS/staging/production hoặc clean-checkout handoff thành công**.
 
-## Nội dung cần có
+Đầu vào là build đã kiểm thử tại release SHA, cấu hình được owner duyệt, schema adoption và backup/recovery phù hợp. Đầu ra nghiệm thu gồm URL chạy thực, release/config revision, kết quả smoke/UAT, rollback plan và tài khoản demo chuyển qua kênh được duyệt.
 
-| Tài liệu | Mô tả | Trạng thái |
+## Tài liệu hiện có
+
+| Tài liệu | Nội dung | Phạm vi trạng thái |
 |---|---|---|
-| [../db/POSTGRESQL-MIGRATIONS.md](../db/POSTGRESQL-MIGRATIONS.md) | Baseline PostgreSQL-only, private backend role và adoption schema hiện có | Publish guard PASS cục bộ; M0/shared/staging chưa nghiệm thu |
-| [`supabase-smoke-ci.md`](supabase-smoke-ci.md) | Workflow kiểm tra kết nối và SELECT qua EF trên Supabase thật, cấu hình GitHub Secret | Supabase thật đọc được 31 bảng + 3 view; đã cấu hình secret, chờ chạy GitHub |
-| [`postgresql-publish.md`](postgresql-publish.md) | Publish PostgreSQL, kiểm tra staging, cấu hình backend và rollback | Publish đã chạy cục bộ; chưa có URL staging |
-| `environments.md` | Danh sách môi trường, địa chỉ, CSDL (Aiven MySQL `cuahang_codefirst_dev`…) — **không ghi mật khẩu** | Chưa có |
-| `deployment-guide.md` | Các bước build, publish ASP.NET Core, áp migration, cấu hình biến môi trường | Chưa có |
-| `configuration.md` | Danh sách biến cấu hình (ví dụ `ConnectionStrings__DefaultConnection`) và ý nghĩa | Chưa có |
-| `release-notes/` | Ghi chú phát hành theo phiên bản (`vX.Y.Z.md`) | Chưa có |
-| `rollback.md` | Cách quay lại phiên bản trước khi triển khai lỗi | Chưa có |
+| [Deployment guide](deployment-guide.md) | Build/publish, cấu hình, reverse proxy HTTPS, smoke và rollback | Đã có quy trình; deployment thực chưa xác minh |
+| [PostgreSQL publish](postgresql-publish.md) | Publish và mốc bàn giao runtime | Có bằng chứng lịch sử được ghi ngày trong tài liệu; không thay final deployment evidence |
+| [Baseline/migrations](../db/POSTGRESQL-MIGRATIONS.md) | PostgreSQL-only, runtime role và adoption schema hiện có | Không auto-apply baseline lên Supabase đang có dữ liệu; cần owner review |
+| [Backup/restore](backup-restore.md) | pg_dump, checksum, restore cô lập và đối soát | Baseline schema + reference rehearsal PASS tại `dd7d6214`; demo/owner/ACL/full recovery chưa nghiệm thu |
+| [Supabase read-only smoke](supabase-smoke-ci.md) | SELECT/EF, role guard, PostgreSQL TLS VerifyFull | Dùng bằng chứng có ngày/SHA trong report; không thay nghiệp vụ ghi, web HTTPS hoặc deploy |
+| [Runtime setup](../05-implementation/setup/postgresql-runtime-setup.md) | Cấu hình PostgreSQL/Supabase | Biến runtime `ConnectionStrings__CuaHang`; không đưa credential vào Git |
+| [QA acceptance status](../06-testing/qa-acceptance-status-20261128.md) | Current evidence, lịch sử và merge/release gates | Revision sửa RV304 chờ final CI/review; system release HOLD |
 
-> Cấu hình kết nối PostgreSQL/Supabase: xem `CONTRIBUTING.md` mục 4.2 và [`05-implementation/setup/postgresql-runtime-setup.md`](../05-implementation/setup/postgresql-runtime-setup.md). Hướng dẫn MySQL cũ đã lưu trữ ở `docs/archive/mysql-runtime/`.
+Chưa có các tài liệu độc lập `environments.md`, `configuration.md`, `rollback.md` hoặc thư mục release notes trong snapshot đã rà soát; phần cấu hình/rollback hiện nằm trong guide. Hướng dẫn MySQL cũ được lưu tại `docs/archive/mysql-runtime/`, không phải runtime triển khai hiện tại. Không dùng `ConnectionStrings__DefaultConnection` hoặc tên database Aiven MySQL làm cấu hình PostgreSQL.
 
-## Tiêu chí hoàn thành
-- [ ] Một thành viên chưa tham gia triển khai làm theo `deployment-guide.md` và chạy được hệ thống.
-- [ ] Mỗi lần phát hành có release notes.
+## Bằng chứng cần hoàn tất khi bàn giao
+
+- [ ] Thành viên chưa tham gia triển khai chạy được hệ thống theo guide từ checkout sạch và ghi SHA/môi trường/kết quả.
+- [ ] Có URL HTTPS, certificate/redirect/cookie/config evidence và smoke/UAT trên staging được duyệt.
+- [ ] Required checks, môi trường/approvals và browser-before-deploy gate được owner cấu hình/xác minh.
+- [ ] Có backup/recovery phù hợp dữ liệu demo/release và schema adoption được phê duyệt.
+- [ ] Có release notes và kế hoạch rollback gắn phiên bản phát hành.
+
+CI xanh hoặc việc có runbook không tự hoàn tất các checkbox trên.

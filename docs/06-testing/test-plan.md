@@ -1,85 +1,108 @@
 # Test Plan — Smart Mart
-Version 1.2 QA merge/release gate review | 28/11/2026 | Source of truth #264 / PR #304 | Owner Tester/DevOps | Review pending
-## Scope and basis
-One store; AUTH, SP, NH, KHO, POS, KH, KM, DT, BC. Use PostgreSQL 17 and the official SRS v1.0.3 use-case list identified by Thăng in PR #301 (`docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md`, SHA `ff68536`). The traceability document is available on **open/unmerged PR #301**, so it is a sourced draft crosswalk pending final independent SRS review. Do not use `../03-requirements/acceptance-criteria.md`, `moscow-priority.md`, or candidate FR/NFR as authoritative acceptance evidence. Bank integration, real customer data and production destructive tests excluded.
-## Loyalty DISABLE & FREEZE — #257
-Scope source: [#257 decision](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241048563), [lead agreement](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241091898). Scope agreed; implementation and acceptance pending.
-- KEEP KH-01–05, NH-09, BC-09–11, KM-05/06; CUT DT-03/06 and KH-07; DISABLED KH-06; LOCKED KH-08 (server-side, including direct requests). Other scope unchanged.
-- New checkout after approved cutoff: diem_cong=0, so_tien_mot_diem=NULL, no TICH_DIEM ledger entry or customer points increase. No missing-rule fallback or future active rule may silently reactivate accrual. Retain existing rules, all 31 tables and historic balances/records.
-- New no-points invoices: cancellation/return in retained scope must not create loyalty movements. Historical invoices: legitimate reversals only, no duplicate reversal or negative balance; stock/cash/refund atomic. BC-10 remains historical/customer reporting; promotions unaffected. Do not claim CUT/DISABLED use cases passed as active features.
-- LF-01–08 in candidate matrix are additional targeted scenarios, NOT RUN under final scope. Historical tests remain evidence of prior behavior, not final-scope acceptance. D5 privilege narrowing and live rollout require separate approved migration and backup/restore.
-## Strategy
-| Level | Method | Evidence |
+
+Version 1.3 — RV304 reconciliation. Canonical plan cho #264 / PR #304; owner Tester/DevOps, reviewer độc lập chưa ký nhận. [QA status](qa-acceptance-status-20261128.md) phân biệt kết quả đã chạy, lịch sử và các gate còn mở; [rolling QA report](test-reports/2026-11-27-qa-regression.md) là báo cáo kết quả duy nhất.
+
+## 1. Scope và căn cứ
+
+Một cửa hàng; AUTH, SP, NH, KHO, POS, KH, KM, DT, BC. Runtime .NET 10 MVC/Razor, EF Core/Npgsql, PostgreSQL 17. 27 ID Must lấy từ SRS v1.0.3 qua [PR #301 của Thăng tại ff68536](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). PR nguồn còn open/unmerged; danh tính UC đã có nguồn nhưng SRS revision và per-UC acceptance cuối còn chờ review.
+
+Không dùng các tài liệu candidate/SIMULATED `acceptance-criteria.md`, `moscow-priority.md` hoặc FR/NFR đề xuất làm chứng cứ nghiệm thu chính thức. Loại trừ bank integration, PII thật và destructive tests trên production/shared Supabase.
+
+### Loyalty DISABLE & FREEZE — #257
+
+Nguồn: [quyết định](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241048563), [lead agreement](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241091898).
+
+- KEEP KH-01–05, NH-09, BC-09–11, KM-05/06; CUT DT-03/06 và KH-07; DISABLED KH-06; LOCKED KH-08 ở server, gồm direct requests.
+- Sau cutoff được phê duyệt: `diem_cong=0`, `so_tien_mot_diem=NULL`, không `TICH_DIEM`/tăng điểm; missing-rule fallback hoặc future active rule không được bật lại accrual. Giữ 31 bảng, quy tắc và lịch sử.
+- Hủy/trả hóa đơn mới không điểm không sinh loyalty movement; lịch sử chỉ reversal hợp lệ, không lặp/âm điểm, stock/cash/refund atomic. Giữ BC-10 và khuyến mãi.
+- KH-08 đã có code khóa endpoint/service cùng CI PASS ở Draft/unmerged [PR #305](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/305), head `62624297503554bb6e0b8247bccb6d9d8b8a5e41`, [run 46160292820](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160292820). PR đó không triển khai KH-06 và chưa đồng nghĩa candidate #304 đã tích hợp freeze.
+- LF-01…08 trong [matrix](test-cases/candidate-regression.md) vẫn NOT RUN trên scope cuối tích hợp. D5 privilege narrowing và live rollout cần migration/backup/approval riêng. Không ghi PASS active functionality cho chức năng CUT/DISABLED.
+
+## 2. Chiến lược và môi trường
+
+| Lớp | Cách kiểm | Evidence |
 |---|---|---|
-| Unit | xUnit service boundaries, validation, rounding | TRX |
-| Integration | PG17 isolated, real transactions, concurrency, rollback, RLS | TRX and DB assertions |
-| API | positive/negative, auth, CSRF, stale version, retries | request/response redacted |
-| UI/E2E | browser on disposable staging, cashier and admin, receipt and stock reconciliation | screenshots, trace |
-| NFR | timed repeatable workload, role/session/security tests, recovery | raw samples and signed thresholds |
-## Environment
-.NET 10, EF Core/Npgsql, PostgreSQL 17; GitHub Actions Ubuntu 24.04. Use synthetic data; fixtures create/drop only owned random databases. Never use shared Supabase for write tests. Record SHA, OS, SDK, DB version, seed, browser, UTC+07 business date and runner.
-## Execution
-1. Freeze scope and approved acceptance criteria; map test IDs to UC and owners.
-2. Restore/build/publish; run SmartMart CI on PR; verify TRX and retain artifact.
-3. Execute candidate manual cases, then browser POS/DT, security and performance on isolated staging.
-4. Log actual vs expected, evidence, status PASS/FAIL/BLOCKED/NOT RUN; retest fixes and full regression.
-5. Review defect list, backup/restore, staging HTTPS and schema adoption #283 before release.
-## Entry/exit
-Entry: reviewed scope, reproducible build, synthetic seed, isolated DB, accounts and expected results. System release exit: all approved Must cases mapped and executed, no unresolved critical/high defects unless formally accepted, CI no fail/skip, NFR thresholds approved and met, browser E2E and backup/restore verified, two reviewers approve. CI alone is not release acceptance.
-## Defects
-Issue title [BUG][module] symptom; include SHA, environment, case ID, steps, expected/actual, redacted evidence, severity and owner. High target fix within two days per #41; retest before closure. Daily triage near release.
-## Roles and schedule
-Tester executes and reports; module owners fix; Yến/Thăng review final report per #264; deployment owner approves database operations. Review against the current #257 scope and frozen release SHA; previous calendar milestones are historical, not evidence. Blocked items remain open.
+| Unit | Service boundaries, validation, rounding | Named TRX result |
+| PostgreSQL integration | Giao dịch thật, rollback, concurrency, DB invariants | TRX + DB assertions |
+| HTTP | Auth/session, role, CSRF, stale version, validation, retry | Response/assertions và DB before/after |
+| Browser | Chromium login/POS happy path; mở rộng negative/đổi trả sau | TRX, screenshots, Playwright trace |
+| NFR/recovery | Raw HTTP proxy samples, security probes, baseline restore; nghiệm thu metric/recovery đầy đủ riêng | JSON/TRX, checksum/counts, criterion/reviewer |
 
+GitHub Actions Ubuntu 24.04, .NET 10 và PostgreSQL 17 cô lập. Synthetic data; fixture chỉ tạo/xóa database/role do nó sở hữu. Ghi source SHA, merge checkout/base, runner, SDK/PG/browser, seed và UTC+07 business date. HTTP/browser/NFR nghiệp vụ hiện dùng fixture admin PG riêng cùng tài khoản ứng dụng AD/TN/NK; **không dùng kết quả này để khẳng định effective grants của backend role**.
 
-## Security Contract #300 / #293 — acceptance extension (28/11)
-This is the **one** canonical test plan for #264. The final factual test report is `test-reports/2026-11-27-qa-regression.md`; other testing documents are source evidence, historical reports or case inventories, not competing final reports. PR #300 has merged **design documents only**; D1–D7, ACL migration and backend WR fixes are proposed, not deployed. The B02 observed contract at `docs/04-system-design/database/security-contract/evidence/observed-contract.json` is AS-IS **not TO-BE**.
+Không đưa secrets/connection strings/PII/dump vào source hoặc artifact. Shared Supabase không phải đích cho seed, DML, reset, migration, load hoặc checkout; live read-only verification cần đúng quyền/đích được duyệt.
 
-### Environment and role separation
-- Service A: existing CI PostgreSQL 17 loopback fixture (ordinary regression; may use `postgres` exclusively for database setup and administration). It does **not** prove runtime effective grants.
-- Service B: separate disposable PostgreSQL 17 instance (CI `postgres-role`), separate disposable baseline and observed databases. Admin creates schema, disposable LOGIN `smartmart_backend`, seed and grants. Business probes connect **with real username/password** as `smartmart_backend`, verify `current_user = session_user = smartmart_backend`, `row_security=on`, LOGIN without SUPERUSER/BYPASSRLS/CREATEDB/CREATEROLE. `SET ROLE` alone is not valid proof.
-- The fixture replays the checked-in B02 **observed** table/view/sequence/function ACL from the JSON contract; explicitly removes baseline broad table/sequence grants and replaces permissive baseline policy. It is not a substitute for applying the future approved migration with restrictive policies and trigger guards. Fail on drift/unknown objects, never broaden grants to make a test green; explicit temporary fault-injection grants in the isolated observed profile are separately identified and revoked.
-- No Supabase shared write, reset, migration, or large-scale seed. No passwords, connection strings, business PII, TRX secret fields or backup dumps in commits/artifacts. Production TLS VerifyFull is separate from ephemeral loopback testing.
-- On backend/migration branch changes, produce both fresh-baseline and live-like AS-IS → TO-BE fixtures, apply reviewed Up/Down/re-Up, assert effective privileges and policy/trigger behavior under the same login, then execute business operations. Build/CI source SHA must match the release candidate.
+## 3. Bằng chứng đã chạy trước RV304 và việc chạy lại
 
-### Prioritized security test IDs
-| ID | Issue | Setup and action under exact runtime login | Expected / evidence gate | State |
-|---|---|---|---|---|
-| SC-ACL-01 | #300 B02-11 | Recreate observed grants for 31 tables, 3 views, 20 sequences; inspect current/session user, RLS, has_table_privilege | Exact AS-IS grants; no TRUNCATE; role guard | PASS at baa30035; named TRX evidence in rolling report |
-| SC-ACL-02 | #300 B02-11 | Real backend insert category, transaction rollback; DELETE vai_tro and UPDATE ct_hoa_don | Allowed insert visible in tx then rolled back; 42501 denied; invariant unchanged | PASS at baa30035; named TRX evidence in rolling report |
-| SC-ACL-03 | #293 B08 | Apply *approved* migration on both isolated fresh and live-like databases; exact catalog diff/Up/Down/re-Up | Same TO-BE and reversion; policy/trigger/ACL, fail closed | BLOCKED: migration/approvals |
-| WR-06 / NH02–04 | #300 D3 | NHAP draft add/update/remove line, concurrent confirm, terminal insert/update/delete, reopen header | Accurate totals/version, stock unaffected until confirm, no terminal edits, safe rollback/race | NOT RUN; WR-06 V2 pending |
-| WR-07 / AU01–04 | #300 D4 | Bootstrap Admin under backend role; two concurrent initializations; role table SELECT only; negative ADMIN/TN/NK+CSRF | Exactly one admin; no role UPDATE; denied cases no mutations | NOT RUN under AS-IS ACL |
-| WR-08 / PO01–02 | #300 D4 | AD cancels paid invoice, unauthorized role, concurrent cancel/return | Exact lock target, stock/cash atomic; historical points reversal only when applicable; no duplicate refund | NOT RUN under AS-IS ACL |
-| WR-09 / QU01–02 | #300 D4 | AD settles cash once, concurrent settle, stale/insufficient balance | Only valid settlement; negative rolls back; no role UPDATE | NOT RUN under AS-IS ACL |
-| WR-10 / PO03–04 | #300 D4 | Cashier holds and recalls own order, other actor/expired order, concurrency | Ownership/max five, locks only authorized table, no role UPDATE | NOT RUN under AS-IS ACL |
-| RG01–03 | #300 B02-10 | Invalid login/superuser/bypassRLS/TLS/row_security; EF/raw/bootstrap paths | Fail closed, no data leak; loopback and true VerifyFull separately | Role-read guard existing; runtime write guard pending |
-| CN01–02 | #264 | Last-unit concurrent checkout, injected failures into receipt, return, cash and stock | No oversell, no partial commit except permissible sequence gaps | Existing service regression; new exact-role proof pending |
-| E2E-244 | #244 | Playwright browser login→cart→cash→invoice on disposable server | Trace, screenshot, browser result with CI gate | NOT RUN; HTTP flow test ≠ browser |
-| BACKUP-264 | #264 | pg_dump/checksum/pg_restore on isolated full schema and demo sample | Catalog + business rows reconciled; no sensitive artifact | Synthetic table-only rehearsal PASS; real schema NOT VERIFIED |
+Source gần nhất được xác minh: `dd7d6214d66134da4712058edd806b73022cd346`. SmartMart CI [46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892), [artifact 15272415158](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892/artifacts/15272415158): **889/889 PASS, 0 FAIL, 0 SKIP**. Suite này loại `BrowserE2E`/`NFRBench`; không cộng hai suite riêng vào 889.
 
-**Defect rubric:** record test ID, SHA, environment, HTTP/SQLSTATE, repro, expected/actual, redacted log, severity P0/P1/P2, owner and retest. A denied DML `42501` is expected in negative cases; an unexpected `42501` during a legitimate workflow is FAIL, never SKIP/PASS. Distinguish deadlock `40P01` (retry policy review) from stale version `409/40001`, constraint `23514`, and credential/TLS failures. Prohibit fake PASS on tests not executed.
+| Coverage | Kết quả đã xác minh tại dd7 | Acceptance chưa hoàn tất |
+|---|---|---|
+| NH-02 / POS-02 / KHO-01 / NH-04 | Bốn named HTTP tests PASS trong artifact trên | Negative role, race, per-UC review; KHO negative assertion được sửa thêm theo RV304-01 và phải retest |
+| Browser #244 | [46166373916](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373916), 1/1 Chromium happy-path PASS | Negative/đổi trả/freeze và deploy enforcement |
+| NFR | [46166373917](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373917), HTTP proxy benchmark PASS | Full SRS HN/BM/TC và các nhóm khác; UI latency/đúng endpoint/approved convention |
+| Backup | [46166373934](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373934), baseline schema + reference PASS | Demo/full business recovery, ownership/ACL/runtime roles/TO-BE/RPO/RTO |
+| Guard | [46166373922](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373922), PASS | Secret history/deployed config/TLS |
 
-### Official 27 Must traceability gate
-Thăng has supplied the **actual 27 Must UC IDs** from SRS v1.0.3 in [PR #301 at `ff68536`](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). The canonical 27-row inventory is now `test-cases/candidate-regression.md` (historical filename retained for link stability). The formerly proposed `TC-01…27` are **not** official and their parenthesized labels were misleading; use `MUST-01…27` / official UC IDs only. Source PR #301 is still unmerged and under review, so the 27-item **identity** is sourced but final accepted SRS revision and per-UC coverage remain gated. The source notes 25/27 have associated historical automated classes—not 25/27 release PASS—and highlights NH-02, POS-02 (no dedicated automatic tests) and KHO-01, NH-04 (only service-level coverage). Add standalone authorized/manual or HTTP cases and record exact method, assertion, SHA, TRX/browser evidence, actor and reviewer. Never infer equivalence from identical row counts.
+Revision sửa RV304 chưa được chứng minh bởi các run này. Chạy workflow liên quan trên candidate đã tích hợp develop; ghi test totals thực tế, không cố định kỳ vọng 889 vì suite có thể được bổ sung. Chain bằng chứng cuối ở rolling report và bảng final-head của [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304).
 
-### Test gates and parallel ownership
-1. Huy: fixture and baseline RED/GREEN coverage under B02 observed login; update #304 with TRX and acceptance report. Yến: WR-06–10 implementation and ACL/guard migration in separate code PR; do not change the test expected result to accommodate a regression.
-2. Trung/Thăng/Hoài: approve D1–D7, WR-06 V2 and 27 Must source; contract MUST precede TO-BE migration acceptance.
-3. Repeat exact-role test under reviewed migration and module code; require security negative, transaction, rollback and concurrency. After green CI, execute browser #244, realistic demo #103 validation, NFR and full backup/restore on isolated PG17.
-4. Freeze final HEAD, publish TRX/test totals/open defects, obtain two independent reviews of #264, then update deploy #242/#44 and manual demo evidence. No merge or release solely on historical CI; apply the separate gates below.
+## 4. Quy trình thực hiện
 
-## Gate distinction — PR #304 vs system release
-- **Merge gate (QA contribution):** reviewed QA/test/workflow diff; verified final PR-head CI (expected 885 tests, zero fail/skip), traceable TRX, isolated-only execution, consistent scope/evidence and independent reviewer approval. Unresolved in-scope defects must be fixed or explicitly accepted by reviewers; do not silently waive fixture isolation evidence. Status: PENDING final CI and review.
-- **Release gate (system):** approved SRS/Must mapping, WR-06–10 and TO-BE ACL/RLS, live read-only catalog/runtime verification, #257 freeze implementation and LF tests, browser E2E, NFR/UAT, full-schema restore, schema adoption, HTTPS/staging, release SHA and required sign-offs. Status: HOLD. These outstanding system gates are tracked separately; they do not automatically block merging a correctly scoped QA contribution, nor does QA merge authorize release, migration or issue closure.
-- Evidence: [rolling QA report](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/docs/qa-devops-deliverables-20261127/docs/06-testing/test-reports/2026-11-27-qa-regression.md); last verified case-level evidence at `baa30035`: 885/885, 16 named security cases PASS in isolated PG17. Re-run on final head; do not relabel prior evidence as current-head PASS.
+1. Chốt source criteria/scope, ID test → UC, actor, expected và owner; phân biệt contribution review với release acceptance.
+2. Build/publish/guard; chạy suite thường, kiểm TRX totals và từng named result. Thực thi browser, NFR và restore bằng workflow riêng phù hợp thay đổi.
+3. Chạy độc lập/reverse-order/fault các fixture security theo RV304-05. Lưu bằng chứng cleanup và baseline invariants, không bỏ qua lỗi để suite xanh.
+4. Thực thi các manual/negative/TO-BE/deployment scenarios còn thiếu trên staging/PG17 được duyệt; ghi PASS/FAIL/BLOCKED/NOT RUN đúng thực tế.
+5. Ghi defect, retest, freeze candidate và đối chiếu SHA/run/artifact/checksum; reviewer độc lập kiểm evidence rồi mới đóng gate phù hợp.
 
-## Executed coverage update — 28/11/2026 (supersedes older NOT RUN rows when evidenced)
+Entry: scope/expected được review, build tái lập, synthetic seed, isolated DB/accounts và source revision rõ ràng. Exit của **release**: approved Must được map/chạy, không critical/high còn mở trừ ngoại lệ chấp thuận rõ, NFR đúng metric/threshold đạt, browser/full recovery/deploy/UAT và hai reviewer ký nhận. CI đơn lẻ không thay release acceptance.
 
-- **Official NH-02 / POS-02 / KHO-01 / NH-04:** dedicated authenticated HTTP tests are now in `PostgreSqlRuntimeTests.Nh02Http.cs`, `Pos02Http.cs`, `Kho01Nh04Http.cs` on PR #304; the initial 889-case CI at `5325248` recorded 888 PASS / 1 FAIL (KHO-01 assertion did not HTML-decode Vietnamese Razor output). Fix `38aadc5` requires re-run; do not grant final per-UC PASS from source existence alone.
-- **Browser #244:** real Chromium UI happy-path E2E PASS 1/1 at `5325248` in [run 46165517017](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517017). [Artifact 15271232265](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517017/artifacts/15271232265) contains verified Playwright trace ZIP, receipt PNG, TRX. Workflow `qa-browser-e2e.yml` runs on PR/push develop; deployment branch protection and negative flows pending.
-- **Performance:** [run 46165517092](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092) measured 30 raw HTTP requests per HN proxy on 1k products/10k invoices/6-month synthetic data and 30 × five-session concurrency; [artifact 15271712153](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092/artifacts/15271712153) includes raw JSON+TRX. HTTP proxy timings are **not** the full UI-visible SRS NFR acceptance; retain NOT VERIFIED for release.
-- **Full schema restore:** [run 46165517023](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517023) restored checked-in `schema_postgresql.sql` with reference seed on isolated PG17, checked checksum and 31 tables/3 views plus data counts. It does not attest 10k-invoice demo restore or any live Supabase backup; reviewer approval pending.
-- **WR-06–10 / ACL TO-BE:** **BLOCKED** until owner delivers approved backend/migration and review; existing real-login tests cover observed AS-IS only. #293 remains OPEN.
-- Keep ordinary SmartMart CI (`Category!=BrowserE2E&Category!=NFRBench`) distinct from actual-browser and performance jobs. Final merge gate requires a **passing run on exact final HEAD** and independent Yến/Thăng review. Release remains HOLD despite targeted green checks.
+## 5. Security Contract #300 / #293
 
+PR #300 đã merge **tài liệu thiết kế**, không tự triển khai D1–D7, WR fixes hoặc ACL migration. [B02 observed contract](../04-system-design/database/security-contract/evidence/observed-contract.json) là AS-IS, không phải TO-BE.
+
+### Tách service và role
+
+- Service A: fixture nghiệp vụ PG17 loopback; admin được dùng để setup/quản trị và các test hiện có. Kết quả nghiệp vụ không chứng minh quyền runtime.
+- Service B: PG17 riêng cho role probes; admin tạo baseline/observed DB và disposable LOGIN `smartmart_backend`. Probe business/security kết nối thật bằng login đó, xác minh `current_user = session_user = smartmart_backend`, `row_security=on`, không SUPERUSER/BYPASSRLS/CREATEDB/CREATEROLE. `SET ROLE` một mình không đủ bằng chứng.
+- Fixture observed replay đúng table/view/sequence/function ACL từ B02 JSON, bỏ broad baseline grants và thay permissive baseline policy. Fail khi drift/unknown objects; không mở rộng quyền chỉ để làm xanh. Temporary fault-injection grants trong DB riêng phải được nhận diện/thu hồi.
+- RV304-05 yêu cầu ACL class A/B chạy riêng, đổi thứ tự và fault setup/cleanup. Sau lỗi phải chứng minh role an toàn, baseline ACL/RLS không đổi, không còn DB/role do fixture tạo. Evidence này còn chờ revision sửa; không được thay bằng 16 probes PASS ở lượt cũ.
+- Khi có backend/migration được duyệt: tạo fresh baseline và live-like AS-IS → TO-BE, apply Up/Down/re-Up, kiểm catalog/policy/trigger/effective privileges bằng cùng login, rồi chạy nghiệp vụ. Không thực hiện chuỗi này trên shared Supabase.
+
+### Security IDs và trạng thái
+
+| ID | Setup/action | Expected/evidence | Trạng thái |
+|---|---|---|---|
+| SC-ACL-01 | Recreate AS-IS 31 tables, 3 views, 20 sequences; inspect login/RLS/privileges | Catalog đúng observed contract, không TRUNCATE; guard fail closed | Existing probes PASS trong dd7; RV304-05 isolation proof chờ lượt mới |
+| SC-ACL-02 | Backend insert category trong transaction/rollback; DELETE vai_tro, UPDATE ct_hoa_don | Allowed insert đúng tx; denied 42501; invariants giữ nguyên | Existing probes PASS trong dd7; không là TO-BE acceptance |
+| SC-ACL-03 | Reviewed migration trên fresh + live-like; Up/Down/re-Up | Catalog, policy, trigger, ACL và rollback đúng contract | BLOCKED: migration/approval |
+| WR-06 / NH02–04 | Draft add/update/remove, confirm race, terminal edits/reopen | Totals/version đúng; tồn chỉ đổi khi confirm; rollback/race an toàn | Exact-role WR-06 V2 chưa được xác nhận |
+| WR-07 / AU01–04 | Bootstrap Admin/concurrency, vai_tro SELECT-only, role/CSRF negatives | Một Admin; không UPDATE role; denied không mutation | Exact-role acceptance chưa chạy |
+| WR-08 / PO01–02 | AD cancel paid invoice; unauthorized/concurrent cancel/return | Lock target đúng; stock/cash/history reversal atomic, không lặp | Exact-role acceptance chưa chạy |
+| WR-09 / QU01–02 | AD settle once; concurrent/stale/insufficient balance | Valid settlement only; rollback; không UPDATE role | Exact-role acceptance chưa chạy |
+| WR-10 / PO03–04 | Cashier hold/recall own order; other actor/expired/race | Ownership/max-five/locks đúng, không UPDATE role | Exact-role acceptance chưa chạy |
+| RG01–03 | Invalid login/privilege/TLS/row_security; EF/raw/bootstrap | Fail closed/no leak; loopback khác remote VerifyFull | Có role-read guard; runtime write/TO-BE proof còn gate |
+| CN01–02 | Last-unit checkout, failure receipt/return/cash/stock | No oversell/partial commit ngoài sequence gaps hợp lệ | Existing ordinary regression; exact-role proof còn thiếu |
+| E2E-244 | Chromium cashier → cart → cash → receipt | Trace/ảnh/TRX và stock/cash assertions | dd7 1/1 PASS cho một happy path; mở rộng/retest còn gate |
+| BACKUP-264 | Baseline/reference dump/checksum/restore | Counts 31 tables/3 views và reference data bằng nhau | dd7 PASS baseline-only; demo/ACL/owner/full recovery còn gate |
+
+Defect rubric: test ID, SHA, actor/login, HTTP/SQLSTATE, repro, expected/actual, redacted log, severity P0/P1/P2, owner/retest. Denied `42501` đúng expected là negative PASS; `42501` bất ngờ trong luồng được phép là FAIL. Phân biệt deadlock `40P01`, stale `409/40001`, constraint `23514`, credential/TLS. Không đổi lỗi thành SKIP/PASS.
+
+## 6. Official 27 Must traceability
+
+[Matrix 27 dòng](test-cases/candidate-regression.md) dùng `MUST-01…27`/official UC. Tên file giữ để link ổn định. 25/27 ở source PR #301 chỉ là có class liên quan tại baseline 877; không phải 25 UC đã nghiệm thu. Bốn HTTP gaps NH-02/POS-02/KHO-01/NH-04 đã có test PASS tại dd7; vẫn cần evidence/actor/negative/reviewer theo từng UC.
+
+NH-03 chính thức là ngừng hợp tác/xóa NCC; xác nhận nhập kho là NH-06. POS-08 là giữ/gọi đơn; bán đồng thời món cuối thuộc POS-07. Không dùng các nhãn candidate cũ để trace official Must. Bổ sung method, expected, result, SHA/artifact, actor và hai reviewer; row count trùng nhau không chứng minh coverage.
+
+## 7. Trách nhiệm, defect và gate
+
+Tester thực thi/đối soát/report; module owners sửa nghiệp vụ; Yến/Thăng review #264; Trung/Thăng/Hoài chốt source criteria/D1–D7 theo phân công; database/deployment owner phê duyệt thao tác môi trường. Bug dùng [template](../../.github/ISSUE_TEMPLATE/bug_report.md), severity/label/SLA theo #41; không tự coi mục tiêu fix hai ngày là đã đạt.
+
+**Merge PR #304:** sáu yêu cầu RV304-01…06 trong [status](qa-acceptance-status-20261128.md), gồm assertion, trigger, comment, tài liệu, isolation/fault evidence và final-head CI/review. Phần thuộc contribution phải sửa hoặc được reviewer chấp thuận rõ.
+
+**Release:** HOLD theo SRS/Must, WR-06–10/TO-BE, freeze/LF, browser negative/đổi trả, NFR/UAT, demo recovery, schema adoption/HTTPS và sign-off. Các phụ thuộc ngoài scope QA có owner/issue riêng; merge QA không tự release/migrate/đóng issue.
+
+## 8. Lịch sử, không thay current validation
+
+- Baseline 877 và source `baa30035` 885/885 (16 security probes, 116 giây) được giữ trong rolling report.
+- Source `5325248`: CI 46165517162 có 888 PASS/1 FAIL/0 SKIP do KHO positive assertion chưa decode HTML. Fix `38aadc5` đã được lượt `9433da3a`/`dd7d6214` xanh; RV304-01 tiếp tục tăng độ chắc của negative assertion.
+- Browser/NFR/baseline restore đã được triển khai/chạy trước RV304; không còn trạng thái chung “NOT RUN”. Những scenario/metric không được các test đó bao phủ vẫn được ghi riêng là chưa nghiệm thu.

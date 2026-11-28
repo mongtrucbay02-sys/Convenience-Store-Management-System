@@ -70,7 +70,7 @@ public sealed partial class PostgreSqlRuntimeTests
             Assert.Equal(3, await Quantity());
         }
 
-        // An anonymous direct POST without an anti-forgery token must not mutate the cart.
+        // The authenticated cashier's POST without an anti-forgery token must not mutate the cart.
         using (var missingToken = await client.PostAsync("/Pos/Remove",
             new FormUrlEncodedContent(new Dictionary<string, string>
             { ["productId"] = product.ToString() })))

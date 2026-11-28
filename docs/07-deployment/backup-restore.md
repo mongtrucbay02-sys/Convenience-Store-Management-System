@@ -1,27 +1,61 @@
-# PostgreSQL 17 backup and restore runbook — #101 #181 #264
-Status: procedure only; no actual dump or restore executed. Owner approval required. Use PostgreSQL tools, not mysqldump.
-1. Confirm approved source, backup window, access role, schema scope, retention, encryption and storage. Record UTC timestamp, source version and release SHA. Use secret manager or protected pgpass; never put credentials in command history or Git.
-2. With PostgreSQL 17 client and approved source service configured, run:
+# PostgreSQL 17 backup and restore — #101 #181 #264
+
+## 1. Trạng thái đã thực thi
+
+**Đã chạy rehearsal baseline schema + reference data trên PostgreSQL 17 cô lập.** Lượt đã xác minh gần nhất trước sửa RV304: source `dd7d6214d66134da4712058edd806b73022cd346`, [run 46166373934](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373934), PASS. Revision sửa review cần CI mới; source/merge checkout/run/artifact/checksum cuối được ghi trong [rolling QA report](../06-testing/test-reports/2026-11-27-qa-regression.md).
+
+[Workflow qa-backup-rehearsal.yml](../../.github/workflows/qa-backup-rehearsal.yml) có hai phần: synthetic stock drill và Smart Mart baseline/reference drill. Phần thứ hai dùng đúng file [schema_postgresql.sql](../db/schema_postgresql.sql) và [seed_postgresql_reference.sql](../db/seed_postgresql_reference.sql) của checkout, dump schema `smartmart`, kiểm checksum, restore vào DB mới rồi so sánh counts.
+
+| Có bằng chứng từ rehearsal | Chưa được chứng minh |
+|---|---|
+| pg_dump custom → checksum → pg_restore thành công trong PG17 riêng | Backup/restore dữ liệu thực hoặc shared Supabase |
+| Restore baseline đã check-in; đối chiếu 31 bảng, 3 view, 3 dòng vai trò và số dòng quy tắc điểm/chính sách đổi trả/quỹ | Mọi row/value/business total, toàn bộ catalog definition, demo 10.000 hóa đơn hoặc lịch sử giao dịch đầy đủ |
+| Upload log kết quả, checksum và source/restore count files; xóa dump trước upload | RPO/RTO được duyệt, retention/encryption/offsite và recovery vận hành |
+| Restore dùng `--no-owner --no-acl` | Ownership, GRANT/ACL, runtime login/global roles, TO-BE restrictive policies và migration adoption |
+
+`--no-owner --no-acl` cố ý bỏ phục hồi owner và quyền ACL. PASS ở đây **chỉ là baseline + reference rehearsal**, không phải security/production recovery hoặc migration gate. RLS có thể nằm trong DDL dump, nhưng workflow này không kiểm tra đầy đủ policy definitions/effective grants qua login runtime sau restore.
+
+## 2. Trigger và phạm vi gate
+
+RV304-02 yêu cầu workflow theo dõi cả file workflow lẫn hai đầu vào schema/reference seed trên PR. Khi input đổi phải chạy lại, không tái sử dụng artifact cũ. Kiểm tra path filters cùng kết quả CI của revision sửa trong report.
+
+Quy trình hiện tại không apply EF migration/Up/Down/re-Up và không mô phỏng Supabase schema adoption. Vì vậy không gắn nhãn “migration acceptance”. Nếu sau này dùng làm migration gate, owner phải mở rộng trigger tới migration/contract liên quan và thực thi đúng chuỗi migration, catalog/ACL/role và rollback acceptance; chỉ thêm path filter là chưa đủ.
+
+## 3. Runbook cho backup được owner phê duyệt
+
+Các bước này là quy trình vận hành cần thực hiện và ghi evidence cho môi trường được duyệt; rehearsal CI không chứng minh chúng đã chạy trên demo/staging/live.
+
+1. Chốt source, window, access role, schema scope, retention, encryption, storage, RPO/RTO và release SHA. Ghi timestamp UTC và PostgreSQL version. Dùng secret manager hoặc protected pgpass; không đặt credential trong Git, command history hay artifact.
+2. Dùng PostgreSQL 17 client với service nguồn đã được cấu hình riêng:
+
 ```sh
 umask 077
-stamp=$(date -u +%Y%m%dT%H%M%SZ)
-file="smartmart-${stamp}.dump"
-pg_dump --dbname="service=smartmart_backup_source" --format=custom --file="$file"
-pg_restore --list "$file" > "$file.list"
-sha256sum "$file" > "$file.sha256"
+backup_stamp=$(date -u +%Y%m%dT%H%M%SZ)
+backup_file="smartmart-${backup_stamp}.dump"
+pg_dump --dbname="service=smartmart_backup_source" --format=custom --file="$backup_file"
+pg_restore --list "$backup_file" > "$backup_file.list"
+sha256sum "$backup_file" > "$backup_file.sha256"
 ```
-3. Encrypt and store in approved restricted storage; share only evidence/hash, never customer dump in public repo. Record size and checksum. Roles/global objects need separate owner-managed inventory; managed Supabase objects may require provider-specific backup plan.
-4. Restore only to a new isolated PostgreSQL 17 database after verifying host/database identity and provisioning approved roles. Example with local disposable service:
+
+3. Mã hóa/lưu ở nơi hạn chế truy cập, ghi size/hash. Chỉ chia sẻ evidence đã redact, không đưa customer dump lên repo. Global roles/ownership/managed Supabase objects cần inventory và provider plan riêng.
+4. Kiểm tra checksum, host/database identity và restore vào **database mới cô lập**. Ví dụ dưới đây chỉ tái hiện chế độ baseline/reference không owner/ACL; không dùng nó để ký nhận recovery quyền:
+
 ```sh
-sha256sum -c "$file.sha256"
-pg_restore --exit-on-error --no-owner --dbname="service=smartmart_restore_isolated" "$file"
+sha256sum -c "$backup_file.sha256"
+pg_restore --exit-on-error --no-owner --no-acl --dbname="service=smartmart_restore_isolated" "$backup_file"
 ```
-Do not use --clean or restore into shared Supabase. Check grants/RLS separately because ownership differs. Verify tables, constraints, triggers, views, row counts, invoice/stock totals and smoke with backend role. Record duration and compare approved RPO/RTO. Destroy only the disposable DB after approval.
-5. Evidence: backup timestamp, checksum, restore target (redacted), log, reconciliation, reviewer. A dump alone is not a verified backup.
 
-Evidence status: isolated synthetic-table backup/restore PASS at baa30035 (run 46160034432); full SmartMart schema and demo restore NOT VERIFIED. Do not promote the synthetic rehearsal to a production recovery claim.
+5. Với recovery đầy đủ, owner phải duyệt cách tạo/ánh xạ role, owner, ACL/RLS, managed objects và lệnh restore tương ứng. Đối chiếu bảng/constraint/index/trigger/view, row values, invoice/stock/cash/report totals, lịch sử loyalty và smoke bằng runtime login. So sánh duration với RPO/RTO được duyệt.
+6. Ghi source/target đã redact, timestamp, hash, log, reconciliation, defect/retest và reviewer. Cleanup chỉ DB do rehearsal tạo. Một dump hoặc count bằng nhau chưa đủ để ký nhận recovery đầy đủ.
 
-## Gate distinction — PR #304 vs system release
-- **Merge gate (QA contribution):** reviewed QA/test/workflow diff; verified final PR-head CI (expected 885 tests, zero fail/skip), traceable TRX, isolated-only execution, consistent scope/evidence and independent reviewer approval. Unresolved in-scope defects must be fixed or explicitly accepted by reviewers; do not silently waive fixture isolation evidence. Status: PENDING final CI and review.
-- **Release gate (system):** approved SRS/Must mapping, WR-06–10 and TO-BE ACL/RLS, live read-only catalog/runtime verification, #257 freeze implementation and LF tests, browser E2E, NFR/UAT, full-schema restore, schema adoption, HTTPS/staging, release SHA and required sign-offs. Status: HOLD. These outstanding system gates are tracked separately; they do not automatically block merging a correctly scoped QA contribution, nor does QA merge authorize release, migration or issue closure.
-- Evidence: [rolling QA report](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/docs/qa-devops-deliverables-20261127/docs/06-testing/test-reports/2026-11-27-qa-regression.md); last verified case-level evidence at `baa30035`: 885/885, 16 named security cases PASS in isolated PG17. Re-run on final head; do not relabel prior evidence as current-head PASS.
+Không dùng `--clean` hoặc restore/DML/reset/migration lên shared Supabase cho QA. Các bước backup thật cần đúng quyền/đích đã phê duyệt.
+
+## 4. Lịch sử evidence
+
+- `baa30035`, [run 46160034432](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034432): chỉ synthetic-table rehearsal. Không gọi đây là full Smart Mart restore.
+- `5325248f028af730008db64c2600cd0fd0c2cc62`, [run 46165517023](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517023), [artifact 15271711914](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517023/artifacts/15271711914): baseline schema/reference restore và count/checksum files đã kiểm tra. Những file đó thuộc run này, không phải revision sửa RV304.
+- Run `dd7d6214` ở mục 1 đã xanh; thay workflow/input hoặc tích hợp develop vẫn cần chạy mới.
+
+## 5. Acceptance
+
+[Merge gate RV304](../06-testing/qa-acceptance-status-20261128.md) yêu cầu trigger đúng scope, CI revision cuối và reviewer; **system release HOLD** còn cần demo/full recovery, owner/ACL/runtime role, schema adoption và sign-off. Chấp thuận PR QA không cho phép tự chạy migration/recovery hoặc đóng các issue lịch sử #101/#181.

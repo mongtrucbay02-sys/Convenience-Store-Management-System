@@ -20,14 +20,14 @@ Cột “test liên quan” lấy từ ma trận của Thăng và test HTTP mớ
 | MUST-10 | SP-05 Cập nhật giá bán | #60 | Sp05PricingHttpTests; Sp05PricingPostgreSqlTests | HTTP + PG — Không sửa giá quá khứ, hiệu lực giá | PENDING per-UC evidence |
 | MUST-11 | SP-07 Danh sách danh mục | #62 | CategoryHttpFeatureTests; CategoryPostgreSqlTests | HTTP + PG — Danh mục; phân trang/role | PENDING per-UC evidence |
 | MUST-12 | SP-08 Thêm/sửa danh mục | #63 | Sp08CategoryHttpTests; Sp08CategoryPostgreSqlTests; DanhMucConcurrencyTests | HTTP + PG — Version/race, quyền CRUD | PENDING per-UC evidence |
-| MUST-13 | KHO-01 Xem tồn kho hiện tại | #89 | DichVuKhoTests.LayTonKho_KhongKhoa_TraDungThuTuVaCoDuoiNguong; Kho01_HttpStockListFiltersAndNoMutation (new) | Service + HTTP; new HTTP test failed Razor-encoding assertion at 5325248, fixed at 38aadc5, rerun pending — Trang tồn, ngưỡng cảnh báo, role, không mutation | PENDING per-UC evidence |
+| MUST-13 | KHO-01 Xem tồn kho hiện tại | #89 | DichVuKhoTests.LayTonKho_KhongKhoa_TraDungThuTuVaCoDuoiNguong; Kho01_HttpStockListFiltersAndNoMutation (new) | Service + HTTP: PASS tại dd7d6214 sau fix positive assertion; RV304-01 sửa thêm negative assertion, chờ CI revision mới — Trang tồn, ngưỡng cảnh báo, role, không mutation | PENDING per-UC evidence |
 | MUST-14 | NH-01 Xem danh sách NCC | #65 | PurchasingParityTests | HTTP + PG — Danh sách, lọc; role | PENDING per-UC evidence |
-| MUST-15 | NH-02 Thêm/sửa NCC | #66 | Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf (new) | HTTP test PASS at 5325248; negative role/manual coverage still pending — Create/edit NCC, duplicate code/phone, permission and version | PENDING per-UC evidence |
-| MUST-16 | NH-04 Tạo phiếu nhập nháp | #92 | PurchaseReceiptFlowTests (indirect); Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock (new) | Service + HTTP; HTTP test PASS at 5325248, WR-06 race still pending — NHAP persisted, lines/totals, stock unchanged until confirm | PENDING per-UC evidence |
+| MUST-15 | NH-02 Thêm/sửa NCC | #66 | Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf (new) | HTTP test PASS tại dd7d6214; negative role/manual coverage còn pending — Create/edit NCC, duplicate code/phone, permission and version | PENDING per-UC evidence |
+| MUST-16 | NH-04 Tạo phiếu nhập nháp | #92 | PurchaseReceiptFlowTests (indirect); Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock (new) | Service + HTTP; PASS tại dd7d6214, WR-06 exact-role/race vẫn pending — NHAP persisted, lines/totals, stock unchanged until confirm | PENDING per-UC evidence |
 | MUST-17 | NH-06 Xác nhận nhập kho | #94 | TichHopDichVuKhoTests.Nh06_*; PurchaseReceiptFlowTests; PostgreSqlRuntimeTests.Purchasing_ConfirmTwice* | PG integration — Stock+ledger exactly once, rollback & concurrency | PENDING per-UC evidence |
 | MUST-18 | NH-07 Tra cứu phiếu nhập | #95 | PurchasingParityTests | HTTP + PG — Lọc NCC/ngày/trạng thái, role | PENDING per-UC evidence |
 | MUST-19 | POS-01 Tạo đơn/tìm/thêm giỏ | #33 | PostgreSqlRuntimeTests.Cart_ConcurrentFirstRequests*; PosPromotionDatabaseTests | PG integration + HTTP — Session cashier, thêm hàng, chính sách giá | PENDING per-UC evidence |
-| MUST-20 | POS-02 Sửa giỏ hàng | #34 | PosHeldOrderTests; PosPromotionDatabaseTests (indirect); PosHttp_CashierCheckoutToReceipt (partial); Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice (new) | HTTP test PASS at 5325248; browser negative concurrency still pending — Sửa số lượng, xóa dòng, vượt tồn, concurrent update | PENDING per-UC evidence |
+| MUST-20 | POS-02 Sửa giỏ hàng | #34 | PosHeldOrderTests; PosPromotionDatabaseTests (indirect); PosHttp_CashierCheckoutToReceipt (partial); Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice (new) | HTTP test PASS tại dd7d6214; browser negative/concurrency còn pending — Sửa số lượng, xóa dòng, vượt tồn, concurrent update | PENDING per-UC evidence |
 | MUST-21 | POS-05 Thanh toán tiền mặt | #35 | PostgreSqlRuntimeTests.Checkout_CommitsInvoiceStockPointsAndCash*; PosHttp_CashierCheckoutToReceipt | PG integration + HTTP — Tiền trả thiếu, tiền thừa, atomic cash/stock/points theo #257 | PENDING per-UC evidence |
 | MUST-22 | POS-07 Hoàn tất đơn/in hóa đơn | #97 | TichHopDichVuKhoTests.Pos07_*; PostgreSqlRuntimeTests.ConcurrentCheckout*; PosInvoiceReceiptRenderTests | PG integration + render — Không bán quá tồn, hóa đơn và retry, in lại không ghi | PENDING per-UC evidence |
 | MUST-23 | POS-09 Hủy đơn đang bán | #36 | DichVuXacThucTests.Pos09_*; PosHeldOrderTests | PG integration — Dọn giỏ, không hủy hóa đơn đã thanh toán | PENDING per-UC evidence |
@@ -36,10 +36,23 @@ Cột “test liên quan” lấy từ ma trận của Thăng và test HTTP mớ
 | MUST-26 | BC-02 Doanh thu thời gian | #105 | OperationalReportsServiceTests; PostgreSqlRuntimeTests.Reports_UseVietnamMidnightForUtcPaidAt | Unit + PG — Ngày UTC+7, cancel/refund; REC-D01 | PENDING per-UC evidence |
 | MUST-27 | BC-03 Doanh thu sản phẩm/bán chạy | #106 | OperationalReportsServiceTests; ReportSnapshotPostgreSqlTests | Unit + PG — Dữ liệu bán thực, lịch sử danh mục | PENDING per-UC evidence |
 
+## Evidence bốn HTTP tests — trước đợt sửa RV304
+
+Cùng source `dd7d6214d66134da4712058edd806b73022cd346`; [CI 46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892), [TRX artifact 15272415158](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892/artifacts/15272415158), 889/889 PASS toàn suite thường. Cả bốn method dưới có named result Passed. Đây là fixture PostgreSQL nghiệp vụ và app login thật, không thay bằng chứng effective grants `smartmart_backend`.
+
+| UC / method trong PostgreSqlRuntimeTests | Actor đã chạy | Assertions chính | Acceptance còn thiếu |
+|---|---|---|---|
+| NH-02 / `Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf` | AD `pg_admin` | Create/edit, duplicate phone không thêm NCC, stale 409, thiếu CSRF 400, DB giữ nguyên | Role âm, criteria ngoại lệ/SRS và review |
+| POS-02 / `Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice` | TN `pg_cashier` | Add/update/remove, âm/vượt tồn không đổi giỏ, thiếu token khi đã đăng nhập bị từ chối; tồn/hóa đơn/thẻ kho không đổi | Concurrent update/browser negative; RV304-03 sửa comment cho đúng actor |
+| KHO-01 / `Kho01_HttpStockListFiltersAndNoMutation` | AD `pg_admin` | Low-stock page, filter, invalid page, tồn/thẻ kho/hóa đơn không mutation | RV304-01 tăng độ chắc negative assertion; NK/TN role cases và reviewer |
+| NH-04 / `Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock` | AD `pg_admin` | Header NHAP, 1 dòng 4 × 9.000 = 36.000, stock giữ 8, không thẻ kho, details đọc được | NK/role âm, nhiều dòng/invalid input và WR-06 terminal/race exact-role |
+
+Revision sửa RV304 cần run mới; method PASS lịch sử không tự là PASS của patch hoặc nghiệm thu toàn bộ UC. Kết quả cuối theo [report](../test-reports/2026-11-27-qa-regression.md), [QA status](../qa-acceptance-status-20261128.md) và bảng final-head ở PR #304.
+
 ### Bốn khoảng trống review QA-02 của Thăng — đã có test HTTP bổ sung, nghiệm thu còn pending
 1. **NH-02 (MUST-15)**: đã thêm test HTTP tạo/sửa NCC, trùng SĐT, stale version, CSRF; cần negative role và per-UC reviewer.
 2. **POS-02 (MUST-20)**: đã thêm test HTTP sửa/xóa dòng, âm/vượt tồn, CSRF và đối soát tồn; cần race/browser-negative.
-3. **KHO-01 (MUST-13)**: đã thêm test HTTP/Razor lọc cảnh báo tồn; source SHA 5325248 FAIL do assertion chưa decode Razor HTML; code đã sửa, chờ re-run xác nhận.
+3. **KHO-01 (MUST-13)**: HTTP/Razor lọc cảnh báo tồn PASS ở dd7d6214 sau fix positive assertion; RV304-01 phát hiện negative assertion còn có thể false-PASS do HTML encoding. Patch mới phải được retest trên revision sửa; lịch sử xanh không miễn trừ lỗi này.
 4. **NH-04 (MUST-16)**: đã thêm test HTTP tạo nháp/đối soát dòng/tổng/tồn; vẫn thiếu WR-06 terminal/race exact-role.
 
 ### Regression thủ công tối thiểu cho 4 nhóm đang thiếu (CHƯA CHẠY)
@@ -58,9 +71,9 @@ Thực hiện trên ứng dụng gắn PG17 cô lập và account AD/TN/NK tổn
 ### Các scenario khác ngoài 27 Must
 WR-06…10, SP/KH/DT/POS âm quyền, NFR, đổi trả và LF-01…08 vẫn phải test theo scope (#257/#264/#293), nhưng **không ép thành 27 Must**. POS-08 tạm giữ/gọi lại và NH-03 ngừng NCC là use case khác; theo dõi ở security test plan #300. Nếu chưa có dữ liệu source cho một ngoại lệ SRS thì BLOCKED, không suy diễn theo tài liệu SIMULATED.
 
-## Additional loyalty freeze scenarios (outside the 27 candidate rows)
+## Additional loyalty freeze scenarios (outside the 27 official Must rows)
 Scope source: [#257 decision](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241048563), [lead agreement](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241091898). Scope agreed; implementation and acceptance pending.
-All below NOT RUN under approved final scope; use isolated PG17 real runtime login, no shared Supabase writes.
+All below NOT RUN on the final integrated scope; use isolated PG17 real runtime login, no shared Supabase writes. KH-08 has server/service locking code at Draft/unmerged [PR #305](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/305), source `62624297503554bb6e0b8247bccb6d9d8b8a5e41`, [CI 46160292820 PASS](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160292820). That independent PR does not implement KH-06 or establish LF-01…08 acceptance on #304.
 | ID | Scenario | Expected |
 |---|---|---|
 | LF-01 | New checkout, customer attached, disabled effective rule | Zero points, NULL conversion snapshot, no TICH_DIEM or balance increase |
@@ -72,7 +85,8 @@ All below NOT RUN under approved final scope; use isolated PG17 real runtime log
 | LF-07 | KH-05 and BC-10 historical/customer reports, KM discounts | Historical balances and reporting preserved; promotions unchanged |
 | LF-08 | Backup/restore and disable-rule rollout rehearsal | All 31 tables/history retained; rule ordering and future rules verified; no reset/drop; owner approval before live |
 
-## Gate distinction — PR #304 vs system release
-- **Merge gate (QA contribution):** reviewed QA/test/workflow diff; verified final PR-head CI (expected 885 tests, zero fail/skip), traceable TRX, isolated-only execution, consistent scope/evidence and independent reviewer approval. Unresolved in-scope defects must be fixed or explicitly accepted by reviewers; do not silently waive fixture isolation evidence. Status: PENDING final CI and review.
-- **Release gate (system):** approved SRS/Must mapping, WR-06–10 and TO-BE ACL/RLS, live read-only catalog/runtime verification, #257 freeze implementation and LF tests, browser E2E, NFR/UAT, full-schema restore, schema adoption, HTTPS/staging, release SHA and required sign-offs. Status: HOLD. These outstanding system gates are tracked separately; they do not automatically block merging a correctly scoped QA contribution, nor does QA merge authorize release, migration or issue closure.
-- Evidence: [rolling QA report](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/docs/qa-devops-deliverables-20261127/docs/06-testing/test-reports/2026-11-27-qa-regression.md); last verified case-level evidence at `baa30035`: 885/885, 16 named security cases PASS in isolated PG17. Re-run on final head; do not relabel prior evidence as current-head PASS.
+## Merge/release gate và lịch sử
+
+- **Merge QA:** RV304-01…06, gồm sửa assertion KHO, comment CSRF, workflow trigger, đồng bộ evidence, fixture isolation/fault proof, tích hợp develop và CI/review revision cuối. Chờ bằng chứng mới; không cố định suite ở 889 khi thêm test. Xem [QA status](../qa-acceptance-status-20261128.md).
+- **Release HOLD:** per-UC criteria/evidence và SRS được duyệt, WR-06–10/TO-BE, freeze LF-01…08, browser negative/đổi trả, NFR/UAT, demo recovery, schema adoption/HTTPS và sign-off. PR QA không tự giải quyết mọi dependency hoặc cho phép release/migration/issue closure.
+- **Lịch sử:** crosswalk PR #301 ghi 25/27 associated classes tại baseline 877; source `baa30035` có 885/885; initial four-HTTP run `5325248` có 888 PASS/1 FAIL (positive HTML assertion KHO), được sửa và xác minh ở `9433da3a`/`dd7d6214`. Không dùng các mốc này thay final-head run.

@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - '.github/workflows/qa-backup-rehearsal.yml'
+      - 'docs/db/schema_postgresql.sql'
+      - 'docs/db/seed_postgresql_reference.sql'
+      - 'scripts/ci/write-qa-evidence.py'
+      - 'docs/06-testing/test-reports/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,12 +19,18 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Backup and restore synthetic data on disposable PG17
         shell: bash
         run: |
           set -euo pipefail
           container="qa-pg-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          source_sha=$(git rev-parse HEAD)
+          cleanup() {
+            docker rm -f "$container" >/dev/null 2>&1 || true
+            rm -f evidence/synthetic.dump
+          }
+          trap cleanup EXIT
           docker run -d --name "$container" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine
           for i in $(seq 1 60); do
             if docker exec "$container" pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1; then break; fi
@@ -40,8 +50,11 @@ jobs:
             docker exec "$container" psql -X -At -v ON_ERROR_STOP=1 -U postgres -d "$db" -c 'SELECT id,quantity FROM synthetic_stock ORDER BY id' > "evidence/$db.txt"
           done
           diff -u evidence/qa_source.txt evidence/qa_restore.txt
-          printf 'Synthetic PG17 rehearsal PASS; elapsed=%ss; SHA=%s\n' "$(( $(date +%s)-start ))" "$GITHUB_SHA" | tee evidence/result.txt
+          printf 'Synthetic PG17 rehearsal PASS; elapsed=%ss; SHA=%s\n' "$(( $(date +%s)-start ))" "$source_sha" | tee evidence/result.txt
           rm evidence/synthetic.dump
+      - name: Record synthetic rehearsal provenance and checksums
+        if: always()
+        run: python3 scripts/ci/write-qa-evidence.py evidence
       - name: Upload synthetic rehearsal evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -52,13 +65,22 @@ jobs:
             evidence/checksum.txt
             evidence/qa_source.txt
             evidence/qa_restore.txt
+            evidence/provenance.json
+            evidence/SHA256SUMS.txt
 
-      - name: Restore complete Smart Mart schema and reference rows on disposable PG17
+      # Baseline schema/reference drill only. It does not apply application
+      # migrations or preserve ownership/ACL, and is not a TO-BE migration gate.
+      - name: Restore baseline Smart Mart schema and reference rows on disposable PG17
         shell: bash
         run: |
           set -euo pipefail
           container="qa-full-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          source_sha=$(git rev-parse HEAD)
+          cleanup() {
+            docker rm -f "$container" >/dev/null 2>&1 || true
+            rm -f evidence/smartmart-full.dump
+          }
+          trap cleanup EXIT
           docker run -d --name "$container" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine
           for i in $(seq 1 60); do
             if docker exec "$container" pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1; then break; fi
@@ -89,8 +111,11 @@ jobs:
           grep -q 'tables|31' evidence/full-smartmart_restored.txt
           grep -q 'views|3' evidence/full-smartmart_restored.txt
           grep -q 'roles|3' evidence/full-smartmart_restored.txt
-          echo "Full-schema PG17 baseline + reference-data restore PASS at SHA ${GITHUB_SHA}" | tee evidence/full-result.txt
+          echo "Full-schema PG17 baseline + reference-data restore PASS at SHA ${source_sha}" | tee evidence/full-result.txt
           rm -f evidence/smartmart-full.dump
+      - name: Record baseline rehearsal provenance and checksums
+        if: always()
+        run: python3 scripts/ci/write-qa-evidence.py evidence
       - name: Upload full-schema rehearsal evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -101,5 +126,12 @@ jobs:
             evidence/smartmart-full-checksum.txt
             evidence/full-smartmart_source.txt
             evidence/full-smartmart_restored.txt
+            evidence/result.txt
+            evidence/checksum.txt
+            evidence/qa_source.txt
+            evidence/qa_restore.txt
+            evidence/provenance.json
+            evidence/SHA256SUMS.txt
           if-no-files-found: warn
           retention-days: 7
+

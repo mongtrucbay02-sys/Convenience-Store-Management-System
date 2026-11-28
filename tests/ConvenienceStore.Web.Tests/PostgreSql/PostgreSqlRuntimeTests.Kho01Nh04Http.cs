@@ -38,7 +38,8 @@ public sealed partial class PostgreSqlRuntimeTests
         using (var response = await client.GetAsync("/Kho?status=out"))
         {
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.DoesNotContain("Sữa tươi", await response.Content.ReadAsStringAsync());
+            var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
+            Assert.DoesNotContain("Sữa tươi", html);
         }
         using (var response = await client.GetAsync("/Kho?page=0"))
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);

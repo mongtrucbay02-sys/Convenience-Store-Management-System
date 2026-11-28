@@ -8,11 +8,8 @@ namespace ConvenienceStore.Web.Tests.PostgreSql;
 [Trait("Database", "PostgreSql")]
 public sealed class ObservedSecurityBehaviorPostgreSqlTests(SmokeRolePostgreSqlFixture fixture)
 {
-    private async Task InObservedDatabase(Func<NpgsqlConnection, Task> test)
-    {
-        var baseline = await fixture.ReadBaselineAclFingerprintAsync();
-        await fixture.PrepareObservedDatabaseAsync();
-        try
+    private Task InObservedDatabase(Func<NpgsqlConnection, Task> test) =>
+        fixture.InObservedDatabaseAsync(async () =>
         {
             await using var connection = new NpgsqlConnection(fixture.ObservedBackendConnection);
             await connection.OpenAsync();
@@ -20,14 +17,7 @@ public sealed class ObservedSecurityBehaviorPostgreSqlTests(SmokeRolePostgreSqlF
             Assert.Equal("smartmart_backend", await Scalar<string>(connection, "SELECT session_user::text"));
             Assert.Equal("on", await Scalar<string>(connection, "SHOW row_security"));
             await test(connection);
-        }
-        finally
-        {
-            await fixture.DropObservedDatabaseAsync();
-            await fixture.AssertSafeRoleAsync();
-            Assert.Equal(baseline, await fixture.ReadBaselineAclFingerprintAsync());
-        }
-    }
+        });
 
     private async Task AdminSql(string sql)
     {

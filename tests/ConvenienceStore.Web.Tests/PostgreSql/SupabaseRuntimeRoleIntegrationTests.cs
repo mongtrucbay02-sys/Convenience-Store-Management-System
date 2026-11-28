@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using System.Text.Json;
 using ConvenienceStore.Web.Data;
 using Microsoft.EntityFrameworkCore;
@@ -6,19 +7,58 @@ using SmartMart.SupabaseSmoke;
 
 namespace ConvenienceStore.Web.Tests.PostgreSql;
 
+// Test-only, deterministic failure points. No production configuration or arbitrary
+// callback/SQL can activate these hooks, and every armed occurrence is consumed.
+internal enum RoleFixtureFaultPoint
+{
+    AfterRoleCreated,
+    AfterBaselineDatabaseCreated,
+    AfterBaselinePrepared,
+    AfterObservedDatabaseCreated,
+    AfterObservedAclApplied,
+    BeforeObservedDatabaseDrop,
+    BeforeBaselineDatabaseDrop,
+    BeforeRoleDrop
+}
+
+internal sealed class RoleFixtureInjectedException(RoleFixtureFaultPoint point)
+    : Exception("Injected role-fixture failure: " + point)
+{
+    internal RoleFixtureFaultPoint Point { get; } = point;
+}
+
 // Separate PostgreSQL service: roles are cluster-wide, not database-local.
 public sealed class SmokeRolePostgreSqlFixture : IAsyncLifetime
 {
     private const string Role = "smartmart_backend";
     private readonly string _database = "smartmart_role_test_" + Guid.NewGuid().ToString("N");
     private readonly string _observedDatabase = "smartmart_role_test_" + Guid.NewGuid().ToString("N");
+    private readonly Dictionary<RoleFixtureFaultPoint, int> _faults = new();
     private bool _observedDatabaseCreated;
     private readonly string _password = Guid.NewGuid().ToString("N");
     private string? _server;
     private bool _roleCreated;
     private bool _databaseCreated;
 
-    public async Task InitializeAsync()
+    internal int InjectedFailureCount { get; private set; }
+    internal int PendingFailureCount => _faults.Values.Sum();
+
+    internal void FailAt(RoleFixtureFaultPoint point, int occurrences = 1)
+    {
+        if (!Enum.IsDefined(point) || occurrences is < 1 or > 2 || !_faults.TryAdd(point, occurrences))
+            throw new ArgumentException("Only one or two bounded failures may be armed at an unused test point.");
+    }
+
+    private void InjectFailure(RoleFixtureFaultPoint point)
+    {
+        if (!_faults.TryGetValue(point, out var remaining)) return;
+        if (remaining == 1) _faults.Remove(point);
+        else _faults[point] = remaining - 1;
+        InjectedFailureCount++;
+        throw new RoleFixtureInjectedException(point);
+    }
+
+    private static NpgsqlConnectionStringBuilder DedicatedServerSettings()
     {
         var input = Environment.GetEnvironmentVariable("ConnectionStrings__CuaHangPostgreSqlRoleTest")
             ?? throw new InvalidOperationException("Dedicated loopback PostgreSQL 17 role test service is required.");
@@ -31,34 +71,62 @@ public sealed class SmokeRolePostgreSqlFixture : IAsyncLifetime
             throw new InvalidOperationException("Refuse role tests outside the dedicated loopback instance.");
         settings.Pooling = false;
         settings.Options = "";
-        await using var server = new NpgsqlConnection(settings.ConnectionString);
-        await server.OpenAsync();
-        await using (var check = new NpgsqlCommand("""
+        return settings;
+    }
+
+    private static async Task RequireFreshClusterAsync(NpgsqlConnection server)
+    {
+        await using var check = new NpgsqlCommand("""
             SELECT current_setting('server_version_num')::int / 10000 = 17
                AND current_user = 'postgres'
                AND session_user = 'postgres'
                AND NOT EXISTS (SELECT 1 FROM pg_database WHERE datname NOT IN ('postgres','template0','template1'))
                AND NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'smartmart_backend')
-            """, server))
-            if (await check.ExecuteScalarAsync() is not true)
-                throw new InvalidOperationException("Role test cluster is not a fresh PostgreSQL 17 instance.");
+            """, server);
+        if (await check.ExecuteScalarAsync() is not true)
+            throw new InvalidOperationException("Role test cluster is not a fresh PostgreSQL 17 instance.");
+    }
+
+    internal static async Task AssertDedicatedClusterCleanAsync()
+    {
+        // Read-only audit. Do not silently repair an unexpected pre-existing cluster.
+        await using var server = new NpgsqlConnection(DedicatedServerSettings().ConnectionString);
+        await server.OpenAsync();
+        await RequireFreshClusterAsync(server);
+    }
+
+    public async Task InitializeAsync()
+    {
+        var settings = DedicatedServerSettings();
+        await using var server = new NpgsqlConnection(settings.ConnectionString);
+        await server.OpenAsync();
+        await RequireFreshClusterAsync(server);
 
         _server = settings.ConnectionString;
         try
         {
-            // Generated password contains only hex digits; database name contains only safe identifier characters.
+            // Generated password is hex; owned database names contain safe identifier characters.
             await Execute(server, $"CREATE ROLE {Role} LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB NOINHERIT PASSWORD '{_password}'");
             _roleCreated = true;
+            InjectFailure(RoleFixtureFaultPoint.AfterRoleCreated);
             await Execute(server, $"CREATE DATABASE {_database}");
             _databaseCreated = true;
-            await using var db = new CuaHangDbContext(new DbContextOptionsBuilder<CuaHangDbContext>()
-                .UseNpgsql(AdminConnection, pg => pg.SetPostgresVersion(17, 0)).Options);
-            await db.Database.MigrateAsync();
-            await db.Database.ExecuteSqlRawAsync("INSERT INTO smartmart.vai_tro(id,ma,ten) VALUES (1,'AD','Admin test')");
+            InjectFailure(RoleFixtureFaultPoint.AfterBaselineDatabaseCreated);
+            await using (var db = new CuaHangDbContext(new DbContextOptionsBuilder<CuaHangDbContext>()
+                .UseNpgsql(AdminConnection, pg => pg.SetPostgresVersion(17, 0)).Options))
+            {
+                await db.Database.MigrateAsync();
+                await db.Database.ExecuteSqlRawAsync("INSERT INTO smartmart.vai_tro(id,ma,ten) VALUES (1,'AD','Admin test')");
+            }
+            InjectFailure(RoleFixtureFaultPoint.AfterBaselinePrepared);
         }
-        catch
+        catch (Exception preparationError)
         {
-            await DisposeAsync();
+            try { await DisposeAsync(); }
+            catch (Exception cleanupError)
+            {
+                throw new AggregateException("Role fixture preparation and cleanup failed.", preparationError, cleanupError);
+            }
             throw;
         }
     }
@@ -78,6 +146,7 @@ public sealed class SmokeRolePostgreSqlFixture : IAsyncLifetime
 
     internal async Task AssertSafeRoleAsync()
     {
+        // Verify a new authenticated connection, never SET ROLE on the admin session.
         await using var connection = new NpgsqlConnection(BackendConnection);
         await connection.OpenAsync();
         await using var command = new NpgsqlCommand("""
@@ -86,7 +155,11 @@ public sealed class SmokeRolePostgreSqlFixture : IAsyncLifetime
                AND current_setting('row_security') = 'on'
                AND rolcanlogin AND NOT rolsuper AND NOT rolbypassrls
                AND NOT rolcreaterole AND NOT rolcreatedb AND NOT rolreplication AND NOT rolinherit
-            FROM pg_roles WHERE rolname = current_user
+               AND rolconnlimit = -1 AND rolvaliduntil IS NULL
+               AND coalesce(cardinality(rolconfig),0) = 0
+               AND NOT EXISTS (SELECT 1 FROM pg_auth_members WHERE member = r.oid)
+               AND NOT EXISTS (SELECT 1 FROM pg_db_role_setting WHERE setrole = r.oid)
+            FROM pg_roles r WHERE rolname = current_user
             """, connection);
         Assert.True(await command.ExecuteScalarAsync() is true, "Runtime role was not restored to its safe state.");
     }
@@ -96,32 +169,83 @@ public sealed class SmokeRolePostgreSqlFixture : IAsyncLifetime
         await AssertSafeRoleAsync();
         if (_observedDatabaseCreated)
             throw new InvalidOperationException("Observed database must be prepared only once per owned lifetime.");
-        await using var server = new NpgsqlConnection(_server!);
-        await server.OpenAsync();
-        await Execute(server, $"CREATE DATABASE {_observedDatabase}");
-        _observedDatabaseCreated = true;
         try
         {
+            await using var server = new NpgsqlConnection(_server!);
+            await server.OpenAsync();
+            await Execute(server, $"CREATE DATABASE {_observedDatabase}");
+            _observedDatabaseCreated = true;
+            InjectFailure(RoleFixtureFaultPoint.AfterObservedDatabaseCreated);
             await using var db = new CuaHangDbContext(new DbContextOptionsBuilder<CuaHangDbContext>()
                 .UseNpgsql(ObservedAdminConnection, pg => pg.SetPostgresVersion(17, 0)).Options);
             await db.Database.MigrateAsync();
             await db.Database.ExecuteSqlRawAsync("INSERT INTO smartmart.vai_tro(id,ma,ten) VALUES (1,'AD','Admin test')");
             await ApplyObservedAclAsync(ObservedAdminConnection);
+            InjectFailure(RoleFixtureFaultPoint.AfterObservedAclApplied);
         }
-        catch
+        catch (Exception preparationError)
         {
-            await DropObservedDatabaseAsync();
+            try { await DropObservedDatabaseAsync(); }
+            catch (Exception cleanupError)
+            {
+                throw new AggregateException("Observed database preparation and cleanup failed.", preparationError, cleanupError);
+            }
             throw;
         }
     }
 
-    internal async Task DropObservedDatabaseAsync()
+    internal async Task InObservedDatabaseAsync(Func<Task> test)
     {
-        if (!_observedDatabaseCreated) return;
+        var baseline = await ReadBaselineAclFingerprintAsync();
+        Exception? testError = null;
+        try
+        {
+            await PrepareObservedDatabaseAsync();
+            Assert.Equal(baseline, await ReadBaselineAclFingerprintAsync());
+            await test();
+        }
+        catch (Exception error) { testError = error; }
+
+        // Check every invariant even if a previous cleanup/check failed. Preserve
+        // the original test exception, instead of replacing it in a finally block.
+        var cleanupErrors = new List<Exception>();
+        await CaptureAsync(DropObservedDatabaseAsync, cleanupErrors);
+        await CaptureAsync(AssertSafeRoleAsync, cleanupErrors);
+        await CaptureAsync(AssertNoObservedDatabaseAsync, cleanupErrors);
+        await CaptureAsync(async () => Assert.Equal(baseline, await ReadBaselineAclFingerprintAsync()), cleanupErrors);
+        if (testError is not null && cleanupErrors.Count != 0)
+            throw new AggregateException("Observed test and isolation cleanup failed.", new[] { testError }.Concat(cleanupErrors));
+        if (cleanupErrors.Count != 0)
+            throw new AggregateException("Observed isolation cleanup failed.", cleanupErrors);
+        if (testError is not null) ExceptionDispatchInfo.Capture(testError).Throw();
+    }
+
+    internal async Task<bool> ObservedDatabaseExistsAsync()
+    {
         await using var server = new NpgsqlConnection(_server!);
         await server.OpenAsync();
-        await Execute(server, $"DROP DATABASE IF EXISTS {_observedDatabase} WITH (FORCE)");
-        _observedDatabaseCreated = false;
+        await using var command = new NpgsqlCommand("SELECT EXISTS (SELECT 1 FROM pg_database WHERE datname=@name)", server);
+        command.Parameters.AddWithValue("name", _observedDatabase);
+        return (bool)(await command.ExecuteScalarAsync())!;
+    }
+
+    internal async Task AssertNoObservedDatabaseAsync() =>
+        Assert.False(await ObservedDatabaseExistsAsync(), "Owned observed database remains after cleanup.");
+
+    internal async Task DropObservedDatabaseAsync()
+    {
+        if (_server is null) return;
+        var errors = new List<Exception>();
+        await CaptureAsync(RestoreOwnedRoleAsync, errors);
+        if (_observedDatabaseCreated)
+            errors.AddRange(await CleanupWithRetryAsync(async () =>
+            {
+                await ExecuteOnServerAsync($"DROP DATABASE IF EXISTS {_observedDatabase} WITH (FORCE)");
+                _observedDatabaseCreated = false;
+            }, RoleFixtureFaultPoint.BeforeObservedDatabaseDrop));
+        await CaptureAsync(AssertNoObservedDatabaseAsync, errors);
+        if (_databaseCreated && _roleCreated) await CaptureAsync(AssertSafeRoleAsync, errors);
+        if (errors.Count != 0) throw new AggregateException("Observed database cleanup failed.", errors);
     }
 
     internal async Task<string> ReadBaselineAclFingerprintAsync()
@@ -130,10 +254,26 @@ public sealed class SmokeRolePostgreSqlFixture : IAsyncLifetime
         await connection.OpenAsync();
         await using var command = new NpgsqlCommand("""
             SELECT jsonb_build_object(
-                'objects', (SELECT jsonb_agg(jsonb_build_array(c.relname, c.relkind, c.relacl::text,
-                    c.relrowsecurity, c.relforcerowsecurity) ORDER BY c.relname)
+                'database', (SELECT jsonb_build_array(pg_get_userbyid(datdba),datacl::text)
+                    FROM pg_database WHERE datname=current_database()),
+                'schema', (SELECT jsonb_build_array(pg_get_userbyid(nspowner),nspacl::text)
+                    FROM pg_namespace WHERE nspname='smartmart'),
+                'objects', (SELECT jsonb_agg(jsonb_build_array(c.relname,c.relkind,pg_get_userbyid(c.relowner),
+                    c.relacl::text,c.relrowsecurity,c.relforcerowsecurity,c.reloptions) ORDER BY c.relname)
                     FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
-                    WHERE n.nspname='smartmart' AND c.relkind IN ('r','p','v','S')),
+                    WHERE n.nspname='smartmart' AND c.relkind IN ('r','p','v','S','m','f')),
+                'columns', (SELECT jsonb_agg(jsonb_build_array(c.relname,a.attname,a.attacl::text)
+                    ORDER BY c.relname,a.attnum) FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid
+                    JOIN pg_namespace n ON n.oid=c.relnamespace
+                    WHERE n.nspname='smartmart' AND a.attnum>0 AND NOT a.attisdropped AND a.attacl IS NOT NULL),
+                'functions', (SELECT jsonb_agg(jsonb_build_array(p.proname,pg_get_function_identity_arguments(p.oid),
+                    pg_get_userbyid(p.proowner),p.proacl::text,p.prosecdef,p.proconfig)
+                    ORDER BY p.proname,pg_get_function_identity_arguments(p.oid))
+                    FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='smartmart'),
+                'defaults', (SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(d.defaclrole),n.nspname,
+                    d.defaclobjtype,d.defaclacl::text) ORDER BY d.defaclrole,d.defaclnamespace,d.defaclobjtype)
+                    FROM pg_default_acl d LEFT JOIN pg_namespace n ON n.oid=d.defaclnamespace
+                    WHERE d.defaclnamespace=0 OR n.nspname='smartmart'),
                 'policies', (SELECT jsonb_agg(to_jsonb(p) ORDER BY p.tablename,p.policyname)
                     FROM pg_policies p WHERE p.schemaname='smartmart')
             )::text
@@ -143,7 +283,7 @@ public sealed class SmokeRolePostgreSqlFixture : IAsyncLifetime
 
     internal async Task SetRoleStateAsync(string state)
     {
-        // Only fixed literals; never accept arbitrary SQL or role names.
+        // Only fixed literals on the fixture-owned role; never arbitrary SQL or names.
         var sql = state switch
         {
             "super" => "ALTER ROLE smartmart_backend SUPERUSER",
@@ -151,12 +291,10 @@ public sealed class SmokeRolePostgreSqlFixture : IAsyncLifetime
             "create-role" => "ALTER ROLE smartmart_backend CREATEROLE",
             "create-db" => "ALTER ROLE smartmart_backend CREATEDB",
             "row-security" => "ALTER ROLE smartmart_backend SET row_security TO off",
-            "reset" => "ALTER ROLE smartmart_backend NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB; ALTER ROLE smartmart_backend RESET row_security",
+            "reset" => "ALTER ROLE smartmart_backend LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB NOREPLICATION NOINHERIT; ALTER ROLE smartmart_backend RESET ALL",
             _ => throw new ArgumentOutOfRangeException(nameof(state))
         };
-        await using var server = new NpgsqlConnection(_server!);
-        await server.OpenAsync();
-        await Execute(server, sql);
+        await ExecuteOnServerAsync(sql);
     }
 
     // Replays the B02 read-only ACL catalog in a disposable PG17 role-test database.
@@ -245,32 +383,75 @@ public sealed class SmokeRolePostgreSqlFixture : IAsyncLifetime
         await command.ExecuteNonQueryAsync();
     }
 
+    private async Task ExecuteOnServerAsync(string sql)
+    {
+        await using var server = new NpgsqlConnection(_server!);
+        await server.OpenAsync();
+        await Execute(server, sql);
+    }
+
+    private Task RestoreOwnedRoleAsync() => _roleCreated ? SetRoleStateAsync("reset") : Task.CompletedTask;
+
+    private static async Task CaptureAsync(Func<Task> action, List<Exception> errors)
+    {
+        try { await action(); }
+        catch (Exception error) { errors.Add(error); }
+    }
+
+    private async Task<List<Exception>> CleanupWithRetryAsync(Func<Task> operation, RoleFixtureFaultPoint point)
+    {
+        var errors = new List<Exception>();
+        // A bounded retry can recover a transient failure. Still report the first
+        // failure to the caller: recovery is not permission to hide a broken test.
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            try
+            {
+                InjectFailure(point);
+                await operation();
+                break;
+            }
+            catch (Exception error) { errors.Add(error); }
+        }
+        return errors;
+    }
+
+    private async Task AssertNoOwnedResourcesAsync()
+    {
+        await using var server = new NpgsqlConnection(_server!);
+        await server.OpenAsync();
+        await using var command = new NpgsqlCommand("""
+            SELECT NOT EXISTS (SELECT 1 FROM pg_database WHERE datname=ANY(@databases))
+               AND NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='smartmart_backend')
+            """, server);
+        command.Parameters.AddWithValue("databases", new[] { _database, _observedDatabase });
+        Assert.True(await command.ExecuteScalarAsync() is true, "Owned role or database remains after fixture cleanup.");
+    }
+
     public async Task DisposeAsync()
     {
         if (_server is null) return;
-        await using var server = new NpgsqlConnection(_server);
-        await server.OpenAsync();
         var errors = new List<Exception>();
-        try { await DropObservedDatabaseAsync(); }
-        catch (Exception ex) { errors.Add(ex); }
+        await CaptureAsync(RestoreOwnedRoleAsync, errors);
+        if (_observedDatabaseCreated)
+            errors.AddRange(await CleanupWithRetryAsync(async () =>
+            {
+                await ExecuteOnServerAsync($"DROP DATABASE IF EXISTS {_observedDatabase} WITH (FORCE)");
+                _observedDatabaseCreated = false;
+            }, RoleFixtureFaultPoint.BeforeObservedDatabaseDrop));
         if (_databaseCreated)
-        {
-            try
+            errors.AddRange(await CleanupWithRetryAsync(async () =>
             {
-                await Execute(server, $"DROP DATABASE IF EXISTS {_database} WITH (FORCE)");
+                await ExecuteOnServerAsync($"DROP DATABASE IF EXISTS {_database} WITH (FORCE)");
                 _databaseCreated = false;
-            }
-            catch (Exception ex) { errors.Add(ex); }
-        }
+            }, RoleFixtureFaultPoint.BeforeBaselineDatabaseDrop));
         if (_roleCreated)
-        {
-            try
+            errors.AddRange(await CleanupWithRetryAsync(async () =>
             {
-                await Execute(server, $"DROP ROLE IF EXISTS {Role}");
+                await ExecuteOnServerAsync($"DROP ROLE IF EXISTS {Role}");
                 _roleCreated = false;
-            }
-            catch (Exception ex) { errors.Add(ex); }
-        }
+            }, RoleFixtureFaultPoint.BeforeRoleDrop));
+        await CaptureAsync(AssertNoOwnedResourcesAsync, errors);
         if (errors.Count != 0) throw new AggregateException("Role fixture cleanup failed.", errors);
     }
 }

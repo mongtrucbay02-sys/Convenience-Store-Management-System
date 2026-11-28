@@ -1,191 +1,115 @@
-# QA regression report — baseline 27/11, rolling acceptance 28/11/2026
-#264 #293 #300 #243 #244 | **Single final-report candidate**, review pending; actual release acceptance NOT VERIFIED
-## Final executed QA contribution recheck — 28/11/2026 (latest verified source)
+# QA regression report — rolling evidence, updated 29/11/2026
 
-**Tested source SHA:** `9433da3a0992660cd687e3b926727d24759fc712` (PR #304, base `develop`, NOT deployed/merged). This recheck supersedes older pending/failed KHO-01 assertions below. A subsequent *report-only* commit must separately pass CI before being called final-head tested.
+#264 #293 #300 #243 #244 · PR #304 · QA contribution under independent review; system release HOLD.
 
-| QA workflow | Result | Evidence |
+## 1. Current review and how to read this report
+
+[Yến's re-review RV304-01…06](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099416466) acknowledges the executed QA work and requests six corrections. This revision addresses their source, workflow and reporting scope. **The last verified source before these corrections is dd7d6214; its results are historical evidence for that exact SHA. New RV304 execution is not inferred from them.**
+
+The final source HEAD, actual Actions checkout/base, run IDs, artifact IDs, PASS/FAIL/SKIP counts and ZIP SHA-256 checksums are recorded in the **RV304 final-head validation** table in [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304). Every new QA artifact also carries provenance.json and SHA256SUMS.txt. A report-only commit is a new source HEAD and needs its own checks; results below must not be silently relabelled as that commit.
+
+| Finding | Change in this revision | Acceptance evidence required |
 |---|---|---|
-| Full SmartMart CI | **889 / 889 PASS, 0 FAIL, 0 SKIP, 0 ERROR, 0 TIMEOUT; 2m24s test** | [run 46165960573](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165960573), [TRX artifact 15271887149](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165960573/artifacts/15271887149) |
-| Real Chromium browser POS E2E #244 | **PASS 1/1** | [run 46165960505](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165960505) |
-| Isolated NFR HTTP-proxy workload | **PASS 1/1 execution**; SRS release thresholds only PARTIAL/NOT VERIFIED | [run 46165960545](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165960545) |
-| Full-schema baseline + reference-data dump/restore | **PASS**, not real Supabase data or 10k-invoice demo restore | [run 46165960673](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165960673) |
-| DB schema/secret guard | **PASS** | [run 46165960549](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165960549) |
+| RV304-01 | KHO-01 decodes the out-of-stock HTML before the negative product assertion, consistently with the low-stock positive assertion | Named KHO-01 result in fresh TRX; an incorrectly included encoded Vietnamese product must be detected |
+| RV304-02 | Backup workflow triggers on baseline schema and reference seed changes; scope explicitly excludes application/security migrations and ownership/ACL recovery | Fresh synthetic and baseline/reference rehearsal artifacts |
+| RV304-03 | POS-02 comment identifies the existing authenticated cashier request missing an anti-forgery token | Existing expected 400 and unchanged cart assertions retained; fresh named test result |
+| RV304-04 | One current status source, distinct historical evidence, and honest E2E/NFR/backup limits across QA/deployment/report docs | Consistent tested-source/run/artifact references; independent review |
+| RV304-05 | Explicit A-only/B-only runs, both suite orders on one fixture, preparation/cleanup fault probes, role/catalog and residue assertions | Dedicated isolation workflow TRX and cluster cleanup output; full suite must also pass |
+| RV304-06 | Incorporate develop f102268690e5ae22a571c71e9c4a887ab2258ca9 and record final-head provenance/checksums | All relevant checks at the final PR HEAD and independent reviewer acceptance |
 
-**Independent TRX inspection:** downloaded GitHub artifact `15271887149`, parsed TRX `Counters` and all four named `UnitTestResult` records:
-- `Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf` — **Passed**
-- `Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice` — **Passed**
-- `Kho01_HttpStockListFiltersAndNoMutation` — **Passed**
-- `Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock` — **Passed**
+**Merge gate:** fixes plus reproducible current-head execution and reviewer acceptance. The reviewer REQUEST CHANGES remains active until the reviewer changes it. **Release gate:** separate system requirements in section 6; a QA merge does not approve production deployment or live migration.
 
-All four are HTTP tests on isolated PG17 with ordinary app role/permissions; **not** approved TO-BE `smartmart_backend` business writer acceptance or browser E2E of each Must. Browser #244 currently covers one happy path only. No changes to the shared Supabase.
+## 2. Last verified baseline before RV304 corrections: dd7d6214
 
-**Disposition:** QA contribution technical regression/CI evidence **PASS at tested source only**. PR remains **DRAFT, review requested/pending**, with Yến's REQUEST CHANGES not autonomously dismissed. System **RELEASE HOLD** for #293 security backend/migration WR-06–10, final-scope loyalty freeze #257, broader negative/browser coverage, production-like NFR acceptance, full real demo recovery, HTTPS/deploy, official SRS PR #301 review and independent approval. Do not close #264/#244/#293 based solely on the green workflows.
+Tested source: **dd7d6214d66134da4712058edd806b73022cd346**. SmartMart CI checked out synthetic merge **a79cb75d1a9e673ad3dba73fc16481acf35c16a8**, with develop **f102268690e5ae22a571c71e9c4a887ab2258ca9**. PR remained unmerged.
 
-## New executed QA evidence — 28/11/2026 (supersedes older QA-02/03/04/05 status below)
-
-Source of the executed **application test code**: `5325248f028af730008db64c2600cd0fd0c2cc62`; all write operations ran on disposable GitHub Actions PostgreSQL 17, **never shared Supabase**.
-
-| Gate / run | Evidence | Outcome and limit |
+| Workflow | Observed result at that source | Run / artifact |
 |---|---|---|
-| QA-03 browser #244 [46165517017](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517017) | Chromium E2E **1/1 PASS**, TRX + `pos-receipt.png` + `pos-trace.zip` [artifact 15271232265](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517017/artifacts/15271232265); independently inspected ZIP | Actual UI login→add→cash→receipt, invoice/stock/cash reconciliation. **Happy path only**; deploy required-check configuration and negative/browser matrix pending |
-| QA-04 NFR proxy [46165517092](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092) | **1/1 PASS** workload; 30 HTTP samples per HN01–04, 30 checkout responses, 30 rounds × 5 distinct user sessions; raw JSON + TRX [artifact 15271712153](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092/artifacts/15271712153), independently parsed | **MEASURED HTTP PROXY ONLY**, 1,000 synthetic products, 10,000 synthetic invoices spread over 180 days; not keyboard-to-render, live latency or SRS release PASS |
-| QA-05 full baseline restore [46165517023](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517023) | pg_dump/sha256/pg_restore on isolated PG17, **31 tables and 3 views**, roles/rule/policy/cash reference rows, source/restored count parity; artifact [15271711914](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517023/artifacts/15271711914) | **PASS baseline full-schema + reference-data rehearsal**. Not full 10k-invoice demo snapshot, live Supabase backup or platform migration approval |
-| QA-02 dedicated HTTP cases [46165517162](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517162) | 889 tests executed: **888 PASS, 1 FAIL, 0 SKIP** | NH-02, POS-02, NH-04 new HTTP cases passed. KHO-01 failed test assertion comparing Razor HTML-encoded Vietnamese text, not identified as a production inventory defect. Test assertion decoded HTML in subsequent commit `38aadc541d3dce1468f154ab5c9d12c26758093f`; **retest pending**, no final-head CI PASS claim |
-| Security #300/#293 | Prior AS-IS real-login probes | AS-IS subset PASS only; approved TO-BE ACL/RLS, WR-06–10 business writes and D1–D7 sign-offs **BLOCKED** |
+| SmartMart CI | 889 total/executed/passed; 0 failed, skipped, error, timeout; 2m06s test | [46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892), [artifact 15272415158](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892/artifacts/15272415158) |
+| Chromium POS browser | 1/1 PASS; happy path only | [46166373916](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373916) |
+| NFR HTTP proxy | Workflow SUCCESS; full SRS acceptance remains partial | [46166373917](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373917) |
+| Baseline/reference restore | Workflow SUCCESS; synthetic and baseline schema/reference scope | [46166373934](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373934) |
+| Schema/secret guard | SUCCESS | [46166373922](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373922) |
 
-### Raw NFR HTTP proxy results (CI runner, milliseconds)
+**Independent artifact inspection repeated for this review:** downloaded ZIP 15272415158 (225,617 bytes), verified ZIP integrity, parsed all 889 UnitTestResult records and counters. ZIP SHA-256: **515599bcccb59f01d0d417fb39893160fb9a11c543820a14268d1c5aad9b9b8a**.
 
-| Official SRS group | 30-sample p50 | p95 | Max | Scope |
-|---|---:|---:|---:|---|
-| NFR-HN-01 | 105.4 | 131.3 | 140.7 | POS search HTTP response, not keypress-to-render |
-| NFR-HN-02 | 62.9 | 78.2 | 109.3 | checkout POST HTTP response and 30 committed synthetic sales |
-| NFR-HN-03 | 33.5 | 48.1 | 48.6 | Dashboard GET HTTP response, not all monthly reports |
-| NFR-HN-04 | 24.3 | 33.2 | 34.7 | inventory list page GET HTTP response, not every specified list |
-| NFR-HN-05 | 171.4 | 217.0 | 233.0 | 150 requests over 30 simultaneous five-session rounds; 3 TN, 1 NK, 1 AD |
+Four named HTTP records are Passed at dd7d6214:
 
-**Interpretation:** Measured p95 proxies are below nominal numerical thresholds but **the measured end points differ from the full SRS user-observed latency definitions**, and the percentile convention/production-like environment is not approved. Thus final NFR acceptance is **PARTIAL / NOT VERIFIED**, not PASS. NFR BM/TLS, UAT, online HTTPS and SRS release still HOLD. Data are synthetic and sample-size-specific; no extrapolation to Supabase live.
+- Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf.
+- Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice.
+- Kho01_HttpStockListFiltersAndNoMutation.
+- Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock.
 
-### What still blocks final acceptance
-- Re-run all 889 ordinary regressions at final PR head after KHO-01 HTML decoding fix; retain artifact and precise run SHA.
-- Verify official Must coverage beyond these four targeted HTTP positives, especially negative authorization, NH-04 terminal-state race and WR-06 V2 under the true backend login.
-- Browser negative/permissions/deploy required check, true HTTPS app deployment, full demo/realistic restore and signed recovery runbook.
-- WR-06–10 and TO-BE ACL/RLS migration not supplied/approved; Security Contract PR #300 was **docs-only**.
-- Final SRS PR #301 and #257 loyalty freeze implementation review; independent Yến/Thăng approvals.
+The green historical KHO result does **not** dispose of RV304-01: its negative assertion could miss encoded Vietnamese product text. The stricter assertion introduced by this revision requires a fresh run. These HTTP/browser application tests use application accounts against disposable PG17; they do not prove approved TO-BE business writes under smartmart_backend.
 
-## Historical review reconciliation — QA-01…07 (before new execution)
+## 3. Historical browser, benchmark and backup evidence
 
-Review sources: [Yến QA-01…07](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6092820134), [REQUEST CHANGES correction](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6092830408), [Thăng 27 Must and NFR](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6094976252).
+Application-test source **5325248f028af730008db64c2600cd0fd0c2cc62** introduced executed evidence below. These results supersede earlier “browser NOT RUN”, “no NFR samples” and “synthetic-only backup” statements, but remain tied to this historical source.
 
-- **QA-01 PARTIAL:** isolated real LOGIN smartmart_backend AS-IS table/view/sequence/function ACL + representative denied and rollback probes executed; complete **TO-BE business workflows** WR-06…10 and migration still BLOCKED. postgres must never be counted as business runtime.
-- **QA-02 SOURCE CORRECTED, COVERAGE PENDING:** 27 **official** Must IDs sourced from [Thăng's PR #301 traceability at ff68536](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md) and mapped in `../test-cases/candidate-regression.md`. SRS PR #301 remains unmerged. Historical 25/27 associated classes ≠ 25/27 acceptance PASS; at that time direct NH-02 and POS-02 tests were missing and KHO-01 and NH-04 only service-level; all four now have dedicated HTTP tests in PR #304 (new evidence above). NH-03/06 and POS-07/08 formerly confused, now corrected.
-- **QA-03 HISTORICAL STATUS:** browser E2E #244 previously required real Playwright automation, isolated host, trace and browser assertion. HTTP integration is not a substitute.
-- **QA-04 HISTORICAL STATUS (before HTTP proxy run):** official HN-01 ≤1s product suggestions, HN-02 ≤2s finish checkout, HN-03 ≤3s monthly reports, HN-04 ≤2s list page, HN-05 ≥5 concurrent (3 TN/1 NK/1 AD). Scale 1,000 products + 10,000 invoices / 6 months. See `../nfr-verification.md`. Avoid candidate SIMULATED NFR-02…07; release perf acceptance BLOCKED.
-- **QA-05 HISTORICAL STATUS (before full-schema baseline rehearsal):** pg_dump/checksum/restore PG17 workflow PASS; **full Smart Mart schema/demo-data restore and reviewer signoff NOT VERIFIED**.
-- **QA-06 HISTORICAL EVIDENCE ADDED:** [CI 46029008105](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46029008105), source `6df3a6a32439b6d8e89dba6ab9a72a9dcecb3294`: log 877 PASS, 0 FAIL, 0 SKIP, **70 seconds**, TRX artifact `test-results-46029008105-1`, artifact ID **15213202308**. Historical only; newer runs and their own SHA recorded separately below.
-- **QA-07 TRACKING:** Issue #264 is consolidated test acceptance; #244 remains independent browser automation dependency; #293 + merged docs-only #300 hold DB integration/security changes. Closed historical sprint issues are not retroactive PASS.
-
-#257 scope now agreed by lead: KEEP NH-09, BC-09–11, KM-05/06; CUT DT-03/06, KH-07; KH-06 DISABLED, KH-08 LOCKED; existing historical loyalty preserved. This is **scope decision**, not completed code, migration, or passing final-scope LF tests. [Yến proposal](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241048563), [Trung agreement](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241091898).
-
-**Review outcome:** Original Yến REQUEST CHANGES remains active pending independent re-review. The corrections above fix documentation/source problems only; functional/browser/release gates remain explicitly open.
-
-## Latest verified CI and ACL/RLS-A/B technical acceptance — 28/11/2026
-
-**Decision: PASS for implemented local AS-IS security probes; release HOLD.** Independent reviewer approval, live catalog verification and TO-BE acceptance remain outstanding.
-
-Tested PR source SHA: `baa30035fca25b643ea83b45c5e8552a72d80cfd`. This is not a deployed release or the subsequent report-only commit.
-
-| Metric | Result |
-|---|---:|
-| Total / executed / passed | 885 / 885 / 885 |
-| Failed / skipped / error / timeout | 0 / 0 / 0 / 0 |
-| Test duration | 116 seconds |
-| SmartMart CI | [PASS 46160034408](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034408), [job 141025102485](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034408/job/141025102485) |
-| DB schema and secret guard | [PASS 46160034434](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034434) |
-| QA isolated backup rehearsal | [PASS 46160034432](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034432) — synthetic only |
-
-### Evidence chain
-
-| Stage | Tested source | Tests passed | CI run | TRX artifact ID |
-|---|---|---:|---|---:|
-| Fixture isolation | `6d648ba47b804742718548020c818127eedc3ffd` | 879 | [46159089567](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46159089567) | 15269316017 |
-| ACL/RLS-A | `b58d484e4800d91ab51531b49959a054f0d042d7` | 880 | [46159646549](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46159646549) | 15268963622 |
-| ACL/RLS-B | `baa30035fca25b643ea83b45c5e8552a72d80cfd` | 885 | [46160034408](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034408) | 15268614279 |
-
-Latest artifact [test-results-46160034408-1](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034408/artifacts/15268614279), ZIP 224048 bytes. Downloaded and independently hashed; SHA-256 matches GitHub digest: `4e6d882f6207bc11eee42d36b84d46e30fd186dd8c60d20f418a3bee577aa83f`. Extracted tests.trx and parsed ResultSummary counters (885 total/executed/passed; zero failed, error, timeout, aborted, inconclusive, notRunnable and notExecuted). Named UnitTestResult records inspected at latest SHA, not merely inferred from aggregate count.
-
-### Named security case evidence (latest TRX)
-
-| Class / case | Outcome | Duration (ms, rounded) |
-|---|---|---:|
-| ObservedAclPostgreSqlTests.RealBackendLogin_ObservedAclAndRls_DenyForbiddenWritesAndRollbackAllowedWrite | Passed | 484 |
-| ObservedAclPostgreSqlTests.RealBackendLogin_ObservedCatalog_MatchesExactLocalSecurityContract | Passed | 688 |
-| ObservedSecurityBehaviorPostgreSqlTests.RealBackend_ObservedRls_VisibilityAndWithCheck_AreDistinctFromAcl | Passed | 487 |
-| ObservedSecurityBehaviorPostgreSqlTests.RealBackend_SequenceAndFunctionPermissions_AndUpdatedAtTrigger | Passed | 487 |
-| ObservedSecurityBehaviorPostgreSqlTests.RealBackend_ExactTriggerInventory_MatchesBaselineAttachments | Passed | 719 |
-| ObservedSecurityBehaviorPostgreSqlTests.RealBackend_HistoryAclAndAppendOnlyTriggers_RejectMutationIndependently | Passed | 593 |
-| ObservedSecurityBehaviorPostgreSqlTests.RealBackend_InvoiceGuard_ProtectsFinancialSnapshotAndRollback | Passed | 471 |
-
-The same TRX contains nine passing SupabaseRuntimeRoleIntegrationTests: actual backend login, admin rejection, five unsafe role variants, SET ROLE/session-user mismatch and read-write guard rejection. Total named security cases: 16 passed, zero failed.
-
-### Acceptance and limitations
-
-- ACL/RLS-A: PASS for implemented local inventory and privilege assertions (31 tables, 3 views, 20 sequences, 3 functions; 31 RLS policies; direct ACL, effective privileges, grant options, ownership, RLS flags and active status). Local default ACL and outgoing membership checks are not evidence of live platform defaults or incoming memberships.
-- ACL/RLS-B: PASS for implemented representative RLS, sequence/function, 17 baseline trigger attachments, six history tables, invoice cancellation and rollback probes. The restrictive policy and temporary extra grants are fault-injection controls only in the disposable database, not approved TO-BE ACL or production changes. Historical loyalty records are synthetic preservation probes, not reactivation of loyalty flows (#257).
-- F304-01: local AS-IS remediation verified; broader live contract coverage remains open (Supabase-managed roles, incoming platform membership, live defaults, exact live trigger attachments/function bodies).
-- F304-02: fixture remediation and baseline ACL/RLS fingerprint assertions PASS in full suite; independent class execution, explicit reversed order and cleanup failure injection are still NOT RUN. Do not mark final isolation acceptance complete.
-- F304-03 / WR-06–10 / ACL/RLS-C: OPEN/BLOCKED; approved TO-BE migration and real-login business flow tests are not supplied by these probes. No release or live migration approval.
-- Merge gate: local QA evidence PASS for this tested source, pending remaining PR findings, independent review and CI at final head. Release gate remains HOLD (official Must mapping, browser E2E, NFR, UAT, full-schema restore, HTTPS, live runtime and WR remediation outstanding).
-
-## Historical verified CI — initial PR #304 (879 tests)
-
-Source head: `34c2dae83831b254ae433a6dcb03bd9b3f151e95` (PR source SHA associated with the verified runs; not a deployed release or the subsequent report-only commit).
-
-| Metric | Result |
-|---|---:|
-| Total | 879 |
-| Passed | 879 |
-| Failed | 0 |
-| Skipped | 0 |
-| Pass rate | 100% |
-| Test duration | 71 seconds |
-
-| Workflow | Result | Evidence |
+| Area | Historical execution | Scope and limit |
 |---|---|---|
-| SmartMart CI | PASS | [Run 46156886228](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46156886228), [job 141015395460](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46156886228/job/141015395460) |
-| DB schema and secret guard | PASS | [Run 46156886217](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46156886217) |
-| QA isolated backup rehearsal | PASS (synthetic only) | [Run 46156886211](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46156886211) |
+| Browser #244 | [46165517017](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517017); [artifact 15271232265](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517017/artifacts/15271232265); 1/1 PASS | Real Chromium login → add → cash → receipt; invoice/stock/cash reconciliation; screenshot and trace. One happy path, not all Must/negative/return/deployment acceptance |
+| NFR workload | [46165517092](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092); [artifact 15271712153](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092/artifacts/15271712153); 1/1 PASS execution | Raw HTTP JSON/TRX; 1,000 synthetic products and 10,000 invoices over 180 days; 30 samples for HN01–04, 30 committed checkouts, 30 rounds × 5 sessions |
+| Baseline restore | [46165517023](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517023); [artifact 15271711914](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517023/artifacts/15271711914) | pg_dump/checksum/pg_restore; 31 tables, 3 views, source/restored reference-count parity. Uses --no-owner --no-acl; not ownership/ACL/runtime/TO-BE/full-demo recovery |
+| Initial four HTTP additions | [46165517162](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517162); 888 PASS, 1 FAIL, 0 SKIP | Historical KHO positive assertion failed on HTML encoding. Corrected by 38aadc541d3dce1468f154ab5c9d12c26758093f and subsequently passed at 9433da3a and dd7d6214; the new negative-assertion finding is separately RV304-01 |
 
-CI log: `Verified: 879/879 tests passed; no failures or skipped tests.` Build, publish, PostgreSQL-only dependency verification, isolated PG17 tests and artifact upload succeeded. TRX artifact: `test-results-46156886228-1`, ID `15267743766`, 222001 bytes ([artifact](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46156886228/artifacts/15267743766)). Aggregate execution verified from job logs; individual TRX cases have not been independently parsed.
+### Historical HTTP timings (milliseconds; source 5325248f)
 
-The suite PASS applies only to the tested PR checkout. Any subsequent report-only or code commit needs its own CI evidence; release remains HOLD. Synthetic restore is not full-schema recovery, and AS-IS ACL probes are not TO-BE or WR-06–10 acceptance.
+| SRS group / actual proxy | p50 | p95 | Max |
+|---|---:|---:|---:|
+| HN-01: POS search HTTP response | 105.4 | 131.3 | 140.7 |
+| HN-02: checkout POST response | 62.9 | 78.2 | 109.3 |
+| HN-03: Dashboard GET | 33.5 | 48.1 | 48.6 |
+| HN-04: inventory list GET | 24.3 | 33.2 | 34.7 |
+| HN-05: five-session rounds, 150 requests | 171.4 | 217.0 | 233.0 |
 
-## Historical verified CI — baseline 27/11
-Head cc20336566ff3ac12933e3c1c65c36a6553b2000; checkout merge affe1c4 into ef3a2557fb7ad825c46086292eb2c42a5fadb97a (per log). [Rerun job](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/45874035651/job/140604355863).
-| Metric | Result |
-|---|---:|
-| Total | 877 |
-| Passed | 877 |
-| Failed | 0 |
-| Skipped | 0 |
-| Pass rate | 100% |
-| Test duration | 73 seconds |
-Build Release, publish PostgreSQL-only, dependency verification, isolated PG17 test, TRX verification and artifact upload all succeeded. This is a PR merge checkout, not evidence of a deployed environment. No per-case TRX inspection in this review.
-## Scope and limits
-Historical report 2026-11-25-pr289-review.md documents POS/return/stock/points/cash/report transaction cases and concurrency; not independent proof of individual rerun results. Browser E2E, 27 Must mapping, manual UAT, NFR, staging and backup restore remain NOT RUN/NOT VERIFIED.
-## Open risks
-F289-03 historical category snapshot: last documented design gap; current resolution unverified. #283 existing Supabase adoption: release blocker until owner review. #244 browser E2E/deploy gate unverified. #183 approved performance targets and samples absent. #264 backup/restore and reviewer sign-off absent.
-## Decision
-Automated suite PASS for tested checkout only. Final acceptance pending Yến/Thăng review, exact release SHA, case-level evidence and staging/restore. No issue closure implied.
+These are measured HTTP proxies, not complete keyboard-to-render/browser latency or all official endpoints. Numerical comparisons alone do not accept NFR-HN/BM/TC, production-like load, HTTPS, security or recovery. No extrapolation to shared Supabase is made. See [NFR scope](../nfr-verification.md) and [backup scope](../../07-deployment/backup-restore.md).
 
+## 4. Historical AS-IS ACL/RLS evidence and the isolation extension
 
-## Update — PR #300 security contract and PR #304 (28/11)
-**Reporting rule:** this is the sole rolling final QA report for #264; historical reports and candidate matrices are cited as evidence, not parallel final reports. The canonical test plan is `../test-plan.md`. Only verified CI runs and actual artifacts may be counted as PASS.
+Source **baa30035fca25b643ea83b45c5e8552a72d80cfd**: [CI 46160034408](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034408), job 141025102485, [artifact 15268614279](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034408/artifacts/15268614279). 885/885 PASS, 0 FAIL/SKIP/ERROR/TIMEOUT, 116s. Independently inspected ZIP: 224,048 bytes; SHA-256 **4e6d882f6207bc11eee42d36b84d46e30fd186dd8c60d20f418a3bee577aa83f**.
 
-- PR #300 **merged docs-only** into develop at `f102268690e5ae22a571c71e9c4a887ab2258ca9`. This delivered proposed B02 observed contract / WR-01–10, **not** any backend patch, privilege migration or live write acceptance. Security Contract D1–D7 still require approval.
-- On PR #304, run [46155721462](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46155721462) succeeded at source `f2ccf6dff22d49417b7019e9ef7cbe9e7c693fb8`: log states **878 passed / 0 failed / 0 skipped**, TRX uploaded. One added authenticated **HTTP** cashier POS→receipt regression is included. This is not a Playwright/browser run or a runtime-`smartmart_backend` business-write proof.
-- Next #304 commits introduce `ObservedAclPostgreSqlTests`, B02 AS-IS snapshot replay in a disposable PG17 role-test service, exact real-login `current_user/session_user`, table privilege assertions, authorized insert+transaction rollback, and expected 42501 denials. **Execution verified:** [run 46156604109](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46156604109) on source `b4b28ece76b317625177e4485d898bb619878aac`: **879 PASS, 0 FAIL, 0 SKIP**, 1m29s test, TRX artifact `test-results-46156604109-1` ID `15267778341`. This verifies B02 AS-IS fixture regression, not approved TO-BE ACL/migration or all WR-06–10 application flows. No per-test TRX parsing in this review.
-- Existing read-only smoke `SupabaseRuntimeRoleIntegrationTests` verifies SELECT on 31 tables/3 views using a real backend login in dedicated PG17, but intentionally uses `SET TRANSACTION READ ONLY` and therefore cannot attest normal business writes.
-- QA synthetic backup rehearsal had passed on [46155721467](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46155721467). A subsequent intermediate run [46156413537](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46156413537) failed at transient container startup (`pg_isready` no response); PR #304 workflow updated to wait on TCP readiness. The subsequent fixed TCP-readiness rehearsal [46156604162](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46156604162) **PASS** at the same source `b4b28ec`; the start-up flake is resolved for this run. Neither synthetic drill constitutes restore of a full Smart Mart schema or demo dataset.
+| Historical named cases | Observed outcome |
+|---|---|
+| ObservedAclPostgreSqlTests: exact local catalog; denied writes and allowed-write rollback | 2 Passed |
+| ObservedSecurityBehaviorPostgreSqlTests: RLS visibility/WITH CHECK; sequence/function/updated_at; exact trigger inventory; append-only history; invoice guard/rollback | 5 Passed |
+| SupabaseRuntimeRoleIntegrationTests: actual LOGIN, admin rejection, five unsafe-role variants, session/current-user mismatch, read-write guard rejection | 9 Passed |
 
-### Acceptance matrix — no inference from a green suite
-| Gate | Status | Decision / evidence |
-|---|---|---|
-| Unit/integration baseline (HTTP/service) | PASS at `baa30035` | 885/885; latest verified CI above; rerun for any subsequent head |
-| B02 AS-IS backend login / observed table ACL / negative privileges | PASS for implemented local probes at `baa30035` | 16 named security cases PASS; exact local catalog and behavioral probes, not full live or TO-BE acceptance |
-| WR-06–10 corrected backend + approved TO-BE ACL/RLS migration | BLOCKED | PR #300 design merged; backend/migration PR and D1–D7 approval outstanding |
-| 27 official MoSCoW Must UC→TC map | SOURCE CORRECTED; FINAL COVERAGE BLOCKED | Thăng's official 27 UC IDs from open PR #301 now mapped; gaps NH-02/POS-02/KHO-01/NH-04 and per-case evidence |
-| Browser POS E2E #244 | NOT RUN | Existing new check is HTTP, not browser |
-| NFR measured thresholds | NOT VERIFIED | Official SRS HN-01…05 thresholds now sourced from Thăng; no measured samples on 1k/10k data |
-| Full-schema demo backup/restore and reviewer approval | NOT VERIFIED | Synthetic-only drill does not satisfy |
-| Online HTTPS deployment, exact role/profile, production secrets | NOT VERIFIED | #242/#44; shared Supabase stays read-only |
-| Final regression and independent Yến/Thăng sign-off | PENDING | Freeze release SHA after changes, rerun full suite and inspect TRX |
+Implemented local AS-IS inventory: 31 tables, 3 views, 20 sequences, 3 functions, 31 policies and 17 baseline trigger attachments. Business probes authenticate as a real smartmart_backend LOGIN; postgres is used only for fixture administration on a separate disposable cluster.
 
-**Release decision: HOLD despite 885/885.** Do not close #264/#293 or approve a live migration based solely on historical or latest green checks. Login role `postgres` is allowed **only** for disposable fixture administration, never for the business SQL counted as security acceptance. In shared Supabase: no seed, mutation, migration, reset or destructive test.
+That historical run did not demonstrate independent classes, both explicit orders or cleanup fault injection. **RV304-05 adds those checks; their results belong to their own source and artifacts.** The dedicated [isolation workflow](../../../.github/workflows/qa-fixture-isolation.yml) runs A-only and B-only in fresh clusters, then the explicit order/fault suite. It verifies zero remaining test databases and no smartmart_backend role after teardown. Assertions inside the suite check runtime-role safety and baseline ACL/RLS around preparation/cleanup errors. Full CI also includes the new tests; do not hardcode the old 885 or 889 as its expected final count.
 
-#257 QA scope synchronization: lead agreement recorded; LF-01–08 are proposed final-scope scenarios, NOT RUN. See candidate regression matrix. Preserve historical CI and loyalty data protection results; no final freeze implementation claim.
+Passing these isolated AS-IS probes does not validate live Supabase platform defaults/memberships, approved TO-BE grants, security migrations, or complete WR-06–10 business flows.
 
-## Gate distinction — PR #304 vs system release
-- **Merge gate (QA contribution):** reviewed QA/test/workflow diff; verified final PR-head CI (expected 885 tests, zero fail/skip), traceable TRX, isolated-only execution, consistent scope/evidence and independent reviewer approval. Unresolved in-scope defects must be fixed or explicitly accepted by reviewers; do not silently waive fixture isolation evidence. Status: PENDING final CI and review.
-- **Release gate (system):** approved SRS/Must mapping, WR-06–10 and TO-BE ACL/RLS, live read-only catalog/runtime verification, #257 freeze implementation and LF tests, browser E2E, NFR/UAT, full-schema restore, schema adoption, HTTPS/staging, release SHA and required sign-offs. Status: HOLD. These outstanding system gates are tracked separately; they do not automatically block merging a correctly scoped QA contribution, nor does QA merge authorize release, migration or issue closure.
-- Evidence: [rolling QA report](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/docs/qa-devops-deliverables-20261127/docs/06-testing/test-reports/2026-11-27-qa-regression.md); last verified case-level evidence at `baa30035`: 885/885, 16 named security cases PASS in isolated PG17. Re-run on final head; do not relabel prior evidence as current-head PASS.
+## 5. Historical evidence ledger
+
+| Source / stage | Verified test count | CI run | TRX artifact |
+|---|---:|---:|---:|
+| cc20336566ff3ac12933e3c1c65c36a6553b2000, baseline 27/11 | 877; aggregate log only, 73s | 45874035651 | See run; no independent case-level parse in that review |
+| 6df3a6a32439b6d8e89dba6ab9a72a9dcecb3294 | 877; aggregate log, 70s | 46029008105 | 15213202308 |
+| f2ccf6dff22d49417b7019e9ef7cbe9e7c693fb8, HTTP cashier flow | 878; aggregate log | 46155721462 | See run |
+| b4b28ece76b317625177e4485d898bb619878aac, initial observed ACL | 879; aggregate log, 89s | 46156604109 | 15267778341 |
+| 34c2dae83831b254ae433a6dcb03bd9b3f151e95, initial PR304 | 879; aggregate log, 71s | 46156886228 | 15267743766 |
+| 6d648ba47b804742718548020c818127eedc3ffd, fixture changes | 879 | 46159089567 | 15269316017 |
+| b58d484e4800d91ab51531b49959a054f0d042d7, ACL-A | 880 | 46159646549 | 15268963622 |
+| baa30035fca25b643ea83b45c5e8552a72d80cfd, ACL-B | 885; case-level inspection | 46160034408 | 15268614279 |
+| 9433da3a0992660cd687e3b926727d24759fc712, four HTTP cases | 889; case-level inspection, 144s | 46165960573 | 15271887149 |
+| dd7d6214d66134da4712058edd806b73022cd346, pre-RV baseline | 889; case-level inspection, 126s | 46166373892 | 15272415158 |
+
+The reviewer-inspected historical artifact **15269239935 (885 tests)** is a separate historical ZIP and must not be substituted for any 889-test or new RV304 artifact. Historical synthetic restore startup failure 46156413537 was followed by successful TCP-readiness correction 46156604162 at b4b28ec; neither result is full-demo recovery.
+
+## 6. Separate release acceptance
+
+| System requirement | Current limitation |
+|---|---|
+| Security contract / WR-06–10 / TO-BE migration | PR #300 merged documentation at develop f1022686; backend corrections, approved migration and D1–D7 sign-offs remain separate dependencies |
+| Official 27 Must | IDs mapped from [SRS PR #301 source ff68536](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md); class association is not acceptance. Four HTTP additions do not establish every UC/negative/security path |
+| #257 loyalty scope | Lead scope decision exists; KH-08 implementation is proposed separately in Draft PR #305. It does not prove KH-06 disabled or LF-01…08 accepted |
+| Browser and NFR | One browser POS happy path and measured HTTP proxies exist; broader browser/error/permission and official NFR/UAT acceptance remain open |
+| Recovery and deployment | Baseline/reference rehearsal exists; complete demo/ownership/ACL recovery, HTTPS deployment, release profile and required deployment checks remain unverified |
+| Final documents / approval | Official SRS, DOCX/PPTX, reviewer sign-offs and exact release SHA remain separate acceptance work |
+
+Keep PR #304 Draft while its reviewer gate is unresolved. Do not close #264/#244/#293 or approve a live migration because QA workflows are green. All changes and write tests in this PR are confined to QA files and disposable CI PostgreSQL 17; shared Supabase receives no seed/reset/migration from this work.
+
+Sources: [canonical test plan](../test-plan.md), [candidate 27-Must matrix](../test-cases/candidate-regression.md), [current acceptance](../qa-acceptance-status-20261128.md), [Yến RV304 review](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099416466), [earlier QA review](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6092820134), [Thăng scope/NFR review](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6094976252).
+

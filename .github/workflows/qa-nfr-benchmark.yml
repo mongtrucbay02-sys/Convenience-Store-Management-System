@@ -4,8 +4,15 @@ on:
   pull_request:
     paths:
       - '.github/workflows/qa-nfr-benchmark.yml'
-      - 'tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.NfrBench.cs'
+      - 'tests/ConvenienceStore.Web.Tests/**'
       - 'src/ConvenienceStore.Web/**'
+      - 'docs/db/schema_postgresql.sql'
+      - 'scripts/ci/write-qa-evidence.py'
+      - 'scripts/ci/verify-trx.ps1'
+      - 'docs/06-testing/test-reports/**'
+      - 'Directory.*'
+      - 'global.json'
+      - 'NuGet.config'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +44,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Set up .NET 10
         uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
@@ -54,6 +62,12 @@ jobs:
           --filter "Category=NFRBench"
           --results-directory artifacts/nfr
           --logger "trx;LogFileName=nfr.trx"
+      - name: Verify benchmark execution
+        shell: pwsh
+        run: ./scripts/ci/verify-trx.ps1 -Path artifacts/nfr/nfr.trx
+      - name: Record tested source and evidence checksums
+        if: always()
+        run: python3 scripts/ci/write-qa-evidence.py artifacts/nfr
       - name: Upload raw measurements and TRX
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -62,3 +76,4 @@ jobs:
           path: artifacts/nfr/**
           if-no-files-found: warn
           retention-days: 7
+

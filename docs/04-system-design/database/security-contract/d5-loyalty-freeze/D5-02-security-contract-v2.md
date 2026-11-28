@@ -1,24 +1,24 @@
-# D5-02 — Normative contract proposal
+# D5-02 — Đề xuất hợp đồng bảo mật V2
 
-Status PROPOSED, not release approval. D5 scope: KH-06 DISABLED/FREEZE; KH-07 CUT; KH-08 LOCKED; KH-01–05/BC-10/KM KEEP; preserve 31 tables and all historical invoices, rules and ledger. Existing cancellation/return recovery remains legal. DT-03/06 CUT; no new exception workflow. Do not reopen other D1–D4/D6–D7 or WR-06 decisions.
+Trạng thái PROPOSED (đề xuất), không phải phê duyệt phát hành. Phạm vi D5: KH-06 DISABLED/FREEZE; KH-07 CUT; KH-08 LOCKED; KH-01–05/BC-10/KM KEEP; giữ 31 bảng và toàn bộ hóa đơn, quy tắc, sổ lịch sử điểm. Thu hồi hợp lệ khi hủy/trả hóa đơn cũ vẫn được phép. DT-03/06 CUT; không mở quy trình ngoại lệ mới. Không mở lại các quyết định D1–D4/D6–D7 hay WR-06 khác.
 
-## Profiles and boundary
-Application roles AD/TN/NK are not database deployment identities. Only server uses smartmart_backend. No client credentials, new public API exposure, SECURITY DEFINER, broad grants, runtime migrations/seed repair. Deployment owner must be explicitly approved by project/database/identity, and distinct from runtime. postgres ownership is observation, not automatic approval. No changes to owner, membership, schema/global privileges or other module ACL.
+## Hồ sơ quyền và ranh giới
+Vai trò ứng dụng AD/TN/NK không phải danh tính triển khai database. Chỉ máy chủ dùng smartmart_backend. Không cấp credential cho client, mở API công khai mới, dùng SECURITY DEFINER, cấp quyền diện rộng hay chạy migration/seed repair bằng runtime. Chủ thể triển khai phải được phê duyệt rõ theo project/database/danh tính và tách biệt với runtime. Ownership của postgres là quan sát thực tế, không phải mặc nhiên phê duyệt. Không đổi owner, membership, quyền schema/toàn cục hay ACL module khác.
 
-## Required core delta A
-- Rule table effective SELECT only; remove INSERT/UPDATE, confirm DELETE/TRUNCATE/REFERENCES/TRIGGER/MAINTAIN and grant options absent, column writes absent. Recommended target A+B2 conditional: replace the rule policy with SELECT-only only after guard compatibility and human approval. If not approved, stop or explicitly approve A-only as a different release contract.
-- Keep ledger SI, customer SIU, cash SIU, role S, all other object privileges unchanged. Existing history trigger intact.
-- Append false rule at approved cutover; retain original row and snapshot values. No future rule; rerun only with recorded deployment identity and expected rule fingerprint.
-- Backend B02 prerequisite: missing/future-only rule => 0 points/rate NULL/no TICH_DIEM; enabled historical fixture remains testable; freeze release seed cannot default TRUE. Audit EF default TRUE and bootstrap/repair/restore paths, not just reference SQL. Validate live deployment SHA.
+## Core A — Thay đổi bắt buộc
+- Quyền hiệu lực của bảng rule chỉ SELECT; thu hồi INSERT/UPDATE, xác nhận không có DELETE/TRUNCATE/REFERENCES/TRIGGER/MAINTAIN, grant options và quyền ghi cấp cột. Đề xuất A+B2 có điều kiện: thay policy bảng rule thành SELECT-only sau khi kiểm tra tương thích guard và người có thẩm quyền phê duyệt. Nếu không được duyệt, dừng hoặc phê duyệt rõ phương án A-only như một hợp đồng phát hành khác.
+- Giữ ledger SI, khách hàng SIU, quỹ SIU, vai trò S và quyền tất cả object còn lại. Giữ trigger bảo vệ lịch sử.
+- Thêm rule false tại mốc chuyển đổi (cutover) được duyệt; giữ nguyên dòng cũ và giá trị snapshot. Không có rule tương lai; chỉ chạy lại khi khớp danh tính triển khai và fingerprint rule đã ghi nhận.
+- Điều kiện B02: thiếu rule/chỉ có rule tương lai => 0 điểm, tỷ lệ NULL, không TICH_DIEM; fixture lịch sử có rule bật vẫn kiểm thử được; seed bản freeze không mặc định TRUE. Audit EF default TRUE và các đường bootstrap/repair/restore, không chỉ reference SQL. Xác minh SHA ứng dụng triển khai live.
 
-## Optional defense-in-depth delta B (requires explicit review)
-B1 HOLD: preserve sequence ACL pending dependency audit. B2 CONDITIONAL ACCEPT: replace rule permissive ALL with SELECT only after guard compatibility. B3 HOLD: preserve ledger policy pending WR-06 invariant design and exact-role rollback tests. None is implicitly approved by core A. B3 must follow writer drain and false rule cutover atomically or while maintenance remains enforced. Does not enforce invoice/ledger/balance cross-table invariants; those remain WR-06 or separately approved design.
+## B — Phòng vệ nhiều lớp (cần review rõ ràng)
+B1 HOLD: giữ ACL sequence, chờ audit phụ thuộc. B2 CONDITIONAL ACCEPT: thay policy permissive ALL của rule thành SELECT-only sau khi xác minh tương thích guard. B3 HOLD: giữ policy ledger, chờ thiết kế bất biến WR-06 và kiểm thử rollback bằng đúng role. Không phương án B nào mặc nhiên được duyệt cùng A. Nếu B3 được duyệt sau này, phải drain writer và phối hợp cutover rule false trong cùng transaction hoặc khi maintenance vẫn được duy trì. B3 không thực thi bất biến xuyên bảng hóa đơn/ledger/số dư; thuộc WR-06 hoặc thiết kế được phê duyệt riêng.
 
-## Threat model
-Prevent accidental/configuration-driven reactivation and runtime direct rule writes; preserve legitimate recovery. Runtime is trusted server; ACL/RLS cannot guarantee invariants against owner/superuser/BYPASSRLS or arbitrary customer UPDATE. No claim of full database-level ledger integrity. Review indirect write paths (views/functions/other schemas), API exposure and effective privileges before release.
+## Mô hình đe dọa
+Ngăn tái kích hoạt do sai cấu hình hoặc vô ý và ngăn runtime ghi trực tiếp rule; bảo toàn thu hồi hợp lệ. Runtime là máy chủ tin cậy; ACL/RLS không bảo đảm bất biến trước owner/superuser/BYPASSRLS hoặc UPDATE khách hàng tùy ý. Không tuyên bố toàn vẹn ledger hoàn toàn ở tầng database. Review đường ghi gián tiếp (view/function/schema khác), phạm vi API và quyền hiệu lực trước phát hành.
 
-## Acceptance
-B02 evidence, exact approved code SHA/CI, backup+restore, no active or new writers, pre/post assertions, isolated exact-role tests, independently approved deployment profile and window, runtime read-only VerifyFull probe, post-cutover aggregate audit and release signoff. Failure = STOP/HOLD. All write probes isolated only.
+## Nghiệm thu
+Bằng chứng B02, SHA code/CI được duyệt, sao lưu+khôi phục, không writer cũ hoặc mới, assertions trước/sau, kiểm thử cô lập đúng role, hồ sơ và cửa sổ triển khai được duyệt độc lập, smoke runtime chỉ đọc VerifyFull, audit tổng hợp sau cutover và ký nghiệm thu. Không đạt = STOP/HOLD. Mọi phép thử ghi chỉ thực hiện trên môi trường cô lập.
 
-## DR-03 / DR-10 release assertions
-Require effective SELECT with no grant option, all other table privileges false (including MAINTAIN), no column INSERT/UPDATE/REFERENCES, no column SELECT grant option, no indirect writer or role escalation. Verify current and session identity, transitive membership and predefined role grants; stop on drift. Require B02 merged/approved SHA, CI and seed/bootstrap/repair/restore audit (including EF default TRUE). Define cutover as approved false rule effective timestamp in UTC, with no writers spanning the boundary. Record commit observation, deployed app SHA/digest for every instance and resume timestamp separately. A+B2 is not a database-level prohibition of arbitrary ledger or balance writes; application enforces new-event freeze. Never label full database invariant PASS with B3/WR-06 held.
+## DR-03 / DR-10 — Assertions phát hành
+Yêu cầu SELECT hiệu lực không kèm grant option, mọi quyền bảng khác false (gồm MAINTAIN), không INSERT/UPDATE/REFERENCES cấp cột, không SELECT grant option cấp cột, không đường ghi gián tiếp hoặc leo thang role. Xác minh current/session identity, membership bắc cầu và quyền qua role định sẵn; dừng nếu sai lệch. Yêu cầu SHA B02 đã merge/được duyệt, CI và audit seed/bootstrap/repair/restore (gồm EF default TRUE). Cutover là timestamp UTC có hiệu lực của rule false được duyệt; không writer nào kéo dài qua ranh giới này. Ghi riêng thời điểm quan sát COMMIT, SHA/digest ứng dụng của từng instance và thời điểm mở lại writer. A+B2 không cấm mọi ghi ledger hoặc số dư ở database; ứng dụng thực thi freeze sự kiện mới. Không đánh dấu bất biến database đầy đủ là PASS khi B3/WR-06 vẫn HOLD.

@@ -7,7 +7,7 @@ Refs #257, #293, F305-02. Scope: append một rule false có hiệu lực, giữ
 - Có phê duyệt rollout cụ thể; quyết định scope không tự cấp quyền triển khai live.
 - Backup có checksum, restore PG17 cô lập, đủ dữ liệu demo/ownership/ACL/runtime role và reviewer evidence. Báo cáo baseline/reference-only không đáp ứng thay thế.
 - Đóng nhận checkout/ghi trên **mọi instance**, drain các transaction đang chạy và pool. Không chỉ khóa bảng rule: checkout dùng snapshot/transaction time nên đơn bắt đầu trước cutover có thể vẫn lấy rule cũ. Xác nhận không còn writer trước khi chụp preflight/cutover.
-- Dùng deploy profile được duyệt, không runtime `smartmart_backend`. Kiểm tra đúng project/schema, current/session user, quyền INSERT rule và tổng 31 bảng. Không tạo role hay đổi mật khẩu để vượt quyền.
+- Dùng deploy profile được duyệt, không runtime `smartmart_backend`. Ghi chính xác **cả current_user và session_user** được duyệt vào manifest rollout, thay hai placeholder trong SQL bằng hai tên đó; không mặc định mọi role khác backend đều được phép. Placeholder chưa điền hoặc một trong hai identity không khớp phải fail trước INSERT. Kiểm tra đúng project/schema, quyền INSERT rule và tổng 31 bảng. Không tạo role hay đổi mật khẩu để vượt quyền.
 - Ghi snapshot rule hiện tại (id, rate, enabled, effective timestamp), tất cả rule tương lai, số hóa đơn/ledger và đầu mốc. Nếu có rule tương lai: **STOP**, yêu cầu owner xử lý qua quyết định riêng; không xóa hoặc sửa tự động.
 - Hiện đã audit thấy id=1/rate=10000/true và không có rule tương lai, nhưng phải kiểm lại ngay trước rollout.
 
@@ -24,10 +24,15 @@ DO $freeze$
 DECLARE
     v_expected_id bigint := 1;       -- replace with approved preflight
     v_expected_rate bigint := 10000; -- replace with approved preflight
+    v_approved_current_user name := '__APPROVED_DEPLOYMENT_ROLE__';
+    v_approved_session_user name := '__APPROVED_DEPLOYMENT_LOGIN__';
     v_rule smartmart.quy_tac_tich_diem%ROWTYPE;
 BEGIN
-    IF current_user = 'smartmart_backend' THEN
-        RAISE EXCEPTION 'Separate approved deployment profile required';
+    IF starts_with(v_approved_current_user::text, '__APPROVED_')
+       OR starts_with(v_approved_session_user::text, '__APPROVED_')
+       OR current_user <> v_approved_current_user OR session_user <> v_approved_session_user
+       OR current_user = 'smartmart_backend' OR session_user = 'smartmart_backend' THEN
+        RAISE EXCEPTION 'Exact approved deployment identity required';
     END IF;
     IF EXISTS (SELECT 1 FROM smartmart.quy_tac_tich_diem WHERE hieu_luc_tu > NOW()) THEN
         RAISE EXCEPTION 'Future point rules require separate review';
@@ -43,14 +48,29 @@ BEGIN
     VALUES(v_rule.so_tien_mot_diem,FALSE,transaction_timestamp());
 END;
 $freeze$;
+DO $verify$
+DECLARE
+    v_enabled boolean;
+BEGIN
+    SELECT dang_bat INTO v_enabled FROM smartmart.quy_tac_tich_diem
+    WHERE hieu_luc_tu <= NOW() ORDER BY hieu_luc_tu DESC,id DESC LIMIT 1;
+    IF NOT FOUND OR v_enabled IS DISTINCT FROM FALSE THEN
+        RAISE EXCEPTION 'Freeze postcondition failed; no COMMIT permitted';
+    END IF;
+    IF EXISTS (SELECT 1 FROM smartmart.quy_tac_tich_diem WHERE hieu_luc_tu > NOW()) THEN
+        RAISE EXCEPTION 'Future rule detected before COMMIT';
+    END IF;
+END;
+$verify$;
 SELECT id,so_tien_mot_diem,dang_bat,hieu_luc_tu
 FROM smartmart.quy_tac_tich_diem WHERE hieu_luc_tu <= NOW()
 ORDER BY hieu_luc_tu DESC,id DESC LIMIT 1;
--- Owner must verify the selected rule is FALSE and record its id/cutover.
+-- Postcondition above aborts automatically; record the selected id/cutover for audit.
 COMMIT;
 ```
 
 Chọn transaction timestamp để rule đã hiệu lực trong giao tác xác minh; không dùng clock_timestamp() vượt NOW() của chính giao tác. Id descending giải quyết tie thời gian. Không gọi setval, không sửa/xóa rule cũ, không sửa hóa đơn/khách/ledger.
+Không bỏ `$verify$` hoặc chạy COMMIT riêng sau lỗi. Hai assertion tự động phải hoàn tất trong cùng transaction; nếu guard/trigger làm rule false không có hiệu lực, transaction phải rollback toàn bộ. Manifest phê duyệt hai identity là điều kiện ngoài SQL; người có quyền sửa script không được tự điền role tùy ý để thay approval.
 
 ## Sau commit
 

@@ -135,12 +135,24 @@ public sealed partial class PostgreSqlRuntimeTests
         Assert.True(await db.QuyTacTichDiems.AnyAsync(r => r.DangBat && r.HieuLucTu > DateTime.UtcNow));
     }
 
-    private async Task ExecuteFreezeTemplateAsync()
+    private Task ExecuteFreezeTemplateAsync() => ExecuteFreezeTemplateAsAsync(null, null, true);
+
+    private async Task ExecuteFreezeTemplateAsAsync(string? approvedCurrent, string? approvedSession, bool fillApproval)
     {
         var text = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "DeploymentReference", "loyalty-freeze-rollout-20261129.md"));
         var sql = System.Text.RegularExpressions.Regex.Match(text, "```sql\\s*(.*?)```",
             System.Text.RegularExpressions.RegexOptions.Singleline).Groups[1].Value;
         Assert.False(string.IsNullOrWhiteSpace(sql));
+        if (fillApproval)
+        {
+            var login = new Npgsql.NpgsqlConnectionStringBuilder(_connection).Username!;
+            approvedCurrent ??= login;
+            approvedSession ??= login;
+            Assert.Matches("^[a-z_][a-z0-9_]*$", approvedCurrent);
+            Assert.Matches("^[a-z_][a-z0-9_]*$", approvedSession);
+            sql = sql.Replace("__APPROVED_DEPLOYMENT_ROLE__", approvedCurrent, StringComparison.Ordinal)
+                .Replace("__APPROVED_DEPLOYMENT_LOGIN__", approvedSession, StringComparison.Ordinal);
+        }
         await using var connection = new Npgsql.NpgsqlConnection(_connection);
         await connection.OpenAsync();
         try
@@ -187,6 +199,48 @@ public sealed partial class PostgreSqlRuntimeTests
         Assert.Equal("P0001", error.SqlState);
         Assert.Equal(2, await db.QuyTacTichDiems.CountAsync());
         Assert.False(await db.QuyTacTichDiems.AnyAsync(r => !r.DangBat));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task LoyaltyRolloutTemplate_RejectsEitherUnapprovedIdentityWithoutWrites(bool wrongCurrent)
+    {
+        var login = new Npgsql.NpgsqlConnectionStringBuilder(_connection).Username!;
+        var error = await Assert.ThrowsAsync<Npgsql.PostgresException>(() => ExecuteFreezeTemplateAsAsync(
+            wrongCurrent ? "not_approved" : login, wrongCurrent ? login : "not_approved", true));
+        Assert.Equal("P0001", error.SqlState);
+        await using var db = Db();
+        Assert.True((await db.QuyTacTichDiems.AsNoTracking().SingleAsync()).DangBat);
+        Assert.Empty(await db.LichSuDiems.ToListAsync());
+    }
+
+    [Fact]
+    public async Task LoyaltyRolloutTemplate_RejectsUnfilledApprovalPlaceholders()
+    {
+        var error = await Assert.ThrowsAsync<Npgsql.PostgresException>(() => ExecuteFreezeTemplateAsAsync(null, null, false));
+        Assert.Equal("P0001", error.SqlState);
+        await using var db = Db();
+        Assert.True((await db.QuyTacTichDiems.AsNoTracking().SingleAsync()).DangBat);
+    }
+
+    [Fact]
+    public async Task LoyaltyRolloutTemplate_PostconditionFailureRollsBackAppendedRule()
+    {
+        await using var db = Db();
+        // Fault injection exists only in this disposable database; never a production trigger.
+        await db.ChayAsync("""
+            CREATE FUNCTION smartmart.test_force_enabled_rule() RETURNS trigger LANGUAGE plpgsql AS $$
+            BEGIN NEW.dang_bat := TRUE; RETURN NEW; END $$;
+            CREATE TRIGGER test_force_enabled_rule BEFORE INSERT ON smartmart.quy_tac_tich_diem
+            FOR EACH ROW EXECUTE FUNCTION smartmart.test_force_enabled_rule();
+            """, default);
+        var error = await Assert.ThrowsAsync<Npgsql.PostgresException>(ExecuteFreezeTemplateAsync);
+        Assert.Equal("P0001", error.SqlState);
+        // Proves the automatic pre-COMMIT assertion aborted the INSERT rather than committing an enabled rule.
+        Assert.True((await db.QuyTacTichDiems.AsNoTracking().SingleAsync()).DangBat);
+        Assert.False(await db.QuyTacTichDiems.AnyAsync(r => !r.DangBat));
+        Assert.Empty(await db.LichSuDiems.ToListAsync());
     }
 
     [Fact]

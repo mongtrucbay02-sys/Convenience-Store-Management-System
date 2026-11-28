@@ -1,7 +1,7 @@
 # Loyalty FREEZE — F305-02 follow-up cục bộ
 
 Ngày 29/11/2026. Refs #266, #257, #293, #305.
-Nhánh `fix/bc-kh-km-scope-locks-20261128`, nền đã publish `62624297503554bb6e0b8247bccb6d9d8b8a5e41` cộng các thay đổi chưa commit. Không push, đăng review/issue hoặc thay đổi Supabase trong lượt bổ sung này.
+Nhánh `fix/bc-kh-km-scope-locks-20261128`. Nội dung follow-up 895 test của báo cáo này đã publish trong HEAD `8284f5450a38454cb6202f9b2a5d2f6c0ead447c`, merge snapshot `be2237f9ec30daf45da1602a9bccb44fca45724a`; CI 46178151033/artifact 15276363538 cũng xác nhận 895/895. Các câu mô tả thao tác cục bộ và JSON trước push là snapshot lịch sử của thời điểm chạy, không phải trạng thái publish hiện tại. Xem [re-review additions](2026-11-29-pr305-rereview-closure.md) cho thay đổi mới sau 8284f54; không ghi Supabase hoặc tự push trong lượt đó.
 
 ## Đã sửa / chuẩn bị
 

@@ -1,23 +1,24 @@
-# D5 Loyalty Freeze V2 — design dossier
+# Hồ sơ thiết kế D5 V2 — Dừng tích điểm và bảo toàn lịch sử
 
-Status: REMEDIATED DESIGN PROPOSAL / NOT APPLIED / HUMAN APPROVAL REQUIRED. Refs #293, #257, #266, #305. Owner: Yến. Design only; no migration or live changes. Base develop f102268690e5ae22a571c71e9c4a887ab2258ca9; reviewed PR #305 8284f5450a38454cb6202f9b2a5d2f6c0ead447c (not assumed merged).
+**Trạng thái:** Đề xuất thiết kế đã chỉnh sửa (REMEDIATED DESIGN PROPOSAL) / Chưa áp dụng (NOT APPLIED) / Chờ người có thẩm quyền phê duyệt (HUMAN APPROVAL REQUIRED).
+Issue liên quan: #293, #257, #266, #305. Phụ trách: Yến. Chỉ thiết kế, không tạo migration hay thay đổi môi trường live. Base develop: f102268690e5ae22a571c71e9c4a887ab2258ca9; PR #305 được review tại 8284f5450a38454cb6202f9b2a5d2f6c0ead447c (không giả định đã merge).
 
-## Reading order
-- [D5-01 baseline](D5-01-baseline.md)
-- [D5-02 security contract](D5-02-security-contract-v2.md)
-- [D5-03 ACL matrix](D5-03-acl-matrix.csv)
-- [D5-04 RLS design](D5-04-rls-design.md)
-- [D5-05 invariants and acceptance](D5-05-invariants.md)
-- [D5-06 rollback contract](D5-06-rollback-contract.md)
-- [D5-07 decision record and findings](D5-07-design-decision-record.md)
+## Thứ tự đọc
+- [D5-01 — Đường cơ sở thực tế](D5-01-baseline.md)
+- [D5-02 — Hợp đồng bảo mật](D5-02-security-contract-v2.md)
+- [D5-03 — Ma trận ACL](D5-03-acl-matrix.csv)
+- [D5-04 — Thiết kế RLS](D5-04-rls-design.md)
+- [D5-05 — Bất biến và nghiệm thu](D5-05-invariants.md)
+- [D5-06 — Hợp đồng hoàn tác](D5-06-rollback-contract.md)
+- [D5-07 — Hồ sơ quyết định và findings](D5-07-design-decision-record.md)
 
-## Decision gates
-D5-B01 evidence recorded. B02 backend fail-closed and seed remediation pending independent evidence. B03.7 review completed on 178ad271; B03.7.1 documentation remediation prepared; independent human approval pending. Recommended target A+B2 conditional, B1/B3 HOLD. B04 executable rollout/assertions pending. B05 isolated exact-role tests, B06 backup/restore and approval, B07 live rollout, B08 acceptance pending. No closure of #293/#266. KH-06 live remains enabled in recorded baseline.
+## Các điều kiện chuyển giai đoạn
+D5-B01 đã lưu bằng chứng. B02 chờ bằng chứng độc lập về sửa backend theo hướng fail-closed và seed. B03.7 đã review tại 178ad271; B03.7.1 đã chuẩn bị tài liệu sửa findings; chờ phê duyệt độc lập của con người. Đề xuất A+B2 có điều kiện, B1/B3 HOLD. B04 chờ script triển khai và assertions; B05 chờ kiểm thử cô lập bằng đúng role; B06 chờ sao lưu/khôi phục và phê duyệt; B07 chờ triển khai live; B08 chờ nghiệm thu. Không đóng #293/#266. Theo baseline đã lưu, KH-06 trên live vẫn bật.
 
-## Review request
-Yến: ACL/RLS and deploy identity; Trung/Hoài: POS/DT, seed/repair; Huy: isolated tests, backup/restore; Thăng: SRS and release scope; Trang: UI. These are coordination proposals, not changes to issue assignees.
+## Yêu cầu review
+Yến: ACL/RLS và danh tính triển khai; Trung/Hoài: POS/DT, seed/repair; Huy: kiểm thử cô lập, sao lưu/khôi phục; Thăng: SRS và phạm vi phát hành; Trang: UI. Đây là đề xuất phối hợp, không thay đổi assignee của issue.
 
-References: [PostgreSQL 17 RLS](https://www.postgresql.org/docs/17/ddl-rowsecurity.html), [CREATE POLICY](https://www.postgresql.org/docs/17/sql-createpolicy.html), [privileges](https://www.postgresql.org/docs/17/ddl-priv.html), [explicit locking](https://www.postgresql.org/docs/17/explicit-locking.html), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security). AI-assisted design draft; record usage before merge according to repository policy.
+Tài liệu tham khảo: [RLS PostgreSQL 17](https://www.postgresql.org/docs/17/ddl-rowsecurity.html), [CREATE POLICY](https://www.postgresql.org/docs/17/sql-createpolicy.html), [Quyền truy cập](https://www.postgresql.org/docs/17/ddl-priv.html), [Khóa tường minh](https://www.postgresql.org/docs/17/explicit-locking.html), [RLS Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security). Thiết kế có AI hỗ trợ; ghi nhật ký theo quy định repository trước merge.
 
-## Interpretation
-The CSV records direct grants only; effective ACL remains NOT_VERIFIED for this saved baseline. B04 must implement assertions; B05 must prove behavior. No scope approval or live execution is inferred from this revision.
+## Cách đọc ma trận ACL
+CSV giữ nguyên tên cột và mã trạng thái kỹ thuật để truy vết: `as_is_direct_acl` là quyền cấp trực tiếp hiện tại; `as_is_effective_acl` là quyền hiệu lực hiện tại (NOT_VERIFIED: chưa xác minh đầy đủ trong baseline đã lưu); `target_effective_acl_A_B2` là quyền hiệu lực mục tiêu A+B2; `decision` là quyết định; `verification_status` là trạng thái kiểm chứng. KEEP: giữ nguyên; B1_HOLD_KEEP: hoãn B1; A_REQUIRED_B2_CONDITIONAL: A bắt buộc, B2 có điều kiện; DIRECT_MATCH_EFFECTIVE_PENDING: quyền trực tiếp khớp, chờ kiểm chứng quyền hiệu lực; NONE: không có quyền trực tiếp. B04 phải hiện thực hóa assertions; B05 phải chứng minh hành vi. Bản sửa này không đồng nghĩa phê duyệt phạm vi hoặc triển khai live.

@@ -1,25 +1,25 @@
-# D5-05 — Invariants and acceptance matrix
+# D5-05 — Bất biến và ma trận nghiệm thu
 
-| ID | Invariant | Enforcement | Required evidence |
+| ID | Bất biến | Cơ chế thực thi | Bằng chứng bắt buộc |
 |---|---|---|---|
-| INV01 | New invoice after cutover: diem_cong=0, rate NULL | effective false + fail-closed checkout | POS false/missing/future-only tests |
-| INV02 | No new TICH_DIEM | application checkout; B3 HOLD | application regression + aggregate audit (RLS denial only if B3 approved) |
-| INV03 | No new DIEU_CHINH | application controller/service/helper; B3 HOLD | HTTP 403 and direct helper test |
-| INV04 | Historical ledger unchanged | SI ACL + existing trigger | before/after fingerprint; UPDATE/DELETE denied |
-| INV05 | Historical invoice recovery uses original snapshot | POS/DT transaction | old cancel/return and retry regression |
-| INV06 | No fake recovery for zero-point invoice | POS/DT | new cancel/return regression |
-| INV07 | Nonnegative balance and no repeated recovery | business logic/constraints | transaction + concurrency tests |
-| INV08 | Runtime cannot reactivate rules | ACL A + conditional B2; B1 HOLD | effective ACL and isolated negative writes |
-| INV09 | No lost history or unrelated schema/ACL delta | deployment assertions | catalog diff and backup/restore |
-| INV10 | KH-05/BC-10/KM retained | read/business paths | regression and role checks |
+| INV01 | Hóa đơn mới sau cutover: diem_cong=0, tỷ lệ NULL | Rule false hiệu lực + checkout fail-closed | Test POS rule false/thiếu/chỉ tương lai |
+| INV02 | Không có TICH_DIEM mới | Checkout ứng dụng; B3 HOLD | Regression ứng dụng + audit tổng hợp (từ chối RLS chỉ khi B3 được duyệt) |
+| INV03 | Không có DIEU_CHINH mới | Controller/service/helper; B3 HOLD | HTTP 403 và test helper trực tiếp |
+| INV04 | Ledger lịch sử không đổi | ACL SI + trigger hiện hữu | Fingerprint trước/sau; UPDATE/DELETE bị từ chối |
+| INV05 | Thu hồi hóa đơn cũ dùng snapshot gốc | Transaction POS/DT | Regression hủy/trả cũ và retry |
+| INV06 | Không thu hồi giả đối với hóa đơn 0 điểm | POS/DT | Regression hủy/trả mới |
+| INV07 | Số dư không âm và không thu hồi lặp | Logic nghiệp vụ/constraint | Test transaction + đồng thời |
+| INV08 | Runtime không thể tái kích hoạt rule | ACL A + B2 có điều kiện; B1 HOLD | ACL hiệu lực và test ghi âm tính cô lập |
+| INV09 | Không mất lịch sử hoặc đổi schema/ACL ngoài phạm vi | Assertions triển khai | Catalog diff và sao lưu/khôi phục |
+| INV10 | Giữ KH-05/BC-10/KM | Luồng đọc/nghiệp vụ | Regression và kiểm tra role |
 
-## Required negative cases
-Missing rule, future-only, future enabled rule, unexpected false rule, wrong role/project, ACL drift, failed postcondition, concurrent checkout, restore/seed empty and rerun, rejected ledger rolls back balance. Runtime exact-role SELECT and valid recovery on clone; denied INSERT/UPDATE/DELETE rule; denied sequence nextval only if B1; denied ledger types only if B3. Assert SQLSTATE and intended failure cause, not just any exception. Runtime credentials must not be replaced by owner or SET ROLE for exact-login evidence.
+## Kịch bản âm tính bắt buộc
+Thiếu rule, chỉ có rule tương lai, rule tương lai bật, rule false ngoài dự kiến, sai role/project, ACL drift, postcondition thất bại, checkout đồng thời, restore/seed rỗng và chạy lại, ledger bị từ chối phải rollback số dư. SELECT đúng role và thu hồi hợp lệ trên bản sao; INSERT/UPDATE/DELETE rule bị từ chối; nextval sequence chỉ kiểm tra từ chối nếu duyệt B1; loại ledger bị từ chối chỉ nếu duyệt B3. Assert SQLSTATE và nguyên nhân lỗi dự kiến, không chỉ bất kỳ exception nào. Không thay credential runtime bằng owner hoặc SET ROLE khi lấy bằng chứng đăng nhập đúng role.
 
-## Evidence requirements
-SHA, base/merge SHA, artifact ID, TRX totals/no skipped, checksum verified, test profile, captured UTC, approved cutoff/rule ID, before/after catalog. 895/895 on #305 reviewed SHA is historical CI only; not proof of B02 or D5 changes. Live smoke read-only, client VerifyFull plus exact current/session identity, role attributes and effective rule, aggregate violations since cutover; zero invoices means no observed violations, not business acceptance. No test writes to shared Supabase.
+## Yêu cầu bằng chứng
+SHA, base/merge SHA, artifact ID, tổng TRX/không bỏ qua, checksum đã kiểm chứng, hồ sơ test, UTC thu thập, cutoff/rule ID được duyệt, catalog trước/sau. 895/895 tại SHA PR #305 đã review chỉ là CI lịch sử, không chứng minh B02 hay thay đổi D5. Smoke live chỉ đọc, VerifyFull phía client cùng current/session identity chính xác, thuộc tính role và rule hiệu lực, số vi phạm tổng hợp từ cutover; không có hóa đơn nghĩa là chưa quan sát vi phạm, không phải nghiệm thu nghiệp vụ. Không test ghi trên Supabase dùng chung.
 
-## DR-06 / DR-07 / DR-08 enforcement and fingerprint specification
-Application invariants INV01/02/03/05/06/07/10 require business tests; DB privilege invariant INV08 requires effective checks; INV04 requires ACL/trigger and history fingerprint; INV09 is deployment/evidence. B3 and WR-06 are not implemented; no claim of cross-table enforcement.
+## DR-06 / DR-07 / DR-08 — Thực thi và đặc tả fingerprint
+Bất biến ứng dụng INV01/02/03/05/06/07/10 cần test nghiệp vụ; INV08 cần kiểm tra quyền hiệu lực; INV04 cần ACL/trigger và fingerprint lịch sử; INV09 thuộc triển khai/bằng chứng. B3 và phần WR-06 liên quan chưa được triển khai theo thiết kế này; không tuyên bố thực thi xuyên bảng.
 
-While all writers are drained, take one consistent read-only snapshot before change and another after commit before resume. Compare a versioned canonical manifest: catalog object identities, owners, definitions, ACL entries and grant options, policies, constraints/indexes and role/sequence privileges sorted by stable keys; rule rows sorted by id; ledger rows sorted by id; invoice immutable loyalty snapshot (id, customer id, diem_cong, so_tien_mot_diem, payment timestamp) sorted by id; customer id and diem_hien_co sorted by id. Validate column names against actual schema in B04. Serialize typed values with explicit NULL, UTC timestamps with fixed precision, stable key order, UTF-8 LF; SHA-256 per dataset; record row counts, cutoff and algorithm version. Use identical serialization pre/post; store only aggregate hashes/counts and non-sensitive catalog in Git, not raw customer/ledger data. Keep full backup in approved restricted storage. Expected: historical rule subset unchanged plus exactly one approved false row (or exact recorded rerun), ledger/invoice/balance fingerprints identical before resume; catalog differs only by A+B2 allowlist. Sequence counters may advance; not treated as schema drift. After resume legitimate new invoices, recovery events and customer changes may occur; compare immutable historical subset and reconcile approved business events instead of demanding whole-table hashes remain equal. Zero post-cutover transactions = NOT_OBSERVED, not PASS. Abort on unexplained differences.
+Khi mọi writer đã drain, lấy snapshot chỉ đọc nhất quán trước thay đổi và một snapshot sau COMMIT trước khi mở lại. So sánh manifest chuẩn hóa có phiên bản: danh tính object catalog, owner, định nghĩa, ACL và grant options, policy, constraint/index, quyền role/sequence sắp theo khóa ổn định; dòng rule và ledger sắp theo id; snapshot tích điểm bất biến của hóa đơn (id, id khách, diem_cong, so_tien_mot_diem, thời điểm thanh toán) sắp theo id; id khách và diem_hien_co sắp theo id. Xác minh tên cột theo schema thật tại B04. Serialize giá trị có kiểu dữ liệu, NULL tường minh, timestamp UTC với độ chính xác cố định, thứ tự khóa ổn định, UTF-8 LF; SHA-256 riêng từng tập; ghi số dòng, cutoff và phiên bản thuật toán. Dùng cùng cách serialize trước/sau; chỉ lưu hash tổng hợp/số lượng và catalog không nhạy cảm trên Git, không lưu dữ liệu khách/ledger thô. Giữ backup đầy đủ trong kho hạn chế truy cập đã duyệt. Kỳ vọng: tập rule lịch sử không đổi, thêm đúng một rule false được duyệt (hoặc chạy lại khớp evidence); fingerprint ledger/hóa đơn/số dư giống nhau trước resume; catalog chỉ khác theo allowlist A+B2. Bộ đếm sequence có thể tăng, không coi là schema drift. Sau resume có thể có hóa đơn mới, sự kiện thu hồi và thay đổi khách hợp lệ; so sánh tập lịch sử bất biến và đối soát sự kiện nghiệp vụ thay vì yêu cầu hash toàn bảng luôn bằng nhau. Không có giao dịch sau cutover = NOT_OBSERVED, không phải PASS. Dừng khi có sai lệch chưa giải thích.

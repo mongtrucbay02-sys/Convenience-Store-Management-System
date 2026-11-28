@@ -14,8 +14,8 @@
 | INV10 | KH-05/BC-10/KM retained | read/business paths | regression and role checks |
 
 ## Required negative cases
-Missing rule, future-only, future enabled rule, unexpected false rule, wrong role/project, ACL drift, failed postcondition, concurrent checkout, restore/seed empty and rerun, rejected ledger rolls back balance. Runtime exact-role SELECT and valid recovery on clone; denied INSERT/UPDATE/DELETE rule; denied sequence nextval only if B1; denied ledger types only if B3. Assert SQLSTATE and intended failure cause, not just any exception. Runtime credentials must not be replaced by owner or SET ROLE for exact-login evidence. 
-   
+Missing rule, future-only, future enabled rule, unexpected false rule, wrong role/project, ACL drift, failed postcondition, concurrent checkout, restore/seed empty and rerun, rejected ledger rolls back balance. Runtime exact-role SELECT and valid recovery on clone; denied INSERT/UPDATE/DELETE rule; denied sequence nextval only if B1; denied ledger types only if B3. Assert SQLSTATE and intended failure cause, not just any exception. Runtime credentials must not be replaced by owner or SET ROLE for exact-login evidence.
+
 ## Evidence requirements
 SHA, base/merge SHA, artifact ID, TRX totals/no skipped, checksum verified, test profile, captured UTC, approved cutoff/rule ID, before/after catalog. 895/895 on #305 reviewed SHA is historical CI only; not proof of B02 or D5 changes. Live smoke read-only, client VerifyFull plus exact current/session identity, role attributes and effective rule, aggregate violations since cutover; zero invoices means no observed violations, not business acceptance. No test writes to shared Supabase.
 

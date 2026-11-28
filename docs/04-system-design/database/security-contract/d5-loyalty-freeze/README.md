@@ -1,7 +1,7 @@
 # D5 Loyalty Freeze V2 — design dossier
 
 Status: REMEDIATED DESIGN PROPOSAL / NOT APPLIED / HUMAN APPROVAL REQUIRED. Refs #293, #257, #266, #305. Owner: Yến. Design only; no migration or live changes. Base develop f102268690e5ae22a571c71e9c4a887ab2258ca9; reviewed PR #305 8284f5450a38454cb6202f9b2a5d2f6c0ead447c (not assumed merged).
- 
+
 ## Reading order
 - [D5-01 baseline](D5-01-baseline.md)
 - [D5-02 security contract](D5-02-security-contract-v2.md)
@@ -16,7 +16,7 @@ D5-B01 evidence recorded. B02 backend fail-closed and seed remediation pending i
 
 ## Review request
 Yến: ACL/RLS and deploy identity; Trung/Hoài: POS/DT, seed/repair; Huy: isolated tests, backup/restore; Thăng: SRS and release scope; Trang: UI. These are coordination proposals, not changes to issue assignees.
- 
+
 References: [PostgreSQL 17 RLS](https://www.postgresql.org/docs/17/ddl-rowsecurity.html), [CREATE POLICY](https://www.postgresql.org/docs/17/sql-createpolicy.html), [privileges](https://www.postgresql.org/docs/17/ddl-priv.html), [explicit locking](https://www.postgresql.org/docs/17/explicit-locking.html), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security). AI-assisted design draft; record usage before merge according to repository policy.
 
 ## Interpretation

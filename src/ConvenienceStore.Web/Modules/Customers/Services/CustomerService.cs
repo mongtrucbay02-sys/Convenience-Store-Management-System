@@ -157,23 +157,8 @@ public sealed class CustomerService(CuaHangDbContext db)
         await tx.CommitAsync(ct);
     }
 
-    public async Task AdjustAsync(long id, PointAdjustment input, long actor, CancellationToken ct)
-    {
-        // Final scope: freeze manual adjustments, including callers bypassing MVC.
-        // Automatic awards/recovery and historical ledgers use CustomerPoints independently.
-        await EnsureManualAdjustmentAvailableAsync();
-        if (string.IsNullOrWhiteSpace(input.Reason) || input.Reason.Trim().Length > 500)
-            throw LoiNghiepVu.DuLieuKhongHopLe("reason", "Lý do bắt buộc, tối đa 500 ký tự.");
-        await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, ct);
-        await LockAsync(id, ct);
-        if (input.InvoiceId.HasValue && !await db.HoaDons.AnyAsync(x => x.Id == input.InvoiceId && x.KhachHangId == id, ct))
-            throw LoiNghiepVu.DuLieuKhongHopLe("invoiceId", "Hóa đơn không thuộc khách hàng này.");
-        await CustomerPoints.ChangeAsync(db, id, input.Points, "DIEU_CHINH", actor,
-            input.InvoiceId, null, input.Reason.Trim(), ct);
-        await tx.CommitAsync(ct);
-    }
-
-    private static Task EnsureManualAdjustmentAvailableAsync() => Task.FromException(
+    // Retain the public signature for existing callers; frozen KH-08 has no write path.
+    public Task AdjustAsync(long id, PointAdjustment input, long actor, CancellationToken ct) => Task.FromException(
         new LoiNghiepVu("CHUC_NANG_DANG_KHOA", StatusCodes.Status403Forbidden,
             "KH-08 đang khóa trong phạm vi hiện tại."));
 

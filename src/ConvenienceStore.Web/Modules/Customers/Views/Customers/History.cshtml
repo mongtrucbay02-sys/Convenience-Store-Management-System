@@ -14,12 +14,5 @@
 <div style="overflow-x:auto"><table><thead><tr><th>Thời điểm</th><th>Loại</th><th>Điểm</th><th>Số dư</th><th>Lý do</th></tr></thead><tbody>
 @foreach (var p in Model.Points) { <tr><td>@p.At.ToString("dd/MM/yyyy HH:mm")</td><td>@p.Type</td><td>@p.Points</td><td>@p.Balance</td><td>@p.Reason</td></tr> }
 </tbody></table></div>
-@if (User.IsInRole("AD")) {
-<h2>Điều chỉnh điểm</h2>
-<form asp-action="Adjust" method="post"><input type="hidden" name="id" value="@Model.Customer.Id" />
-<p><label>Điểm cộng/trừ <input name="Points" type="number" required /></label></p>
-<p><label>Lý do * <input name="Reason" required maxlength="500" /></label></p>
-<p><label>Mã nội bộ hóa đơn liên quan (tùy chọn) <input name="InvoiceId" type="number" min="1" /></label></p>
-<button>Lưu điều chỉnh</button></form>
-}
+<p class="alert alert-secondary" role="status">Điều chỉnh điểm thủ công đang tạm khóa. Dữ liệu điểm và lịch sử đã ghi được giữ nguyên.</p>
 <a asp-action="Index">Quay lại danh sách</a>

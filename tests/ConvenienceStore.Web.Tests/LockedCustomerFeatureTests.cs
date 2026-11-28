@@ -1,7 +1,10 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 using ConvenienceStore.Web.Modules.Customers.Controllers;
+using ConvenienceStore.Web.Modules.Customers.Services;
+using ConvenienceStore.Web.Shared.Errors;
 using ConvenienceStore.Web.Shared.Security;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
@@ -55,7 +58,31 @@ public sealed class LockedCustomerFeatureTests : IAsyncLifetime
         using var adjustment = await client.PostAsync("/Customers/Adjust/1",
             new FormUrlEncodedContent(new Dictionary<string, string> { ["Points"] = "100", ["Reason"] = "test" }));
         Assert.Equal(HttpStatusCode.Forbidden, adjustment.StatusCode);
-        if (role == "AD") Assert.Contains("KH-08", await adjustment.Content.ReadAsStringAsync());
+        if (role == "AD")
+        {
+            Assert.Equal("application/problem+json", adjustment.Content.Headers.ContentType?.MediaType);
+            var error = await adjustment.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>();
+            Assert.Equal(403, error.GetProperty("status").GetInt32());
+            Assert.Equal("CHUC_NANG_DANG_KHOA", error.GetProperty("code").GetString());
+            Assert.Equal("KH-08", error.GetProperty("feature").GetString());
+        }
+    }
+
+    [Fact]
+    public async Task AnonymousAdjustmentRequiresAuthentication()
+    {
+        using var response = await client.PostAsync("/Customers/Adjust/1",
+            new FormUrlEncodedContent(new Dictionary<string, string> { ["Points"] = "100", ["Reason"] = "test" }));
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task DirectHelperAdjustmentIsBlockedBeforeTransactionOrDatabaseAccess()
+    {
+        var error = await Assert.ThrowsAsync<LoiNghiepVu>(() => CustomerPoints.ChangeAsync(null!,
+            1, 5, "DIEU_CHINH", 1, null, null, "Caller nội bộ", default));
+        Assert.Equal(403, error.MaHttp);
+        Assert.Equal("CHUC_NANG_DANG_KHOA", error.Ma);
     }
 
     [Fact]

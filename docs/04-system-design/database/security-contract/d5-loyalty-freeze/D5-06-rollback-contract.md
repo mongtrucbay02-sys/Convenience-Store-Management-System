@@ -7,9 +7,9 @@ Single approved transaction for rule append and chosen ACL/RLS deltas; any ident
 
 ## After COMMIT
 Keep maintenance if runtime smoke fails. Capture incident evidence; diagnose app version, effective rule and catalog. Prefer forward fix or compatible app rollback that still keeps freeze. Reopening writers requires approval and successful runtime checks.
- 
+
 Permission rollback, if independently approved: restore only recorded changed grants/policies from immediately preceding preflight (A INSERT/UPDATE; B1 USAGE if removed; B2 exact previous policy; B3 drop only new restrictive policy). Verify grantor/options and no additional deltas. Do not blindly run against drifted baseline; transactional assertions and isolated regression required. Restoring write privilege is security-sensitive and may weaken freeze; remain in maintenance pending explicit approval.
- 
+
 Rule rollback is separate: only with new business authorization, drain again and append effective rule from approved snapshot; no deleting false rule, no backdating, no retroactive awards. If B3 applied, coordinate policy changes before enabling awards; test exact-role behavior. Backup restore is disaster recovery, not routine undo; assess RPO/RTO and subsequent transactions. Require independently verified backup/restore before rollout.
 
 ## Sign-off

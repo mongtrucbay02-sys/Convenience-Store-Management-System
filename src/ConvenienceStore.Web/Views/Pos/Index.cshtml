@@ -21,21 +21,7 @@
 
     <partial name="_PosSteps" model="1" />
 
-    <!-- THÔNG BÁO LỖI -->
-    @if (TempData["Error"] is string error)
-    {
-        <div class="alert alert-danger" role="alert">
-            @error
-        </div>
-    }
-
-    <!-- THÔNG BÁO THÀNH CÔNG -->
-    @if (TempData["Success"] is string success)
-    {
-        <div class="alert alert-success" role="status">
-            @success
-        </div>
-    }
+    <partial name="_OperationAlerts" />
 
     <section class="pos-panel">
         <h2>Khách hàng thành viên</h2>

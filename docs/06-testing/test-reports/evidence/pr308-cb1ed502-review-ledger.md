@@ -21,6 +21,18 @@ This ledger records **already verified historical CI evidence** for source `cb1e
 
 The active method mappings reference PR301 `ecc72e43b37bd02a49f1105783c2d6a07a65c26b` and `SRS_ban-cuoi_du-thao_29-11-2026.docx`. PR301 had moved to `50fa5ac4eae87381d58fa7ebf619a8f0f8429676` at reviewer audit; **its final content/review is not yet integrated into develop**. Reconcile R11–R15 against the accepted PR301 content, record any changes and regenerate named TRX crosswalk on the final candidate SHA. R16 Word/PDF: **DEFERRED** until accepted SRS and integrated report. HTTPS (#242), TO-BE ACL/recovery (#293) and staging/browser NFR remain **NOT VERIFIED** for release.
 
+### Verified PR301 Markdown delta (RV308-11; no source overwrite)
+
+Compared `docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md` at `ecc72e43` versus `50fa5ac4` (PR301, still unmerged when checked):
+
+- The **same 27 Must IDs and issue numbers** remain; the displayed `Đạt` per-row labels were softened to **overall CI PASS, individual method TRX not yet independently verified by the SRS author**. QA's exact selected test names are in a separate evidence JSON and must be checked on the final SHA.
+- New **section 1a, SRS-R12** provides named source methods, actors, central criteria, and `SOURCE-MAPPED` status; this is **not** direct verification of every SRS exception, role, or individual TRX outcome.
+- **SRS-R14** incorporates HTTP proxy performance evidence and limitations instead of the former `CHƯA KIỂM CHỨNG` blanket statement. HN-01 to HN-05 remain **not SRS accepted** without appropriate browser/render/staging evidence.
+- **NFR-BM-09** is explicitly **NOT VERIFIED** while HTTPS deployment issue #242 is open. Backend-to-Supabase TLS does not prove browser-to-app HTTPS.
+- **R16** final Word/PDF remains deferred until approved final SRS and integrated SHA; binary hash from the earlier draft remains historical. No automatic regeneration is claimed.
+
+This comparison is **documentation-only**; it does not update the final 27-Must machine mapping's source SHA without an independent full method/TRX check and SRS review.
+
 ## RV308-12 — backup cleanup distinction
 
 Older isolated backup workflows used best-effort `docker rm -f ... || true`, without a subsequent container inspect assertion. Thus **backup cleanup independently verified: NOT VERIFIED** for those historical runs. The separate runner-owned demo cleanup report does not prove backup-workflow cleanup. A subsequent backup rehearsal must inspect the exact owned container ID after removal, fail on a surviving owned container, and never delete an unowned container. Never connect to or mutate shared Supabase.

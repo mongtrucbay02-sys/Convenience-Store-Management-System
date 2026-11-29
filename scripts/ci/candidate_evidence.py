@@ -261,6 +261,8 @@ def verify_result(files, kind, context):
                     targets.extend(matches)
                 require(len(targets) == len(BROWSERS) and set(targets) == BROWSERS,
                         "Browser TRX must include exactly four distinct required targets.")
+        except EvidenceError:
+            raise
         except (ET.ParseError, KeyError, ValueError) as error:
             raise EvidenceError("Malformed or unsuccessful TRX.") from error
 

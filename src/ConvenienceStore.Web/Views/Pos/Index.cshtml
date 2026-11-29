@@ -351,12 +351,18 @@
         
             <!-- POS-05: CHỈ MỘT NÚT THANH TOÁN -->
             <div class="pos-flow-actions">
-                <a asp-controller="Pos"
-                   asp-action="Checkout"
-                   class="pos-flow-primary @(Model.Cart.Items.Any() ? "" : "disabled")"
-                   aria-disabled="@(!Model.Cart.Items.Any())">
-                    Tiếp tục thanh toán <span aria-hidden="true">→</span>
-                </a>
+                @if (Model.Cart.Items.Any())
+                {
+                    <a asp-controller="Pos" asp-action="Checkout" class="pos-flow-primary">
+                        Tiếp tục thanh toán <span aria-hidden="true">→</span>
+                    </a>
+                }
+                else
+                {
+                    <button type="button" class="pos-flow-primary disabled" disabled>
+                        Tiếp tục thanh toán <span aria-hidden="true">→</span>
+                    </button>
+                }
                 <p class="text-muted small text-center mb-0">
                     Kiểm tra giỏ hàng trước khi chuyển sang bước chọn phương thức thanh toán.
                 </p>

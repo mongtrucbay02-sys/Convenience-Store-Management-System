@@ -3,7 +3,7 @@
 <div class="pos-flow-steps"
      aria-label="Tiến trình thanh toán">
 
-    <div class="pos-flow-step @(Model == 1 ? "active" : "done")">
+    <div class="pos-flow-step @(Model == 1 ? "active" : "done")" aria-current="@(Model == 1 ? "step" : null)">
         <span class="pos-flow-number">
             @(Model > 1 ? "✓" : "1")
         </span>
@@ -13,7 +13,7 @@
         </div>
     </div>
 
-    <div class="pos-flow-step @(Model == 2 ? "active" : Model > 2 ? "done" : "")">
+    <div class="pos-flow-step @(Model == 2 ? "active" : Model > 2 ? "done" : "")" aria-current="@(Model == 2 ? "step" : null)">
         <span class="pos-flow-number">
             @(Model > 2 ? "✓" : "2")
         </span>
@@ -23,7 +23,7 @@
         </div>
     </div>
 
-    <div class="pos-flow-step @(Model == 3 ? "active" : "")">
+    <div class="pos-flow-step @(Model == 3 ? "active" : "")" aria-current="@(Model == 3 ? "step" : null)">
         <span class="pos-flow-number">3</span>
         <div>
             <strong>Xác nhận</strong>

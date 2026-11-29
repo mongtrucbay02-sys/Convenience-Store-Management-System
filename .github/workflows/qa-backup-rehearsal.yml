@@ -165,6 +165,7 @@ jobs:
             evidence/full-smartmart_restored.txt
             evidence/full-cleanup.txt
             evidence/result.txt
+            evidence/synthetic-cleanup.txt
             evidence/checksum.txt
             evidence/qa_source.txt
             evidence/qa_restore.txt

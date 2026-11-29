@@ -1,7 +1,20 @@
 # PR #305 — F305-05/07/08/09 re-review follow-up
 
 Ngày 29/11/2026. Refs #266, #257, #293, #305. Published HEAD: `8284f5450a38454cb6202f9b2a5d2f6c0ead447c`; base `f102268690e5ae22a571c71e9c4a887ab2258ca9`; merge snapshot `be2237f9ec30daf45da1602a9bccb44fca45724a`.
-Nhánh cục bộ `fix/bc-kh-km-scope-locks-20261128`. Đây là phần bổ sung sau HEAD đó, **chưa commit/push**; không nhầm CI 895 của HEAD đã publish với test mới bên dưới.
+Nhánh cục bộ `fix/bc-kh-km-scope-locks-20261128`. Đoạn này ghi nhận mốc chuẩn bị trước commit 05a3805; xem trạng thái publish bổ sung bên dưới. Không nhầm các snapshot CI 895 và 901 với phần B02 mới.
+
+## Bổ sung trạng thái publish — F305-R09
+
+Phần follow-up trong báo cáo này đã được commit/push ở HEAD `05a38051a3834c32765d7864b3e85afccbe3ffb7`.
+CI [46180966631/job 141090170695](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46180966631/job/141090170695) SUCCESS, **901/901 PASS, 0 FAIL, 0 SKIP**, checkout merge `06057a55e9e1f6843c1d8a01683b3fff8da21b8e` vào base lịch sử `f102268690e5ae22a571c71e9c4a887ab2258ca9`.
+[Guard 46180966628](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46180966628) SUCCESS.
+
+[ZIP 15278011866](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46180966631/artifacts/15278011866), 228565 bytes;
+ZIP SHA256 `4cc3c9f3b03e41eac2d422faa6578e551fe104db2eb9cddb079dc0741c7433fc`;
+TRX SHA256 `92c2c8e6a502c69667c80914a3b9b7f89b5b85b8538bc936b1fa7053da25fae0`.
+Nguồn các số liệu/checksum này là final re-review độc lập của Yến tại HEAD đó; lượt B02 không tự tải/tính lại artifact này. Các mốc cũ bên dưới được giữ làm provenance lịch sử, không mô tả trạng thái HEAD hiện hành.
+
+Bản sửa B02 sau đồng bộ develop được theo dõi riêng tại [báo cáo mới](2026-11-29-pr305-b02-remediation.md). CI 901 nêu trên không thay thế CI của HEAD mới. Không xác nhận rollout, B02 toàn bộ hoặc release đã PASS.
 
 ## F305-07 — evidence đúng bản đã publish
 

@@ -1,5 +1,10 @@
 # D5 bổ sung — Loyalty FREEZE, KH-07 CUT
 
+> Hồ sơ này là đề xuất lịch sử của #305. Thiết kế để review hiện tại:
+> [D5 V2 #306 tại 887736d](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/887736dfa49a9c552dcb3257c6477a619abbf806/docs/04-system-design/database/security-contract/d5-loyalty-freeze/D5-02-security-contract-v2.md).
+> Core A + B2 có điều kiện, B1/B3 HOLD; Approved SHA còn chờ con người xác nhận.
+> Không dùng tài liệu hoặc test #305 làm phê duyệt ACL/RLS/rollout; xem [bàn giao B02](../../../06-testing/test-reports/2026-11-29-pr305-b02-remediation.md).
+
 Status: **PROPOSED / NOT APPLIED**. Refs #257, #293, #300, #305.
 Scope được Trung xác nhận tại [#257](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241091898); không suy diễn xác nhận scope là approval ACL, migration, backup hoặc rollout live.
 

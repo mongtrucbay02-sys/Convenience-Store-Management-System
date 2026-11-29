@@ -1,5 +1,13 @@
 # Runbook KH-06 DISABLE — chờ owner review, chưa chạy live
 
+> **EXPERIMENTAL / B04 HOLD — KHÔNG DÙNG SQL TEMPLATE NÀY TRỰC TIẾP TRÊN LIVE.**
+> Bản SQL dưới đây được giữ làm evidence thử nghiệm PG17 của PR #305, không phải executable rollout được duyệt.
+> Cần hợp nhất manifest/fingerprint (id, rate, enabled, cutover, approved identity), phát hiện drift và xử lý unknown COMMIT theo D5-B04 trước khi sử dụng.
+> Nhánh rerun khi thấy effective FALSE chưa đủ xác minh đó là rule/cutover đã được duyệt; không coi test idempotency hiện tại là PASS cho B04.
+>
+> Hợp đồng tham chiếu: [D5 V2 #306 tại 887736d](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/887736dfa49a9c552dcb3257c6477a619abbf806/docs/04-system-design/database/security-contract/d5-loyalty-freeze/D5-02-security-contract-v2.md).
+> Core A + B2 là đề xuất có điều kiện; B1/B3 HOLD. PR #305 không phê duyệt ACL/RLS, DDL, rollout hoặc phát hành.
+
 Refs #257, #293, F305-02. Scope: append một rule false có hiệu lực, giữ các rule cũ và 31 bảng. Không migration schema, không ACL/RLS trong thủ tục này. Yến phụ trách triển khai; Trung duyệt window/phương án, Hoài đối chiếu POS/DT, Huy kiểm chứng, Thăng đồng bộ SRS. Không tự mở rộng PR #305 thành toàn bộ release.
 
 ## Điều kiện bắt buộc trước thao tác
@@ -13,7 +21,7 @@ Refs #257, #293, F305-02. Scope: append một rule false có hiệu lực, giữ
 
 ## SQL tham khảo cho owner review — NOT EXECUTED ON LIVE
 
-Đoạn sau là nội dung thiết kế, không phải EF migration hay lệnh đã được áp. Chỉ chạy sau toàn bộ gate ở trên. Thay expected id/rate bằng preflight được duyệt; SQL thất bại thì ROLLBACK, không tiếp tục COMMIT và không cấp quyền rộng để chạy lại.
+Đoạn sau là evidence thiết kế thử nghiệm, không phải EF migration hay lệnh đã được áp. Chỉ chạy trên PostgreSQL cô lập. Không được chuyển thẳng sang live dù đã điền identity/id/rate: B04 còn thiếu fingerprint/cutover được duyệt và xử lý unknown COMMIT. SQL thất bại thì ROLLBACK, không tiếp tục COMMIT và không cấp quyền rộng để chạy lại.
 
 ```sql
 BEGIN;

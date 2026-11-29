@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-29T13:30:08.479266+00:00",
+  "scope": "Verifier regression and immutable historical input checks; not a new browser/runtime execution",
+  "application_source_commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+  "bundle_commit": "dca85e758cedca05aae59f55b89c6b2ea268c2c0",
+  "python_version": "3.12.14",
+  "pypdf_version": "6.21.4",
+  "scripts": [
+    {
+      "path": "scripts/ci/verify-ui-print.py",
+      "sha256": "fbd28a8bd092f0bb0c4dfdabf2ecaf4a51fdb87341833f52af4a97a9429592c1"
+    },
+    {
+      "path": "scripts/ci/tests/test_verify_ui_print.py",
+      "sha256": "f4724c7f94892f7e4f09d20c474981a3d9335b595636868c35b45eda7eacb61b"
+    },
+    {
+      "path": "scripts/ci/verify-trang-handoff.py",
+      "sha256": "ddedc777ec71d863b21c599c755fbc1588b34dfbf7d0ae2793914c919c60543a"
+    },
+    {
+      "path": ".github/workflows/qa-trang-frontend.yml",
+      "sha256": "0d85f59758b5f313fa74217d247ed503d5d1fc1bf25b425b9fbacd4deeb6c180"
+    }
+  ],
+  "pdf_regression": {
+    "command": "python3 -m unittest discover -s scripts/ci/tests -p test_verify_ui_print.py -v",
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  "historical_pdf_inputs": [
+    {
+      "path": "docs/06-testing/evidence/2026-11-29/trang-ui/print/chrome/invoice-reprint-k80.pdf",
+      "sha256": "492e18d4e53ca0b42913834964d057e14ffbd38ab43cf5210b809af53e0b244d",
+      "matches_published_git_bytes": true
+    },
+    {
+      "path": "docs/06-testing/evidence/2026-11-29/trang-ui/print/chrome/pos-k80.pdf",
+      "sha256": "4d64e7cf1817828c21303c48222a5ff8df6c7e389243f1a169032a59788bcffa",
+      "matches_published_git_bytes": true
+    },
+    {
+      "path": "docs/06-testing/evidence/2026-11-29/trang-ui/print/chrome/purchase-a4.pdf",
+      "sha256": "aefc4f4696c47a9c703753ea02f58e9a11f5760bbecfd227f9c9e39c45d9ee05",
+      "matches_published_git_bytes": true
+    },
+    {
+      "path": "docs/06-testing/evidence/2026-11-29/trang-ui/print/chrome/return-k80.pdf",
+      "sha256": "6cde3ba03ef560e4c00461833da0c11aa66f81bc3ca07bf4c352ee0ea44cb8cc",
+      "matches_published_git_bytes": true
+    },
+    {
+      "path": "docs/06-testing/evidence/2026-11-29/trang-ui/print/msedge/invoice-reprint-k80.pdf",
+      "sha256": "c81242ae46b7aa44b3d553b7cef24dfae0f07de5f018b8175fc5505ccbc9554a",
+      "matches_published_git_bytes": true
+    },
+    {
+      "path": "docs/06-testing/evidence/2026-11-29/trang-ui/print/msedge/pos-k80.pdf",
+      "sha256": "0550fb7d63e3baba45ee85282d48ea96e45be2bf56f6bd44fd23fce2131a71bd",
+      "matches_published_git_bytes": true
+    },
+    {
+      "path": "docs/06-testing/evidence/2026-11-29/trang-ui/print/msedge/purchase-a4.pdf",
+      "sha256": "838b178ba5f9251934a4c8cc396d9a3b942af53a102a70ce092ed358b6b4a1df",
+      "matches_published_git_bytes": true
+    },
+    {
+      "path": "docs/06-testing/evidence/2026-11-29/trang-ui/print/msedge/return-k80.pdf",
+      "sha256": "dbe1cb48f9e77c3ef3a298a085cb1a78d8313ff15ad440ccb253f75ae7e89582",
+      "matches_published_git_bytes": true
+    }
+  ],
+  "handoff_negative_checks": [
+    {
+      "case": "modified_docx",
+      "result": "REJECTED_AS_EXPECTED",
+      "error": "docs/10-final-report/trang-khao-sat-giao-dien-254.docx: SHA-256 mismatch"
+    },
+    {
+      "case": "modified_source",
+      "result": "REJECTED_AS_EXPECTED",
+      "error": "CONTRIBUTING.md: SHA-256 mismatch"
+    },
+    {
+      "case": "modified_member_with_updated_outer_zip_hash",
+      "result": "REJECTED_AS_EXPECTED",
+      "error": "Figma_UI_Store_Design_Pack/00_Design_System.svg: SHA-256 mismatch"
+    }
+  ],
+  "limitations": [
+    "No new browser or integrated runtime test was executed locally.",
+    "Native print dialog and physical printers were not tested.",
+    "Human handoff and academic review remain pending."
+  ]
+}

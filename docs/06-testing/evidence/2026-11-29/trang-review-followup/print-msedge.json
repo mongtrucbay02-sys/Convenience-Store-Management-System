@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "scope": "Headless browser print-to-PDF; native dialog and physical printer NOT VERIFIED",
+  "documents": [
+    {
+      "file": "pos-k80.pdf",
+      "pages": 1,
+      "widths_mm": [
+        80.09466313888888
+      ],
+      "heights_mm": [
+        200.06733333333332
+      ],
+      "text_check": "PASS",
+      "paper_check": "PASS",
+      "pagination_check": "PASS"
+    },
+    {
+      "file": "invoice-reprint-k80.pdf",
+      "pages": 1,
+      "widths_mm": [
+        80.09466313888888
+      ],
+      "heights_mm": [
+        200.06733333333332
+      ],
+      "text_check": "PASS",
+      "paper_check": "PASS",
+      "pagination_check": "PASS"
+    },
+    {
+      "file": "return-k80.pdf",
+      "pages": 1,
+      "widths_mm": [
+        80.09466313888888
+      ],
+      "heights_mm": [
+        200.06733333333332
+      ],
+      "text_check": "PASS",
+      "paper_check": "PASS",
+      "pagination_check": "PASS"
+    },
+    {
+      "file": "purchase-a4.pdf",
+      "pages": 4,
+      "widths_mm": [
+        209.88865255555555,
+        209.88865255555555,
+        209.88865255555555,
+        209.88865255555555
+      ],
+      "heights_mm": [
+        297.0106596111111,
+        297.0106596111111,
+        297.0106596111111,
+        297.0106596111111
+      ],
+      "text_check": "PASS",
+      "paper_check": "PASS",
+      "pagination_check": "PASS",
+      "purchase_fixture": {
+        "lines": 35,
+        "units": 70,
+        "total_vnd": 350000,
+        "line_values_check": "PASS",
+        "table_header_pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "signatures_page": 4,
+        "signatures_check": "PASS"
+      }
+    }
+  ]
+}

@@ -12,6 +12,11 @@ Thư mục giữ bộ mockup lịch sử và tài liệu đối chiếu với MV
 | [Chương khảo sát và giao diện](../../10-final-report/trang-khao-sat-giao-dien-254.md) | Nội dung đóng góp #254 để ghép vào báo cáo tổng hợp #257 |
 | [Bản Word](../../10-final-report/trang-khao-sat-giao-dien-254.docx) | Bản trình bày của chương đóng góp; kết quả render/QA áp dụng cho đúng hash ghi trong hồ sơ riêng |
 | [Báo cáo kiểm thử](../../06-testing/test-reports/2026-11-22-integration-ui-e2e.md#trang-ui-20261129) | Kết quả browser/PDF và giới hạn; phần lịch sử ngày 22/11 tách khỏi đợt UI ngày 29/11 |
+| [Bổ sung sau review PR #309](trang-pr309-review-followup.md) | Đối chiếu R01–R13, thay đổi đã làm, kiểm tra và điều kiện còn chờ |
+| [Kế hoạch tích hợp UI với #305/#307](trang-ui-integration-plan.md) | Quyết định cho bốn view, ca DT-02 và kế hoạch thử in; NOT INTEGRATED / NOT RUN |
+| [Kiểm chứng Word và ZIP](trang-binary-verification.md) | Tải đúng byte theo commit, kiểm hash/cấu trúc và giới hạn của kiểm tra tự động |
+| [Chỉ mục nguồn bất biến #254](../../10-final-report/trang-254-immutable-sources.json) | Đối chiếu 47 lần dùng liên kết tới 42 đích; pin 12 link nhánh và giữ nguồn lịch sử |
+| [Snapshot CI của bản báo cáo](../../06-testing/test-reports/2026-11-29-trang-pr309-ci-snapshot.md) | Bảy workflow và năm artifact tại dca85e7; tách metadata đọc trực tiếp khỏi kết quả reviewer ghi nhận |
 
 **Hai mốc source:** baseline `b3159dd817cd17b0a67c9f93a713def62429344a`; bản triển khai được kiểm thử của [PR #309](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/309) là `f6fa3c524677673c6f40ab07519a7d0066032b83`. Đề xuất expiry đã được ghi thành tài liệu trong commit `c511b491b50ed7f80b4dc391aa58f7697bf94915`; commit tài liệu không biến đề xuất đó thành chức năng đã triển khai.
 

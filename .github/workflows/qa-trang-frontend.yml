@@ -45,6 +45,11 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify immutable handoff artifacts at this source commit
+        if: matrix.browser == 'chrome'
+        run: |
+          git fetch --no-tags --depth=1 origin b3159dd817cd17b0a67c9f93a713def62429344a f6fa3c524677673c6f40ab07519a7d0066032b83 c511b491b50ed7f80b4dc391aa58f7697bf94915
+          python3 scripts/ci/verify-trang-handoff.py --repository . --commit "$(git rev-parse HEAD)" --output artifacts/trang-frontend/handoff-verification.json
       - name: Set up .NET 10
         uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
@@ -66,10 +71,11 @@ jobs:
       - name: Verify actual test execution
         shell: pwsh
         run: ./scripts/ci/verify-trx.ps1 -Path artifacts/trang-frontend/frontend.trx
-      - name: Verify exported PDF paper sizes and content
+      - name: Verify PDF regression checks, paper sizes and fixture content
         if: matrix.browser != 'firefox'
         run: |
           python3 -m pip install --disable-pip-version-check pypdf==6.21.4
+          python3 -m unittest discover -s scripts/ci/tests -p 'test_verify_ui_print.py' -v
           python3 scripts/ci/verify-ui-print.py artifacts/trang-frontend
       - name: Record source provenance and checksums
         if: always()

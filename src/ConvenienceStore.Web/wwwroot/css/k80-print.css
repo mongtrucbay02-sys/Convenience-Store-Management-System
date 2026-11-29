@@ -73,10 +73,11 @@
         page-break-inside: avoid;
     }
     .receipt-title, .return-receipt h1, .return-receipt h2 { break-after: avoid; }
-    .receipt-line { border-top: 1px dashed #000 !important; }
+    .receipt-line { border-top: 1px dashed #000 !important; margin: 8px 0; }
+    .receipt-title { margin: 8px 0; }
     .receipt-total { border-top: 1px dashed #000 !important; border-bottom: 1px dashed #000 !important; }
-    .receipt-footer { margin-top: 15px; }
-    .receipt-stamp { border-color: #000 !important; }
+    .receipt-footer { margin-top: 10px; break-inside: avoid; page-break-inside: avoid; }
+    .receipt-stamp { border-color: #000 !important; margin: 6px 0; padding: 3px; }
     .return-line { margin: 10px 0; padding: 6px 0; border: 0; border-bottom: 1px dashed #000; border-radius: 0; }
     .return-receipt p { orphans: 2; widows: 2; }
 }

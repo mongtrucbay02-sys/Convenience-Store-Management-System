@@ -55,7 +55,7 @@ else
         <tbody>
         @foreach (var item in Model)
         {
-            <tr><td>@item.Code</td><td class="sm-product-cell">
+            <tr><td class="text-nowrap">@item.Code</td><td class="sm-product-cell">
                 @if (showHistory) { <a asp-action="History" asp-route-id="@item.Id">@item.Name</a> }
                 else { @item.Name }
             </td><td>@item.Category</td><td class="sm-number">@item.Quantity</td><td>@item.Status</td>@if (showThreshold) { <td class="sm-number">@item.Threshold</td> }@if (showCost) { <td class="sm-number">@item.Cost?.ToString("N2")</td><td class="sm-number">@((item.Cost * item.Quantity)?.ToString("N2"))</td> }</tr>

@@ -243,6 +243,8 @@ public sealed partial class PostgreSqlRuntimeTests
             Assert.True(metrics.GetProperty("document").GetInt32() <= width + 1, name + " overflows at " + width + ": " + metrics);
             Assert.Equal(0, metrics.GetProperty("overflow").GetArrayLength());
             await page.ScreenshotAsync(new() { Path = Path.Combine(evidence, $"{name}-{width}.png"), FullPage = true });
+            if (width is 360 or 1366)
+                await page.ScreenshotAsync(new() { Path = Path.Combine(evidence, $"{name}-{width}-viewport.png"), FullPage = false });
         }
     }
 

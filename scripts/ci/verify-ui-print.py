@@ -21,6 +21,8 @@ def main() -> None:
         pdf = PdfReader(root / filename)
         if not pdf.pages:
             raise SystemExit(f"{filename}: no pages")
+        if filename in {"pos-k80.pdf", "invoice-reprint-k80.pdf"} and len(pdf.pages) != 1:
+            raise SystemExit(f"{filename}: this single-item fixture must fit one page without an orphan footer")
         widths = [float(p.mediabox.width) * 25.4 / 72 for p in pdf.pages]
         if any(abs(w - width_mm) > 0.8 for w in widths):
             raise SystemExit(f"{filename}: wrong paper width {widths}; expected {width_mm}mm")

@@ -1,12 +1,12 @@
 # Evidence index — immutable execution snapshots
 
-Mỗi ledger thuộc đúng source/run/attempt ghi trong tệp; thêm snapshot mới, không ghi đè ledger cũ. Số test lặp trong isolation hoặc reusable jobs không được cộng thành coverage unique. **Remediation sau review RV308 chưa có CI trong chỉ mục này.**
+Mỗi ledger thuộc đúng source/run/attempt ghi trong tệp; thêm snapshot mới, không ghi đè ledger cũ. Số test lặp trong isolation hoặc reusable jobs không được cộng thành coverage unique. **Mỗi snapshot chỉ xác nhận đúng source/run ở hàng tương ứng. Candidate mới chỉ được xem là chạy khi có workflow_dispatch cùng-run consumer evidence.**
 
 | Snapshot | Phạm vi đã kiểm | Hồ sơ |
 |---|---|---|
 | `b3159dd8` sau merge PR304 | 904/904 regression + Chromium 1/1; lịch sử và nguồn số liệu DOCX/PPTX | [Rolling report, mục 1.1](../2026-11-27-qa-regression.md#11-verified-post-merge-baseline--develop-b3159dd8) |
 | `139b28dd` PR308 lần đầu | 915/915 + 4/4 browser; chưa có NFR schema v2/receipt timing bổ sung | [Ledger giữ nguyên](pr308-139b28dd.json) |
-| `c4efad30` PR308 trước remediation RV308 | 915/915 + 4/4 browser, NFR v2 740 + 75, các artifact dưới | [Ledger](pr308-c4efad30.json), [xác minh nội dung](pr308-c4efad30-verification.json) |
+| `cb1ed502` PR308 sau review đầu | 10 ZIP/75 payload, 915/915, browser 4/4, isolation 22/22; candidate **NOT RUN** | [Review ledger và giới hạn](pr308-cb1ed502-review-ledger.md) |\n| `c4efad30` PR308 trước remediation RV308 | 915/915 + 4/4 browser, NFR v2 740 + 75, các artifact dưới | [Ledger](pr308-c4efad30.json), [xác minh nội dung](pr308-c4efad30-verification.json) |
 
 ## c4efad30 — 11 ZIP / 348 payload
 
@@ -34,3 +34,7 @@ Regression TRX SHA-256: `7ebe1d3ad79b7e8f4173adb042c7093df47f02067477a99abf9803a
 - Candidate c4 có bốn needs success và HOLD/deployed=false; enforcement provenance từng job còn là RV308-01. Secret report c4 hợp lệ nhưng nhánh missing/malformed report là RV308-02. Demo c4 synthetic restore PASS không chứng minh marker ownership mới RV308-03 hoặc full ACL/sequence recovery RV308-04.
 - Khi HEAD/base đổi: ghi snapshot mới sau CI, đối chiếu source/checkout/run/attempt/checksum, review lại đúng HEAD. Candidate mới chạy bằng workflow_dispatch; chưa có run manual mới thì ghi NOT RUN, không dùng package c4 thay thế.
 - [Owner/kế hoạch/retest RV308-04/05/06/08](../../pr308-remediation-handoff-20261129.md); Release HOLD, human approval và CI mới là các gate riêng.
+
+## Sau RV308-09–15
+
+Validator và test negative mới được sửa trên nhánh PR308 sau `cb1ed502`; **không áp kết quả CI của cb1 cho các SHA mới**. Theo dõi các run chính xác tại [PR #308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308/checks) và #264; candidate `workflow_dispatch` cùng run vẫn là một gate riêng, không đồng nghĩa CD hoặc phê duyệt phát hành. Giữ bản cũ bất biến.

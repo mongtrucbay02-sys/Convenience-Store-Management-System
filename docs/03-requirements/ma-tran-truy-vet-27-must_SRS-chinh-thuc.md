@@ -96,15 +96,62 @@ Baseline source: `b3159dd817cd17b0a67c9f93a713def62429344a`. Các phương thứ
 
 ## 2. Ngưỡng hiệu năng chính thức (SRS mục 5, "Đã chốt")
 
-Đo trên bản chạy thử với dữ liệu mẫu **1.000 sản phẩm, 10.000 hóa đơn trong 6 tháng**. Đến 28/11 **chưa có kết quả đo** (SRS-R05). #4 đo trên PostgreSQL 17 cô lập đúng quy mô dữ liệu, không nạp dữ liệu hiệu năng vào Supabase dùng chung.
+Đo trên bản chạy thử với dữ liệu mẫu **1.000 sản phẩm, 10.000 hóa đơn trong 6 tháng**. Đã có phép đo HTTP proxy trên PostgreSQL 17 cô lập (#304, #308); **chưa nghiệm thu đầy đủ NFR theo SRS**. Không nạp dữ liệu hiệu năng vào Supabase dùng chung.
 
 | Mã | Nội dung | Ngưỡng | Use case | Trạng thái |
 | --- | --- | --- | --- | --- |
-| NFR-HN-01 | Gợi ý sản phẩm khi thu ngân gõ tìm | ≤ 1 giây | POS-01 | **CHƯA KIỂM CHỨNG** |
-| NFR-HN-02 | Hoàn tất đơn (lưu hóa đơn, trừ tồn, tích điểm) | ≤ 2 giây | POS-07 | **CHƯA KIỂM CHỨNG** |
-| NFR-HN-03 | Dashboard và báo cáo trong 1 tháng | ≤ 3 giây | BC-01 → BC-03 | **CHƯA KIỂM CHỨNG** |
-| NFR-HN-04 | Trang danh sách có phân trang | ≤ 2 giây mỗi trang | AUTH-05, SP-01, NH-07, POS-10 | **CHƯA KIỂM CHỨNG** |
-| NFR-HN-05 | Người dùng đồng thời | ≥ 5 (3 thu ngân, 1 kho, 1 Admin) vẫn đạt HN-01 → HN-04 | – | **CHƯA KIỂM CHỨNG** |
+| NFR-HN-01 | Gợi ý sản phẩm khi thu ngân gõ tìm | ≤ 1 giây | POS-01 | **ĐÃ ĐO PROXY / CHƯA NGHIỆM THU SRS** |
+| NFR-HN-02 | Hoàn tất đơn (lưu hóa đơn, trừ tồn, tích điểm) | ≤ 2 giây | POS-07 | **ĐÃ ĐO PROXY / CHƯA NGHIỆM THU SRS** |
+| NFR-HN-03 | Dashboard và báo cáo trong 1 tháng | ≤ 3 giây | BC-01 → BC-03 | **ĐÃ ĐO PROXY / CHƯA NGHIỆM THU SRS** |
+| NFR-HN-04 | Trang danh sách có phân trang | ≤ 2 giây mỗi trang | AUTH-05, SP-01, NH-07, POS-10 | **ĐÃ ĐO PROXY / CHƯA NGHIỆM THU SRS** |
+| NFR-HN-05 | Người dùng đồng thời | ≥ 5 (3 thu ngân, 1 kho, 1 Admin) vẫn đạt HN-01 → HN-04 | – | **ĐÃ ĐO PROXY / CHƯA NGHIỆM THU SRS** |
+
+### Bằng chứng hiệu năng và giới hạn nghiệm thu (SRS-R14, 29/11/2026)
+
+**Trạng thái chung HN-01–05: MEASURED_HTTP_PROXIES / NOT FINAL SRS ACCEPTANCE.** Giữ nguyên ngưỡng SRS; không thay đổi yêu cầu nghiệp vụ. Dataset synthetic 1.000 sản phẩm, 10.000 hóa đơn trong 180 ngày (xấp xỉ 6 tháng), PG17 cô lập, 3 phiên thu ngân + 1 kho + 1 Admin. Fixture dùng login DB postgres, không phải effective grants của smartmart_backend; loopback/runner không đại diện staging, thiết bị hay mạng thật. Không nạp workload lên Supabase chung.
+
+| Mã | Ngưỡng SRS | Phép đo hiện có (#308 mở rộng) | Còn thiếu để nghiệm thu |
+| --- | --- | --- | --- |
+| HN-01 | ≤ 1 giây | GET /Pos?search=… khi submit, kiểm nội dung | Keypress → gợi ý render; QA308-F01 cần xác minh/chốt UI typeahead |
+| HN-02 | ≤ 2 giây | POST checkout đến response redirect; browser có một mẫu receipt visible/target trên fixture nhỏ | Toàn bộ luồng hiển thị receipt trên dataset/mạng được duyệt, scope freeze loyalty cuối (#257), runtime role |
+| HN-03 | ≤ 3 giây | Dashboard hiện tại; BC-02/03 API và HTML theo tháng 01–31/10/2026 UTC+7 | QA308-F03: BC-01 không nhận filter tháng theo audit QA; cần chốt contract, browser render và staging |
+| HN-04 | ≤ 2 giây/trang | AUTH-05 API, SP-01/NH-07/POS-10 HTML trang 1/2, kiểm ID/thứ tự/page size | QA308-F02: AUTH-05 UI chưa xác minh; render trên browser và staging |
+| HN-05 | ≥ 5 người đồng thời, vẫn đạt HN-01–04 | 30 vòng × 5 GET lịch sử; thêm 10 vòng mixed (3 TN tìm/checkout/receipt, 1 NK nhập hàng, 1 AD báo cáo) | Không khẳng định mọi request con chồng nhau; cần workload/môi trường và tiêu chí thống kê được duyệt, đầy đủ HN-01–04 |
+
+**Số đo lịch sử tại source `5325248f028af730008db64c2600cd0fd0c2cc62`**, [run 46165517092](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092), [artifact 15271712153](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517092/artifacts/15271712153), theo nfr-verification.md (ms; p50/p95/max):
+
+| Proxy | Mẫu | p50 | p95 | Max |
+| --- | ---: | ---: | ---: | ---: |
+| HN-01 search HTTP | 30 | 105,4 | 131,3 | 140,7 |
+| HN-02 checkout POST | 30 | 62,9 | 78,2 | 109,3 |
+| HN-03 dashboard HTTP | 30 | 33,5 | 48,1 | 48,6 |
+| HN-04 inventory HTTP (proxy lịch sử, không thay 4 danh sách SRS) | 30 | 24,3 | 33,2 | 34,7 |
+| HN-05 5 phiên GET | 150 | 171,4 | 217,0 | 233,0 |
+
+**Snapshot mở rộng c4efad30** — source `c4efad3047cd1a1d8d0133a6def2a3be6bc41e19`, [run 46232366522 / artifact 15298463078](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46232366522/artifacts/15298463078). Theo tài liệu QA tại #308: 740 mẫu + 75 warm-up / 33 nhóm; 5 warm-up + 30 mẫu mỗi endpoint tuần tự; p95/max (ms):
+
+| Phép đo | p95 | Max |
+| --- | ---: | ---: |
+| Search submit | 163,20 | 187,14 |
+| Checkout khách lẻ | 70,74 | 117,77 |
+| BC-02 API / HTML | 71,89 / 67,24 | 76,68 / 84,73 |
+| BC-03 API / HTML | 80,77 / 74,91 | 90,57 / 83,65 |
+| AUTH-05 API trang 1 / 2 | 28,78 / 22,35 | 28,84 / 23,34 |
+| SP-01 HTML trang 1 / 2 | 33,59 / 33,99 | 35,44 / 40,47 |
+| NH-07 HTML trang 1 / 2 | 32,62 / 24,14 | 43,47 / 24,21 |
+| POS-10 HTML trang 1 / 2 | 27,31 / 26,90 | 29,26 / 29,14 |
+
+Mixed: 10 vòng, 110 mẫu; 30 checkout mixed + 30 receipt; checkout p95/max từng TN 175,63 / 160,57 / 133,07 ms (mỗi actor 10 mẫu, nearest-rank p95 = max). Cả workload có 60 checkout, QA báo assertion 10.060 hóa đơn, tồn 960/990/990, 60 cash entries, quỹ 2.200.000 đồng. Không suy ra đây là dữ liệu Supabase.
+
+| Mốc evidence | Source SHA | Run / artifact | Kết quả và phạm vi |
+| --- | --- | --- | --- |
+| RV304 implementation | `9460e39fc46033167e9f3d76d4da0ed0a42c3065` | [46174016720 / 15274599301](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720/artifacts/15274599301) | 1/1 benchmark thực thi |
+| #304 final HEAD | `045d9f7c8966684fd494c16de856d664d95ec266` | [46174763297 / 15275311365](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174763297/artifacts/15275311365) | 1/1 benchmark thực thi; #304 đã merge vào b3159dd |
+| #308 final HEAD tại thời điểm đối chiếu | `cb1ed502f48042aacb64915bfeb08c283b21532f` | [46257583423 / 15308472712](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46257583423/artifacts/15308472712) | Workflow SUCCESS đã kiểm trực tiếp; QA báo 1/1, 740 mẫu + 75 warm-up / 33 nhóm, ZIP SHA256 20e21dc0f53cad2b6620069d84fb03bdc33f92f7bb972b8da2b589a466783492; #308 OPEN/unmerged |
+
+Không gán số đo 5325248f hoặc c4efad30 cho cb1ed502 hay develop b3159dd. 904/904 tại develop và 915/915 tại nhánh #308 là regression riêng, không phải số đo NFR. Số liệu raw/checksum ở đây được dẫn từ báo cáo QA, chưa tải/re-hash ZIP hoặc tính lại percentile độc lập trong lượt SRS-R14.
+
+Nguồn: [nfr-verification.md tại develop b3159dd](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/06-testing/nfr-verification.md), [bản mở rộng tại #308 cb1ed502](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/cb1ed502f48042aacb64915bfeb08c283b21532f/docs/06-testing/nfr-verification.md), [#304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304), [#308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308), [#264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264). #264 ghi nhận hoàn thành báo cáo/điều phối evidence, chưa nghiệm thu NFR. Cần Huy phối hợp owner retest đúng metric, ghi source/checkout, dataset, role, browser/OS/mạng, sample, p50/p95/max, lỗi và quy tắc thống kê được reviewer duyệt trên SHA tích hợp cuối. Không thay ngưỡng mọi request bằng p95 nếu chưa có quyết định. Release Gate HOLD.
 
 Các nhóm NFR khác trong SRS mục 5: bảo mật NFR-BM-01 → 09, toàn vẹn NFR-TV-01 → 08, tính toán NFR-TT-01 → 04, dễ dùng NFR-SD, tương thích NFR-TC, bảo trì NFR-BT, giới hạn NFR-GH, pháp lý NFR-PL. #4 lấy đúng các mã này thay cho NFR-02 → NFR-07 trong `docs/06-testing/nfr-verification.md` (PR #304).
 

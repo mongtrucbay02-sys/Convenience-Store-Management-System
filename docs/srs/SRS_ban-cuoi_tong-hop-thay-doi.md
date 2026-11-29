@@ -97,8 +97,20 @@ Tham khảo: [báo cáo module tuần 8](../05-implementation/week8-bc-kh-km-rep
 | Mã | Nội dung | Ghi vào SRS cuối |
 | --- | --- | --- |
 | NFR-BM-09 | Bản triển khai trực tuyến dùng HTTPS | **Chưa kiểm chứng**: chưa có bản web trực tuyến (#242 đang mở). Lưu ý: đây là HTTPS giữa trình duyệt và web; khác với TLS `VerifyFull` giữa backend và Supabase (#286, #298), phần này đã có |
-| NFR-HN-01 → 05 | Thời gian phản hồi ≤ 1–3 giây, ≥ 5 người dùng đồng thời (dữ liệu mẫu 1.000 sản phẩm, 10.000 hóa đơn) | **CHƯA KIỂM CHỨNG.** Chưa có kết quả đo. #4 đo trên PostgreSQL 17 cô lập đúng quy mô dữ liệu, **không nạp dữ liệu hiệu năng vào Supabase dùng chung**; #176 tối ưu truy vấn còn mở |
+| NFR-HN-01 → 05 | Thời gian phản hồi ≤ 1–3 giây, ≥ 5 người dùng đồng thời (dữ liệu mẫu 1.000 sản phẩm, 10.000 hóa đơn) | **ĐÃ ĐO HTTP PROXY — CHƯA NGHIỆM THU SRS.** #304 đã merge; #308 mở rộng benchmark (OPEN/unmerged); không nạp workload lên Supabase chung. Xem đối chiếu HN-01–05 bên dưới; #176 còn mở |
 | NFR kiểm thử | Test tự động | Tại `b3159dd` (29/11): **904/904** test trên PostgreSQL 17 cô lập (CI run 46219441132); **E2E Chromium 1/1** – đăng nhập, thêm hàng, thanh toán tiền mặt, hóa đơn, đối chiếu tồn và quỹ (run 46219441163). Có thêm diễn tập sao lưu/khôi phục schema và đo hiệu năng proxy HTTP (#4, PR #304). CI dùng quyền rộng hơn Supabase, nên **không chứng minh quyền ghi trên Supabase** |
+
+### Đối chiếu NFR-HN-01–05 (SRS-R14)
+
+| Mã | Ngưỡng giữ nguyên | Bằng chứng proxy | Giới hạn |
+| --- | --- | --- | --- |
+| HN-01 | ≤ 1 giây | GET search submit | Chưa đo keypress→gợi ý render |
+| HN-02 | ≤ 2 giây | POST checkout; receipt browser mẫu nhỏ | Chưa đủ luồng hiển thị, scope freeze và staging |
+| HN-03 | ≤ 3 giây | Dashboard; BC-02/03 API/HTML tháng | BC-01 monthly contract, render và staging chưa nghiệm thu |
+| HN-04 | ≤ 2 giây/trang | AUTH-05 API; SP-01/NH-07/POS-10 HTML trang 1/2 | AUTH-05 UI, browser render và staging chưa nghiệm thu |
+| HN-05 | ≥ 5 người (3 TN/1 NK/1 AD), vẫn đạt HN-01–04 | 5 phiên GET và mixed workload | Chưa đủ toàn bộ HN, runtime role và quy tắc nghiệm thu |
+
+Chi tiết p50/p95/max theo đúng snapshot 5325248f và c4efad30, source SHA/run/artifact và ngưỡng nằm tại [ma trận 27 Must, mục 2](../03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). #304 final HEAD 045d9f7: run 46174763297, 1/1 benchmark; #308 HEAD `cb1ed502f48042aacb64915bfeb08c283b21532f`: [run 46257583423](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46257583423) SUCCESS, QA báo 1/1, 740 mẫu + 75 warm-up / 33 nhóm, chưa merge. Không gán số đo snapshot cũ cho SHA mới. Dataset 1.000 sản phẩm/10.000 hóa đơn synthetic trên PG17 cô lập (fixture login postgres), không đại diện runtime role/mạng/thiết bị staging. Theo [nfr-verification.md](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/cb1ed502f48042aacb64915bfeb08c283b21532f/docs/06-testing/nfr-verification.md) và [#264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264), cả 5 HN vẫn NOT FINAL SRS ACCEPTANCE; Release Gate HOLD. Số liệu dẫn báo cáo QA, chưa rehash raw artifact trong lượt này.
 
 ## 5. Ba điểm AUTH từ issue #5 (đã chốt 23/11, `docs/quan-ly/quyet-dinh-AUTH-01-06-09.md`, PR #271)
 

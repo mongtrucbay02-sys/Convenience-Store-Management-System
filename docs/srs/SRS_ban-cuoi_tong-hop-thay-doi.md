@@ -8,12 +8,13 @@ Nguồn:
 - ADR-002 (PR #231) và ADR-003 (PR #281).
 - Kết quả X1 → X10 đăng ở issue #257 ngày 27/11.
 
-Đối chiếu code tại `develop` `cc20336`; CI 877/877.
+Đối chiếu code tại `develop` `b3159dd` (29/11/2026): CI 904/904 (run 46219441132), E2E Chromium 1/1 (run 46219441163). Phạm vi theo quyết định của #5 ngày 28/11 ở #257 (đồng ý cùng #3; #5 xác nhận phương án đóng băng tích điểm).
 
 Cột "Trạng thái":
 - **Đã chốt**: có quyết định. Gồm các mục X1 → X10 không bị phản đối trước 20:00 ngày 25/11.
 - **Đã cài đặt**: có code trên `develop`.
 - **Chờ quyết định**: đã hỏi nhóm ở #257, chưa có trả lời. SRS chưa sửa mục này.
+- **Cắt / Tạm tắt / Khóa**: đã chốt ở #257 ngày 28/11. Không ghi "đạt" cho các use case này; phần tạm tắt, khóa chưa nghiệm thu.
 - **Đề xuất**: #1 đề xuất theo hiện trạng code, **chưa được #5 duyệt**. Không dùng làm bằng chứng nghiệm thu.
 
 Sửa ngày 28/11 theo review của #2 ở PR #301 (SRS-R01 → R10). Mục nào còn "chờ quyết định" hoặc "đề xuất" thì chờ #5 chốt ở #257.
@@ -63,12 +64,14 @@ Use case cắt được SRS ghi "Không thuộc bản nộp" kèm lý do (thiế
 | BC-09, BC-10, BC-11 | #248 → #250 | Could | Có (#275, #289) | **Giữ** (#5 rút khỏi danh sách cắt, 23/11) |
 | KM-05, KM-06 | #247, #246 | Could | Có (#275, #289) | **Giữ** (#5, 23/11) |
 | DT-07 Danh sách phiếu đổi trả | #237 | Should | Có (#287) | **Giữ** (X8) |
-| NH-09 Lịch sử nhập theo NCC | #146 | Could | Có (#294, 26/11; 31 test `SupplierPurchaseHistoryTests`) | **Đề xuất giữ** (đã có code và test; X7 ngày 23/11 ghi cắt khi chưa có code) – **chờ #5 xác nhận** |
-| DT-03 Đổi hàng | #238 | Could | Chưa; PR #291 đang bị yêu cầu sửa (người hoàn tiền, API, snapshot đổi hàng, test liên module) | **Chờ quyết định.** Chỉ giữ nếu trước khi #5 gắn tag: #291 xử lý xong review, gộp vào `develop` với CI xanh, có kiểm thử liên module và qua nghiệm thu; không đạt thì ghi "Không thuộc bản nộp" |
-| DT-06 Duyệt đổi trả ngoại lệ | #239 | Could | Chưa; PR #291 | **Chờ quyết định**, cùng điều kiện như DT-03 |
+| NH-09 Lịch sử nhập theo NCC | #146 | Could | Có (#294, 26/11; 31 test `SupplierPurchaseHistoryTests`) | **Giữ** – đã chốt 28/11 (#5, #3; #257) |
+| DT-03 Đổi hàng | #238 | Could | Có code ở PR #291 (chưa gộp) | **Cắt – không thuộc bản nộp.** Chốt 28/11 (#5, #3; #257); #238 đóng "not planned". Không gộp nguyên trạng #291; chỉ tách phần DT-07 và sửa lỗi còn cần |
+| DT-06 Duyệt đổi trả ngoại lệ | #239 | Could | Có code ở PR #291 (chưa gộp) | **Cắt – không thuộc bản nộp.** Chốt 28/11; #239 đóng "not planned" |
 | AUTH-04 Xem/cập nhật hồ sơ cá nhân | #110 | Could | **Không** (issue đóng 04/11 chỉ kèm tệp giao diện; `GET/PUT /api/v1/me` không có trong code) | **Đề xuất** ghi không thuộc bản nộp (mức Could) – **chờ #5 quyết định**. Phát hiện khi đối chiếu API ngày 28/11 |
 | DT-08 Cấu hình chính sách đổi trả | #253 | Could | Không (đổi trả vẫn dùng bảng `chinh_sach_doi_tra`, chỉ thiếu màn hình chỉnh) | **Cắt** (X7; #253 đóng "not planned" 26/11) |
-| KH-07 Cấu hình quy tắc tích điểm | #189 | Could | Chưa có màn hình cấu hình; POS đã đọc quy tắc mới nhất từ `quy_tac_tich_diem` (mặc định 10.000 đ = 1 điểm) | **Chờ quyết định.** X7 ngày 23/11 ghi cắt, nhưng #189 được **mở lại ngày 26/11** kèm phạm vi làm màn hình cấu hình (lịch 28/11 giao #6); quá hạn chưa gộp thì đóng "not planned" và dùng mặc định PA-KH-02.B. **Không** thu hồi quyền ghi `quy_tac_tich_diem` (D5, PR #300) trước khi chốt |
+| KH-07 Cấu hình quy tắc tích điểm | #189 | Could | Không có màn hình cấu hình | **Cắt – không thuộc bản nộp.** Chốt 28/11; #189 đóng "not planned" |
+| KH-06 Tích điểm tự động khi thanh toán | #186 | Should | Có (POS-07 cộng điểm theo `quy_tac_tich_diem`) | **Tạm tắt (DISABLED / FREEZE)** – chốt 28/11: hóa đơn mới sau mốc tắt không cộng điểm; giữ nguyên điểm và lịch sử đã có, vẫn thu hồi hợp lệ khi hủy/trả. **Việc tắt chưa áp dụng và chưa nghiệm thu** |
+| KH-08 Điều chỉnh điểm thủ công | #187 | Could | Có | **Khóa (LOCKED / FREEZE)** – chốt 28/11: chặn ở máy chủ, không chỉ ẩn giao diện; code ở PR #305 (nháp, chưa gộp). **Chưa nghiệm thu** |
 | AI-01 Gợi ý số lượng nhập | – | – | Không | **Cắt**, giữ thiết kế ở ADR-001 mục 3.11 (X9) |
 
 Tham khảo: [báo cáo module tuần 8](../05-implementation/week8-bc-kh-km-report.md), [NH-09](../05-implementation/NH09.md), [ma trận nghiệm thu cuối](../06-testing/test-reports/final-acceptance-matrix.md).
@@ -79,7 +82,7 @@ Tham khảo: [báo cáo module tuần 8](../05-implementation/week8-bc-kh-km-rep
 | --- | --- | --- |
 | NFR-BM-09 | Bản triển khai trực tuyến dùng HTTPS | **Chưa kiểm chứng**: chưa có bản web trực tuyến (#242 đang mở). Lưu ý: đây là HTTPS giữa trình duyệt và web; khác với TLS `VerifyFull` giữa backend và Supabase (#286, #298), phần này đã có |
 | NFR-HN-01 → 05 | Thời gian phản hồi ≤ 1–3 giây, ≥ 5 người dùng đồng thời (dữ liệu mẫu 1.000 sản phẩm, 10.000 hóa đơn) | **CHƯA KIỂM CHỨNG.** Chưa có kết quả đo. #4 đo trên PostgreSQL 17 cô lập đúng quy mô dữ liệu, **không nạp dữ liệu hiệu năng vào Supabase dùng chung**; #176 tối ưu truy vấn còn mở |
-| NFR kiểm thử | Test tự động | 877 test trên PostgreSQL 17 cô lập, chạy trong CI cho mỗi PR (lượt `cc20336`: 877/877); chạy lại cục bộ ngày 27/11 cũng 877/877. CI dùng quyền rộng hơn Supabase, nên **không chứng minh quyền ghi trên Supabase** |
+| NFR kiểm thử | Test tự động | Tại `b3159dd` (29/11): **904/904** test trên PostgreSQL 17 cô lập (CI run 46219441132); **E2E Chromium 1/1** – đăng nhập, thêm hàng, thanh toán tiền mặt, hóa đơn, đối chiếu tồn và quỹ (run 46219441163). Có thêm diễn tập sao lưu/khôi phục schema và đo hiệu năng proxy HTTP (#4, PR #304). CI dùng quyền rộng hơn Supabase, nên **không chứng minh quyền ghi trên Supabase** |
 
 ## 5. Ba điểm AUTH từ issue #5 (đã chốt 23/11, `docs/quan-ly/quyet-dinh-AUTH-01-06-09.md`, PR #271)
 
@@ -92,6 +95,6 @@ Tham khảo: [báo cáo module tuần 8](../05-implementation/week8-bc-kh-km-rep
 ## 6. Việc còn lại để ra SRS bản cuối
 
 1. ~~Đọc phản hồi X1 → X10 sau 20:00 25/11~~: không có phản đối; kết quả đã đăng ở #257 ngày 27/11.
-2. Chờ #5 chốt ở #257: NH-09 (đề xuất giữ), DT-03/DT-06 (theo điều kiện ở mục 3), KH-07 (#189 mở lại), AUTH-04 (đề xuất cắt), C2 triển khai (#242 mở lại). Sau khi #5 gắn tag, chốt lại theo code tại tag.
+2. ~~Chờ #5 chốt phạm vi~~: #5 chốt ngày 28/11 ở #257 – giữ NH-09, BC-09/10/11, KM-05/06; cắt DT-03, DT-06, KH-07; KH-06 tạm tắt, KH-08 khóa (chưa nghiệm thu). Còn chờ: **AUTH-04** (đề xuất cắt) và **C2 triển khai web** (#242).
 2a. Ma trận 27 use case Must, issue, test và ngưỡng NFR chính thức: `docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md`.
-3. #1 sửa tệp Word theo mục 1–5 (bật theo dõi thay đổi), kèm bản PDF hiển thị các thay đổi để review: `docs/srs/SRS_ban-cuoi_du-thao_28-11-2026.docx` và `.pdf`. Sau khi #5 chốt: chấp nhận thay đổi, xuất PDF bản cuối.
+3. #1 sửa tệp Word theo mục 1–5 (bật theo dõi thay đổi), kèm bản PDF hiển thị các thay đổi để review: `docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx` và `.pdf`. Sau khi #5 chốt: chấp nhận thay đổi, xuất PDF bản cuối.

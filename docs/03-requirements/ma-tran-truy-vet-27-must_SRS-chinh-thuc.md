@@ -3,8 +3,8 @@
 Soạn 28/11/2026 · #1 Phạm Gia Thăng (phụ trách SRS, use case). Trả lời QA-02 và QA-04 trong review PR #304.
 
 **Nguồn:**
-- **SRS chính thức** v1.0.3, mục 3.2 (bảng MoSCoW) và mục 5 (NFR). Bản Word ở PR #301: `docs/srs/SRS_ban-cuoi_du-thao_28-11-2026.docx`.
-- Test lấy từ lượt chạy toàn bộ 877 test trên PostgreSQL 17.12 cô lập (#1, 27/11, commit `cc20336`, 877/877 đạt).
+- **SRS chính thức** v1.0.3, mục 3.2 (bảng MoSCoW) và mục 5 (NFR). Bản Word ở PR #301: `docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx`.
+- Test lấy từ lượt CI tại `develop` `b3159dd` ngày 29/11: **904/904** (run 46219441132) và E2E Chromium 1/1 (run 46219441163). Lượt cũ: 877/877 tại `cc20336` (27/11).
 
 > Các tệp `requirements-traceability.md`, `acceptance-criteria.md`, `non-functional-requirements.md`, `moscow-priority.md`, `srs.md` trong thư mục này mang nhãn **SIMULATED**. Đó là bản giả lập giai đoạn 1–3, **không phải SRS chính thức**: mã NFR-02, NFR-03… và nhãn POS-08, NH-03 ở đó khác nghĩa với SRS. Kiểm thử và báo cáo cuối dùng mã ở tệp này.
 
@@ -14,7 +14,7 @@ Cách đọc (sửa 28/11 theo SRS-R04):
 - **Tiêu chí chấp nhận** của mỗi dòng là luồng chính và các ngoại lệ (E…) của use case trong SRS chính thức mục 3.4 → 3.12.
 - **Test tự động**: tên lớp test (số ca) liên quan trực tiếp tới use case; mã test = tên lớp và phương thức.
 - **Loại test**: Unit; HTTP (gọi qua ứng dụng thật); tích hợp PG (PostgreSQL 17 cô lập); render (giao diện).
-- **Kết quả chạy**: "Đạt" = mọi ca của các lớp nêu ở dòng đó đều đạt trong lượt chạy toàn bộ tại commit `cc20336` (CI GitHub Actions 877/877 và #1 chạy lại cục bộ ngày 27/11 trên PostgreSQL 17.12, 877/877; bằng chứng: log CI và tệp TRX). "Đạt" ở đây là **test tự động đạt**, chưa phải nghiệm thu người dùng hay nghiệm thu trên Supabase.
+- **Kết quả chạy**: "Đạt" = mọi ca của các lớp nêu ở dòng đó đều đạt trong lượt CI tại `b3159dd` ngày 29/11 (904/904; bằng chứng: log CI và tệp TRX). Lượt trước: 877/877 tại `cc20336`. "Đạt" ở đây là **test tự động đạt**, chưa phải nghiệm thu người dùng hay nghiệm thu trên Supabase.
 - "Chưa có test riêng": chưa tìm thấy test tự động gắn trực tiếp với use case, không có nghĩa là chức năng lỗi.
 
 | # | Use case | Issue | Test tự động (lớp, số ca) | Loại test | Kết quả chạy | Ghi chú |
@@ -31,14 +31,14 @@ Cách đọc (sửa 28/11 theo SRS-R04):
 | 10 | SP-05 Cập nhật giá bán | #60 | `Sp05PricingHttpTests` (16), `Sp05PricingUnitTests` (10), `Sp05PricingPostgreSqlTests` (5); `PostgreSqlRuntimeTests.SM02_…` | Unit, HTTP, tích hợp PG | Đạt | |
 | 11 | SP-07 Xem danh sách danh mục | #62 | `CategoryHttpFeatureTests` (28), `CategoryServiceTests` (9), `CategoriesControllerTests` (7), `CategoryPostgreSqlTests` (1) | Unit, HTTP, tích hợp PG | Đạt | |
 | 12 | SP-08 Thêm/sửa danh mục | #63 | `Sp08CategoryHttpTests` (13), `Sp08CategoryUnitTests` (5), `Sp08CategoryPostgreSqlTests` (1); `HaTang.DanhMucConcurrencyTests` (15) | Unit, HTTP, tích hợp PG | Đạt | |
-| 13 | KHO-01 Xem tồn kho hiện tại | #89 | `Inventory.DichVuKhoTests.LayTonKho_KhongKhoa_TraDungThuTuVaCoDuoiNguong` | Tích hợp PG (tầng dịch vụ) | Đạt | Chỉ có test tầng dịch vụ; **chưa có test HTTP/trang tồn kho** |
+| 13 | KHO-01 Xem tồn kho hiện tại | #89 | `Inventory.DichVuKhoTests.LayTonKho_…`; **`PostgreSqlRuntimeTests.Kho01_HttpStockListFiltersAndNoMutation`** (#4, PR #304) | HTTP, tích hợp PG | Đạt | Có test HTTP trang tồn kho từ 28/11 |
 | 14 | NH-01 Xem danh sách NCC | #65 | `PostgreSql.PurchasingParityTests` (SM08/SM13, 14 ca) | HTTP, tích hợp PG | Đạt | |
-| 15 | NH-02 Thêm/sửa NCC | #66 | **Chưa có test riêng** | – | Chưa có | Cần test tạo, sửa, trùng SĐT/mã NCC |
-| 16 | NH-04 Tạo phiếu nhập (nháp) | #92 | `Inventory.PurchaseReceiptFlowTests` (2) | Tích hợp PG | Đạt | Chỉ qua luồng xác nhận; nên thêm test tạo nháp |
+| 15 | NH-02 Thêm/sửa NCC | #66 | **`PostgreSqlRuntimeTests.Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf`** (#4, PR #304) | HTTP, tích hợp PG | Đạt | Tạo, sửa, trùng SĐT, phiên bản cũ, CSRF |
+| 16 | NH-04 Tạo phiếu nhập (nháp) | #92 | `Inventory.PurchaseReceiptFlowTests` (2); **`PostgreSqlRuntimeTests.Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock`** (#4) | HTTP, tích hợp PG | Đạt | Lưu nháp không đổi tồn |
 | 17 | NH-06 Xác nhận nhập kho | #94 | `TichHopDichVuKhoTests.Nh06_…`; `PurchaseReceiptFlowTests.ConfirmingDraft…`; `PostgreSqlRuntimeTests.Purchasing_ConfirmTwice…` | Tích hợp PG | Đạt | |
 | 18 | NH-07 Tra cứu phiếu nhập | #95 | `PostgreSql.PurchasingParityTests` (lọc NCC, ngày, trạng thái) | HTTP, tích hợp PG | Đạt | |
 | 19 | POS-01 Tạo đơn, tìm, thêm vào giỏ | #33 | `PostgreSqlRuntimeTests.Cart_ConcurrentFirstRequests…`, `…Search_PreservesVietnameseAccent…`; `PosPromotionDatabaseTests` | Tích hợp PG | Đạt | |
-| 20 | POS-02 Chỉnh sửa giỏ hàng | #34 | **Chưa có test riêng** (gián tiếp: `PosHeldOrderTests`, `PosPromotionDatabaseTests.Cart_…`) | – | Chưa có | Cần test sửa số lượng, xóa dòng, vượt tồn |
+| 20 | POS-02 Chỉnh sửa giỏ hàng | #34 | **`PostgreSqlRuntimeTests.Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice`** (#4, PR #304) | HTTP, tích hợp PG | Đạt | Sửa số lượng, xóa dòng, số lượng sai; không đổi tồn, không tạo hóa đơn |
 | 21 | POS-05 Thanh toán tiền mặt, tiền thừa | #35 | `PostgreSqlRuntimeTests.Checkout_CommitsInvoiceStockPointsAndCash…` | Tích hợp PG | Đạt | Nên thêm ca biên: tiền khách đưa < tổng |
 | 22 | POS-07 Hoàn tất đơn, in hóa đơn | #97 | `TichHopDichVuKhoTests.Pos07_*` (3); `…Checkout_…PreventsDuplicateSale`; `…ConcurrentCheckout_LastItemSoldOnce…`; `PosInvoiceReceiptRenderTests` (3) | Tích hợp PG, render | Đạt | Bán đồng thời món cuối |
 | 23 | POS-09 Hủy đơn đang bán | #36 | `Auth.DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart…`; `…HeldOrder_HoldRecallAndCancel…` | Tích hợp PG | Đạt | |
@@ -48,11 +48,8 @@ Cách đọc (sửa 28/11 theo SRS-R04):
 | 27 | BC-03 Doanh thu theo sản phẩm, bán chạy | #106 | `OperationalReportsServiceTests`; `ReportSnapshotPostgreSqlTests` (6) | Unit, tích hợp PG | Đạt | |
 
 **Tổng hợp:**
-- 25/27 use case Must có test tự động liên quan, **và các test đó đều đạt** trong lượt 877/877 tại `cc20336`. Đây là kết quả test tự động, chưa phải nghiệm thu.
-- NH-02 và POS-02 chưa có test riêng.
-- KHO-01 và NH-04 mới chỉ có test tầng dịch vụ.
+- **27/27** use case Must có test tự động liên quan (#4 bổ sung NH-02, POS-02, KHO-01, NH-04 ngày 28/11), **và các test đó đều đạt** trong lượt 904/904 tại `b3159dd`; POS-07 có thêm E2E Chromium 1/1. Đây là kết quả test tự động, chưa phải nghiệm thu.
 - Cả 27 issue đều đã đóng.
-- Đề nghị #4 bổ sung 4 nhóm ca kiểm thử thủ công hoặc tự động cho NH-02, POS-02, KHO-01, NH-04 trước ngày 04/12.
 
 ## 2. Ngưỡng hiệu năng chính thức (SRS mục 5, "Đã chốt")
 

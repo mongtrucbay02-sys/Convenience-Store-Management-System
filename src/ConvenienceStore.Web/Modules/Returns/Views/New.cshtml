@@ -24,7 +24,7 @@
                 <p>Thực trả: @line.UnitPaid.ToString("N0") đ/@line.Unit · Còn được trả: @line.Remaining</p>
                 @if (line.Forbidden)
                 {
-                    <p class="return-warning">Danh mục không đổi trả — phiếu sẽ cần quản lý duyệt.</p>
+                    <p class="return-warning">Sản phẩm thuộc danh mục không đổi trả. Hãy để số lượng trả bằng 0.</p>
                 }
                 @if (line.Discontinued)
                 {
@@ -54,6 +54,5 @@
             </fieldset>
         }
         <button type="submit">Tính tiền hoàn</button>
-        <a asp-controller="ReturnOrders" asp-action="Exchange" asp-route-invoiceId="@Model.Invoice.InvoiceId">Khách muốn đổi hàng → DT-03</a>
     </form>
 </div>

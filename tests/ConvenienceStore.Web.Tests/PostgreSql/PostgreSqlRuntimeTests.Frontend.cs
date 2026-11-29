@@ -13,7 +13,7 @@ using Microsoft.Playwright;
 
 namespace ConvenienceStore.Web.Tests.PostgreSql;
 
-// #69/#112/#114/#193. Dedicated CI matrix only; the inherited fixture creates and
+// #69/#112/#114/#193/#254. Dedicated CI matrix only; the inherited fixture creates and
 // drops its own loopback PG17 database. No connection to the shared Supabase.
 public sealed partial class PostgreSqlRuntimeTests
 {
@@ -82,15 +82,18 @@ public sealed partial class PostgreSqlRuntimeTests
             await ObserveFrontendAsync(page, "pos-receipt", receiptPath, evidence, observations);
 
             long invoiceId;
+            string invoiceCode;
             await using (var db = Db())
             {
                 var invoice = Assert.Single(await db.HoaDons.AsNoTracking().ToListAsync());
                 invoiceId = invoice.Id;
+                invoiceCode = invoice.MaHoaDon;
                 Assert.Equal(20000, invoice.TongThanhToan);
                 Assert.Equal(fixture.StockAfterPurchase - 1, (await db.TonKhos.SingleAsync(x => x.SanPhamId == fixture.ProductId)).SoLuongTon);
                 Assert.Equal(1020000, (await db.QuyTienMats.SingleAsync()).SoDu);
             }
             observations.Add(new { check = "checkout_database_reconciliation", invoiceId, total = 20000, status = "PASS" });
+            await CheckFrontendCutControlsAsync(page, fixture.ProductId, invoiceId, invoiceCode, evidence, observations);
 
             // Produce DT-02 through the production service; the browser checks the
             // saved receipt/read-only reprint. This is not a DT-02 entry-form E2E.
@@ -124,7 +127,18 @@ public sealed partial class PostgreSqlRuntimeTests
                 ("purchase", $"/NhapHang/{fixture.PurchaseId}"), ("invoice-reprint", $"/Invoices/{invoiceId}")
             };
             foreach (var (name, path) in pages)
+            {
                 await ObserveFrontendAsync(page, name, path, evidence, observations);
+                if (name == "customer-history")
+                {
+                    Assert.Equal(0, await page.Locator("form[action*='/Customers/Adjust'], input[name='Points']").CountAsync());
+                    Assert.Contains("Điều chỉnh điểm thủ công đang tạm khóa", await page.Locator("main").InnerTextAsync());
+                    Assert.Equal(2, await page.Locator("main table").CountAsync());
+                    Assert.True(await page.GetByRole(AriaRole.Heading, new() { Name = "Lịch sử mua hàng", Exact = true }).IsVisibleAsync());
+                    Assert.True(await page.GetByRole(AriaRole.Heading, new() { Name = "Biến động điểm", Exact = true }).IsVisibleAsync());
+                    observations.Add(new { check = "kh08_adjust_ui_hidden_history_tables_preserved", backend_enforcement = "PENDING PR305", status = "PASS" });
+                }
+            }
             // Admin cancellation UI is intentionally present on screen and must
             // disappear in print without hiding the saved invoice itself.
             await PrintFrontendAsync(page, "invoice-reprint-k80", ".receipt-paper", 80, requested!, evidence, observations);
@@ -163,7 +177,7 @@ public sealed partial class PostgreSqlRuntimeTests
             var report = new { schema_version = 1, status, browser = requested, browser_version = browser.Version,
                 checked_at = DateTimeOffset.UtcNow, viewports = new[] { 360, 768, 1366, 1920 },
                 scope = "Synthetic isolated PG17; actual app pages and browser print media. No physical printer, native print-dialog or release approval.",
-                not_verified = new[] { "Native print dialog and K80/A4 hardware", "Expiry alerts: current model has no expiry data", "CUT/LOCKED integration depends on PR305/307", "Human mockup/handoff/reviewer acceptance" },
+                not_verified = new[] { "Native print dialog and K80/A4 hardware", "Expiry alerts: current model has no expiry data", "CUT UI hidden; direct-route/backend enforcement pending PR305/307", "Human mockup/handoff/reviewer acceptance" },
                 observations, javascript_errors = errors };
             await File.WriteAllTextAsync(Path.Combine(evidence, "frontend-observations.json"),
                 JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
@@ -234,7 +248,7 @@ public sealed partial class PostgreSqlRuntimeTests
                   const root = document.documentElement;
                   const overflow = [...document.querySelectorAll('main *')].filter(e => {
                     const r = e.getBoundingClientRect();
-                    return r.width > 0 && r.right > innerWidth + 1 && !e.closest('.table-responsive,[data-ui-table],.sm-chart-scroll');
+                    return r.width > 0 && r.right > innerWidth + 1 && !e.closest('.table-responsive,[data-ui-table],.sm-chart-scroll,.ret-table-wrap');
                   }).slice(0,8).map(e => ({tag:e.tagName,cls:e.className,width:e.getBoundingClientRect().width}));
                   return {viewport:innerWidth, document:root.scrollWidth, client:root.clientWidth, overflow};
                 }
@@ -294,6 +308,65 @@ public sealed partial class PostgreSqlRuntimeTests
         await region.PressAsync("ArrowRight");
         await page.WaitForFunctionAsync("() => document.querySelector('[data-ui-table]').scrollLeft > 0");
         observations.Add(new { check = "mobile_menu_escape_and_keyboard_table_scroll", status = "PASS" });
+    }
+
+    private async Task CheckFrontendCutControlsAsync(IPage page, long productId, long invoiceId, string invoiceCode,
+        string evidence, List<object> observations)
+    {
+        var lookup = "/Returns?ma=" + Uri.EscapeDataString(invoiceCode);
+        var formPath = $"/Returns/New?invoiceId={invoiceId}";
+        await ObserveFrontendAsync(page, "return-lookup-eligible", lookup, evidence, observations);
+        Assert.Contains(invoiceCode, await page.Locator(".ret-invoice").InnerTextAsync());
+        Assert.Equal(1, await page.Locator("a[href^='/Returns/New']").CountAsync());
+        Assert.Equal(0, await page.Locator("a[href*='/Returns/Exchange']").CountAsync());
+        await ObserveFrontendAsync(page, "return-new", formPath, evidence, observations);
+        Assert.Equal(0, await page.Locator("a[href*='/Returns/Exchange']").CountAsync());
+        await SubmitReturnPreviewFrontendAsync(page);
+        var create = page.Locator("form[action='/Returns/Create']");
+        Assert.Equal(1, await create.CountAsync());
+        Assert.NotNull(await create.Locator("input[name='Request.CashConfirmed']").GetAttributeAsync("required"));
+        Assert.False(string.IsNullOrWhiteSpace(await create.Locator("input[name='Request.ConfirmationToken']").InputValueAsync()));
+        await CaptureFrontendAsync(page, "return-preview-normal", "/Returns/Preview", evidence, observations);
+        observations.Add(new { check = "dt03_navigation_hidden_normal_dt02_confirmation_preserved", status = "PASS" });
+
+        // Change only the isolated fixture's policy to exercise the unavailable
+        // UI. No return is submitted and the policy is restored before DT-02.
+        await using (var db = Db())
+            await db.ChayAsync("UPDATE danh_muc SET khong_doi_tra=TRUE WHERE id=(SELECT danh_muc_id FROM san_pham WHERE id=@id)", default, ("@id", productId));
+        try
+        {
+            await ObserveFrontendAsync(page, "return-lookup-exception", lookup, evidence, observations);
+            Assert.Equal(0, await page.Locator("a[href^='/Returns/New'], a[href*='/Returns/Exchange']").CountAsync());
+            Assert.Contains("Ngoại lệ — không thể trả", await page.Locator(".ret-invoice").InnerTextAsync());
+            await page.GotoAsync(formPath);
+            await SubmitReturnPreviewFrontendAsync(page);
+            Assert.Equal(0, await page.Locator("form[action='/Returns/Create'], input[name='Request.ConfirmationToken']").CountAsync());
+            Assert.Contains("Không thể lập phiếu cho giao dịch này vì luồng duyệt ngoại lệ đã tạm ngừng", await page.Locator("main").InnerTextAsync());
+            Assert.True(await page.GetByRole(AriaRole.Link, new() { Name = "Quay lại chọn hàng", Exact = true }).IsVisibleAsync());
+            await CaptureFrontendAsync(page, "return-preview-unavailable", "/Returns/Preview", evidence, observations);
+            await using var db = Db();
+            Assert.Empty(await db.PhieuDoiTras.ToListAsync());
+            Assert.Equal(1020000, (await db.QuyTienMats.SingleAsync()).SoDu);
+            observations.Add(new { check = "dt06_exception_ui_has_no_submit_no_return_or_cash_mutation", backend_enforcement = "PENDING PR307", status = "PASS" });
+        }
+        finally
+        {
+            await using var db = Db();
+            await db.ChayAsync("UPDATE danh_muc SET khong_doi_tra=FALSE WHERE id=(SELECT danh_muc_id FROM san_pham WHERE id=@id)", default, ("@id", productId));
+        }
+    }
+
+    private static async Task SubmitReturnPreviewFrontendAsync(IPage page)
+    {
+        await page.Locator("input[name='Request.Lines[0].Quantity']").FillAsync("1");
+        await page.Locator("select[name='Request.Lines[0].Reason']").SelectOptionAsync("LOI_SAN_PHAM");
+        await page.Locator("input[name='Request.Lines[0].Condition']").FillAsync("Nguyên hộp — dữ liệu mô phỏng UI");
+        var response = await page.RunAndWaitForResponseAsync(
+            async () => await page.Locator("form[action='/Returns/Preview'] button[type=submit]").ClickAsync(),
+            r => new Uri(r.Url).AbsolutePath == "/Returns/Preview" && r.Request.Method == "POST");
+        Assert.Equal(200, response.Status);
+        await page.GetByRole(AriaRole.Heading, new() { Name = "Xác nhận trả hàng", Exact = true }).WaitForAsync();
+        Assert.Equal("/Returns/Preview", new Uri(page.Url).AbsolutePath);
     }
 
     private async Task CheckFrontendConfirmationAsync(IPage page, long productId, string evidence, List<object> observations)

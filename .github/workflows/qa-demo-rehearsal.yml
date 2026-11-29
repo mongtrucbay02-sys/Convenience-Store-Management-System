@@ -1,0 +1,39 @@
+name: QA demo data and restore
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo-rehearsal:
+    name: Synthetic demo seed, reports and restore (PG17)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout tested source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify cleanup ownership and daemon-failure behavior
+        run: python3 scripts/ci/test-demo-cleanup.py
+      - name: Seed, reconcile, repeat and restore disposable demo database
+        run: bash scripts/ci/run-demo-rehearsal.sh 2026-11-29 artifacts/demo-rehearsal
+      - name: Record source and evidence checksums
+        if: always()
+        run: python3 scripts/ci/write-qa-evidence.py artifacts/demo-rehearsal
+      - name: Upload synthetic dump and reconciliation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: demo-seed-restore-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/demo-rehearsal/**
+          if-no-files-found: error
+          retention-days: 7

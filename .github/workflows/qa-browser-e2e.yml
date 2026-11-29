@@ -5,12 +5,13 @@ on:
   push:
     branches: [develop]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: qa-browser-${{ github.event.pull_request.number || github.ref }}
+  group: qa-browser-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -48,9 +49,9 @@ jobs:
         run: dotnet restore ConvenienceStoreManagement.slnx
       - name: Build app and tests
         run: dotnet build ConvenienceStoreManagement.slnx -c Release --no-restore
-      - name: Install Chromium and OS libraries
+      - name: Install Chromium, Chrome, Edge, Firefox and OS libraries
         shell: pwsh
-        run: ./tests/ConvenienceStore.Web.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+        run: ./tests/ConvenienceStore.Web.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium chrome msedge firefox
       - name: Run real-browser test on disposable local database
         env:
           ConnectionStrings__CuaHangPostgreSqlTest: "Host=127.0.0.1;Port=${{ job.services.postgres.ports['5432'] }};Database=postgres;Username=postgres;Password=ci-only-postgres-password;Pooling=false;"

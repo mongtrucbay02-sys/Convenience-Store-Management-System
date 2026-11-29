@@ -1,0 +1,62 @@
+{
+  "status": "READY_FOR_DOCUMENT_REVIEW",
+  "prepared_date": "2026-11-29",
+  "issues": [
+    245,
+    265
+  ],
+  "evidence_source_sha": "b3159dd817cd17b0a67c9f93a713def62429344a",
+  "files": [
+    {
+      "path": "qa-deployment-huy-2026-11-29.docx",
+      "format": "docx",
+      "bytes": 139631,
+      "sha256": "2982fbc35b814fc2b5c3f351e88637577e5777adead1d22a02f53fa601cb3b2c",
+      "rendered_pages_or_slides": 8,
+      "visually_reviewed_pages_or_slides": 8
+    },
+    {
+      "path": "slides/qa-deployment-huy-2026-11-29.pptx",
+      "format": "pptx",
+      "bytes": 176801,
+      "sha256": "65b4bc9886167f82e3e5c15c8887d36143aed433eed352b1ce03878eea824b59",
+      "rendered_pages_or_slides": 10,
+      "visually_reviewed_pages_or_slides": 10
+    }
+  ],
+  "templates": {
+    "repository": "mongtrucbay02-sys/Convenience-Store-Management-System",
+    "commit": "53b9ad362f9615e96031ebacc4e68c47597081c4",
+    "docx": "docs/10-final-report/bao-cao-cuoi-ky_ban-nhap_v1_28-11-2026.docx",
+    "pptx": "docs/10-final-report/slides/slide_tong-quan-phan-tich_v1_28-11-2026.pptx",
+    "reference_docx_sha256": "8500fa66056dadfae12dfe445ba9ee577e3fcf29ad30f06fbf88d7f6e36e8654",
+    "reference_pptx_sha256": "3eeb773cfaf3af9063059f9346f62eb07717c879d43a334a8aa10da9b06e586c",
+    "trang_template_confirmation": "PENDING"
+  },
+  "presentation_validation": {
+    "package_integrity": "PASS",
+    "layout_findings": 0,
+    "layout_warnings": 0,
+    "font_policy": "PASS_REFERENCE_CAMBRIA_CALIBRI",
+    "native_table_count": 6,
+    "editable_diagram_count": 2,
+    "artifact_tool_reimport": "PASS",
+    "native_powerpoint_execution_verified": false
+  },
+  "document_validation": {
+    "renderer": "LibreOfficeDev 26.8.0.0.alpha0 via documents render_docx.py",
+    "pages": 8,
+    "visual_review": "PASS",
+    "final_render_identical_after_unused_template_media_cleanup": true,
+    "page_size": "A4",
+    "body_font": "Times New Roman 13 pt"
+  },
+  "remaining_review_dependencies": [
+    "Thang: report/SRS/traceability review and integration into the shared report",
+    "Yen: independent technical/evidence review of document claims",
+    "Trang: confirm that the available PR303 slide template satisfies issue265",
+    "Huy: personally confirm AI diary and contribution statements before using them as self-attestation"
+  ],
+  "release_gate": "HOLD",
+  "claim_boundary": "Deliverable creation and layout verification are complete. Human review, per-use-case acceptance, full NFR acceptance and system release are not self-approved."
+}

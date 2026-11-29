@@ -67,6 +67,22 @@ Các probes sau nằm trong suite thường có TRX PASS tại implementation so
 
 HTTPS website (NFR-BM-09 theo crosswalk nguồn) khác PostgreSQL TLS `VerifyFull`. DB TLS không chứng minh certificate/redirect/cookie của web; #242 chưa có deployment evidence đầy đủ.
 
-## 5. Gate
+## 5. Tương thích NFR-TC — tiêu chí chính thức và phép kiểm tra
+
+Nguồn trực tiếp: SRS v1.0.3 mục 5 trong [Word tại PR #301, SHA ff68536](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/srs/SRS_ban-cuoi_du-thao_28-11-2026.docx). SRS vẫn là bản đề nghị đang review; cần phân biệt nội dung “đã chốt” trong tài liệu với phê duyệt bản cuối của nhóm.
+
+| Mã | Yêu cầu nguồn | Cách kiểm tra và evidence | Trạng thái nghiệm thu |
+|---|---|---|---|
+| NFR-TC-01 | Giao diện responsive, dùng được từ 360px đến 1920px; POS tối ưu từ 1366px. Responsive đã chốt, các kích thước là đề xuất trong SRS. | Browser test mở POS ở 360/1366/1920px; đo document/client width; nút thêm hàng phải hiển thị và nằm trong chiều ngang viewport; lưu screenshot từng kích thước; chạy thanh toán ở 1366px và đối soát PG17. | Có test tự động cho bề mặt POS trong revision này; chờ kết quả CI đúng SHA. Chưa đại diện mọi màn hình, zoom, thiết bị cảm ứng hoặc khoảng chiều rộng liên tục. |
+| NFR-TC-02 | Chrome, Edge, Firefox bản mới nhất; trạng thái đã chốt trong SRS. | Cùng method browser E2E chạy với Chrome channel `chrome`, Edge channel `msedge`, Firefox của Playwright; Chromium là môi trường đối chiếu thêm. Lưu browserVersion, Playwright version, OS, kiến trúc, ảnh và trace riêng từng engine/channel. | Chờ CI đúng SHA và reviewer đối chiếu phiên bản với bản phát hành browser ở ngày chạy. Firefox Playwright là bản tương thích công cụ, không tự tuyên bố bằng Firefox stable mới nhất. Không suy ra Windows/macOS đã thử từ runner Linux. |
+| NFR-TC-03 | Máy trạm không cần cài gì ngoài trình duyệt và driver máy in; trạng thái đã chốt trong SRS. | Chạy tác vụ từ một máy trạm sạch chỉ có browser, xác nhận không yêu cầu .NET/Node/PostgreSQL ở máy trạm; in thử K80 qua driver thực, ghi browser/OS/driver/máy in. Server và CI được phép có SDK/PG vì không phải máy trạm người dùng. | **NOT VERIFIED** đối với máy trạm sạch và máy in thực. Receipt HTML/ảnh/trace không thay evidence driver hoặc bản in giấy. |
+
+Method: `PostgreSqlRuntimeTests.PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation(browserTarget)`; category `BrowserE2E`. Các tham số `chromium`, `chrome`, `msedge`, `firefox` là bốn lượt riêng, mỗi lượt sử dụng database loopback riêng do fixture tạo và xóa. CI phải cài cả bốn browser; thiếu browser, assertion thất bại hoặc lỗi setup đều làm test FAIL, không tự chuyển sang SKIP/fallback Chromium.
+
+Artifact mới lưu `<target>-compatibility.json`, `<target>-pos-360.png`, `<target>-pos-1366.png`, `<target>-pos-1920.png`, `<target>-pos-receipt.png`, `<target>-pos-trace.zip` và `browser.trx`; `provenance.json`/`SHA256SUMS.txt` do workflow ghi. JSON có `completed`, số đo viewport, browser version và giới hạn phạm vi. Bản test mở rộng này **không nằm trong** evidence Chromium 1/1 tại merge SHA `b3159dd8` ([run 46219441163](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46219441163)); cần artifact mới trước khi ghi kết quả.
+
+Nội dung này hoàn thiện phương pháp và tiêu chí báo cáo NFR-TC cho #245; không đánh dấu cả nhóm NFR-TC PASS khi còn thiếu browser/OS/máy in hoặc review.
+
+## 6. Gate
 
 [QA status](qa-acceptance-status-20261128.md) phân biệt sáu merge requirements RV304 với release HOLD. NFR đã được chạy lại và kiểm artifact tại implementation SHA 9460e39; latest-head checks theo PR table chỉ giải quyết tính tái lập của contribution; acceptance NFR-HN/BM/TC và các nhóm còn lại cần phép đo đúng metric, source criteria và reviewer. Không tạo một “final report” khác ngoài rolling report.

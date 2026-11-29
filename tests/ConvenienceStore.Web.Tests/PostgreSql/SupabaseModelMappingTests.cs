@@ -13,7 +13,7 @@ public sealed class SupabaseModelMappingTests
         .UseNpgsql("Host=127.0.0.1;Database=unused;Username=unused", options => options.SetPostgresVersion(17, 0)).Options);
 
     [Fact]
-    public void Model_MatchesReadOnlySupabaseCatalog()
+    public void Model_PreservesReadOnlySupabaseCatalogAndAddsOnlyDb05Checks()
     {
         using var db = Create();
         using var contract = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,
@@ -67,12 +67,14 @@ public sealed class SupabaseModelMappingTests
         Assert.Equal(definition.Groups[3].Value.Split(", "), actual.PrincipalColumns.Select(c => c.Name));
     }
     var checkCount=tables.Values.Sum(t=>t.CheckConstraints.Count());
-    if(checkCount!=constraints.Count(c=>c.GetProperty("kind").GetString()=="c"))errors.Add("Check count "+checkCount);
+    // The captured AS-IS catalog remains historical evidence; DB-05 is a separate
+    // incremental target, not a rewrite of the Supabase snapshot.
+    if(checkCount!=constraints.Count(c=>c.GetProperty("kind").GetString()=="c")+BusinessCheckConstraintContract.Checks.Length)errors.Add("Check count "+checkCount);
     var triggerCount=model.GetEntityTypes().Sum(e=>e.GetDeclaredTriggers().Count());
     var views=relational.Views.Where(v=>v.Schema=="smartmart").Select(v=>v.Name).ToArray();
     foreach(var view in contract.RootElement.GetProperty("views").EnumerateArray())
         if(!views.Contains(view.GetProperty("name").GetString()))errors.Add("Missing view "+view.GetProperty("name").GetString());
-    Assert.Equal(31, tables.Count); Assert.Equal(307, columns); Assert.Equal(62, fks.Length); Assert.Equal(89, checkCount); Assert.Equal(17, triggerCount); Assert.Equal(3, views.Length);
+    Assert.Equal(31, tables.Count); Assert.Equal(307, columns); Assert.Equal(62, fks.Length); Assert.Equal(95, checkCount); Assert.Equal(17, triggerCount); Assert.Equal(3, views.Length);
     if(errors.Count!=0)throw new Exception(string.Join(Environment.NewLine,errors));
 
         Assert.Equal(31, tables.Values.Count(t => t.PrimaryKey is not null));
@@ -81,6 +83,11 @@ public sealed class SupabaseModelMappingTests
             var actual = Assert.Single(tables.Values.SelectMany(t => t.CheckConstraints),
                 c => c.Name == check.GetProperty("name").GetString());
             Assert.Equal(check.GetProperty("definition").GetString()![7..^1], actual.Sql);
+        }
+        foreach (var check in BusinessCheckConstraintContract.Checks)
+        {
+            var actual = Assert.Single(tables[check.Table].CheckConstraints, c => c.Name == check.Name);
+            Assert.Equal(check.Sql, actual.Sql);
         }
         foreach (var trigger in contract.RootElement.GetProperty("triggers").EnumerateArray())
             Assert.Contains(model.GetEntityTypes().SelectMany(e => e.GetDeclaredTriggers()),
@@ -117,11 +124,13 @@ public sealed class SupabaseModelMappingTests
     }
 
     [Fact]
-    public void Baseline_IsPostgreSqlOnlyAndMatchesCurrentSnapshot()
+    public void MigrationChain_IsPostgreSqlOnlyAndMatchesCurrentSnapshot()
     {
         using var db=Create();
-        Assert.Single(db.Database.GetMigrations());
-        Assert.EndsWith("_PostgreSqlBaseline",db.Database.GetMigrations().Single());
+        var migrations = db.Database.GetMigrations().ToArray();
+        Assert.Equal(2, migrations.Length);
+        Assert.EndsWith("_PostgreSqlBaseline", migrations[0]);
+        Assert.EndsWith("_AddBusinessCheckConstraints", migrations[1]);
         Assert.False(db.Database.HasPendingModelChanges());
         var script=db.GetService<Microsoft.EntityFrameworkCore.Migrations.IMigrator>().GenerateScript();
         Assert.Contains("CREATE VIEW smartmart.v_gia_ban_hien_hanh",script);

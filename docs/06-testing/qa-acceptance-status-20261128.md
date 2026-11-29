@@ -1,0 +1,71 @@
+# QA acceptance status — PR #304
+
+Cập nhật theo [review RV304-01…06 của Yến](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099416466). Đích tích hợp: `develop`. PR vẫn Draft; **corrections đã được kiểm thử tại implementation SHA 9460e39; reviewer acceptance và latest-head checks được theo dõi ở PR body**.
+
+## 1. Implementation đã được xác minh sau sửa RV304
+
+Source = checkout của SmartMart CI và các workflow QA: `9460e39fc46033167e9f3d76d4da0ed0a42c3065`; đã tích hợp `develop` `f102268690e5ae22a571c71e9c4a887ab2258ca9`. Riêng schema/secret guard dùng merge checkout `acd023b35ad975e335d0eedb0e6adef44802f939` của hai SHA đó. Tất cả run bên dưới là attempt 1, đã hoàn tất SUCCESS.
+
+| Phần | Kết quả có bằng chứng tại 9460e39 | Giới hạn |
+|---|---|---|
+| SmartMart CI | [46174016725](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725): **904/904 PASS, 0 FAIL/SKIP/error/timeout**, 2 phút 4 giây; [TRX artifact 15275295350](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725/artifacts/15275295350) | Có bốn named HTTP cases và 15 isolation cases mới; không phải số UC được nghiệm thu |
+| Browser POS | [46174016717](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717): **1/1 PASS**; [artifact 15275111076](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717/artifacts/15275111076) | Một Chromium happy path; chưa đủ negative, đổi trả hoặc freeze |
+| NFR HTTP | [46174016720](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720): **1/1 PASS tạo số đo HTTP**; [artifact 15274599301](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720/artifacts/15274599301) | `MEASURED_HTTP_PROXIES_NOT_FINAL_SRS_ACCEPTANCE`; chưa nghiệm thu mọi metric/màn hình HN hoặc deployment |
+| Backup rehearsal | [46174016753](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753): **PASS baseline/reference**; [full artifact 15274762368](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753/artifacts/15274762368), [synthetic 15274509410](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753/artifacts/15274509410) | `--no-owner --no-acl`; 31 bảng/3 view/reference counts, chưa owner/ACL/role/TO-BE/demo recovery |
+| ACL/RLS fixture isolation | [46174016819](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819): A-only **2/2**, B-only **5/5**, order/fault **15/15 PASS**; artifacts [A 15275205353](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819/artifacts/15275205353), [B 15274544346](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819/artifacts/15274544346), [order/fault 15275240234](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016819/artifacts/15275240234) | Có đủ A→B/B→A; cả 15 ca ghi 33 lần kiểm tra LOGIN/baseline, 15 lần cluster sạch trước và 15 lần sau; không DB/role dư; không là TO-BE acceptance |
+| Schema/secret guard | [46174016704](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016704): **PASS** trên merge checkout nêu trên | Không thay audit secrets history, TLS web hoặc deploy |
+
+Đã tải/đọc độc lập **8 artifact ZIP**, kiểm digest ZIP, manifest SHA256 từng file và provenance source/checkout/base/run. Full TRX artifact 15275295350: **234.317 bytes**, SHA256 `eb0dee886a7c6135b80611ce849a29a9d3de35cecfd593d7c49c64e8f588e941`. Digest từng artifact còn lại ở [báo cáo QA duy nhất](test-reports/2026-11-27-qa-regression.md) và protocol liên quan. Dedicated isolation chạy lại cases trong 904; không cộng các run riêng thành số unique tests. Browser/NFR tách khỏi suite thường.
+
+Bằng chứng xác nhận **implementation SHA 9460e39**, không tự xác nhận commit tài liệu/PR HEAD được tạo sau đó. Kết quả HEAD mới nhất, source/checkout, runs/artifacts/checksums và reviewer decision nằm trong bảng final-head ở [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304). Browser/NFR dùng fixture nghiệp vụ; PostgreSQL `smartmart_backend` evidence nằm ở suite security riêng.
+
+## 2. Merge gate của đóng góp QA — RV304
+
+| Yêu cầu review | Correction và evidence đã có | Trạng thái review |
+|---|---|---|
+| RV304-01 | KHO low/out assertions cùng HTML-decode; named HTTP case PASS trong CI 46174016725 | Implemented + tested tại 9460e39; chờ reviewer chấp thuận |
+| RV304-02 | Backup triggers gồm workflow/schema/reference seed, provenance/report inputs; run 46174016753 PASS, scope baseline-only rõ | Implemented + tested tại 9460e39; chờ reviewer chấp thuận |
+| RV304-03 | Comment CSRF đúng cashier đã đăng nhập nhưng thiếu token; named POS-02 case PASS | Implemented + tested tại 9460e39; chờ reviewer chấp thuận |
+| RV304-04 | Đồng bộ status/report/matrix/protocol/chương/slide, tách implementation/history/acceptance | Evidence đã đối chiếu; reviewer kiểm tra cả tài liệu bổ sung |
+| RV304-05 | A-only/B-only/order-and-faults cùng invariants/cleanup evidence ở mục 1 | Implemented + tested tại 9460e39; không miễn trừ fixture proof |
+| RV304-06 | Tích hợp develop f102; sáu workflow SUCCESS, tám ZIP/provenance/checksums được kiểm tra cho 9460e39 | Latest documentation HEAD có checks riêng trong PR table; reviewer decision còn mở |
+
+Correction có evidence không đồng nghĩa review đã APPROVED. Giữ PR Draft cho đến khi reviewer chấp thuận và final-head conditions được đáp ứng; không lấy lịch sử 885/889 thay bằng chứng hiện hành.
+
+## 3. Trạng thái theo issue và phần còn thiếu
+
+| Issue | Đã có | Phần còn thiếu |
+|---|---|---|
+| #76 | ADR-003: PostgreSQL 17/Supabase; runtime .NET 10 MVC/Razor, EF/Npgsql, custom AUTH, GitHub Actions | Nhóm xác nhận tài liệu thống nhất; ADR-001 React/MySQL là lịch sử |
+| #44 | Guard CI xanh, một số test role/session/CSRF/hash/SQL parameterization | Audit secrets history, TLS/config của deployment và nghiệm thu security đầy đủ |
+| #103 | Fixture tổng hợp product/stock/price/cashier/quỹ; NFR có dataset riêng | Bộ demo cuối và đối soát BC-02/03/06 với owner; NFR seed không thay demo acceptance |
+| #244 | Browser thật một POS happy path PASS; README đã có cách chạy/CI/artifacts | Negative, đổi trả/freeze, rollout và chặn deployment bằng check được owner cấu hình |
+| #264 | 904 ca thường, dedicated isolation, browser, HTTP proxy benchmark, baseline restore và 27-ID crosswalk đã có | RV304 merge gate; per-UC acceptance, WR-06–10/TO-BE, NFR/UAT, demo recovery, reviewer sign-off là gate hệ thống |
+| #242 | Runbook/publish guide; main ruleset 25212210 có một approval, chặn xóa/non-fast-forward; không có required checks trong ruleset đã đọc | Required checks phải được owner xác minh/cấu hình; clean deployment, schema adoption, HTTPS và URL thực tế chưa được xác nhận |
+
+## 4. Scope loyalty #257
+
+Nguồn: [quyết định](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241048563), [Trung đồng ý](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7241091898). Scope đã thống nhất; chưa đồng nghĩa code đã tích hợp/nghiệm thu.
+
+| Scope | Thực trạng | Gate còn lại |
+|---|---|---|
+| KH-06 DISABLED/FREEZE | Chưa có bằng chứng triển khai tắt cộng điểm mới; PR #305 không bao gồm phần này | Triển khai owner + LF-01/02/05/06 |
+| KH-07 CUT | Quyết định cắt scope | LF-04, đối chiếu SRS/UI cuối |
+| KH-08 LOCKED/FREEZE | [PR #305](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/305) có khóa endpoint/service, kể cả Admin, trả 403 trước mutation; head `62624297503554bb6e0b8247bccb6d9d8b8a5e41`, [CI 46160292820 PASS](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160292820); PR còn Draft, chưa merge | Review, tích hợp, UI và LF-03 trên candidate cuối |
+| KH-01–05, NH-09, BC-09–11, KM-05/06 KEEP; DT-03/06 CUT | Scope đã đồng ý | Retained-flow regression, LF-07, trace SRS/UI |
+| Dữ liệu/rollout | Giữ lịch sử/31 bảng; LF-01…08 **chưa chạy trên scope cuối tích hợp** | LF-08, D5 review, demo restore và owner approval |
+
+AS-IS ACL và các test tích điểm lịch sử không chứng minh DISABLE/FREEZE. Không tính chức năng CUT/DISABLED là một active use case PASS.
+
+## 5. Release gate của hệ thống
+
+**HOLD:** cần SRS/27 Must được chấp thuận và evidence từng UC; backend WR-06–10, TO-BE ACL/RLS và D1–D7; freeze đã tích hợp cùng LF-01…08; browser negative/đổi trả; NFR/UAT đầy đủ; demo recovery/owner/ACL; schema adoption, HTTPS/staging, release SHA và sign-off. Những phụ thuộc này được theo dõi riêng, không yêu cầu Huy triển khai toàn bộ backend/security trong PR QA. Merge PR #304 không cho phép tự release, migration hoặc đóng issue.
+
+Shared Supabase chỉ dành cho kiểm tra đọc được phê duyệt; không seed, DML, reset, migration, load test hoặc checkout. Không ghi credentials trong Git/artifact.
+
+## 6. Lịch sử — không dùng làm kết quả revision mới
+
+- `dd7d6214d66134da4712058edd806b73022cd346`: [CI 46166373892](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892), 889/889, 2 phút 6 giây; [artifact 15272415158](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46166373892/artifacts/15272415158), ZIP 225.617 bytes, SHA256 `515599bcccb59f01d0d417fb39893160fb9a11c543820a14268d1c5aad9b9b8a`; merge checkout `a79cb75d1a9e673ad3dba73fc16481acf35c16a8`. Đây là baseline trước RV304.
+- `baa30035fca25b643ea83b45c5e8552a72d80cfd`: 885/885, 16 security cases có TRX; [CI 46160034408](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160034408), artifact 15268614279. Artifact 15269239935 mà reviewer đã kiểm tra cũng thuộc suite 885, không phải artifact 904 ở mục 1.
+- `5325248f028af730008db64c2600cd0fd0c2cc62`: [CI 46165517162](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46165517162), 888 PASS/1 FAIL/0 SKIP do positive assertion KHO-01 chưa decode HTML. Fix `38aadc5` đã được các lượt `9433da3a`/`dd7d6214` xác minh xanh. RV304-01 đã sửa tiếp **negative** assertion ở 9460e39 và named KHO test PASS; lịch sử này giải thích hai lần chỉnh assertion.
+- Browser/NFR/baseline restore đầu tiên tại `5325248` được giữ trong [browser protocol](e2e-pos-protocol.md), [NFR evidence](nfr-verification.md) và [backup runbook](../07-deployment/backup-restore.md). Số đo của run cũ không được gán sang SHA mới.

@@ -4,7 +4,8 @@
 @if (Model.Count == 0) { <p>Tồn kho ổn định.</p> }
 else
 {
-    <table class="table">
+    <div class="table-responsive smartmart-data-table" role="region" aria-label="Danh sách cảnh báo tồn kho" tabindex="0">
+    <table class="table table-hover align-middle mb-0">
         <thead><tr><th>Sản phẩm</th><th>Tồn</th><th>Ngưỡng</th><th>Nhà cung cấp gần nhất</th></tr></thead>
         <tbody>
         @foreach (var item in Model)
@@ -13,5 +14,6 @@ else
         }
         </tbody>
     </table>
+    </div>
 }
 <div class="smartmart-action-row"><partial name="~/Views/Inventory/_BackToStock.cshtml" /></div>

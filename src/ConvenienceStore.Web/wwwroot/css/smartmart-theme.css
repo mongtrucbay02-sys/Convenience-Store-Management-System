@@ -65,6 +65,10 @@ body.smartmart-app, body.smartmart-login {
 }
 .smartmart-data-table .table > :not(caption) > * > * { padding: .8rem .9rem; }
 .smartmart-data-table .table tbody tr:last-child > * { border-bottom: 0; }
+.smartmart-data-table:focus-visible {
+    outline: 2px solid var(--smartmart-green);
+    outline-offset: 2px;
+}
 .smartmart-filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -80,6 +84,13 @@ body.smartmart-app, body.smartmart-login {
 }
 .smartmart-filter-row > input[name="q"] { flex-grow: 2; }
 .smartmart-filter-row > label { flex: 1 1 9rem; }
+@media (max-width: 575.98px) {
+    .stock-overview-filter > .form-control,
+    .stock-overview-filter > .form-select,
+    .stock-overview-filter > .btn {
+        flex: 1 1 100%;
+    }
+}
 .smartmart-number { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .smartmart-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
 .smartmart-row-actions form { margin: 0; }

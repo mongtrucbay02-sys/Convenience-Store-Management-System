@@ -72,7 +72,7 @@
         @if(Model.Code=="BC-11") {
             <div class="col-sm-6 col-lg-4"><label for="promotionId" class="form-label">Chương trình</label><select name="PromotionId" id="promotionId" class="form-select" asp-items="@(ViewData["ReportPromotions"] as Microsoft.AspNetCore.Mvc.Rendering.SelectListItem[])"><option value="">Tất cả</option></select></div>
         }
-        <div class="col-sm-6 col-lg-2 d-flex gap-2">
+        <div class="col-sm-6 col-lg-2 d-flex flex-wrap gap-2">
             <button class="btn btn-primary" type="submit">Xem</button>
             @if (Model.Message is null)
             {
@@ -97,7 +97,7 @@
 <div class="row g-3 mb-3">
     @foreach (var metric in Model.Metrics)
     {
-        <div class="col-6 col-lg-@(12 / Math.Clamp(Model.Metrics.Count, 1, 6))"><div class="card h-100"><div class="card-body py-3"><div class="small text-muted">@metric.Label</div><div class="fs-5 fw-semibold">@(metric.Format == "currency" ? metric.Value.ToString("N0", vi) + " ₫" : metric.Format == "percent" ? (metric.Value / 10m).ToString("N1", vi) + "%" : metric.Value.ToString("N0", vi))</div></div></div></div>
+        <div class="col-12 col-sm-6 col-lg-@(12 / Math.Clamp(Model.Metrics.Count, 1, 6))"><div class="card h-100"><div class="card-body py-3"><div class="small text-muted">@metric.Label</div><div class="fs-5 fw-semibold text-break">@(metric.Format == "currency" ? metric.Value.ToString("N0", vi) + " ₫" : metric.Format == "percent" ? (metric.Value / 10m).ToString("N1", vi) + "%" : metric.Value.ToString("N0", vi))</div></div></div></div>
     }
 </div>
 
@@ -161,7 +161,7 @@
 
 <section class="card"><div class="card-body">
     <h2 class="h6">Chi tiết số liệu · @Model.Range.From.ToString("dd/MM/yyyy") – @Model.Range.To.ToString("dd/MM/yyyy") (UTC+7)</h2>
-    <div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0"><thead><tr>@foreach (var column in Model.Columns){<th scope="col">@column</th>}</tr></thead><tbody>
+    <div class="table-responsive smartmart-data-table" role="region" aria-label="Dữ liệu báo cáo" tabindex="0"><table class="table table-sm table-hover align-middle mb-0"><thead><tr>@foreach (var column in Model.Columns){<th scope="col">@column</th>}</tr></thead><tbody>
     @foreach (var row in Model.Rows)
     {
         <tr data-row-key="@row.Key">

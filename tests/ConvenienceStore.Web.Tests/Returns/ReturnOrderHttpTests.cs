@@ -130,7 +130,8 @@ public class ReturnOrderHttpTests(CsdlKhoFixture fixture)
         Assert.DoesNotContain("<script>alert(1)</script>",html);
         var post=await client.PostAsync("/Returns/Preview",new FormUrlEncodedContent(new Dictionary<string,string> { ["Request.InvoiceId"]=seed.Invoice.ToString() }));
         Assert.Equal(HttpStatusCode.BadRequest,post.StatusCode);
-        var exchange=await client.GetStringAsync("/Returns/Exchange?invoiceId="+seed.Invoice);
-        Assert.Contains("DT-03",WebUtility.HtmlDecode(exchange));
+        Assert.DoesNotContain("/Returns/Exchange", html);
+        using var exchange = await client.GetAsync("/Returns/Exchange?invoiceId=" + seed.Invoice);
+        Assert.Equal(HttpStatusCode.NotFound, exchange.StatusCode);
     }
 }

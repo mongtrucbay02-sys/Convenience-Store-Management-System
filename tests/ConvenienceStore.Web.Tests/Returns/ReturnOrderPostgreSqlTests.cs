@@ -398,7 +398,7 @@ public sealed class ReturnOrderPostgreSqlTests(CsdlKhoFixture fixture)
     [InlineData(8, false, 25000)]
     [InlineData(1, true, 25000)]
     [InlineData(1, false, 500100)]
-    public async Task ExceptionsAndOverThreshold_CreatePendingWithoutEffects(
+    public async Task ExceptionsAndOverThreshold_BlockCreationWithoutEffects(
         int age,
         bool forbidden,
         long price)
@@ -412,13 +412,19 @@ public sealed class ReturnOrderPostgreSqlTests(CsdlKhoFixture fixture)
         var service = Service(db);
 
         var request = Request(seed);
-        request.CashConfirmed = false;
+        var preview = await service.PreviewAsync(request, User);
+        Assert.True(preview.NeedsApproval);
+        request.ConfirmationToken = preview.ConfirmationToken;
 
-        long id = await Create(service, request);
+        var error = await Assert.ThrowsAsync<LoiNghiepVu>(
+            () => service.CreateAsync(request, User));
 
-        Assert.Equal(
-            "CHO_DUYET",
-            (await service.ReceiptAsync(id, User)).Status);
+        Assert.Equal(422, error.MaHttp);
+        Assert.Equal("DOI_TRA_NGOAI_LE_TAM_NGUNG", error.Ma);
+        Assert.Contains("luồng duyệt đã tạm ngừng", error.Message);
+        Assert.Equal(0, await CountSlips(seed.Invoice));
+        Assert.Equal(10000000L, Convert.ToInt64(
+            await fixture.DocMotGiaTriAsync("SELECT so_du FROM quy_tien_mat WHERE id=1")));
 
         Assert.Equal(
             2,
@@ -455,7 +461,33 @@ public sealed class ReturnOrderPostgreSqlTests(CsdlKhoFixture fixture)
         await using var db = fixture.TaoDbContext();
         var service = Service(db);
 
-        long id = await Create(service, Request(seed, 8));
+        // Seed a historical pending slip without reopening the disabled creation flow.
+        long id = await Insert(
+            """
+            INSERT INTO phieu_doi_tra (
+                ma_phieu, loai, hoa_don_goc_id, chinh_sach_id, trang_thai,
+                can_duyet_qua_han, gia_tri_hang_tra, tien_hoan, thu_ngan_id, ngay_lap)
+            VALUES (
+                @ma, 'TRA_HANG', @hd, (SELECT MAX(id) FROM chinh_sach_doi_tra),
+                'CHO_DUYET', TRUE, @tien, @tien, @tn, @now)
+            RETURNING id;
+            """,
+            ("@ma", "TH" + Guid.NewGuid().ToString("N")[..12]),
+            ("@hd", seed.Invoice),
+            ("@tien", 8 * seed.Price),
+            ("@tn", fixture.TaiKhoanThuNganId),
+            ("@now", Now.DateTime));
+        await fixture.ChayAsync(
+            """
+            INSERT INTO ct_phieu_doi_tra (
+                phieu_doi_tra_id, san_pham_id, hoa_don_id, so_luong,
+                don_gia_thuc_tra, ly_do, cach_xu_ly, ngoai_le, gia_von)
+            VALUES (@id, @sp, @hd, 8, @gia, 'HET_HAN', 'NHAP_LAI', TRUE, 8000);
+            """,
+            ("@id", id),
+            ("@sp", seed.Product),
+            ("@hd", seed.Invoice),
+            ("@gia", seed.Price));
 
         var error = await Assert.ThrowsAsync<LoiNghiepVu>(
             () => service.PreviewAsync(Request(seed, 3), User));

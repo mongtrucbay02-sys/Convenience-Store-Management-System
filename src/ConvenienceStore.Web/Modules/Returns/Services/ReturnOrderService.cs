@@ -517,7 +517,15 @@ public sealed class ReturnOrderService(
                 "Điều kiện hoặc số lượng còn trả đã thay đổi. Vui lòng tính lại và xác nhận.");
         }
 
-        if (!preview.NeedsApproval && !request.CashConfirmed)
+        if (preview.NeedsApproval)
+        {
+            throw new LoiNghiepVu(
+                "DOI_TRA_NGOAI_LE_TAM_NGUNG",
+                StatusCodes.Status422UnprocessableEntity,
+                "Không thể lập phiếu: giao dịch thuộc trường hợp cần duyệt ngoại lệ và luồng duyệt đã tạm ngừng.");
+        }
+
+        if (!request.CashConfirmed)
         {
             throw LoiNghiepVu.DuLieuKhongHopLe(
                 "cashConfirmed",
@@ -594,15 +602,13 @@ public sealed class ReturnOrderService(
             ("@hd", draft.Invoice.Id),
             ("@kh", draft.Invoice.CustomerId),
             ("@cs", draft.Policy.Id),
-            ("@tt", preview.NeedsApproval
-                ? "CHO_DUYET"
-                : "HOAN_TAT"),
+            ("@tt", "HOAN_TAT"),
             ("@qh", preview.Expired),
             ("@dm", preview.Forbidden),
             ("@vn", preview.OverThreshold),
             ("@tien", preview.Refund),
             ("@tn", actor),
-            ("@done", preview.NeedsApproval ? null : Now));
+            ("@done", Now));
 
         // Ghi từng dòng trả hàng.
         // gia_tri_huy là cột GENERATED STORED do PostgreSQL tự tính từ
@@ -653,61 +659,58 @@ public sealed class ReturnOrderService(
                 ("@gv", l.Cost));
         }
 
-        if (!preview.NeedsApproval)
+        // Chỉ NHAP_LAI mới được cộng tồn.
+        // HUY tuyệt đối không được đưa vào danh sách này.
+        var restock = preview.Lines
+            .Where(l => l.Handling == "NHAP_LAI")
+            .Select(l => new DongBienDong(
+                l.ProductId,
+                SoLuong: l.Quantity,
+                GiaVon: l.Cost))
+            .ToList();
+
+        // Ghi qua dịch vụ kho, không UPDATE ton_kho trực tiếp.
+        if (restock.Count > 0)
         {
-            // Chỉ NHAP_LAI mới được cộng tồn.
-            // HUY tuyệt đối không được đưa vào danh sách này.
-            var restock = preview.Lines
-                .Where(l => l.Handling == "NHAP_LAI")
-                .Select(l => new DongBienDong(
-                    l.ProductId,
-                    SoLuong: l.Quantity,
-                    GiaVon: l.Cost))
-                .ToList();
-
-            // Ghi qua dịch vụ kho, không UPDATE ton_kho trực tiếp.
-            if (restock.Count > 0)
-            {
-                await stock.GhiNhanBienDongAsync(
-                    new(
-                        LoaiBienDong.TRA_HANG,
-                        id,
-                        code,
-                        actor,
-                        restock),
-                    ct);
-            }
-
-            // Giữ nguyên tích hợp thu hồi điểm KH-06.
-            if (preview.RequiresPointsRecovery)
-            {
-                int recovered = await points.RecoverAsync(
-                    db,
-                    draft.Invoice.Id,
+            await stock.GhiNhanBienDongAsync(
+                new(
+                    LoaiBienDong.TRA_HANG,
                     id,
+                    code,
                     actor,
-                    preview.Refund,
-                    ct);
+                    restock),
+                ct);
+        }
 
-                if (recovered < 0)
-                {
-                    throw new InvalidOperationException(
-                        "KH-06 trả số điểm không hợp lệ.");
-                }
+        // Giữ nguyên tích hợp thu hồi điểm KH-06.
+        if (preview.RequiresPointsRecovery)
+        {
+            int recovered = await points.RecoverAsync(
+                db,
+                draft.Invoice.Id,
+                id,
+                actor,
+                preview.Refund,
+                ct);
 
-                await db.ChayAsync("""
-                    UPDATE phieu_doi_tra
-                    SET diem_thu_hoi = @d
-                    WHERE id = @id
-                    """,
-                    ct,
-                    ("@d", recovered),
-                    ("@id", id));
+            if (recovered < 0)
+            {
+                throw new InvalidOperationException(
+                    "KH-06 trả số điểm không hợp lệ.");
             }
 
-            await (refunds ?? new ReturnRefundService(new CashLedgerService()))
-                .RefundAsync(db, id, actor, ct);
+            await db.ChayAsync("""
+                UPDATE phieu_doi_tra
+                SET diem_thu_hoi = @d
+                WHERE id = @id
+                """,
+                ct,
+                ("@d", recovered),
+                ("@id", id));
         }
+
+        await (refunds ?? new ReturnRefundService(new CashLedgerService()))
+            .RefundAsync(db, id, actor, ct);
 
         await tx.CommitAsync(ct);
 

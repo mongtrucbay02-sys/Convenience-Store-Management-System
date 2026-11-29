@@ -64,7 +64,7 @@
                 }
                 else if (invoice.CanDuyetNgoaiLe)
                 {
-                    <div class="ret-alert ret-warning">Có dòng ngoại lệ. Những dòng này chỉ được tiếp tục sau khi quản lý duyệt theo DT-06; thu ngân không được tự bỏ qua điều kiện.</div>
+                    <div class="ret-alert ret-warning">Có dòng ngoại lệ không thể xử lý do luồng duyệt ngoại lệ đã tạm ngừng.</div>
                 }
                 <div class="ret-table-wrap">
                     <table class="ret-table">
@@ -78,7 +78,7 @@
                                 <td class="ret-number">@Money(line.GiaThucTraMoiDonVi)</td>
                                 <td class="ret-number">@line.SoLuongDaTraHoacDangXuLy</td>
                                 <td class="ret-number"><strong>@line.SoLuongConDuocTra</strong></td>
-                                <td><strong class="@(line.HopLe ? "ret-valid" : line.CanDuyetNgoaiLe ? "ret-exception" : "ret-invalid")">@(line.HopLe ? "Hợp lệ" : line.CanDuyetNgoaiLe ? "Ngoại lệ — cần AD duyệt" : "Không hợp lệ")</strong>
+                                <td><strong class="@(line.HopLe ? "ret-valid" : line.CanDuyetNgoaiLe ? "ret-exception" : "ret-invalid")">@(line.HopLe ? "Hợp lệ" : line.CanDuyetNgoaiLe ? "Ngoại lệ — không thể trả" : "Không hợp lệ")</strong>
                                     @foreach (var reason in line.LyDo) { <small>@Reason(reason)</small> }
                                 </td>
                             </tr>
@@ -94,9 +94,8 @@
                 {
                     <p class="ret-valid">Đã xác định hóa đơn gốc; có dòng đủ điều kiện đổi trả.</p>
                 }
-                @if(!invoice.DaHuy && invoice.ChiTiet.Any(l=>l.SoLuongConDuocTra>0 && (l.HopLe||l.CanDuyetNgoaiLe))) {
-                    <a asp-controller="ReturnOrders" asp-action="New" asp-route-invoiceId="@invoice.Id">Trả hàng / lập phiếu chờ duyệt</a>
-                    <a asp-controller="ReturnOrders" asp-action="Exchange" asp-route-invoiceId="@invoice.Id">Đổi hàng — DT-03</a>
+                @if(!invoice.DaHuy && invoice.ChiTiet.Any(l=>l.SoLuongConDuocTra > 0 && l.HopLe)) {
+                    <a asp-controller="ReturnOrders" asp-action="New" asp-route-invoiceId="@invoice.Id">Trả hàng</a>
                 }
                 <p class="muted">Số lượng đã trả tính cả phiếu đang chờ duyệt, đã duyệt và hoàn tất. Điều kiện và số lượng phải được kiểm tra lại khi lập phiếu.</p>
             </details>

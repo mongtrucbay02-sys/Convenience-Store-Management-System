@@ -178,13 +178,52 @@ def verify_provenance(provenance, kind, context):
         require(key in provenance and provenance[key] == value, "Evidence provenance mismatch: " + key)
 
 
+def expected_regression_names():
+    """Approved Must trace inventory; read from the checked-out source, not a CI count."""
+    source = Path(__file__).resolve().parents[2] / "docs/06-testing/test-cases/official-must-method-evidence.json"
+    matrix = json_object(source.read_bytes())
+    rows = matrix.get("rows")
+    baseline = matrix.get("execution")
+    require(isinstance(rows, list) and len(rows) == 27, "Missing official 27-Must inventory.")
+    require(isinstance(baseline, dict) and type(baseline.get("total")) is int
+            and baseline["total"] > 0, "Invalid approved regression baseline.")
+    names = set()
+    for row in rows:
+        selected = row.get("selected_test_results")
+        require(isinstance(selected, list) and selected, "Must entry has no executable results.")
+        for result in selected:
+            name = result.get("test_name")
+            require(isinstance(name, str) and name.strip(), "Missing named Must result.")
+            names.add(name)
+    require(len(names) >= len(rows), "Must inventory has insufficient named results.")
+    return names, baseline["total"]
+
+
+BROWSERS = frozenset(("chromium", "chrome", "msedge", "firefox"))
+BROWSER_METHOD = "PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation"
+
+
 def verify_result(files, kind, context):
     required = KINDS[kind][2]
     require(required in files and files[required], "Missing required test/rehearsal result.")
     if kind == "demo":
         result = json_object(files[required])
-        require(result.get("status") == "PASS" and result.get("source_sha") == context.source_sha,
-                "Demo did not pass at the expected source.")
+        require(result.get("status") == "PASS" and result.get("source_sha") == context.source_sha
+                and result.get("restored_all_31_table_fingerprints_match") is True
+                and result.get("repeat_on_empty_database_business_evidence_matches") is True
+                and result.get("runner_owned_tmpfs_database_required") is True,
+                "Demo result lacks successful owned restore/repeat assertions.")
+        require(files.get("source.json") and files.get("restored.json")
+                and files["source.json"] == files["restored.json"], "Demo restored data is missing or different.")
+        require(files.get("repeat.json") and files.get("restore.log") and files.get("ownership.json"),
+                "Missing demo repeat, restore or ownership evidence.")
+        ownership = json_object(files["ownership.json"])
+        require(ownership.get("status") == "PASS", "Demo ownership evidence is not successful.")
+        dump_entries = [name for name in files if re.fullmatch(r"smartmart-demo-[0-9-]+-[0-9a-f]{12}\\.dump", name)]
+        require(len(dump_entries) == 1 and files[dump_entries[0]], "Missing or ambiguous demo backup dump.")
+        checksum_lines = files.get("dump-SHA256SUMS.txt", b"").decode("utf-8").splitlines()
+        require(checksum_lines == [sha256(files[dump_entries[0]]) + "  " + dump_entries[0]],
+                "Demo dump checksum does not match restored backup.")
         try:
             cleanup = files.get("cleanup.txt", b"").decode("utf-8").splitlines()
         except UnicodeError as error:
@@ -205,6 +244,23 @@ def verify_result(files, kind, context):
                     and all(r.get("outcome") == "Passed" for r in results), "TRX is incomplete or not all Passed.")
             require(all(int(counters.attrib.get(k, "0")) == 0 for k in
                         ("failed", "error", "timeout", "aborted", "notExecuted")), "TRX contains unsuccessful results.")
+            names = [r.get("testName") for r in results]
+            require(all(isinstance(name, str) and name.strip() for name in names)
+                    and len(set(names)) == total, "TRX has missing or duplicate test names.")
+            if kind == "regression":
+                expected, baseline = expected_regression_names()
+                require(total >= baseline, "Regression is smaller than approved test baseline.")
+                require(expected.issubset(set(names)), "Regression TRX lacks one or more official Must named results.")
+            elif kind == "browser":
+                targets = []
+                for name in names:
+                    require(BROWSER_METHOD in name, "Non-POS result in browser evidence.")
+                    matches = [browser for browser in BROWSERS
+                               if re.search(r"(?<![a-z])" + browser + r"(?![a-z])", name, re.IGNORECASE)]
+                    require(len(matches) == 1, "Cannot identify exactly one browser target in TRX result.")
+                    targets.extend(matches)
+                require(len(targets) == len(BROWSERS) and set(targets) == BROWSERS,
+                        "Browser TRX must include exactly four distinct required targets.")
         except (ET.ParseError, KeyError, ValueError) as error:
             raise EvidenceError("Malformed or unsuccessful TRX.") from error
 

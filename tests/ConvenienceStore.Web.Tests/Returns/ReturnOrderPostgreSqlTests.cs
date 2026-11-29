@@ -406,10 +406,20 @@ public sealed class ReturnOrderPostgreSqlTests(CsdlKhoFixture fixture)
         var seed = await Setup(
             price: price,
             age: age,
-            forbidden: forbidden);
+            forbidden: forbidden,
+            points: 5);
 
+        await fixture.ChayAsync(
+            """
+            INSERT INTO lich_su_diem (
+                khach_hang_id, loai, so_diem, diem_sau, hoa_don_id, nguoi_thuc_hien_id)
+            VALUES (@kh, 'TICH_DIEM', 5, 5, @hd, @tn)
+            """,
+            ("@kh", seed.Customer), ("@hd", seed.Invoice), ("@tn", fixture.TaiKhoanThuNganId));
+
+        var before = await ReadBlockedReturnSnapshot(seed);
         await using var db = fixture.TaoDbContext();
-        var service = Service(db);
+        var service = Service(db, new ReturnPointsGateway());
 
         var request = Request(seed);
         var preview = await service.PreviewAsync(request, User);
@@ -423,8 +433,7 @@ public sealed class ReturnOrderPostgreSqlTests(CsdlKhoFixture fixture)
         Assert.Equal("DOI_TRA_NGOAI_LE_TAM_NGUNG", error.Ma);
         Assert.Contains("luồng duyệt đã tạm ngừng", error.Message);
         Assert.Equal(0, await CountSlips(seed.Invoice));
-        Assert.Equal(10000000L, Convert.ToInt64(
-            await fixture.DocMotGiaTriAsync("SELECT so_du FROM quy_tien_mat WHERE id=1")));
+        Assert.Equal(before, await ReadBlockedReturnSnapshot(seed));
 
         Assert.Equal(
             2,
@@ -436,6 +445,22 @@ public sealed class ReturnOrderPostgreSqlTests(CsdlKhoFixture fixture)
             await new DuLieuTestKho(fixture)
                 .DemTheKhoAsync(seed.Product, "TRA_HANG"));
     }
+
+    private async Task<string?> ReadBlockedReturnSnapshot(Seed seed) =>
+        (string?)await fixture.DocMotGiaTriAsync(
+            """
+            SELECT jsonb_build_object(
+                'counter', (SELECT jsonb_agg(to_jsonb(c) ORDER BY c.ky)
+                            FROM bo_dem_chung_tu c WHERE c.tien_to = 'TH'),
+                'fund', (SELECT to_jsonb(q) FROM quy_tien_mat q WHERE q.id = 1),
+                'cash', (SELECT jsonb_agg(to_jsonb(g) ORDER BY g.id)
+                         FROM giao_dich_tien_mat g WHERE g.loai = 'CHI_HOAN_TRA'),
+                'points', (SELECT diem_hien_co FROM khach_hang WHERE id = @kh),
+                'pointLedger', (SELECT jsonb_agg(to_jsonb(l) ORDER BY l.id)
+                                FROM lich_su_diem l WHERE l.khach_hang_id = @kh)
+            )::text
+            """,
+            ("@kh", seed.Customer));
 
     [Fact]
     public async Task ExactlyThresholdAndLastCalendarDay_CompleteWithoutApproval()

@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using ConvenienceStore.Web.Data;
 using ConvenienceStore.Web.Modules.Auth.Security;
 using ConvenienceStore.Web.Modules.Inventory;
@@ -65,19 +66,28 @@ public class ReturnOrderHttpTests(CsdlKhoFixture fixture)
         if(csrf) { const string token="test-session-not-production";client.DefaultRequestHeaders.Add("Cookie","cs_session="+token);client.DefaultRequestHeaders.Add("X-XSRF-TOKEN",TokenPhien.TaoXsrf(token)); }
         return client;
     }
-    private async Task<(long Invoice,int Product)> Seed()
+    private async Task<(long Invoice,int Product)> Seed(int age = 1, bool forbidden = false, long price = 25000)
     {
         int product=await new DuLieuTestKho(fixture).TaoSanPhamAsync("DT02HTTP");
+        if (forbidden)
+        {
+            var category = await fixture.DocMotGiaTriAsync(
+                "INSERT INTO danh_muc (ten,khong_doi_tra) VALUES (@name,TRUE) RETURNING id",
+                ("@name", "DT02HTTP" + Guid.NewGuid().ToString("N")));
+            await fixture.ChayAsync(
+                "UPDATE san_pham SET danh_muc_id=@category WHERE id=@product",
+                ("@category", category), ("@product", product));
+        }
         await fixture.ChayAsync("INSERT INTO chinh_sach_doi_tra (hieu_luc_tu) VALUES (@now)",("@now",Now.DateTime.AddHours(-1)));
-        long cart=Convert.ToInt64(await fixture.DocMotGiaTriAsync("INSERT INTO gio_hang (thu_ngan_id,trang_thai,hoan_tat_luc) VALUES (@tn,'DA_HOAN_TAT',@now) RETURNING id;",("@tn",fixture.TaiKhoanThuNganId),("@now",Now.DateTime.AddDays(-1))));
+        long cart=Convert.ToInt64(await fixture.DocMotGiaTriAsync("INSERT INTO gio_hang (thu_ngan_id,trang_thai,hoan_tat_luc) VALUES (@tn,'DA_HOAN_TAT',@now) RETURNING id;",("@tn",fixture.TaiKhoanThuNganId),("@now",Now.DateTime.AddDays(-age))));
         long invoice=Convert.ToInt64(await fixture.DocMotGiaTriAsync("""
             INSERT INTO hoa_don (ma_hoa_don,gio_hang_id,thu_ngan_id,thanh_toan_luc,tong_tien_hang,tong_giam,tong_thanh_toan,tien_khach_dua,tien_thua)
-            VALUES (@ma,@g,@tn,@now,50000,0,50000,50000,0) RETURNING id;
-            """,("@ma","HD"+Guid.NewGuid().ToString("N")[..12]),("@g",cart),("@tn",fixture.TaiKhoanThuNganId),("@now",Now.DateTime.AddDays(-1))));
+            VALUES (@ma,@g,@tn,@now,@total,0,@total,@total,0) RETURNING id;
+            """,("@ma","HD"+Guid.NewGuid().ToString("N")[..12]),("@g",cart),("@tn",fixture.TaiKhoanThuNganId),("@now",Now.DateTime.AddDays(-age)),("@total",price * 2)));
         await fixture.ChayAsync("""
             INSERT INTO ct_hoa_don (hoa_don_id,san_pham_id,ten_san_pham,don_vi_tinh,so_luong,don_gia,gia_von)
-            VALUES (@hd,@p,'Sữa <script>alert(1)</script>','Hộp',2,25000,8000)
-            """,("@hd",invoice),("@p",product));
+            VALUES (@hd,@p,'Sữa <script>alert(1)</script>','Hộp',2,@price,8000)
+            """,("@hd",invoice),("@p",product),("@price",price));
         return(invoice,product);
     }
     private static ReturnOrderRequest Request(long invoice,int product)=>new() {
@@ -121,6 +131,51 @@ public class ReturnOrderHttpTests(CsdlKhoFixture fixture)
         Assert.Contains("PHIẾU TRẢ HÀNG",WebUtility.HtmlDecode(html));Assert.Contains("Khách hàng ký",WebUtility.HtmlDecode(html));
         Assert.DoesNotContain("<script>alert(1)</script>",html);
     }
+    [Theory]
+    [InlineData(8, false, 25000)]
+    [InlineData(1, true, 25000)]
+    [InlineData(1, false, 500100)]
+    public async Task ExceptionalReturn_CreateRejectsApiAndMvcEvenWithValidTokens(
+        int age, bool forbidden, long price)
+    {
+        var seed = await Seed(age, forbidden, price);
+        await using var app = await Start();
+        using var client = Client(app);
+        var request = Request(seed.Invoice, seed.Product);
+
+        using var previewResponse = await client.PostAsJsonAsync("/api/v1/returns/preview", request);
+        previewResponse.EnsureSuccessStatusCode();
+        var preview = Assert.IsType<ReturnPreview>(await previewResponse.Content.ReadFromJsonAsync<ReturnPreview>());
+        Assert.True(preview.NeedsApproval);
+        request.ConfirmationToken = preview.ConfirmationToken;
+
+        using var api = await client.PostAsJsonAsync("/api/v1/returns", request);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, api.StatusCode);
+        using var body = JsonDocument.Parse(await api.Content.ReadAsStringAsync());
+        Assert.Equal("DOI_TRA_NGOAI_LE_TAM_NGUNG", body.RootElement.GetProperty("code").GetString());
+
+        var formPage = await client.GetStringAsync("/Returns/New?invoiceId=" + seed.Invoice);
+        var token = Regex.Match(formPage, """name="__RequestVerificationToken"[^>]*value="([^"]+)" """.TrimEnd());
+        Assert.True(token.Success, "MVC form did not issue an antiforgery token.");
+        var line = request.Lines.Single();
+        using var form = new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = WebUtility.HtmlDecode(token.Groups[1].Value),
+            ["Request.InvoiceId"] = seed.Invoice.ToString(),
+            ["Request.ConfirmationToken"] = preview.ConfirmationToken,
+            ["Request.CashConfirmed"] = "true",
+            ["Request.Lines[0].ProductId"] = line.ProductId.ToString(),
+            ["Request.Lines[0].Quantity"] = line.Quantity.ToString(),
+            ["Request.Lines[0].Reason"] = line.Reason,
+            ["Request.Lines[0].Note"] = line.Note!,
+            ["Request.Lines[0].Condition"] = line.Condition,
+            ["Request.Lines[0].Handling"] = line.Handling
+        });
+        using var mvc = await client.PostAsync("/Returns/Create", form);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, mvc.StatusCode);
+        Assert.Contains("luồng duyệt đã tạm ngừng", WebUtility.HtmlDecode(await mvc.Content.ReadAsStringAsync()));
+    }
+
     [Fact]
     public async Task MvcFormContainsAntiforgery_AndRejectsMissingToken()
     {

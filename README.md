@@ -36,7 +36,7 @@ Mở PR vào `develop`, vào tab **Checks**, chọn workflow và mở job tươn
 
 ### Browser E2E (#244)
 
-Evidence đã xác minh trên develop `b3159dd8` ([browser run 46219441163](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46219441163)) chỉ bao gồm một ca Chromium. Bản mở rộng hiện tại có bốn target `chromium`, `chrome`, `msedge`, `firefox`; Chrome/Edge dùng channel tương ứng. **Kết quả CI của bản mở rộng và các workflow mới vẫn phải được xác minh tại HEAD mới**; không dùng kết quả baseline để kết luận bốn browser đã PASS.
+Evidence trên develop `b3159dd8` ([run 46219441163](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46219441163)) là mốc một Chromium. Bản mở rộng tại PR #308 source `139b28dd` đã có [browser run 46231442102](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442102) **4/4 PASS** cho `chromium`, `chrome`, `msedge`, `firefox`; Chrome/Edge dùng đúng channel. [Ledger](docs/06-testing/test-reports/evidence/pr308-139b28dd.json) ghi phiên bản, 12 quan sát viewport, hashes và provenance đã kiểm. **Mỗi HEAD sau đó cần CI riêng**; kết quả139b không bao gồm phép đo thời gian được thêm sau lượt này.
 
 [Workflow](.github/workflows/qa-browser-e2e.yml) tự chạy khi có PR hoặc push vào `develop`, và được gọi lại trong cổng tạo gói ứng viên. CI build bằng .NET 10, cài browser cùng thư viện hệ điều hành bằng PowerShell:
 
@@ -62,6 +62,8 @@ dotnet test tests/ConvenienceStore.Web.Tests/ConvenienceStore.Web.Tests.csproj \
 - `<target>-pos-failure.png`: ảnh lỗi nếu test chụp được trước khi kết thúc.
 
 Các workflow QA checkout trực tiếp source HEAD; `provenance.json` ghi source HEAD, checkout thực tế và base để truy vết; `SHA256SUMS.txt` dùng đối chiếu các file trong artifact. Kiểm tra TRX, JSON và log cùng nhau; riêng việc có ảnh/trace không chứng minh test đã thành công.
+
+JSON của revision đo thời gian còn có `checkoutReceiptMeasurement`: một mẫu từ lần bấm hoàn tất đơn cuối cùng đến receipt hiển thị và hai callback animation-frame. Mẫu bao gồm overhead của tự động hóa, dùng fixture nhỏ; không phải benchmark tải lớn hoặc nghiệm thu đầy đủ HN-02.
 
 Phạm vi tự động là **một luồng POS thành công chạy trên bốn browser** và kiểm tra chiều rộng trang POS. Nghiệm thu lỗi/đổi trả/phân quyền bằng browser, in vật lý và tương thích toàn ứng dụng vẫn cần bằng chứng riêng. Benchmark HTTP chưa chứng minh toàn bộ NFR của SRS.
 

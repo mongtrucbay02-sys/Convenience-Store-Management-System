@@ -1,5 +1,32 @@
 # QA regression report — rolling evidence, updated 29/11/2026
 
+## 0. Verified weekly delivery — PR #308, source 139b28dd
+
+The first weekly implementation commit **139b28dde140bff92114b30fa78ebb8d667357cb** completed **seven successful workflows**. Downloaded and independently checked **11 artifact ZIPs / 348 payload hashes**; the [machine-readable ledger](evidence/pr308-139b28dd.json) contains counters, provenance, actual browser versions, viewport observations and demo/package verification. Both standalone regression and browser outputs match individual result records: **915 unique Passed tests**, including the 11 additions, and **4/4 browser cases**, with zero failed/skipped/error/timeout. Repeated reusable/isolation executions are not extra unique coverage.
+
+All direct QA checkouts equal source 139b28dd and base b3159dd8. The secret guard intentionally checks GitHub's merge checkout **40f61acf163f31f5edb4d94bdf03df48a7a2abb0**; its provenance records the distinction. Every run below is PR308 attempt1.
+
+| Evidence | Run / artifact | ZIP SHA-256 |
+|---|---|---|
+| Regression 915/915 | [run 46231442100](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442100) / [artifact 15297933194](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442100/artifacts/15297933194) | `d9f0bc7c2a22c2777974b1d5fecd7e20a711aadefce939b6af3ef3bf9e88ce40` |
+| Browser 4/4 | [run 46231442102](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442102) / [artifact 15297748936](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442102/artifacts/15297748936) | `3ade02148037c173d278d77be85bfc6554574e21a974be32235a4871292d3e92` |
+| Secret scan 0/0 findings | [run 46231442107](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442107) / [artifact 15298645103](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442107/artifacts/15298645103) | `f38e43681313f95dee85d86041d1c883cc7ca14e93bbce9d4fa51a276152c26e` |
+| Synthetic backup | [run 46231442138](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442138) / [artifact 15298181913](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442138/artifacts/15298181913) | `fa84408ba859f68456e2d5097139f9f9bffe940c9786ea6fae1d297394ae80a7` |
+| Baseline/reference restore | [run 46231442138](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442138) / [artifact 15297997415](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442138/artifacts/15297997415) | `fb2fd374047c0700192bc6c4e61bf27e12f862a131c2b4f0d1381a5ca6a12ede` |
+| ACL A-only 2/2 | [run 46231442128](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442128) / [artifact 15298142253](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442128/artifacts/15298142253) | `997aec2116b5051f23b78709188ca8797a6d5513fe8a6b7bceeae1a09430d8f8` |
+| RLS B-only 5/5 | [run 46231442128](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442128) / [artifact 15298615864](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442128/artifacts/15298615864) | `57823310752de29cf75f7c1086ea9927e54abe46f73849e95267858efe2bbb24` |
+| Order/faults 15/15 | [run 46231442128](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442128) / [artifact 15298231959](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442128/artifacts/15298231959) | `5cf5eafaf282af72f5dabafa326f56b44c6deab9cdd3b50405ef25e9a87ee580` |
+| HTTP NFR proxy 1/1 | [run 46231442105](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442105) / [artifact 15297359882](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442105/artifacts/15297359882) | `1d73ffa23a04549f16d862be3f1c283d5e8067d021f020c7cfa7c97ff80db43f` |
+| Demo seed/31-table restore | [run 46231442189](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442189) / [artifact 15297449547](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442189/artifacts/15297449547) | `949648ebd18f754dbf336fa8dad7b113b00a6634f95dc3952753e5c4a0f53588` |
+| QA-gated candidate package | [run 46231442189](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442189) / [artifact 15297714620](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442189/artifacts/15297714620) | `ecb6c327d47cd007bd22f480f70386dada83fcaf167aaf97d18f0612b5f55774` |
+
+Demo evidence: 100 products, five suppliers, 20 receipts and 120 invoices across 60 days; BC02/03 revenue 6,960,000 VND, 39,520 closing units, BC06 value 326,040,000 VND. Source and restored JSON are byte-identical for 31 table fingerprints and schema, 17 triggers remain enabled, repeat seed has matching business totals, cleanup leaves zero demo DBs and removes the owned container. DumpSHA256 `d80d992187f64c587dbe68a687f58b63f0888dbfd40acf9dd161d8cc2d9be209`. Synthetic backdated invoice snapshots are not evidence of POS checkout. Restore excludes ownership/ACL.
+
+The candidate package was published only after regression/browser/demo/policy succeeded. Its gates preserve **HOLD / deployed:false**. Secret scan reports zero current/history findings over 480 reachable commits in the merge checkout. These are scoped technical outcomes; independent business review, runtime TO-BE, full NFR, live deployment and system release remain separate.
+
+**Subsequent measurement/evidence commits require fresh CI.** The 139b snapshot does not include the additional exact-report/pagination/concurrent-actor NFR measurements or browser receipt timing added afterward. Final-HEAD runs/checksums are maintained in the [PR308 delivery table](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) and issue264. The Word/PPTX deliverables deliberately retain the accepted post-merge b315 snapshot and label their evidence source.
+
+
 #264 #293 #300 #243 #244 · PR #304 merged; post-merge evidence verified; system release HOLD.
 
 ## 1. Current review and how to read this report
@@ -8,7 +35,7 @@
 
 The latest verified merged baseline is recorded in section 1.1. The PR's final source HEAD `045d9f7c8966684fd494c16de856d664d95ec266`, correction implementation `9460e39fc46033167e9f3d76d4da0ed0a42c3065`, and pre-correction `dd7d6214` remain distinct historical snapshots. The **RV304 final-head validation** table in PR #304 preserves the pre-merge runs and checksums; none is reassigned to the merge commit or a later documentation commit.
 
-The additional weekly work is tracked in [Huy's weekly completion report](../huy-weekly-completion-20261129.md). At this documentation update, branch `qa/huy-weekly-completion-20261129` has not completed CI at its new HEAD. Its added regression cases, browser targets, demo rehearsal and candidate gate therefore do not inherit the baseline PASS results. A new source HEAD, including a documentation update, requires its own recorded checks.
+The additional weekly work is tracked in [Huy's weekly completion report](../huy-weekly-completion-20261129.md). Source139b28dd now has separately verified results in section 0. Later measurement/evidence updates still require their own CI; they do not inherit that PASS result. A new source HEAD, including a documentation update, requires its own recorded checks.
 
 ### 1.1 Verified post-merge baseline — develop b3159dd8
 
@@ -149,7 +176,7 @@ The reviewer-inspected historical artifact **15269239935 (885 tests)** is a sepa
 | Recovery and deployment | Baseline/reference rehearsal exists; complete demo/ownership/ACL recovery, HTTPS deployment, release profile and required deployment checks remain unverified |
 | Final documents / approval | Official SRS, DOCX/PPTX, reviewer sign-offs and exact release SHA remain separate acceptance work |
 
-PR #304 is merged. Keep the remaining system acceptance in #264/#244/#293/#257/#242 and the [weekly completion report](../huy-weekly-completion-20261129.md) open to their own evidence and reviewer decisions; merge does not automatically close any issue. The new weekly branch still needs CI and review at its own HEAD. Write tests and rehearsals remain confined to disposable PostgreSQL 17; shared Supabase receives no DML, seed, reset or migration from this work.
+PR #304 is merged. Keep the remaining system acceptance in #264/#244/#293/#257/#242 and the [weekly completion report](../huy-weekly-completion-20261129.md) open to their own evidence and reviewer decisions; merge does not automatically close any issue. The weekly contribution still needs reviewer approval and CI at its final HEAD; section 0 records the verified first implementation SHA. Write tests and rehearsals remain confined to disposable PostgreSQL 17; shared Supabase receives no DML, seed, reset or migration from this work.
 
 Sources: [canonical test plan](../test-plan.md), [candidate 27-Must matrix](../test-cases/candidate-regression.md), [current acceptance](../qa-acceptance-status-20261128.md), [Yến approval](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099635757), [historical RV304 review](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099416466), [earlier QA review](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6092820134), [Thăng scope/NFR review](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6094976252).
 

@@ -2,7 +2,11 @@
 
 [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304) **đã được Yến APPROVED** tại [review 6099635757](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099635757), sau khi xác minh evidence độc lập, và **đã được Trung merge vào `develop` lúc 29/11/2026 10:14:23 UTC+7** (03:14:23 UTC). Merge SHA: **`b3159dd817cd17b0a67c9f93a713def62429344a`**. Trạng thái Draft/REQUEST CHANGES ở các bản trước là lịch sử. Merge gate của PR đã hoàn tất; **Release Gate của hệ thống vẫn HOLD**.
 
-## 1. Bằng chứng hiện hành trên develop sau merge
+## 0. Bổ sung tuần — PR #308
+
+Source `139b28dde140bff92114b30fa78ebb8d667357cb` đã hoàn tất 7/7 workflow: regression 915/915, browser 4/4, isolation A 2 / B 5 / order-fault 15, NFR proxy 1, hai baseline backup, secret scan 0 finding, demo/restore 31 bảng và gói candidate. Đã kiểm 11 ZIP / 348 payload; [ledger có SHA-256/provenance/kết quả từng phần](test-reports/evidence/pr308-139b28dd.json), [bảng dễ đọc](test-reports/2026-11-27-qa-regression.md). Chỉ dùng kết quả này cho 139b; thay đổi số đo hoặc tài liệu sau đó cần CI riêng theo bảng cuối [PR308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308). Review đóng góp mới chưa được tự phê duyệt; Release Gate HOLD.
+
+## 1. Bằng chứng trên develop sau merge PR304
 
 Hai workflow dưới chạy theo sự kiện **push vào `develop`, attempt 1**. Cả hai provenance đều ghi `source_head_sha = checkout_sha = b3159dd817cd17b0a67c9f93a713def62429344a`; `base_sha` và `pull_request` là null đúng với push run.
 
@@ -13,7 +17,7 @@ Hai workflow dưới chạy theo sự kiện **push vào `develop`, attempt 1**.
 
 Đã tải hai ZIP, kiểm tính toàn vẹn, đối chiếu TRX counters với từng kết quả, provenance và **6 payload được liệt kê trong hai manifest SHA256SUMS**: provenance/TRX của regression và provenance/TRX/ảnh/trace của browser. Browser tách khỏi 904 ca thường. Không gán lượt NFR/backup/isolation cũ thành lượt chạy lại sau merge.
 
-Phần việc mới ở nhánh `qa/huy-weekly-completion-20261129` được tổng hợp trong [báo cáo hoàn thành theo tuần](huy-weekly-completion-20261129.md). Tại thời điểm cập nhật này, nhánh bổ sung **chưa có CI hoàn tất ở HEAD mới**; số PASS trên `b3159dd8` không xác nhận các test mới, bốn browser target, demo rehearsal hoặc candidate gate mới. Mỗi SHA mới phải có kết quả riêng.
+Phần việc mới ở nhánh `qa/huy-weekly-completion-20261129` được tổng hợp trong [báo cáo hoàn thành theo tuần](huy-weekly-completion-20261129.md). Nhánh bổ sung đã có kết quả riêng tại 139b28dd ở mục 0; không lấy PASS trên `b3159dd8` để xác nhận test mới. Mỗi SHA sau 139b tiếp tục cần kết quả riêng.
 
 ### 1.1 Lịch sử sửa RV304 — source 9460e39
 
@@ -52,9 +56,9 @@ Trong inventory 28 issue được giao Huy, **21 issue đã đóng với lý do 
 | Issue | Đã có | Phần còn thiếu |
 |---|---|---|
 | #76 | ADR-003: PostgreSQL 17/Supabase; runtime .NET 10 MVC/Razor, EF/Npgsql, custom AUTH, GitHub Actions | Nhóm xác nhận tài liệu thống nhất; ADR-001 React/MySQL là lịch sử |
-| #44 | Guard CI xanh, một số test role/session/CSRF/hash/SQL parameterization | Audit secrets history, TLS/config của deployment và nghiệm thu security đầy đủ |
-| #103 | Fixture tổng hợp product/stock/price/cashier/quỹ; NFR có dataset riêng | Bộ demo cuối và đối soát BC-02/03/06 với owner; NFR seed không thay demo acceptance |
-| #244 | Browser thật một POS happy path PASS; README đã có cách chạy/CI/artifacts | Negative, đổi trả/freeze, rollout và chặn deployment bằng check được owner cấu hình |
+| #44 | Guard có Gitleaks current/history0 finding tại 139b; env/.gitignore và các security probes đã có | Mật khẩu Admin thực, TLS/config triển khai và nghiệm thu security đầy đủ |
+| #103 | Demo 100 sản phẩm / 120 hóa đơn, đối soát BC02/03/06, dump/restore31 bảng và cleanup PASS tại 139b | Trung review độc lập dữ liệu/demo cuối; không suy ra backup staging lịch sử |
+| #244 | Một POS flow chạy trên4 browser PASS tại 139b,12 viewport; README và cổng candidate đã có | Browser phạm vi rộng hơn; nối gate vào CD thực theo quyết định #242 |
 | #264 | PR304 đã được chấp thuận và merge; 904 ca thường và browser 1/1 sau merge đã xác minh; historical isolation/NFR/restore giữ đúng SHA | CI/review riêng cho nhánh bổ sung; per-UC acceptance, WR-06–10/TO-BE, NFR/UAT, demo recovery và sign-off hệ thống |
 | #242 | Runbook/publish guide; main ruleset 25212210 có một approval, chặn xóa/non-fast-forward; không có required checks trong ruleset đã đọc | Required checks phải được owner xác minh/cấu hình; clean deployment, schema adoption, HTTPS và URL thực tế chưa được xác nhận |
 | #245 | Chương Markdown và bản DOCX QA/deploy được chuẩn bị trong nhánh bổ sung | Bàn giao, ghép báo cáo cuối và review tài liệu theo scope đã chốt |

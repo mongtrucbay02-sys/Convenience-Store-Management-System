@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Text.Json;
@@ -46,6 +47,10 @@ public sealed partial class PostgreSqlRuntimeTests
         });
         var page = await context.NewPageAsync();
         var viewportResults = new List<object>();
+        DateTimeOffset? checkoutStartedAtUtc = null;
+        DateTimeOffset? receiptVisibleAtUtc = null;
+        DateTimeOffset? checkoutEndedAtUtc = null;
+        double? checkoutToReceiptMilliseconds = null;
         var completed = false;
         try
         {
@@ -91,9 +96,24 @@ public sealed partial class PostgreSqlRuntimeTests
             await page.GotoAsync("/Pos/Cash");
             await page.Locator("#cashReceived").FillAsync("100000");
             await page.Locator("#confirmCashButton").ClickAsync();
-            await page.Locator("#completeOrderButton").ClickAsync();
+            var finalSubmit = page.Locator("#completeOrderButton");
+            await finalSubmit.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+            await finalSubmit.ScrollIntoViewIfNeededAsync();
+            // POS-05 tender validation above is preparation. Measure the final
+            // POS-07 submit through receipt visibility and two animation-frame
+            // callbacks, allowing a rendering opportunity. Includes Playwright/
+            // runner overhead; one sample is not a load benchmark or an
+            // NFR-HN-02 acceptance decision.
+            checkoutStartedAtUtc = DateTimeOffset.UtcNow;
+            var checkoutStartedTimestamp = Stopwatch.GetTimestamp();
+            await finalSubmit.ClickAsync();
             await page.WaitForURLAsync("**/Pos/Receipt*");
-            await page.Locator(".receipt-page").WaitForAsync();
+            await page.Locator(".receipt-page").WaitForAsync(new() { State = WaitForSelectorState.Visible });
+            await page.Locator("#receipt-print-area").WaitForAsync(new() { State = WaitForSelectorState.Visible });
+            receiptVisibleAtUtc = DateTimeOffset.UtcNow;
+            await page.EvaluateAsync<bool>("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))");
+            checkoutToReceiptMilliseconds = Stopwatch.GetElapsedTime(checkoutStartedTimestamp).TotalMilliseconds;
+            checkoutEndedAtUtc = DateTimeOffset.UtcNow;
             Assert.Contains("Hóa đơn thanh toán", await page.TitleAsync());
             await page.ScreenshotAsync(new() { Path = Path.Combine(evidence, $"{browserTarget}-pos-receipt.png"), FullPage = true });
 
@@ -126,6 +146,24 @@ public sealed partial class PostgreSqlRuntimeTests
                     architecture = RuntimeInformation.OSArchitecture.ToString(),
                     completed,
                     viewportResults,
+                    checkoutReceiptMeasurement = new
+                    {
+                        requirement = "NFR-HN-02",
+                        status = checkoutToReceiptMilliseconds.HasValue
+                            ? "MEASURED_SINGLE_BROWSER_SAMPLE_NOT_ACCEPTANCE" : "NOT_COMPLETED",
+                        sampleCount = checkoutToReceiptMilliseconds.HasValue ? 1 : 0,
+                        milliseconds = checkoutToReceiptMilliseconds,
+                        startedAtUtc = checkoutStartedAtUtc,
+                        receiptVisibleAtUtc,
+                        endedAtUtc = checkoutEndedAtUtc,
+                        startEvent = "Immediately before Playwright ClickAsync on visible/scrolled #completeOrderButton; submits POST /Pos/CompleteOrder.",
+                        endEvent = "Receipt visible at .receipt-page and #receipt-print-area after /Pos/Receipt navigation, then two nested requestAnimationFrame callbacks return.",
+                        animationFrameCallbacks = 2,
+                        clock = "Test-runner monotonic Stopwatch; UTC timestamps are diagnostic markers.",
+                        includesAutomationOverhead = true,
+                        excluded = "Tender validation via #confirmCashButton, screenshot capture and subsequent database reconciliation are outside the timed interval.",
+                        limits = "One sample per browser on a one-product disposable fixture, not the SRS staging dataset/load or loyalty acceptance. Two animation-frame callbacks allow a rendering opportunity but do not prove physical screen paint or printer output. No threshold or full HN-02 PASS is asserted."
+                    },
                     scope = "POS happy path and POS width checks; physical printing and whole-application compatibility require separate acceptance."
                 }, new JsonSerializerOptions { WriteIndented = true }));
             await context.Tracing.StopAsync(new() { Path = Path.Combine(evidence, $"{browserTarget}-pos-trace.zip") });

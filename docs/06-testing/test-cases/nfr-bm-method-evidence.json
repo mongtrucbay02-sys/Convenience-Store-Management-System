@@ -1,0 +1,227 @@
+{
+  "source_srs_sha": "ff68536fd6e8fcae4fed20975c3fcd2487b66101",
+  "source_srs_path": "docs/srs/SRS_ban-cuoi_du-thao_28-11-2026.docx",
+  "source_test_sha": "139b28dde140bff92114b30fa78ebb8d667357cb",
+  "run_id": 46231442100,
+  "artifact_id": 15297933194,
+  "zip_sha256": "d9f0bc7c2a22c2777974b1d5fecd7e20a711aadefce939b6af3ef3bf9e88ce40",
+  "full_suite_passed": 915,
+  "scope": "Selected named Passed variants, not full per-criterion acceptance. BM07 property-null vs field-absence discrepancy; BM08 redisplay not verified; BM09 webHTTPS not verified. Reused tests must not be summed as unique coverage.",
+  "rows": {
+    "BM01": {
+      "passed_mapped_variants": 1,
+      "methods": [
+        {
+          "method": "Auth.DichVuTaiKhoanTests.Tao_ThanhCong_HoatDong_BatBuocDoiMatKhau_MatKhauDaBam",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.Tao_ThanhCong_HoatDong_BatBuocDoiMatKhau_MatKhauDaBam"
+          ]
+        }
+      ]
+    },
+    "BM02": {
+      "passed_mapped_variants": 8,
+      "methods": [
+        {
+          "method": "Auth.QuyenVaTokenTests.QuyTacMatKhau_BrAuth04",
+          "passed_variants": 5,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.QuyTacMatKhau_BrAuth04(matKhau: \"matkhau1\", hopLe: True)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.QuyTacMatKhau_BrAuth04(matKhau: \"MatKhauDai\", hopLe: False)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.QuyTacMatKhau_BrAuth04(matKhau: \"12345678\", hopLe: False)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.QuyTacMatKhau_BrAuth04(matKhau: \"Mk1\", hopLe: False)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.QuyTacMatKhau_BrAuth04(matKhau: \"MatKhau123\", hopLe: True)"
+          ]
+        },
+        {
+          "method": "Auth.DichVuXacThucTests.DoiMatKhau_KhongDatChinhSach_VaKhongKhop_BaoTungTruong",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DoiMatKhau_KhongDatChinhSach_VaKhongKhop_BaoTungTruong"
+          ]
+        },
+        {
+          "method": "Auth.DichVuXacThucTests.DoiMatKhau_TrungMatKhauHienTai_422",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DoiMatKhau_TrungMatKhauHienTai_422"
+          ]
+        },
+        {
+          "method": "Auth.DichVuXacThucTests.DoiMatKhau_ThanhCong_MatKhauCuHetDung_TatCoBatBuoc",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DoiMatKhau_ThanhCong_MatKhauCuHetDung_TatCoBatBuoc"
+          ]
+        }
+      ]
+    },
+    "BM03": {
+      "passed_mapped_variants": 4,
+      "methods": [
+        {
+          "method": "Auth.DichVuXacThucTests.DangNhap_Sai4Lan_401_Lan5_KhoaTam15Phut",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DangNhap_Sai4Lan_401_Lan5_KhoaTam15Phut"
+          ]
+        },
+        {
+          "method": "Auth.DichVuXacThucTests.DangNhap_DangKhoaTam_DungMatKhauVan423_KhongDoiBoDem",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DangNhap_DangKhoaTam_DungMatKhauVan423_KhongDoiBoDem"
+          ]
+        },
+        {
+          "method": "Auth.DichVuXacThucTests.DangNhap_HetKhoaTam_DungMatKhau_ThanhCong_BoDemVe0",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DangNhap_HetKhoaTam_DungMatKhau_ThanhCong_BoDemVe0"
+          ]
+        },
+        {
+          "method": "PostgreSql.PostgreSqlRuntimeTests.Auth_CreateLoginChangePasswordLogout_AndLockAfterFiveFailures",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Auth_CreateLoginChangePasswordLogout_AndLockAfterFiveFailures"
+          ]
+        }
+      ]
+    },
+    "BM04": {
+      "passed_mapped_variants": 3,
+      "methods": [
+        {
+          "method": "Auth.DichVuXacThucTests.XacThucPhien_Qua30PhutKhongThaoTac_HetPhien_VaHuyPhien",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.XacThucPhien_Qua30PhutKhongThaoTac_HetPhien_VaHuyPhien"
+          ]
+        },
+        {
+          "method": "Auth.DichVuXacThucTests.XacThucPhien_29Phut50GiayKhongThaoTac_VanConHieuLuc",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.XacThucPhien_29Phut50GiayKhongThaoTac_VanConHieuLuc"
+          ]
+        },
+        {
+          "method": "Auth.DichVuXacThucTests.XacThucPhien_HopLe_TraNguoiDungVaGiaHan",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.XacThucPhien_HopLe_TraNguoiDungVaGiaHan"
+          ]
+        }
+      ]
+    },
+    "BM05": {
+      "passed_mapped_variants": 17,
+      "methods": [
+        {
+          "method": "Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "passed_variants": 8,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"AD\", quyen: \"QUAN_TRI_TAI_KHOAN\", coQuyen: True)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"TN\", quyen: \"BAN_HANG\", coQuyen: True)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"AD\", quyen: \"PHIEU_NHAP_LAP\", coQuyen: True)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"TN\", quyen: \"TAI_KHOAN_CA_NHAN\", coQuyen: True)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"NK\", quyen: \"KIEM_KE_XUAT_HUY_DUYET\", coQuyen: False)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"TN\", quyen: \"QUAN_TRI_TAI_KHOAN\", coQuyen: False)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"AD\", quyen: \"BAN_HANG\", coQuyen: False)",
+            "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"NK\", quyen: \"PHIEU_NHAP_LAP\", coQuyen: True)"
+          ]
+        },
+        {
+          "method": "PostgreSql.PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports",
+          "passed_variants": 3,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports(role: null)",
+            "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports(role: \"AD\")",
+            "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports(role: \"TN\")"
+          ]
+        },
+        {
+          "method": "Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation",
+          "passed_variants": 6,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"FORCED\", status: 403)",
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"TN\", status: 403)",
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: null, status: 401)",
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"EXPIRED\", status: 401)",
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"LOCKED\", status: 401)",
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"REVOKED\", status: 401)"
+          ]
+        }
+      ]
+    },
+    "BM06": {
+      "passed_mapped_variants": 1,
+      "methods": [
+        {
+          "method": "Auth.DichVuXacThucTests.DangNhap_KhongCoTenDangNhap_401CungCauVoiSaiMatKhau",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DangNhap_KhongCoTenDangNhap_401CungCauVoiSaiMatKhau"
+          ]
+        }
+      ]
+    },
+    "BM07": {
+      "passed_mapped_variants": 10,
+      "methods": [
+        {
+          "method": "Modules.Products.Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql",
+          "passed_variants": 3,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql(role: \"TN\", count: 1, seesCost: False)",
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql(role: \"AD\", count: 2, seesCost: True)",
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql(role: \"NK\", count: 2, seesCost: False)"
+          ]
+        },
+        {
+          "method": "Modules.Products.Sp02ProductHttpTests.DetailAndHistoryRespectRoleAndRenderSafely",
+          "passed_variants": 3,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp02ProductHttpTests.DetailAndHistoryRespectRoleAndRenderSafely(role: \"AD\", admin: True)",
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp02ProductHttpTests.DetailAndHistoryRespectRoleAndRenderSafely(role: \"NK\", admin: False)",
+            "ConvenienceStore.Web.Tests.Modules.Products.Sp02ProductHttpTests.DetailAndHistoryRespectRoleAndRenderSafely(role: \"TN\", admin: False)"
+          ]
+        },
+        {
+          "method": "CustomerRulesTests.CashierList_MasksPhone",
+          "passed_variants": 3,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.CustomerRulesTests.CashierList_MasksPhone(phone: null, expected: \"\")",
+            "ConvenienceStore.Web.Tests.CustomerRulesTests.CashierList_MasksPhone(phone: \"123\", expected: \"\")",
+            "ConvenienceStore.Web.Tests.CustomerRulesTests.CashierList_MasksPhone(phone: \"0901234123\", expected: \"090****123\")"
+          ]
+        },
+        {
+          "method": "PostgreSql.PostgreSqlRuntimeTests.Customers_CreateEditDuplicateAdjustAndDelete_PreservesPointHistory",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Customers_CreateEditDuplicateAdjustAndDelete_PreservesPointHistory"
+          ]
+        }
+      ]
+    },
+    "BM08": {
+      "passed_mapped_variants": 1,
+      "methods": [
+        {
+          "method": "Auth.DichVuTaiKhoanQuanTriTests.DatLai_TuSinh_DatCoBatBuoc_HuyPhienCu_DangNhapDuocBangMatKhauTam",
+          "passed_variants": 1,
+          "test_names": [
+            "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanQuanTriTests.DatLai_TuSinh_DatCoBatBuoc_HuyPhienCu_DangNhapDuocBangMatKhauTam"
+          ]
+        }
+      ]
+    },
+    "BM09": {
+      "passed_mapped_variants": 0,
+      "methods": []
+    }
+  }
+}

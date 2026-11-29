@@ -50,7 +50,7 @@ Tài liệu này ghi công việc bổ sung hiện tại và giới hạn bằng
 
 Cả hai là `push` trên `develop`, run attempt 1, source và checkout đều bằng `b3159dd817cd17b0a67c9f93a713def62429344a`. Đã kiểm cả 6 payload trong manifest. SHA-256 ZIP regression: `9cd1d0c707c9eefed4a8d5f4295ab9e1e4fdf424009cc1b0ecd3c2992bee38ca`; browser: `61287fd76c08a20879e2cbbccf7dd0fae3de79ab94c477a4b537f5b7e503c4b1`. Artifact này không chứa 11 test NH-03 mới hoặc 4 browser mới. Các workflow khác chỉ chạy theo PR không được tính là đã chạy post-merge.
 
-## 4. Phần triển khai mới và kiểm tra trước CI
+## 4. Phần triển khai mới và kiểm tra trước CI — lịch sử preflight
 
 - **NH-03/NH-02:** 11/11 HTTP test PASS trên PG17.12 loopback riêng, .NET 10.0.404. Test source SHA-256 `eb68ad0dbe4c994c400e3b7066390739737070efcfb2ffadfbdb9e66f0f8a61f`; TRX SHA-256 `40493aa5ecd8961f6c82aa336473b2a13230e1ab2899ee10c00905a1b60a4077`. Đây là preflight working tree, chưa thay evidence CI đúng commit.
 - **Demo:** 5 danh mục, 5 NCC, 100 sản phẩm, 20 phiếu nhập, 120 hóa đơn trong 60 ngày. Đối soát 40.000 nhập / 480 bán / 39.520 tồn, doanh thu BC-02/03 6.960.000 đồng, quỹ cuối 7.960.000 đồng, giá trị tồn BC-06 326.040.000 đồng. Restore khớp fingerprint của 31 bảng và schema; 17 trigger còn bật. Seed lần hai bị từ chối mà không đổi dữ liệu; seed vào CSDL trống khác cho cùng số liệu nghiệp vụ. Đây là dữ liệu giả lập và snapshot hóa đơn có chủ đích, không phải kiểm thử POS checkout.
@@ -59,7 +59,20 @@ Cả hai là `push` trên `develop`, run attempt 1, source và checkout đều b
 - **Secrets:** kiểm lịch sử đã fetch và cây source commit bằng Gitleaks 8.30.1, 0 finding sau hai ngoại lệ hẹp đã giải thích; 3/3 control checks PASS. Chi tiết và giới hạn trong [báo cáo audit](security-audit-20261129.md).
 - **Tài liệu:** [DOCX 8 trang](../10-final-report/qa-deployment-huy-2026-11-29.docx), [PPTX 10 slide](../10-final-report/slides/qa-deployment-huy-2026-11-29.pptx), [manifest SHA-256/visual QA](../10-final-report/qa-deliverables-2026-11-29.json). Cả hai dùng mốc post-merge `b3159dd8`, không gán kết quả cũ cho revision mới.
 
-**CI tại source HEAD mới là bước bàn giao kế tiếp:** regression dự kiến có thêm 11 test, browser có 4 lượt; chỉ công nhận số thực đọc từ TRX. Browser chưa chạy cục bộ do môi trường tải browser bị chặn; không chuyển thành SKIP hoặc fallback để lấy PASS. Mọi kết quả CI/artifact cuối và SHA thực được ghi tại PR bàn giao cùng #264. Dữ liệu ghi/restore luôn trên PG17 cô lập; không tác động shared Supabase.
+### 4.1 Bàn giao đã chạy CI tại PR #308, source 139b28dd
+
+Tại source `139b28dde140bff92114b30fa78ebb8d667357cb`, **7/7 workflow SUCCESS**. Đã tải/kiểm **11 ZIP và 348 payload**, provenance và manifest; [ledger đầy đủ](test-reports/evidence/pr308-139b28dd.json) lưu run/artifact/hash và giới hạn. Không cộng lại các case chạy riêng/reusable thành số test duy nhất.
+
+| Kết quả | Bằng chứng |
+|---|---|
+| **915/915 regression**, 0 FAIL/SKIP; đủ 10 biến thể NH-03 và 1 biến thể NH-02 mới | [Run 46231442100](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442100), artifact 15297933194 |
+| **4/4 browser**, 0 FAIL/SKIP; 12 quan sát viewport đạt | [Run 46231442102](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442102), artifact 15297748936 |
+| Demo/restore: 100 sản phẩm, 120 hóa đơn/60 ngày, 31 bảng khớp, cleanup sạch | [Run 46231442189](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442189), artifact 15297449547 |
+| Candidate package được tạo sau bốn gate success; `HOLD`, `deployed:false` | Cùng run 46231442189, artifact 15297714620 |
+| Gitleaks current/history 0 finding, 480 reachable commits trong CI merge checkout | [Run 46231442107](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442107), artifact 15298645103 |
+| Isolation A2/2, B5/5, order/fault15/15; NFR proxy 1/1; hai baseline backup thành công | Ledger và [rolling report](test-reports/2026-11-27-qa-regression.md) |
+
+Chrome/Edge dùng đúng channel; không dùng local Chromium override. Kết quả thuộc `139b28dd`, không gán cho commit bổ sung số đo được tạo sau đó. Phần đo mới mở rộng đúng báo cáo tháng, bốn danh sách phân trang, workload năm actor và thời gian checkout→receipt trên browser; phải có CI tại HEAD mới trước khi nhận số đo. Bảng final-head trong [PR #308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) và #264 là đầu mối bàn giao cuối. Dữ liệu ghi/restore luôn trên PG17 cô lập; không tác động shared Supabase.
 
 ## 5. Điều kiện cần người phụ trách chốt
 

@@ -8,6 +8,12 @@ Preflight trên clone đầy đủ tại source `b3159dd817cd17b0a67c9f93a713def
 
 ## Phiên bản và ngoại lệ
 
+### Bổ sung CI đã kiểm chứng
+
+[Guard run 46231442107](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442107) của PR #308, source `139b28dde140bff92114b30fa78ebb8d667357cb`, checkout merge `40f61acf163f31f5edb4d94bdf03df48a7a2abb0`, base `b3159dd8`: **PASS; current/history đều 0 finding; 480 commit reachable**. [Artifact15298645103](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442107/artifacts/15298645103), ZIP 1.649 bytes, SHA-256 `f38e43681313f95dee85d86041d1c883cc7ca14e93bbce9d4fa51a276152c26e`. Đã kiểm 4/4 payload, cả hai JSON finding rỗng và exit code0. Đây là evidence tại source/merge checkout ghi trên; HEAD sau đó cần guard riêng. Chi tiết trong [ledger PR308](test-reports/evidence/pr308-139b28dd.json).
+
+### Cấu hình scanner
+
 - Scanner: [Gitleaks v8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1), dùng bộ rule mặc định mở rộng bằng `.gitleaks.toml`.
 - SHA-256 upstream Linux x64 release archive được pin trong script: `551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb`.
 - SHA-256 cấu hình audit: `a2934b1c2bcd5d79f5c775261209d4781fa9e127ed8eec80586d33460201bd78`.
@@ -50,7 +56,7 @@ Workflow tự tạo manifest bằng `write-qa-evidence.py`; các lệnh trên l�
 ## Checklist #44
 
 - Cấu hình qua biến môi trường: đã có trong source và hướng dẫn.
-- Kiểm `.gitignore`/Git history: đã triển khai và preflight; chốt checkbox khi artifact guard tại revision bàn giao được kiểm tra.
+- Kiểm `.gitignore`/Git history: đã triển khai, preflight và kiểm artifact guard tại `139b28dd`; có thể tích phần thực hiện audit trong phạm vi đã ghi, không suy ra bảo đảm tuyệt đối không có mọi loại secret.
 - **Đổi mật khẩu Admin mặc định trên môi trường thực: chưa có bằng chứng.** Test đổi mật khẩu/forced-password hiện có không thay hành động này. Không thực hiện DML hoặc thay tài khoản trên Supabase chung trong audit.
 
 Nếu một finding thật xuất hiện ở lần sau, dừng bàn giao, báo đúng owner để thu hồi/đổi credential và xử lý lịch sử theo quy trình. Không sửa allowlist để bỏ qua credential thật.

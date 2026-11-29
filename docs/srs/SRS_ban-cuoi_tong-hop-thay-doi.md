@@ -1,6 +1,6 @@
 # SRS bản cuối – tổng hợp thay đổi so với SRS v1.0.3 (T9-02, issue #257)
 
-Soạn 23/11/2026, cập nhật 28/11/2026 · #1 Phạm Gia Thăng. Gộp mọi thay đổi đã ghi trong repo để sửa **một lần** tệp Word SRS v1.0.3 (thư mục tài liệu chung của nhóm, tuần 3) thành SRS bản cuối.
+Soạn 23/11/2026, cập nhật phạm vi 28/11/2026, remediation Markdown 29/11/2026 · #1 Phạm Gia Thăng. Gộp mọi thay đổi đã ghi trong repo để sửa **một lần** tệp Word SRS v1.0.3 (thư mục tài liệu chung của nhóm, tuần 3) thành SRS bản cuối.
 
 Nguồn:
 - `docs/srs/SRS_v1.1_danh-sach-thay-doi.md` (PR #231) và `docs/srs/SRS_v1.2_danh-sach-thay-doi.md`.
@@ -87,7 +87,7 @@ Use case cắt được SRS ghi "Không thuộc bản nộp" kèm lý do (thiế
 | DT-08 Cấu hình chính sách đổi trả | #253 | Could | Không (đổi trả vẫn dùng bảng `chinh_sach_doi_tra`, chỉ thiếu màn hình chỉnh) | **Cắt** (X7; #253 đóng "not planned" 26/11) |
 | KH-07 Cấu hình quy tắc tích điểm | #189 | Could | Không có màn hình cấu hình | **Cắt – không thuộc bản nộp.** Chốt 28/11; #189 đóng "not planned" |
 | KH-06 Tích điểm tự động khi thanh toán | #186 | Should | Có (POS-07 cộng điểm theo `quy_tac_tich_diem`) | **Tạm tắt (DISABLED / FREEZE)** – chốt 28/11: hóa đơn mới sau mốc tắt không cộng điểm; giữ nguyên điểm và lịch sử đã có, vẫn thu hồi hợp lệ khi hủy/trả. **Việc tắt chưa áp dụng và chưa nghiệm thu** |
-| KH-08 Điều chỉnh điểm thủ công | #187 | Could | Có | **Khóa (LOCKED / FREEZE)** – chốt 28/11: chặn ở máy chủ, không chỉ ẩn giao diện; code ở PR #305 (nháp, chưa gộp). **Chưa nghiệm thu** |
+| KH-08 Điều chỉnh điểm thủ công | #187 | Could | Có | **Khóa (LOCKED / FREEZE)** – chốt 28/11: chặn ở máy chủ, không chỉ ẩn giao diện; code ở PR #305 (OPEN, không draft, chưa gộp). **Chưa nghiệm thu** |
 | AI-01 Gợi ý số lượng nhập | – | – | Không | **Cắt**, giữ thiết kế ở ADR-001 mục 3.11 (X9) |
 
 Tham khảo: [báo cáo module tuần 8](../05-implementation/week8-bc-kh-km-report.md), [NH-09](../05-implementation/NH09.md), [ma trận nghiệm thu cuối](../06-testing/test-reports/final-acceptance-matrix.md).
@@ -119,6 +119,28 @@ Chi tiết p50/p95/max theo đúng snapshot 5325248f và c4efad30, source SHA/ru
 | AUTH-06: SĐT tài khoản bắt buộc hay không | **Đã chốt 23/11:** không bắt buộc; sửa đặc tả AUTH-06 bước 2 |
 | AUTH-09: đặt lại mật khẩu khi đang khóa tạm có gỡ khóa tạm không | **Đã chốt 23/11:** gỡ khóa tạm, bộ đếm về 0; khóa do Admin vẫn phải mở trước; sửa E1 đặc tả AUTH-09 |
 | AUTH-01: thứ tự kiểm tra khóa tạm và mật khẩu | **Đã chốt 23/11:** khóa tạm kiểm trước mật khẩu; sửa bước 4–5 đặc tả AUTH-01, đóng vấn đề mở số 8 |
+
+### Nhật ký đồng bộ tài liệu PR #301 (SRS-R15, 29/11/2026)
+
+Baseline code đã tích hợp: `b3159dd817cd17b0a67c9f93a713def62429344a`; 904/904 regression và Chromium 1/1 thuộc baseline đó. Snapshot Word/PDF ngày 29/11 đã tồn tại trước remediation R11–R15; chưa xác minh đồng nhất với Markdown mới (R16). HEAD hiện hành xem trực tiếp tại [PR #301](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/301); không dùng SHA của snapshot cũ làm HEAD hiện tại.
+
+| PR liên quan | HEAD tại thời điểm đối chiếu | Trạng thái | Phạm vi/giới hạn |
+| --- | --- | --- | --- |
+| #305 | `05a38051a3834c32765d7864b3e85afccbe3ffb7` | OPEN, không draft, chưa merge | Khóa KH-08 ở backend; không xác nhận KH-06 đã tắt live |
+| #306 | `e9ad521f4cd94bd057794e5b2c10797410b407a2` | OPEN, không draft, chưa merge | D5 V2 đang review thiết kế; chưa áp ACL/RLS |
+| #307 | `8861eff8fdeef535e507a36c41899d3597d73444` | OPEN, không draft, chưa merge | Remediation POS/DT theo scope CUT; chưa nghiệm thu tích hợp |
+| #308 | `cb1ed502f48042aacb64915bfeb08c283b21532f` | OPEN, không draft, chưa merge | QA báo 915/915, browser 4/4 tại nhánh QA riêng; không thay số liệu develop hoặc release acceptance |
+
+| Finding | Commit remediation Markdown | Trạng thái |
+| --- | --- | --- |
+| R11 | `640f66a70eae9d3672602e622c269c270a07c1a6` | Đã sửa HTTPS; #242 OPEN/reopened |
+| R12 | `775283a55e9203bec32e463ebc8792ff4a116b2a` | Đã ánh xạ 27 Must tới phương thức test; chưa xác minh mọi tiêu chí/actor/TRX |
+| R13 | `36f77043c138216825301f7cc403fb7d6a31c4d5` | Đã phân biệt kiến trúc, tích hợp, duyệt cấu trúc và nghiệm thu DB |
+| R14 | `20b80e21ba7237a5c889d6d42ba3bb1882b1fb48`, `a57ca30c756255e77731775f0722cd8448f6cf04` | Đã đồng bộ HTTP proxy, giữ ngưỡng và giới hạn nghiệm thu |
+| R15 | Commit cập nhật mục này | Đồng bộ metadata và PR body; chờ review độc lập |
+| R16 | Chưa thực hiện | Word/PDF và tracked changes cần xác minh/đồng bộ |
+
+Các thay đổi R11–R15 được thực hiện với hỗ trợ ChatGPT; đây là nhật ký remediation tại PR, không thay thế xác nhận cá nhân hoặc nhật ký AI chung của nhóm. Không tự approve, không merge, không thay đổi phạm vi đã chốt. Merge Gate chờ review, Release Gate HOLD.
 
 ## 6. Việc còn lại để ra SRS bản cuối
 

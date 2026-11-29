@@ -372,3 +372,46 @@ footer {
     .sidebar-account { display: flex; flex-wrap: wrap; align-items: center; }
     .sidebar-submenu { max-width: 260px; }
 }
+
+@media print {
+    @page purchase-receipt {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body.smartmart-app.has-print-document {
+        background: #fff;
+        color: #000;
+    }
+
+    .has-print-document .sidebar,
+    .has-print-document .top,
+    .has-print-document .admin-footer {
+        display: none;
+    }
+
+    .has-print-document .shell,
+    .has-print-document .main,
+    .has-print-document .content {
+        display: block;
+        width: auto;
+        margin: 0;
+        padding: 0;
+    }
+
+    .print-document .table-responsive {
+        overflow: visible;
+    }
+
+    .print-document {
+        page: purchase-receipt;
+    }
+
+    .print-document td {
+        overflow-wrap: anywhere;
+    }
+
+    .print-document tr {
+        break-inside: avoid;
+    }
+}

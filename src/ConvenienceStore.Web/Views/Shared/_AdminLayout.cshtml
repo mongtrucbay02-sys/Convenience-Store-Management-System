@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="~/css/admin-layout.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/smartmart-theme.css" asp-append-version="true" />
 </head>
-<body class="smartmart-workspace smartmart-app">
+<body class="smartmart-workspace smartmart-app @(ViewData["PrintDocument"] is true ? "has-print-document" : "")">
     <a class="visually-hidden-focusable skip-content" href="#main-content">Đến nội dung</a>
     <div class="shell">
         <aside class="sidebar">

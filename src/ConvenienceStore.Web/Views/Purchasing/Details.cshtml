@@ -1,15 +1,17 @@
 @model ConvenienceStore.Web.Data.Entities.PhieuNhap
 @using ConvenienceStore.Web.Modules.Auth.Security
-@{ ViewData["Title"] = "Chi tiết phiếu nhập"; }
-<h1>Phiếu @Model.MaPhieu</h1>
+@{ ViewData["Title"] = "Chi tiết phiếu nhập"; ViewData["PrintDocument"] = true; }
+<article class="print-document">
+<h1>Phiếu nhập @Model.MaPhieu</h1>
 <p>@Model.NhaCungCap.Ten · @Model.NgayNhap.ToString("dd/MM/yyyy") · @Model.TrangThai</p>
 <p>Người lập: @Model.NguoiLap.HoTen · @Model.NgayLap.ToString("dd/MM/yyyy HH:mm")</p>
 @if (Model.NguoiXacNhan is { } approver)
 {
     <p>Người xác nhận: @approver.HoTen · @Model.XacNhanLuc?.ToString("dd/MM/yyyy HH:mm")</p>
 }
-@if (TempData["ThongBao"] is string notice) { <p class="alert alert-success">@notice</p> }
-@if (TempData["Loi"] is string error) { <p class="alert alert-danger">@error</p> }
+@if (TempData["ThongBao"] is string notice) { <p class="alert alert-success d-print-none" role="status">@notice</p> }
+@if (TempData["Loi"] is string error) { <p class="alert alert-danger d-print-none" role="alert">@error</p> }
+<div class="table-responsive">
 <table class="table">
     <thead><tr><th>Sản phẩm</th><th>Đơn vị</th><th>Số lượng</th><th>Giá nhập</th><th>Thành tiền</th></tr></thead>
     <tbody>
@@ -19,11 +21,13 @@
     }
     </tbody>
 </table>
+</div>
 <p><strong>Tổng cộng: @Model.TongTien.ToString("N0") đ</strong></p>
 <p>@Model.CtPhieuNhaps.Count mặt hàng · @Model.CtPhieuNhaps.Sum(line => (long)line.SoLuong) đơn vị</p>
+</article>
 @if (Model.TrangThai == "NHAP" && User.HasClaim("quyen", MaQuyen.PhieuNhapLap))
 {
-    <p><a asp-action="Edit" asp-route-id="@Model.Id">Sửa phiếu nháp</a></p>
+    <p class="d-print-none"><a asp-action="Edit" asp-route-id="@Model.Id">Sửa phiếu nháp</a></p>
     <form class="d-print-none mb-2" asp-action="Cancel" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Hủy phiếu nháp này?')">
         <label>Lý do hủy <input name="reason" required maxlength="255"></label>
         <button class="btn btn-outline-danger">Hủy phiếu</button>

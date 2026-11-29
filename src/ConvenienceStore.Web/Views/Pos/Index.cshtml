@@ -21,21 +21,7 @@
 
     <partial name="_PosSteps" model="1" />
 
-    <!-- THÔNG BÁO LỖI -->
-    @if (TempData["Error"] is string error)
-    {
-        <div class="alert alert-danger" role="alert">
-            @error
-        </div>
-    }
-
-    <!-- THÔNG BÁO THÀNH CÔNG -->
-    @if (TempData["Success"] is string success)
-    {
-        <div class="alert alert-success" role="status">
-            @success
-        </div>
-    }
+    <partial name="_OperationAlerts" />
 
     <section class="pos-panel">
         <h2>Khách hàng thành viên</h2>
@@ -351,12 +337,18 @@
         
             <!-- POS-05: CHỈ MỘT NÚT THANH TOÁN -->
             <div class="pos-flow-actions">
-                <a asp-controller="Pos"
-                   asp-action="Checkout"
-                   class="pos-flow-primary @(Model.Cart.Items.Any() ? "" : "disabled")"
-                   aria-disabled="@(!Model.Cart.Items.Any())">
-                    Tiếp tục thanh toán <span aria-hidden="true">→</span>
-                </a>
+                @if (Model.Cart.Items.Any())
+                {
+                    <a asp-controller="Pos" asp-action="Checkout" class="pos-flow-primary">
+                        Tiếp tục thanh toán <span aria-hidden="true">→</span>
+                    </a>
+                }
+                else
+                {
+                    <button type="button" class="pos-flow-primary disabled" disabled>
+                        Tiếp tục thanh toán <span aria-hidden="true">→</span>
+                    </button>
+                }
                 <p class="text-muted small text-center mb-0">
                     Kiểm tra giỏ hàng trước khi chuyển sang bước chọn phương thức thanh toán.
                 </p>

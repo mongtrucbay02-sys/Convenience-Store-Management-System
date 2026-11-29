@@ -99,7 +99,12 @@ public sealed class PurchaseReceiptFlowTests(CsdlKhoFixture fixture)
         Assert.Equal("DA_NHAP_KHO", await fixture.DocMotGiaTriAsync(
             "SELECT trang_thai FROM phieu_nhap WHERE id=@id", ("@id", receiptId)));
         Assert.Equal(1L, Convert.ToInt64(await fixture.DocMotGiaTriAsync(
-            "SELECT COUNT(*) FROM the_kho WHERE loai_bien_dong='NHAP_HANG' AND chung_tu_id=@id",
+            """
+            SELECT COUNT(*) FROM the_kho AS movement
+            JOIN phieu_nhap AS receipt
+              ON receipt.id = movement.chung_tu_id AND receipt.ma_phieu = movement.ma_chung_tu
+            WHERE movement.loai_bien_dong = 'NHAP_HANG' AND receipt.id = @id
+            """,
             ("@id", receiptId))));
     }
 }

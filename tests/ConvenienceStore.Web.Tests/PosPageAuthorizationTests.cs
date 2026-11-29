@@ -4,6 +4,7 @@ using ConvenienceStore.Web.Modules.Returns;
 using ConvenienceStore.Web.Services.Pos;
 using ConvenienceStore.Web.Tests.HaTang;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,6 +14,7 @@ public sealed class PosPageAuthorizationTests(CsdlPostgreSqlTam database) : ICla
 {
     private Task<WebApplication> Start() => ListFeatureHost.Start(database, services =>
     {
+        services.AddDataProtection().UseEphemeralDataProtectionProvider();
         services.AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection(
             new Dictionary<string, string?> { ["ConnectionStrings:CuaHang"] = database.ChuoiKetNoi }).Build());
         services.AddHttpContextAccessor();

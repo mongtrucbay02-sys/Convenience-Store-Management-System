@@ -5,8 +5,8 @@
     var categories = (IReadOnlyList<DanhMuc>)ViewBag.Categories;
 }
 <h1>Thiết lập ngưỡng tồn</h1>
-@if (TempData["Loi"] is string error) { <p class="alert alert-danger">@error</p> }
-@if (TempData["ThongBao"] is string notice) { <p class="alert alert-success">@notice</p> }
+@if (TempData["Loi"] is string error) { <p class="alert alert-danger" role="alert">@error</p> }
+@if (TempData["ThongBao"] is string notice) { <p class="alert alert-success" role="status">@notice</p> }
 <form asp-action="SaveThresholds" method="post" class="vstack gap-2">
     <p>Chọn một danh mục hoặc chọn các sản phẩm. Ngưỡng 0 tắt cảnh báo.</p>
     <label>Danh mục<select name="categoryId" class="form-select">

@@ -11,7 +11,7 @@
 <h1>@ViewData["Title"]</h1>
 <form asp-action="@(id.HasValue ? "Edit" : "Create")" asp-route-id="@id" method="post">
     <input asp-for="Version" type="hidden">
-    <div asp-validation-summary="All" class="text-danger"></div>
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
     <label asp-for="SupplierId" class="form-label">Nhà cung cấp</label>
     <select asp-for="SupplierId" class="form-select mb-3" required>
         <option value="">Chọn nhà cung cấp</option>

@@ -58,6 +58,9 @@ public sealed partial class PostgreSqlRuntimeTests
             var forbidden = await context.APIRequest.GetAsync("/api/reports/revenue");
             Assert.Equal(403, forbidden.Status);
             observations.Add(new { check = "cashier_menu_and_server_permission", status = "PASS" });
+            Assert.True(await page.Locator("button.pos-flow-primary[disabled]").IsDisabledAsync());
+            Assert.Equal(0, await page.Locator("a.pos-flow-primary[href*='Checkout']").CountAsync());
+            observations.Add(new { check = "empty_cart_checkout_disabled", status = "PASS" });
 
             // One real sale through rendered forms; screenshots retain the actual
             // cart, checkout, cash and completed-order UI, not a reconstructed mock.
@@ -70,8 +73,13 @@ public sealed partial class PostgreSqlRuntimeTests
             await page.Locator("#completeOrderButton").ClickAsync();
             await page.WaitForURLAsync("**/Pos/Receipt*");
             var receiptPath = new Uri(page.Url).PathAndQuery;
-            await ObserveFrontendAsync(page, "pos-receipt", receiptPath, evidence, observations);
+            Assert.True(await page.Locator("#printPrompt").IsVisibleAsync());
+            await CaptureFrontendAsync(page, "pos-completion-prompt", receiptPath, evidence, observations);
             await PrintFrontendAsync(page, "pos-k80", ".receipt-paper", 80, requested!, evidence, observations);
+            await page.Locator("#printNo").ClickAsync();
+            Assert.False(await page.Locator("#printPrompt").IsVisibleAsync());
+            Assert.Contains("Đã chọn không in", await page.Locator("#printStatus").InnerTextAsync());
+            await ObserveFrontendAsync(page, "pos-receipt", receiptPath, evidence, observations);
 
             long invoiceId;
             await using (var db = Db())
@@ -135,7 +143,7 @@ public sealed partial class PostgreSqlRuntimeTests
             await using (var db = Db())
             {
                 Assert.Equal(fixture.StockAfterPurchase, (await db.TonKhos.SingleAsync(x => x.SanPhamId == fixture.ProductId)).SoLuongTon);
-                Assert.Equal(20, (await db.TonKhos.SingleAsync(x => x.SanPhamId == fixture.ProductId)).NguongToiThieu);
+                Assert.Equal(99, (await db.TonKhos.SingleAsync(x => x.SanPhamId == fixture.ProductId)).NguongToiThieu);
                 Assert.Equal(1000000, (await db.QuyTienMats.SingleAsync()).SoDu);
                 Assert.Single(await db.HoaDons.ToListAsync());
                 Assert.Single(await db.PhieuDoiTras.ToListAsync());
@@ -206,7 +214,17 @@ public sealed partial class PostgreSqlRuntimeTests
         var response = await page.GotoAsync(path);
         Assert.NotNull(response);
         Assert.Equal(200, response!.Status);
+        var actualPath = new Uri(page.Url).AbsolutePath.TrimEnd('/');
+        var expectedPath = new Uri(new Uri(page.Url), path).AbsolutePath.TrimEnd('/');
+        Assert.Equal(expectedPath.ToLowerInvariant(), actualPath.ToLowerInvariant());
         Assert.True(await page.Locator("main").CountAsync() > 0, name + " must render actual content");
+        if (name is "inventory" or "stock-alerts" or "report-inventory" or "purchase" or "invoice-reprint")
+            Assert.Contains("Sữa tươi UI", await page.Locator("main").InnerTextAsync());
+        await CaptureFrontendAsync(page, name, path, evidence, observations);
+    }
+
+    private static async Task CaptureFrontendAsync(IPage page, string name, string path, string evidence, List<object> observations)
+    {
         foreach (var width in new[] { 360, 768, 1366, 1920 })
         {
             await page.SetViewportSizeAsync(width, 900);
@@ -276,7 +294,7 @@ public sealed partial class PostgreSqlRuntimeTests
         observations.Add(new { check = "mobile_menu_escape_and_keyboard_table_scroll", status = "PASS" });
     }
 
-    private static async Task CheckFrontendConfirmationAsync(IPage page, long productId, string evidence, List<object> observations)
+    private async Task CheckFrontendConfirmationAsync(IPage page, long productId, string evidence, List<object> observations)
     {
         await page.GotoAsync("/Kho/Nguong");
         await page.SetViewportSizeAsync(360, 900);
@@ -292,7 +310,19 @@ public sealed partial class PostgreSqlRuntimeTests
         await submit.ClickAsync();
         await page.Keyboard.PressAsync("Escape");
         Assert.False(await dialog.IsVisibleAsync());
-        Assert.True(await submit.EvaluateAsync<bool>("e => e === document.activeElement"));
+        await page.WaitForFunctionAsync("() => document.activeElement === document.querySelector('form[data-confirm] button[type=submit]')");
+        await using (var db = Db())
+            Assert.Equal(20, (await db.TonKhos.SingleAsync(x => x.SanPhamId == productId)).NguongToiThieu);
         observations.Add(new { check = "confirmation_cancel_escape_focus_no_mutation", status = "PASS" });
+        await submit.ClickAsync();
+        await dialog.Locator("button[value=confirm]").ClickAsync();
+        await page.Locator("[data-ui-notice='success']").WaitForAsync();
+        Assert.Contains("1 sản phẩm", await page.Locator("[data-ui-notice='success']").InnerTextAsync());
+        await using (var db = Db())
+        {
+            Assert.Equal(99, (await db.TonKhos.SingleAsync(x => x.SanPhamId == productId)).NguongToiThieu);
+            Assert.Equal(1, await db.TonKhos.CountAsync(x => x.NguongToiThieu == 99));
+        }
+        observations.Add(new { check = "confirmation_accept_real_antiforgery_post_selected_product_only", status = "PASS" });
     }
 }

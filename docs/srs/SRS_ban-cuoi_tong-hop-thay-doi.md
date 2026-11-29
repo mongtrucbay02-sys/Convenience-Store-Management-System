@@ -30,13 +30,13 @@ Sửa ngày 28/11 theo review của #2 ở PR #301 (SRS-R01 → R10). Mục nào
 | C5 | 6.x, POS-09 | Đơn hủy lưu trong `gio_hang` (`DA_HUY`), không bảng riêng | v1.2 | Đã cài đặt |
 | C6 | 4.x, 7.1 | Endpoint tra cứu hóa đơn cho DT-01 dùng quyền `DOI_TRA` | v1.2 | **Đã chốt** (X2) |
 | S1 | 1.1, bảng module | KHO-01, 06, 07 thuộc #2; dự phòng #1 ↔ #2 (thực tế phần NH/KHO trên `develop` do #5 làm, PR #222) | v1.1 | Cập nhật theo thực tế |
-| S4 | 2.4, 2.5, 6 (môi trường, ràng buộc, CSDL) | **PostgreSQL 17**, schema `smartmart`, truy cập bằng EF Core 10 + Npgsql; không còn MySQL. CI dựng PostgreSQL 17 tạm cho mỗi PR. CSDL dùng chung là Supabase. **Yêu cầu kiến trúc:** backend chạy bằng vai trò riêng `smartmart_backend` (RLS, không BYPASSRLS), không dùng `postgres`, không dùng Supabase Auth | ADR-003; #286; #293; PR #300 | CSDL: **Đã chốt** (ADR-003), chuyển xong 24/11 (#286). Vai trò `smartmart_backend`: **chưa nghiệm thu quyền ghi** – smoke chỉ đọc; #293 còn mở; PR #300 chỉ ra 5 chỗ lỗi quyền (WR-06 → 10) |
+| S4 | 2.4, 2.5, 6 (môi trường, ràng buộc, CSDL) | **PostgreSQL 17**, schema `smartmart`, truy cập bằng EF Core 10 + Npgsql; không còn MySQL. CI dựng PostgreSQL 17 tạm cho mỗi PR. CSDL dùng chung là Supabase. **Yêu cầu kiến trúc:** backend chạy bằng vai trò riêng `smartmart_backend` (RLS, không BYPASSRLS), không dùng `postgres`, không dùng Supabase Auth | ADR-003; #286; #293; PR #300 | CSDL đích: **Đã chốt** (ADR-003, #281 đã merge); tích hợp PostgreSQL/Npgsql và baseline vào develop ngày 24/11 (#286 đã merge). **Chưa nghiệm thu đầy đủ điều kiện ADR-003 mục 4**, quyền ghi `smartmart_backend` và triển khai Supabase; #293 OPEN. #300 đã merge tài liệu contract ở trạng thái PROPOSED / REVIEW REQUIRED (13 findings, gồm WR-06–10); #306 đang review thiết kế D5 V2, chưa áp quyền hoặc migration. |
 
 ## 2. Quy tắc bổ sung đã chốt khi lập trình
 
 | Mã | Mục SRS | Nội dung | Trạng thái |
 | --- | --- | --- | --- |
-| S2 | 2.4, 6 | Lược đồ: migration `PostgreSqlBaseline` (#286) trên PostgreSQL 17: 31 bảng, 3 view. `schema_v1.sql` (MySQL, 18/10) giữ làm lịch sử | Đã cài đặt; duyệt CSDL bổ sung 28/11 (PR #302). Smoke **đọc** trên Supabase đạt; **ghi trên Supabase chưa nghiệm thu (#293)** |
+| S2 | 2.4, 6 | Lược đồ: migration `PostgreSqlBaseline` (#286) trên PostgreSQL 17: 31 bảng, 3 view. `schema_v1.sql` (MySQL, 18/10) giữ làm lịch sử | **Đã tích hợp cấu trúc** (#286). Có biên bản duyệt bổ sung về cấu trúc ngày 28/11 do #1 lập tại #302 (OPEN, chưa merge); chưa xác nhận hoàn tất duyệt độc lập và toàn bộ gate Database. Smoke **đọc** trên Supabase đã có bằng chứng; **ghi nghiệp vụ chưa nghiệm thu (#293)**. |
 | S3 | AUTH, 6 | Admin đầu tiên tạo khi khởi động từ biến môi trường, bắt buộc đổi mật khẩu | Đã cài đặt |
 | S6–S9 | AUTH-01 → 03, 06, 10, NFR-BM | Phiên `phien_dang_nhap`, cookie `cs_session` 30 phút; CSRF `X-XSRF-TOKEN`; 27 mã quyền; `403 PHAI_DOI_MAT_KHAU` | Đã cài đặt |
 | S10–S11 | AUTH-08, 09 | Khóa hủy mọi phiên, không khóa Admin cuối; mở khóa gỡ cả khóa tạm; đặt lại mật khẩu trả một lần, bắt buộc đổi | Đã cài đặt |
@@ -54,6 +54,22 @@ Sửa ngày 28/11 theo review của #2 ở PR #301 (SRS-R01 → R10). Mục nào
 **Quy tắc nghiệp vụ giữ theo SRS (SRS-R08):** SP-06 (xóa hẳn sản phẩm chưa phát sinh giao dịch), NH-03 (xóa NCC chưa có phiếu nhập), NH-05 (sửa dòng phiếu nháp), KH-04 (xóa khách chưa có hóa đơn, có rồi thì ẩn và xóa thông tin cá nhân). Lỗi quyền ghi trên Supabase (PR #300) phải sửa ở code và cấu hình quyền, **không sửa SRS để hợp với lỗi**.
 
 **Chờ duyệt, chưa đưa vào SRS (SRS-R07):** đề xuất REC-D01 → D07 ngày 28/11 của #2 ở PR #300 (cách tính dashboard theo giá trị hàng trả/đổi – BR-BC-02; mở quỹ – CP-03/R3; kiểm kê dữ liệu đếm cũ – KHO-04). Đây là baseline kỹ thuật đề xuất, chưa được #5 duyệt. Điểm nào làm đổi yêu cầu thì phải qua quy trình thay đổi yêu cầu (`CONTRIBUTING.md`); điểm nào chỉ sửa cách cài đặt thì không đổi SRS.
+
+### Trạng thái duyệt Database (SRS-R13, đối chiếu 29/11/2026)
+
+| Hạng mục | Trạng thái | Nguồn |
+| --- | --- | --- |
+| Quyết định PostgreSQL 17/Supabase, EF Core + Npgsql | ACCEPTED — quyết định kiến trúc, không phải nghiệm thu triển khai | [ADR-003](../adr/ADR-003-chuyen-csdl-postgresql-supabase.md), [#281](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/281) đã merge |
+| Runtime PostgreSQL và migration `20261124050401_PostgreSqlBaseline` | INTEGRATED — #286 đã merge vào develop; 31 bảng/3 view theo baseline và evidence hiện có | [#286](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/286) |
+| Biên bản duyệt cấu trúc theo 5 tiêu chí | DOCUMENTED / REVIEW PENDING — #1 đã lập biên bản ngày 28/11, kết luận duyệt bổ sung về cấu trúc có ghi chú; #302 OPEN/unmerged, chưa xác nhận phê duyệt độc lập. T8-02 mục 7 còn câu mâu thuẫn cần #302 đồng bộ | [Biên bản tại HEAD #302](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/6cf0f937bb4848392416d60d03a457f35fa78da2/docs/quan-ly/T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md), [#302](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/302) |
+| ERD/Data Dictionary, PK/FK/CHECK/trigger | Có baseline và hồ sơ đối chiếu; chốt tài liệu 31 bảng, rà constraint nghiệp vụ và đồng bộ EF migration còn cần xác nhận. Không suy ra catalog live đầy đủ từ smoke đọc | #286, #302, #293 |
+| CI PostgreSQL 17 cô lập | PASS tổng thể 904/904 tại develop b3159dd; không thay thế exact-role business write acceptance | [Run 46219441132](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46219441132) |
+| Live smoke, mapping | Có evidence đọc 31 bảng/3 view, TLS VerifyFull, role smartmart_backend, writes=0; không phải bằng chứng ghi | [#293](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/293) |
+| ACL/RLS, WR-06–10, D1–D7 | PROPOSED / REVIEW REQUIRED — #300 đã merge tài liệu, 13 findings; remediation và xác minh quyền ghi theo TO-BE chưa hoàn tất | [#300](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/300), #293 |
+| Loyalty D5 V2 | DESIGN REVIEW PENDING — #306 OPEN; Core A đề xuất, B2 có điều kiện, B1/B3 HOLD; KH-06 live chưa tắt theo baseline | [#306](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/306) |
+| Migration/adoption/rollback và backup/restore | Chưa nghiệm thu triển khai live; baseline Down cố ý không hỗ trợ, cần phương án khôi phục đã duyệt. Quyền baseline rộng hơn quyền live; không tự chạy baseline trên Supabase hiện hữu. Migration qua pipeline có approval, deployment role riêng; không chạy khi ứng dụng khởi động | ADR-003 mục 4, #293, #242, #264 |
+
+Kết luận: quyết định kiến trúc đã chốt, tích hợp code/migration đã merge, nhưng duyệt cấu trúc độc lập và nghiệm thu Database/runtime/release là các gate riêng. Không đánh dấu ADR-003 mục 4 hoàn tất chỉ vì CI xanh hoặc PR tài liệu đã merge. Không sửa yêu cầu nghiệp vụ để hợp thức hóa lỗi quyền. Release Gate: HOLD.
 
 ## 3. Phạm vi use case
 

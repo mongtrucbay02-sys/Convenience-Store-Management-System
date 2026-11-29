@@ -65,4 +65,4 @@ Cách đọc (sửa 28/11 theo SRS-R04):
 
 Các nhóm NFR khác trong SRS mục 5: bảo mật NFR-BM-01 → 09, toàn vẹn NFR-TV-01 → 08, tính toán NFR-TT-01 → 04, dễ dùng NFR-SD, tương thích NFR-TC, bảo trì NFR-BT, giới hạn NFR-GH, pháp lý NFR-PL. #4 lấy đúng các mã này thay cho NFR-02 → NFR-07 trong `docs/06-testing/nfr-verification.md` (PR #304).
 
-**Lưu ý NFR-BM-09 (HTTPS trực tuyến):** không có bản triển khai trực tuyến (#242 "not planned"); SRS bản cuối ghi theo hiện trạng (PR #301, mục C2).
+**Lưu ý NFR-BM-09 (HTTPS trực tuyến):** chưa có bản triển khai web trực tuyến HTTPS. Issue #242 đang mở (reopened), chờ quyết định phạm vi tại #257; NFR-BM-09 chưa được kiểm chứng hoặc nghiệm thu. HTTPS giữa trình duyệt và ứng dụng web khác với TLS `VerifyFull` giữa backend và Supabase. Đối chiếu mục C2 và NFR-BM-09 trong SRS bản cuối.

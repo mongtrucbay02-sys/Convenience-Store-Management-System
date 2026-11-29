@@ -56,12 +56,42 @@ def files_for(kind, context):
         "run_url": f"https://github.com/{context.repository}/actions/runs/{context.run_id}",
     }), "payload.txt": b"Synthetic test payload only.\n"}
     if kind == "demo":
-        files["result.json"] = encode({"status": "PASS", "source_sha": context.source_sha})
+        files["result.json"] = encode({
+            "status": "PASS", "source_sha": context.source_sha,
+            "restored_all_31_table_fingerprints_match": True,
+            "repeat_on_empty_database_business_evidence_matches": True,
+            "runner_owned_tmpfs_database_required": True,
+        })
+        files["source.json"] = b'{"reconciled":true}\n'
+        files["restored.json"] = files["source.json"]
+        files["repeat.json"] = files["source.json"]
+        files["restore.log"] = b"Restore PASS\n"
+        files["ownership.json"] = encode({"status": "PASS"})
+        dump_name = "smartmart-demo-2026-11-29-" + context.source_sha[:12] + ".dump"
+        files[dump_name] = b"synthetic pg_dump fixture bytes"
+        files["dump-SHA256SUMS.txt"] = (
+            evidence.sha256(files[dump_name]) + "  " + dump_name + "\n"
+        ).encode()
         files["cleanup.txt"] = b"remaining_demo_databases=0\ncontainer_removed=true; owned disposable cluster removed\n"
     else:
-        files[evidence.KINDS[kind][2]] = b'''<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
-<Results><UnitTestResult testName="synthetic" outcome="Passed" /></Results>
-<ResultSummary><Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" notExecuted="0" /></ResultSummary></TestRun>'''
+        if kind == "browser":
+            names = [
+                "PostgreSqlRuntimeTests.PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation"
+                + "(browserTarget: " + browser + ")"
+                for browser in ("chromium", "chrome", "msedge", "firefox")
+            ]
+        else:
+            names = ["synthetic-one", "synthetic-two"]
+        result_rows = "".join(
+            '<UnitTestResult testName="' + name + '" outcome="Passed" />' for name in names
+        )
+        count = str(len(names))
+        trx = ('<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">'
+               '<Results>' + result_rows + '</Results>'
+               '<ResultSummary><Counters total="' + count + '" executed="' + count
+               + '" passed="' + count
+               + '" failed="0" error="0" timeout="0" notExecuted="0" /></ResultSummary></TestRun>')
+        files[evidence.KINDS[kind][2]] = trx.encode()
     manifest(files)
     return files
 
@@ -85,6 +115,10 @@ class CandidateEvidenceTests(unittest.TestCase):
 
     def setUp(self):
         self.context = evidence.Context("a" * 40, "a" * 40, "1234", "2", "example/project", "5678", "QA release candidate gate")
+        inventory_patch = patch.object(evidence, "expected_regression_names",
+                                       return_value=({"synthetic-one", "synthetic-two"}, 2))
+        inventory_patch.start()
+        self.addCleanup(inventory_patch.stop)
         self.needs = {name: {"result": "success", "outputs": {}} for name in policy.REQUIRED}
         self.artifacts = {}
         for index, kind in enumerate(evidence.KINDS, 10):
@@ -291,6 +325,48 @@ class CandidateEvidenceTests(unittest.TestCase):
             artifacts["12"]["files"][name] = raw
             self.repack(needs, artifacts, "demo", refresh_manifest=True)
             self.rejected(needs, artifacts)
+
+    def test_rv308_09_rejects_one_passed_regression_or_missing_must(self):
+        needs, artifacts = deepcopy(self.needs), deepcopy(self.artifacts)
+        trx = artifacts["10"]["files"]["tests.trx"]
+        trx = trx.replace(b'<UnitTestResult testName="synthetic-two" outcome="Passed" />', b"")
+        trx = trx.replace(b'total="2" executed="2" passed="2"', b'total="1" executed="1" passed="1"')
+        artifacts["10"]["files"]["tests.trx"] = trx
+        self.repack(needs, artifacts, refresh_manifest=True)
+        self.rejected(needs, artifacts, message="baseline")
+
+        needs, artifacts = deepcopy(self.needs), deepcopy(self.artifacts)
+        artifacts["10"]["files"]["tests.trx"] = artifacts["10"]["files"]["tests.trx"].replace(
+            b"synthetic-two", b"unapproved-test")
+        self.repack(needs, artifacts, refresh_manifest=True)
+        self.rejected(needs, artifacts, message="Must")
+
+    def test_rv308_09_rejects_duplicate_test_names_and_missing_browser(self):
+        for kind, artifact_id in (("regression", "10"), ("browser", "11")):
+            with self.subTest(kind=kind):
+                needs, artifacts = deepcopy(self.needs), deepcopy(self.artifacts)
+                trx = artifacts[artifact_id]["files"][evidence.KINDS[kind][2]]
+                if kind == "regression":
+                    trx = trx.replace(b"synthetic-two", b"synthetic-one")
+                else:
+                    trx = trx.replace(b"browserTarget: firefox", b"browserTarget: chromium")
+                artifacts[artifact_id]["files"][evidence.KINDS[kind][2]] = trx
+                self.repack(needs, artifacts, kind, refresh_manifest=True)
+                self.rejected(needs, artifacts, message="duplicate")
+
+    def test_rv308_09_rejects_demo_without_restore_or_dump(self):
+        for missing in ("restored.json", "restore.log", "dump-SHA256SUMS.txt", "ownership.json"):
+            with self.subTest(missing=missing):
+                needs, artifacts = deepcopy(self.needs), deepcopy(self.artifacts)
+                del artifacts["12"]["files"][missing]
+                self.repack(needs, artifacts, "demo", refresh_manifest=True)
+                self.rejected(needs, artifacts)
+        needs, artifacts = deepcopy(self.needs), deepcopy(self.artifacts)
+        result = json.loads(artifacts["12"]["files"]["result.json"])
+        result["restored_all_31_table_fingerprints_match"] = False
+        artifacts["12"]["files"]["result.json"] = encode(result)
+        self.repack(needs, artifacts, "demo", refresh_manifest=True)
+        self.rejected(needs, artifacts, message="restore")
 
     def test_failed_cancelled_or_skipped_job_never_reads_artifacts(self):
         for state in ("failure", "cancelled", "skipped"):

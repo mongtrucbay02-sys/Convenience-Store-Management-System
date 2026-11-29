@@ -38,9 +38,9 @@ jobs:
               docker inspect "$container_id" >/dev/null 2>&1
               inspect_status=$?
               if [[ "$remove_status" -eq 0 && "$inspect_status" -ne 0 ]]; then
-                printf 'owned_container_removed=true\\ncontainer_id=%s\\n' "$container_id" > evidence/synthetic-cleanup.txt
+                printf 'owned_container_removed=true\ncontainer_id=%s\n' "$container_id" > evidence/synthetic-cleanup.txt
               else
-                printf 'owned_container_removed=false\\ncontainer_id=%s\\n' "$container_id" > evidence/synthetic-cleanup.txt
+                printf 'owned_container_removed=false\ncontainer_id=%s\n' "$container_id" > evidence/synthetic-cleanup.txt
                 original_status=1
               fi
             fi
@@ -107,9 +107,9 @@ jobs:
               docker inspect "$container_id" >/dev/null 2>&1
               inspect_status=$?
               if [[ "$remove_status" -eq 0 && "$inspect_status" -ne 0 ]]; then
-                printf 'owned_container_removed=true\\ncontainer_id=%s\\n' "$container_id" > evidence/full-cleanup.txt
+                printf 'owned_container_removed=true\ncontainer_id=%s\n' "$container_id" > evidence/full-cleanup.txt
               else
-                printf 'owned_container_removed=false\\ncontainer_id=%s\\n' "$container_id" > evidence/full-cleanup.txt
+                printf 'owned_container_removed=false\ncontainer_id=%s\n' "$container_id" > evidence/full-cleanup.txt
                 original_status=1
               fi
             fi

@@ -219,7 +219,7 @@ def verify_result(files, kind, context):
                 "Missing demo repeat, restore or ownership evidence.")
         ownership = json_object(files["ownership.json"])
         require(ownership.get("status") == "PASS", "Demo ownership evidence is not successful.")
-        dump_entries = [name for name in files if re.fullmatch(r"smartmart-demo-[0-9-]+-[0-9a-f]{12}\\.dump", name)]
+        dump_entries = [name for name in files if re.fullmatch(r"smartmart-demo-[0-9-]+-[0-9a-f]{12}\.dump", name)]
         require(len(dump_entries) == 1 and files[dump_entries[0]], "Missing or ambiguous demo backup dump.")
         checksum_lines = files.get("dump-SHA256SUMS.txt", b"").decode("utf-8").splitlines()
         require(checksum_lines == [sha256(files[dump_entries[0]]) + "  " + dump_entries[0]],

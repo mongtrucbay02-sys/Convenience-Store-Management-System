@@ -1,5 +1,7 @@
 # Slide kiểm thử và triển khai — bàn giao #265
 
+**Số liệu Office giữ nguyên:** b3159dd8 (904/904 + Chromium 1/1); chưa gán c4/remediation CI vào slide. Lượt R1 cập nhật citation SRS trong speaker notes slide 5/7 sang [nguồn ecc72e4 ngày 29/11 đã đối chiếu](../06-testing/test-cases/srs-reference-review-20261129.json), giữ nguyên nội dung và bố cục trình chiếu. [RV308-08](../06-testing/pr308-remediation-handoff-20261129.md#5-rv308-08--review-tài-liệu-và-xác-nhận-cá-nhân) vẫn chờ Thăng review, Trang xác nhận template/native PowerPoint và Huy tự xác nhận nhật ký AI; manifest/layout check không phải human approval.
+
 **Đã có file PowerPoint thực tế:** [qa-deployment-huy-2026-11-29.pptx](slides/qa-deployment-huy-2026-11-29.pptx), 10 slide, có bảng và sơ đồ chỉnh sửa được, speaker notes và đường dẫn nguồn. Nội dung chương tương ứng nằm trong [DOCX của Huy](qa-deployment-huy-2026-11-29.docx) và [bản Markdown](qa-deployment-chapter-draft.md).
 
 ## Mốc số liệu và phạm vi

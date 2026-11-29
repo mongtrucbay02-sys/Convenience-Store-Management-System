@@ -1,6 +1,14 @@
 # QA regression report — rolling evidence, updated 29/11/2026
 
-## 0. Verified weekly delivery — PR #308, source 139b28dd
+## 0. Latest audited contribution snapshot — c4efad30, before RV308 remediation
+
+Source **c4efad3047cd1a1d8d0133a6def2a3be6bc41e19**, base **b3159dd817cd17b0a67c9f93a713def62429344a**: 7 workflows SUCCESS, **915/915 unique regression results**, **4/4 browser**, NFR **1/1 / 740 measured + 75 warmups / 33 actor-operation groups**, ACL 2/2, RLS 5/5, order/fault 15/15. Independently downloaded and rechecked **11 ZIPs / 348 manifest payloads**, without unlisted payloads. [Immutable run/artifact/checksum index](evidence/README.md), [ledger](evidence/pr308-c4efad30.json), [content verification](evidence/pr308-c4efad30-verification.json).
+
+The c4 source contains the expanded monthly BC-02/03, four list pagination workloads, mixed five-actor checkout and single browser receipt timings absent from the earlier 139b measurement snapshot. It does **not** include the later RV308-01/02/03 remediation or the integrated #305/#307/DB release scope. [Review 6101995553](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308#pullrequestreview-6101995553) requests changes; remediation HEAD CI and candidate dispatch are **NOT RECORDED HERE**. The package retains HOLD/deployed=false. [Owners and retest gates](../pr308-remediation-handoff-20261129.md) remain separate.
+
+Final-HEAD delivery is maintained in [PR308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) and [#264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264). Office deliverables intentionally retain b315 **904/1** pending Thăng/Trang review and post-merge integration; no human acceptance is inferred from these artifacts.
+
+### 0.1 Historical weekly delivery — PR #308, source 139b28dd
 
 The first weekly implementation commit **139b28dde140bff92114b30fa78ebb8d667357cb** completed **seven successful workflows**. Downloaded and independently checked **11 artifact ZIPs / 348 payload hashes**; the [machine-readable ledger](evidence/pr308-139b28dd.json) contains counters, provenance, actual browser versions, viewport observations and demo/package verification. Both standalone regression and browser outputs match individual result records: **915 unique Passed tests**, including the 11 additions, and **4/4 browser cases**, with zero failed/skipped/error/timeout. Repeated reusable/isolation executions are not extra unique coverage.
 
@@ -24,7 +32,7 @@ Demo evidence: 100 products, five suppliers, 20 receipts and 120 invoices across
 
 The candidate package was published only after regression/browser/demo/policy succeeded. Its gates preserve **HOLD / deployed:false**. Secret scan reports zero current/history findings over 480 reachable commits in the merge checkout. These are scoped technical outcomes; independent business review, runtime TO-BE, full NFR, live deployment and system release remain separate.
 
-**Subsequent measurement/evidence commits require fresh CI.** The 139b snapshot does not include the additional exact-report/pagination/concurrent-actor NFR measurements or browser receipt timing added afterward. Final-HEAD runs/checksums are maintained in the [PR308 delivery table](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) and issue264. The Word/PPTX deliverables deliberately retain the accepted post-merge b315 snapshot and label their evidence source.
+**Subsequent measurement/evidence commits require fresh CI.** The 139b snapshot does not include the additional exact-report/pagination/concurrent-actor NFR measurements or browser receipt timing; those have their own c4efad30 snapshot in section 0. Remediation after c4 still requires fresh CI. Final-HEAD runs/checksums are maintained in the [PR308 delivery table](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) and issue264. The Word/PPTX deliverables deliberately retain the accepted post-merge b315 snapshot and label their evidence source.
 
 
 #264 #293 #300 #243 #244 · PR #304 merged; post-merge evidence verified; system release HOLD.
@@ -170,7 +178,7 @@ The reviewer-inspected historical artifact **15269239935 (885 tests)** is a sepa
 | System requirement | Current limitation |
 |---|---|
 | Security contract / WR-06–10 / TO-BE migration | PR #300 merged documentation at develop f1022686; backend corrections, approved migration and D1–D7 sign-offs remain separate dependencies |
-| Official 27 Must | IDs mapped from [SRS PR #301 source ff68536](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). The weekly branch adds method/result mapping to the verified baseline; mapping and selected Passed tests do not establish every UC/negative/security path or independent per-UC acceptance |
+| Official 27 Must | IDs mapped from [SRS PR #301 source ecc72e4](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). The weekly branch adds method/result mapping to the verified baseline; mapping and selected Passed tests do not establish every UC/negative/security path or independent per-UC acceptance |
 | #257 loyalty scope | Lead scope decision exists; KH-08 and dependent rollout work are tracked separately in PR #305 and related scope work. The merged QA baseline does not prove KH-06 disabled, CUT enforcement or LF-01…08 accepted |
 | Browser and NFR | One browser POS happy path and measured HTTP proxies exist; broader browser/error/permission and official NFR/UAT acceptance remain open |
 | Recovery and deployment | Baseline/reference rehearsal exists; complete demo/ownership/ACL recovery, HTTPS deployment, release profile and required deployment checks remain unverified |

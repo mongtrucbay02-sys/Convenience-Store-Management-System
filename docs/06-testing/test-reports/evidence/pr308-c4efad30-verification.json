@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "snapshot_source_sha": "c4efad3047cd1a1d8d0133a6def2a3be6bc41e19",
+  "base_sha": "b3159dd817cd17b0a67c9f93a713def62429344a",
+  "status": "VERIFIED_HISTORICAL_SNAPSHOT_BEFORE_RV308_REMEDIATION",
+  "ledger": "pr308-c4efad30.json",
+  "ledger_sha256": "63f422cce4a89684061d2c88ea117942d5c8abb53871441e4e600e198a5ac0c3",
+  "artifact_zips_verified": 11,
+  "manifest_payloads_verified": 348,
+  "all_manifests_cover_every_payload": true,
+  "source_checkout_rule": "10 direct source checkouts; secret guard uses merge checkout dd5b35f1448befde99ed4de53aa6c3ebad10541f, recorded distinctly.",
+  "regression": {
+    "run_id": 46232366499,
+    "artifact_id": 15298447100,
+    "total": 915,
+    "passed": 915,
+    "failed": 0,
+    "skipped": 0,
+    "unique_names": 915,
+    "tests_trx_sha256": "7ebe1d3ad79b7e8f4173adb042c7093df47f02067477a99abf9803a84a6f06eb"
+  },
+  "browser": {
+    "run_id": 46232366493,
+    "artifact_id": 15298646489,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "viewport_observations": 12,
+    "targets": [
+      "chromium",
+      "chrome",
+      "msedge",
+      "firefox"
+    ],
+    "checkout_to_receipt_ms_one_sample_each": {
+      "chromium": 282.6,
+      "chrome": 281.99,
+      "msedge": 333.9,
+      "firefox": 347.46
+    },
+    "limit": "One sample/target, CI Linux fixture; not percentile, staging or physical printing acceptance."
+  },
+  "nfr": {
+    "artifact_id": 15298463078,
+    "run_id": 46232366522,
+    "trx": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "raw_samples": 740,
+    "warmups": 75,
+    "actor_operation_groups": 33,
+    "assertion_errors": 0,
+    "monthly": {
+      "from": "2026-10-01",
+      "to": "2026-10-31",
+      "invoices": 1736,
+      "revenue": 34720000
+    },
+    "mixed": {
+      "rounds": 10,
+      "actors": 5,
+      "samples": 110,
+      "mixed_checkout_successes": 30,
+      "all_checkout_successes": 60,
+      "receipt_invoice_ids": [
+        10031,
+        10032,
+        10033,
+        10034,
+        10035,
+        10036,
+        10037,
+        10038,
+        10039,
+        10040,
+        10041,
+        10042,
+        10043,
+        10044,
+        10045,
+        10046,
+        10047,
+        10048,
+        10049,
+        10050,
+        10051,
+        10052,
+        10053,
+        10054,
+        10055,
+        10056,
+        10057,
+        10058,
+        10059,
+        10060
+      ]
+    },
+    "reconciliation": {
+      "evidence": "Final database assertions executed in passing TRX at source whose bytes match the independently fetched GitHub file; JSON is not a DB snapshot.",
+      "invoices": 10060,
+      "stock_product_1": 960,
+      "stock_product_2": 990,
+      "stock_product_3": 990,
+      "cash_entries": 60,
+      "cash_balance": 2200000
+    },
+    "legacy": {
+      "HN01": {
+        "count": 30,
+        "p50Ms": 117.3357,
+        "p95Ms": 163.2031,
+        "maxMs": 187.1433
+      },
+      "HN02": {
+        "count": 30,
+        "p50Ms": 61.9418,
+        "p95Ms": 70.7441,
+        "maxMs": 117.7669
+      },
+      "HN03": {
+        "count": 30,
+        "p50Ms": 34.1518,
+        "p95Ms": 48.1287,
+        "maxMs": 49.2551
+      },
+      "HN04": {
+        "count": 30,
+        "p50Ms": 25.3907,
+        "p95Ms": 33.0217,
+        "maxMs": 33.9779
+      }
+    },
+    "additional": {
+      "HN-03_BC-02_month_api": {
+        "count": 30,
+        "p50Ms": 51.6109,
+        "p95Ms": 71.8947,
+        "maxMs": 76.6822
+      },
+      "HN-03_BC-02_month_html": {
+        "count": 30,
+        "p50Ms": 49.7226,
+        "p95Ms": 67.2447,
+        "maxMs": 84.7267
+      },
+      "HN-03_BC-03_month_api": {
+        "count": 30,
+        "p50Ms": 55.5717,
+        "p95Ms": 80.7659,
+        "maxMs": 90.5657
+      },
+      "HN-03_BC-03_month_html": {
+        "count": 30,
+        "p50Ms": 57.9473,
+        "p95Ms": 74.9119,
+        "maxMs": 83.6524
+      },
+      "HN-04_AUTH-05_page_1_api": {
+        "count": 30,
+        "p50Ms": 21.2198,
+        "p95Ms": 28.7801,
+        "maxMs": 28.8401
+      },
+      "HN-04_SP-01_page_1_html": {
+        "count": 30,
+        "p50Ms": 26.2951,
+        "p95Ms": 33.5862,
+        "maxMs": 35.443
+      },
+      "HN-04_NH-07_page_1_html": {
+        "count": 30,
+        "p50Ms": 24.8073,
+        "p95Ms": 32.617,
+        "maxMs": 43.4741
+      },
+      "HN-04_POS-10_page_1_html": {
+        "count": 30,
+        "p50Ms": 23.389,
+        "p95Ms": 27.3103,
+        "maxMs": 29.2614
+      },
+      "HN-04_AUTH-05_page_2_api": {
+        "count": 30,
+        "p50Ms": 19.2757,
+        "p95Ms": 22.3535,
+        "maxMs": 23.3353
+      },
+      "HN-04_SP-01_page_2_html": {
+        "count": 30,
+        "p50Ms": 25.093,
+        "p95Ms": 33.9887,
+        "maxMs": 40.4744
+      },
+      "HN-04_NH-07_page_2_html": {
+        "count": 30,
+        "p50Ms": 22.8101,
+        "p95Ms": 24.1357,
+        "maxMs": 24.2147
+      },
+      "HN-04_POS-10_page_2_html": {
+        "count": 30,
+        "p50Ms": 22.6129,
+        "p95Ms": 26.8961,
+        "maxMs": 29.1435
+      }
+    },
+    "mixed_actor_stats": [
+      {
+        "Actor": "pg_cashier",
+        "Role": "TN",
+        "Operation": "HN-05_mixed_search",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 209.598,
+        "maxMs": 209.598
+      },
+      {
+        "Actor": "pg_cashier2",
+        "Role": "TN",
+        "Operation": "HN-05_mixed_search",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 198.4889,
+        "maxMs": 198.4889
+      },
+      {
+        "Actor": "pg_cashier3",
+        "Role": "TN",
+        "Operation": "HN-05_mixed_search",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 212.4112,
+        "maxMs": 212.4112
+      },
+      {
+        "Actor": "pg_warehouse",
+        "Role": "NK",
+        "Operation": "HN-05_mixed_purchases",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 59.631,
+        "maxMs": 59.631
+      },
+      {
+        "Actor": "pg_admin",
+        "Role": "AD",
+        "Operation": "HN-05_mixed_BC-02",
+        "attempts": 5,
+        "failures": 0,
+        "p95Ms": 85.4347,
+        "maxMs": 85.4347
+      },
+      {
+        "Actor": "pg_cashier3",
+        "Role": "TN",
+        "Operation": "HN-05_mixed_checkout_http",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 133.0723,
+        "maxMs": 133.0723
+      },
+      {
+        "Actor": "pg_cashier2",
+        "Role": "TN",
+        "Operation": "HN-05_mixed_checkout_http",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 160.5652,
+        "maxMs": 160.5652
+      },
+      {
+        "Actor": "pg_cashier",
+        "Role": "TN",
+        "Operation": "HN-05_mixed_checkout_http",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 175.6324,
+        "maxMs": 175.6324
+      },
+      {
+        "Actor": "pg_cashier3",
+        "Role": "TN",
+        "Operation": "HN-05_receipt_http",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 88.8696,
+        "maxMs": 88.8696
+      },
+      {
+        "Actor": "pg_cashier2",
+        "Role": "TN",
+        "Operation": "HN-05_receipt_http",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 58.3355,
+        "maxMs": 58.3355
+      },
+      {
+        "Actor": "pg_cashier",
+        "Role": "TN",
+        "Operation": "HN-05_receipt_http",
+        "attempts": 10,
+        "failures": 0,
+        "p95Ms": 39.8116,
+        "maxMs": 39.8116
+      },
+      {
+        "Actor": "pg_admin",
+        "Role": "AD",
+        "Operation": "HN-05_mixed_BC-03",
+        "attempts": 5,
+        "failures": 0,
+        "p95Ms": 82.3633,
+        "maxMs": 82.3633
+      }
+    ],
+    "limitations": {
+      "status": "MEASURED_HTTP_PROXIES_NOT_FINAL_SRS_ACCEPTANCE",
+      "limitation": "isolated PG17, loopback HTTP; no keyboard-to-render/browser paint, staging network, TO-BE ACL, loyalty freeze or approved statistical SRS acceptance",
+      "dateRange": {
+        "timezone": "UTC+7",
+        "seedAnchorUtc": "2026-11-28T05:00:00+00:00",
+        "seededFromUtc": "2026-06-02T05:00:00+00:00",
+        "seededThroughUtc": "2026-11-28T05:00:00+00:00",
+        "seededDays": 180,
+        "reportFrom": "2026-10-01",
+        "reportTo": "2026-10-31",
+        "reportFromInclusiveUtc": "2026-09-30T17:00:00Z",
+        "reportToExclusiveUtc": "2026-10-31T17:00:00Z",
+        "expectedMonthInvoices": 1736,
+        "expectedMonthRevenue": 34720000,
+        "monthlyCoverage": "BC-02/03 only; BC-01 controllers do not accept a monthly range",
+        "legacyDashboardRange": "today only (/Dashboard)",
+        "bc01ReportsDashboardRange": "today/yesterday and last 7 days (/Reports/Reports/Dashboard and /api/reports/dashboard)"
+      },
+      "workload": {
+        "warmupRequestsPerEndpoint": 5,
+        "measuredRequestsPerEndpoint": 30,
+        "legacyConcurrentRounds": 30,
+        "mixedConcurrentRounds": 10,
+        "mixedActors": "3 cashier search/cash checkout/receipt, 1 warehouse receipt list, 1 admin BC-02/03 report",
+        "checkoutPreparation": "POS/add/cash requests are outside checkout timing but remain part of concurrent load",
+        "guestOnly": true,
+        "receiptIsHttpOnly": true
+      }
+    }
+  },
+  "isolation": {
+    "run_id": 46232366478,
+    "acl_passed": 2,
+    "rls_passed": 5,
+    "order_fault_passed": 15,
+    "limit": "AS-IS isolated fixture and cleanup only; not exact TO-BE runtime acceptance."
+  },
+  "demo": {
+    "artifact_id": 15298117612,
+    "run_id": 46232366527,
+    "dump_sha256": "faff62c923e52589982bb9fc4d86310cd1767019cf8f9861c0eafe4d4e0f5051",
+    "source_restored_json_byte_identical": true,
+    "restored_table_fingerprints_matched": 31,
+    "repeat_business_evidence_matched": true,
+    "counts": {
+      "cashEntries": 121,
+      "categories": 5,
+      "invoiceDays": 60,
+      "invoices": 120,
+      "products": 100,
+      "receipts": 20,
+      "stockMovements": 640,
+      "suppliers": 5
+    },
+    "period": {
+      "from": "2026-10-01",
+      "to": "2026-11-29",
+      "days": 60
+    },
+    "expected_revenue_vnd": 6960000,
+    "closing_units": 39520,
+    "cash_closing_vnd": 7960000,
+    "triggers_enabled": 17,
+    "cleanup": [
+      "remaining_demo_databases=0",
+      "container_removed=true; owned disposable cluster removed"
+    ],
+    "limits": "Restore uses --no-owner --no-acl; does not validate production ownership/ACL, live demo data, or TO-BE deployment. Independent business reviewer acceptance remains pending; policy cases verify the package rule, not actual CD deployment."
+  },
+  "secret": {
+    "run_id": 46232366467,
+    "artifact_id": 15297939358,
+    "current_findings": 0,
+    "history_findings": 0,
+    "reachable_commits": 482,
+    "checkout_sha": "dd5b35f1448befde99ed4de53aa6c3ebad10541f",
+    "limit": "Valid reports observed at c4; does not establish RV308-02 malformed-report fail-closed remediation or actual Admin password change."
+  },
+  "candidate": {
+    "run_id": 46232366527,
+    "artifact_id": 15298935802,
+    "payloads_verified": 275,
+    "gates": {
+      "qa_jobs": {
+        "regression": {
+          "result": "success"
+        },
+        "browser": {
+          "result": "success"
+        },
+        "demo": {
+          "result": "success"
+        },
+        "policy": {
+          "result": "success"
+        }
+      },
+      "source_head_sha": "c4efad3047cd1a1d8d0133a6def2a3be6bc41e19",
+      "checkout_sha": "c4efad3047cd1a1d8d0133a6def2a3be6bc41e19",
+      "release_gate": "HOLD",
+      "deployed": false,
+      "scope": "Candidate packaging only; not online deployment or release approval."
+    },
+    "limit": "Pre-RV308-01 package snapshot. Current source observations matched, but the new per-job artifact identity enforcement needs its own fresh dispatch evidence. Not deployment."
+  },
+  "remediation_ci": "NOT_RECORDED_IN_THIS_IMMUTABLE_SNAPSHOT",
+  "human_acceptance": "PENDING; review 6101995553 requests changes. No approval is inferred from CI or generated manifests."
+}

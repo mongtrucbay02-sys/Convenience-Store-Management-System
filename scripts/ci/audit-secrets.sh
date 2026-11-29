@@ -3,9 +3,12 @@
 set -euo pipefail
 
 repo_root=$(git rev-parse --show-toplevel)
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 out_dir=${1:-"$repo_root/artifacts/secret-audit"}
 mkdir -p "$out_dir"
 out_dir=$(cd "$out_dir" && pwd)
+# A scanner that returns zero without writing a report must not reuse a prior PASS.
+rm -f "$out_dir/history-redacted.json" "$out_dir/current-redacted.json" "$out_dir/summary.json"
 scan_tmp=$(mktemp -d)
 trap 'rm -rf "$scan_tmp"' EXIT
 
@@ -15,7 +18,8 @@ else
   # Pin both version and the upstream release asset digest; do not execute latest.
   version=8.30.1
   archive="$scan_tmp/gitleaks.tar.gz"
-  curl --fail --show-error --silent --location \
+  curl --fail --show-error --silent --location --retry 3 --retry-all-errors \
+    --retry-delay 2 --retry-max-time 120 --connect-timeout 15 --max-time 60 \
     "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz" \
     --output "$archive"
   printf '%s  %s\n' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' "$archive" | sha256sum --check --status
@@ -39,33 +43,5 @@ current_status=0
   --report-format json --report-path "$out_dir/current-redacted.json" \
   "$scan_tmp/current" || current_status=$?
 
-python3 - "$repo_root" "$out_dir" "$scan_status" "$current_status" <<'PY'
-import datetime, hashlib, json, pathlib, subprocess, sys
-repo, output = map(pathlib.Path, sys.argv[1:3])
-history_exit, current_exit = map(int, sys.argv[3:5])
-def git(*args):
-    return subprocess.check_output(['git', '-C', str(repo), *args], text=True).strip()
-def findings(name):
-    p = output / name
-    return len(json.loads(p.read_text())) if p.exists() else None
-summary = {
-    'source_checkout_sha': git('rev-parse', 'HEAD'),
-    'checked_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-    'scanner': 'gitleaks', 'version': '8.30.1',
-    'history_scope': 'All refs fetched into this checkout; unreachable/deleted remote history is not available.',
-    'reachable_commits': int(git('rev-list', '--all', '--count')),
-    'tracked_tree_scope': 'git archive HEAD, excluding untracked local configuration and build outputs',
-    'config_sha256': hashlib.sha256((repo / '.gitleaks.toml').read_bytes()).hexdigest(),
-    'history_exit_code': history_exit, 'current_exit_code': current_exit,
-    'history_findings': findings('history-redacted.json'),
-    'current_findings': findings('current-redacted.json'),
-    'result': 'PASS' if history_exit == current_exit == 0 else 'FAIL',
-    'limits': 'Pattern scan does not prove absence of every secret, credential rotation, or live Admin password change.'
-}
-(output / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
-print(json.dumps(summary, ensure_ascii=False))
-PY
-
-if [[ "$scan_status" -ne 0 || "$current_status" -ne 0 ]]; then
-  exit 1
-fi
+python3 "$script_dir/validate-secret-audit.py" \
+  "$repo_root" "$out_dir" "$scan_status" "$current_status"

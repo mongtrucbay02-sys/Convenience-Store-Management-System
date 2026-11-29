@@ -4,7 +4,7 @@ Phạm vi: phần việc Huy tại #103, #242, #244 và #264. Đây là quy trì
 
 ## 1. Bộ dữ liệu có thể tái tạo
 
-`tools/DemoData` nạp dữ liệu vào CSDL mới, có tên bắt đầu bằng `smartmart_demo_`, chỉ chấp nhận `127.0.0.1`, `localhost` hoặc `::1`. Phải đặt `SMARTMART_DEMO_ISOLATED=1`. Tool từ chối schema `smartmart` đã có bảng, không reset/xóa dữ liệu và không hỗ trợ host dùng chung.
+`tools/DemoData` chỉ nạp dữ liệu qua runner vào PostgreSQL 17 disposable do chính lượt chạy tạo. Guard loopback, prefix `smartmart_demo_` và `SMARTMART_DEMO_ISOLATED=1` vẫn áp dụng nhưng chưa đủ chứng minh isolation: loopback có thể là tunnel. Trước mọi schema/data write, tool còn xác minh container ID đang chạy, token ngẫu nhiên của lượt chạy khớp hash label, PGDATA nằm trên tmpfs và cổng loopback khớp Docker inspect. Marker được runner tạo riêng bằng `docker exec` vào đúng container ID, ràng buộc token, container, PostgreSQL `system_identifier`, thời điểm server start, data directory, tên/OID CSDL và issuer. Thiếu hoặc sai proof phải từ chối trước mutation. Tool vẫn từ chối schema `smartmart` đã có bảng và không reset/xóa dữ liệu.
 
 Với ngày chốt `2026-11-29`, bộ dữ liệu phủ 60 ngày **01/10–29/11/2026**:
 
@@ -31,31 +31,29 @@ Yêu cầu: Git, .NET SDK 10, Docker đang chạy, Python 3 và Bash. Không c�
 
 ```bash
 git checkout <SHA-can-kiem-tra>
-bash scripts/ci/run-demo-rehearsal.sh 2026-11-29 artifacts/demo-rehearsal
+bash scripts/ci/run-demo-rehearsal.sh 2026-11-29 artifacts/demo-rehearsal-<lan-chay-moi>
 ```
 
-Script chỉ tạo container PostgreSQL 17 mới, bind cổng ngẫu nhiên vào loopback. Nó tạo ba CSDL riêng để nạp, restore và chạy lại từ trống; cuối cùng xóa CSDL và container. Chọn thư mục output mới cho mỗi lần chạy; script từ chối trộn evidence cũ/mới.
+Thay `<lan-chay-moi>` bằng định danh riêng trước khi chạy. Script tạo container PostgreSQL 17 mới với PGDATA tmpfs, bind cổng ngẫu nhiên vào loopback và giữ ID do `docker create` trả về. Nó tạo ba CSDL riêng để nạp, restore và chạy lại từ trống; cuối cùng xóa CSDL và container. Chọn thư mục output mới cho mỗi lần chạy; script từ chối trộn evidence cũ/mới. Chỉ dùng entrypoint runner trên cho thao tác seed; không tự tạo marker để hợp thức hóa một CSDL có sẵn hoặc tunnel.
 
-Trong môi trường PG17 cô lập đã tự chuẩn bị, có thể chạy tool trực tiếp. Dùng kênh cấu hình an toàn của shell để cấp các biến môi trường, không đặt mật khẩu thật vào câu lệnh lưu trong tài liệu hoặc Git:
+Reviewer có thể dùng lệnh `verify` chỉ đọc sau khi restore độc lập vào PG17 riêng. Cấp connection qua kênh cấu hình an toàn của shell; không ghi mật khẩu vào câu lệnh được lưu trong tài liệu hoặc Git:
 
 ```bash
 dotnet build tools/DemoData/DemoData.csproj -c Release
 # SMARTMART_DEMO_ISOLATED=1
 # SMARTMART_DEMO_CONNECTION: loopback, Database=smartmart_demo_<ten-rieng>
-# SMARTMART_DEMO_PASSWORD: mật khẩu giả lập duy nhất, tối thiểu 16 ký tự
-dotnet tools/DemoData/bin/Release/net10.0/DemoData.dll seed 2026-11-29 artifacts/demo/source.json
 dotnet tools/DemoData/bin/Release/net10.0/DemoData.dll verify 2026-11-29 artifacts/demo/verified.json
 ```
 
-`seed` đòi CSDL trống. `verify` chỉ đọc dữ liệu và ghi báo cáo vào filesystem. Tool không tạo/drop CSDL; vòng đời các CSDL thuộc script runner hoặc người chạy trên môi trường cô lập của mình.
+`verify` chỉ đọc dữ liệu và ghi báo cáo vào filesystem, không tạo schema, seed hay sửa ownership marker. Tool không tạo/drop CSDL; vòng đời các CSDL thuộc runner hoặc quy trình restore độc lập trên môi trường riêng của reviewer. Không dùng `verify` như bằng chứng đã xác minh quyền seed vào một CSDL khác.
 
 ## 3. Kiểm chứng và bàn giao backup
 
 Workflow `QA demo data and restore` thực hiện:
 
-1. Nạp dữ liệu qua tool và đối soát hóa đơn, dòng hóa đơn, quỹ, thẻ kho, tồn; kiểm tra từng sản phẩm của BC-06 và các tổng BC-02/BC-03.
+1. Xác minh runner ownership trước mutation; chạy negative probes trong CSDL disposable và ghi `ownership.json` riêng. Sau đó nạp dữ liệu qua tool, đối soát hóa đơn, dòng hóa đơn, quỹ, thẻ kho, tồn; kiểm tra từng sản phẩm của BC-06 và các tổng BC-02/BC-03.
 2. Thử nạp lần hai lên cùng CSDL: phải từ chối; đọc lại fingerprint để xác nhận không làm thay đổi dữ liệu.
-3. Xác nhận từ chối host ngoài loopback, tên CSDL không thuộc demo và thiếu cờ xác nhận môi trường. Các trường hợp bị từ chối trước khi thử kết nối.
+3. Xác nhận từ chối host ngoài loopback, tên CSDL không thuộc demo và thiếu cờ xác nhận môi trường trước khi thử kết nối. Các probes ownership còn kiểm token/container/marker/server/database sai hoặc thiếu; trước/sau phải giữ nguyên catalog, dữ liệu canary và không tạo output seed.
 4. Tạo `smartmart-demo-<ngay>-<SHA12>.dump` bằng `pg_dump -Fc --schema=smartmart`; ghi và kiểm SHA-256 trước restore.
 5. Restore vào một CSDL trống khác bằng `pg_restore --exit-on-error --no-owner --no-acl`; chạy lại tool `verify`; so sánh toàn bộ JSON bao gồm fingerprint của 31 bảng và định nghĩa schema.
 6. Nạp lại trên CSDL trống thứ ba; toàn bộ số liệu nghiệp vụ và báo cáo phải trùng. Salt mật khẩu và thời gian tạo bản ghi setup không được diễn giải là dữ liệu nghiệp vụ phải giống byte.
@@ -63,7 +61,9 @@ Workflow `QA demo data and restore` thực hiện:
 
 `test-demo-cleanup.py` kiểm tra 8 tình huống sở hữu container, daemon lỗi và bảo toàn exit status bằng Docker mock, gồm chạy runner thật qua lỗi trùng tên và lỗi start. Đây là kiểm thử nhánh lỗi của cleanup; lượt CI Docker thật vẫn phải chứng minh seed/restore/cleanup thành công.
 
-Artifact `demo-seed-restore-<run_id>-<attempt>` gồm dump, `dump-SHA256SUMS.txt`, `source.json`, `restored.json`, `repeat.json`, log của các trường hợp từ chối, `result.json`, `cleanup.txt`, `provenance.json` và `SHA256SUMS.txt`. Đây là dump dữ liệu giả lập, phù hợp bàn giao kiểm chứng độc lập; không ghi dump thật/credential vào repo.
+Kiểm tra cục bộ của RV308-03 đã chạy **16 ownership negative cases** cùng seed/restore/repeat trên PostgreSQL 17 thật; Docker inspect/exec được mô phỏng vì máy cục bộ không có Docker. `test-demo-ownership-preflight.py` còn kiểm **10 unsafe metadata cases** dưới Python `-O`, phải chặn trước mọi fixture call. Kết quả đó xác minh logic SQL/seed và từ chối mutation, chưa thay lượt hosted CI dùng Docker thật tại HEAD remediation. Không dùng evidence c4 cũ để nhận ownership proof mới.
+
+Artifact `demo-seed-restore-<run_id>-<attempt>` gồm dump, `dump-SHA256SUMS.txt`, `source.json`, `restored.json`, `repeat.json`, `ownership.json`, log của các trường hợp từ chối, `result.json`, `cleanup.txt`, `provenance.json` và `SHA256SUMS.txt`. Ownership evidence chỉ chứa hash token, không ghi raw token hoặc mật khẩu. Để riêng ownership metadata giúp JSON nghiệp vụ source/restored vẫn so sánh được toàn bộ. Đây là dump dữ liệu giả lập, phù hợp bàn giao kiểm chứng độc lập; không ghi dump thật/credential vào repo.
 
 Reviewer tải ZIP, tính SHA-256 ZIP theo thông tin bàn giao, giải nén và chạy:
 
@@ -72,25 +72,36 @@ sha256sum -c SHA256SUMS.txt
 sha256sum -c dump-SHA256SUMS.txt
 ```
 
-Tiếp tục kiểm `source_head_sha`, `checkout_sha`, run/attempt; đối chiếu `source.json` và `restored.json`; kiểm `result.json` và `cleanup.txt`. Muốn thử restore độc lập, dùng PG17 riêng và CSDL mới `smartmart_demo_*`; không nhập dump này vào Supabase chung.
+Tiếp tục kiểm `source_head_sha`, `checkout_sha`, run/attempt; đối chiếu `source.json` và `restored.json`; kiểm `ownership.json`, `result.json` và `cleanup.txt`. Muốn thử restore độc lập, dùng PG17 riêng và CSDL mới `smartmart_demo_*`; không nhập dump này vào Supabase chung. Marker nằm ngoài schema `smartmart`, được tạo riêng tại đích bởi runner, không phục hồi/adopt từ business dump.
 
 `--no-owner --no-acl` giới hạn kết quả ở phục hồi dữ liệu/định nghĩa schema baseline. Ownership, ACL, RLS TO-BE, triển khai migration và backup của dữ liệu demo thật trước bảo vệ vẫn cần quy trình #293/#242 và reviewer phù hợp. Trung còn phải xác nhận độc lập số liệu BC-02/03/06 tại #103.
 
 ## 4. Gói ứng viên bị chặn khi QA lỗi
 
-Workflow `QA release candidate gate` gọi lại ba workflow ở cùng commit của PR:
+Workflow `QA release candidate gate` **chỉ chạy qua `workflow_dispatch`** trên ref đã chọn. Nó gọi lại ba workflow ở cùng source SHA và cùng run/attempt:
 
 - `SmartMart CI`: build, kiểm runtime PostgreSQL, hồi quy và xác minh TRX.
 - `QA POS browser E2E`: browser thực, TRX và trace; lỗi test làm job thất bại.
 - `QA demo data and restore`: dữ liệu demo và phục hồi như trên.
 
-Job `policy` kiểm tra 266 tình huống của quy tắc chặn gói: mọi tổ hợp success/failure/cancelled/skipped của bốn gate, thiếu/malformed verdict, verdict không được công nhận và SHA sai. Các trường hợp lỗi được kỳ vọng bị từ chối; không cố ý làm đỏ required check hoặc giả lập rằng đã deploy.
+PR thông thường giữ một suite regression và một lượt ma trận 4 browser; job Python policy nhẹ kiểm logic gate, còn demo có PR trigger theo paths liên quan. Candidate không chạy tự động lần hai cho mỗi PR push. Muốn bàn giao candidate mới, owner chạy toàn workflow qua Actions trên đúng ref/source và lưu run ID; chưa chạy thì ghi **NOT RUN**.
 
-Job `Package candidate after all QA gates` có `needs: [regression, browser, demo, policy]` và chỉ chạy khi **cả bốn kết quả là `success`**. `failure`, `cancelled` hoặc `skipped` ở browser/hồi quy/demo đều không tạo artifact ứng viên. Trước cả bước `dotnet publish`, `require-candidate-gates.py` xác minh lại verdict và so sánh checkout với source SHA đầy đủ; chỉ khi hợp lệ mới ghi `gates.json`. Không dùng kết quả của SHA cũ.
+Job `policy` kiểm **266 verdict cases**, mọi tổ hợp success/failure/cancelled/skipped của bốn gate, thiếu/malformed verdict và SHA sai. Bộ artifact validation có **15 unittest methods, 107 rejected artifact inputs**. Parser cũng đã kiểm ngoại tuyến ba ZIP c4 hợp lệ (2, 26 và 15 payload) qua adapter metadata; đây là kiểm tương thích artifact lịch sử, chưa là CI của policy mới. Các ca lỗi được kỳ vọng bị từ chối, không cố ý làm đỏ required check hoặc giả lập deployment.
 
-Concurrency của browser chứa tên workflow gọi, nên lượt browser độc lập và lượt browser bên trong candidate không tự hủy nhau. Kiểm tra policy là bằng chứng ở cấp cổng package; không diễn giải thành bằng chứng GitHub đã nhận một lệnh hủy thực hoặc CD thực tế đã chặn deployment.
+Job `Package candidate after all QA gates` có `needs: [regression, browser, demo, policy]` và chỉ đi tiếp khi **cả bốn verdict là `success`**. Ngoài verdict, reusable job xuất artifact ID, ZIP digest và binding source/checkout/run/attempt cùng checksum provenance/manifest. Trước `dotnet publish`, `require-candidate-gates.py` dùng quyền `actions: read` tải bytes theo artifact ID từ GitHub API rồi kiểm:
+
+- Artifact metadata thuộc đúng repository/run/source, tên và attempt dự kiến, chưa expired; số bytes và SHA-256 ZIP khớp API và output do job phát hành.
+- ZIP không có đường dẫn nguy hiểm hoặc payload lặp; manifest đủ coverage, từng payload khớp SHA-256.
+- Provenance khớp source SHA, checkout SHA, run ID và attempt hiện tại; base/PR đúng event thật. Với dispatch, `base_sha` hoặc `pull_request` có thể `null`, không gán provenance PR giả.
+- TRX, browser và kết quả demo/cleanup chứng minh outcome hợp lệ của từng gate. Thiếu artifact/output, mismatch hoặc lỗi tải đều phải chặn package.
+
+`candidate_evidence.py` thực hiện kiểm tra; `emit-candidate-evidence.py` xuất binding; `test-candidate-evidence.py` kiểm các trường hợp âm. Khi hợp lệ mới ghi `gates.json` với `qa_evidence` của từng gate: artifact ID/name, ZIP SHA, binding, provenance và toàn bộ payload SHA. Không lấy green check hoặc artifact khác SHA/run làm bằng chứng thay thế.
+
+`run_attempt` phải khớp attempt hiện tại. Nếu chỉ rerun failed jobs nhưng gate thành công giữ artifact ở attempt trước, package bị chặn có chủ ý; cần rerun toàn workflow hoặc đủ các gate để cùng attempt. Concurrency của browser chứa tên workflow gọi, nên lượt độc lập và candidate không tự hủy nhau. Những policy tests không chứng minh GitHub đã nhận lệnh hủy thực hoặc một CD đã chặn deployment.
 
 Artifact ứng viên gồm app publish, `gates.json`, provenance và manifest. `gates.json` giữ `release_gate: HOLD`, `deployed: false`. Không có bước deployment, deploy secret hoặc tự chạy migration trong workflow này.
+
+[Index c4efad30](../06-testing/test-reports/evidence/README.md) giữ demo/candidate đã xác minh trước RV308-01/03; package đó không chứng minh policy/ownership mới. CI hosted và candidate dispatch ở HEAD remediation cần evidence mới trước review lại. [Handoff RV308-04/05/06/08](../06-testing/pr308-remediation-handoff-20261129.md) ghi owner, giới hạn và điều kiện retest còn mở.
 
 Đây là cổng tạo gói phục vụ review và chuẩn bị triển khai. **#244 chưa được tuyên bố hoàn thành tiêu chí “test lỗi thì không deploy” trên một CD thực tế** cho tới khi pipeline triển khai được phê duyệt tại #242 sử dụng đúng cổng này và có bằng chứng fail/pass. Required checks/branch protection do chủ repo cấu hình; một workflow xanh không chứng minh nhánh đã được bảo vệ.
 

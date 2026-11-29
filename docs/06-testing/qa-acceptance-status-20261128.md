@@ -1,8 +1,12 @@
 # QA acceptance status — PR #304, cập nhật 29/11/2026
 
+**Bảng final-head trong [PR #308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) và [issue #264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264) là bàn giao cuối; các số liệu tại `139b28dd` trong tài liệu này là mốc lịch sử.**
+
+Snapshot đã xác minh tiếp theo là `c4efad3047cd1a1d8d0133a6def2a3be6bc41e19`: [index 11 ZIP/348 payload](test-reports/evidence/README.md), [ledger bất biến](test-reports/evidence/pr308-c4efad30.json), [kết quả nội dung](test-reports/evidence/pr308-c4efad30-verification.json). Regression **915/915**, browser **4/4**, NFR schema v2 **740 mẫu + 75 warmup / 33 nhóm**; đây là evidence **trước remediation RV308**, không phải CI của HEAD sửa review đang chuẩn bị. [Review 6101995553](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308#pullrequestreview-6101995553) vẫn REQUEST CHANGES; [owner/kế hoạch/retest RV308-04/05/06/08](pr308-remediation-handoff-20261129.md) giữ gate tương ứng mở. Release HOLD.
+
 [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304) **đã được Yến APPROVED** tại [review 6099635757](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099635757), sau khi xác minh evidence độc lập, và **đã được Trung merge vào `develop` lúc 29/11/2026 10:14:23 UTC+7** (03:14:23 UTC). Merge SHA: **`b3159dd817cd17b0a67c9f93a713def62429344a`**. Trạng thái Draft/REQUEST CHANGES ở các bản trước là lịch sử. Merge gate của PR đã hoàn tất; **Release Gate của hệ thống vẫn HOLD**.
 
-## 0. Bổ sung tuần — PR #308
+## 0. Lịch sử bổ sung tuần — PR #308 tại 139b28dd
 
 Source `139b28dde140bff92114b30fa78ebb8d667357cb` đã hoàn tất 7/7 workflow: regression 915/915, browser 4/4, isolation A 2 / B 5 / order-fault 15, NFR proxy 1, hai baseline backup, secret scan 0 finding, demo/restore 31 bảng và gói candidate. Đã kiểm 11 ZIP / 348 payload; [ledger có SHA-256/provenance/kết quả từng phần](test-reports/evidence/pr308-139b28dd.json), [bảng dễ đọc](test-reports/2026-11-27-qa-regression.md). Chỉ dùng kết quả này cho 139b; thay đổi số đo hoặc tài liệu sau đó cần CI riêng theo bảng cuối [PR308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308). Review đóng góp mới chưa được tự phê duyệt; Release Gate HOLD.
 
@@ -70,7 +74,7 @@ Nguồn: [quyết định](https://github.com/mongtrucbay02-sys/Convenience-Stor
 
 | Scope | Thực trạng | Gate còn lại |
 |---|---|---|
-| KH-06 DISABLED/FREEZE | Chưa có bằng chứng triển khai tắt cộng điểm mới; PR #305 không bao gồm phần này | Triển khai owner + LF-01/02/05/06 |
+| KH-06 DISABLED/FREEZE | Scope ở dependency [PR #307](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/307); chưa có evidence nghiệm thu trên SHA cuối tích hợp cùng PR305 và DB remediation | Owner review/tích hợp + LF-01/02/05/06 theo RV308-06 |
 | KH-07 CUT | Quyết định cắt scope | LF-04, đối chiếu SRS/UI cuối |
 | KH-08 LOCKED/FREEZE | Mốc lịch sử 28/11 của [PR #305](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/305): head `62624297503554bb6e0b8247bccb6d9d8b8a5e41`, [CI 46160292820 PASS](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160292820), đề xuất khóa endpoint/service kể cả Admin trước mutation. Bằng chứng đó không xác nhận code đã tích hợp vào baseline b3159dd8 | Review/tích hợp dependency hiện hành theo PR305/#257, UI và LF-03 trên candidate cuối |
 | KH-01–05, NH-09, BC-09–11, KM-05/06 KEEP; DT-03/06 CUT | Scope đã đồng ý | Retained-flow regression, LF-07, trace SRS/UI |

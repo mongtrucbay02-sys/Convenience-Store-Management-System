@@ -12,6 +12,16 @@ Preflight trên clone đầy đủ tại source `b3159dd817cd17b0a67c9f93a713def
 
 [Guard run 46231442107](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442107) của PR #308, source `139b28dde140bff92114b30fa78ebb8d667357cb`, checkout merge `40f61acf163f31f5edb4d94bdf03df48a7a2abb0`, base `b3159dd8`: **PASS; current/history đều 0 finding; 480 commit reachable**. [Artifact15298645103](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442107/artifacts/15298645103), ZIP 1.649 bytes, SHA-256 `f38e43681313f95dee85d86041d1c883cc7ca14e93bbce9d4fa51a276152c26e`. Đã kiểm 4/4 payload, cả hai JSON finding rỗng và exit code0. Đây là evidence tại source/merge checkout ghi trên; HEAD sau đó cần guard riêng. Chi tiết trong [ledger PR308](test-reports/evidence/pr308-139b28dd.json).
 
+### Snapshot c4efad30 và remediation RV308-02/N2
+
+[Guard run 46232366467](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46232366467), source `c4efad3047cd1a1d8d0133a6def2a3be6bc41e19`, merge checkout `dd5b35f1448befde99ed4de53aa6c3ebad10541f`: current/history **0/0 findings**, **482 reachable commits**; artifact15297939358, ZIP1646 bytes, SHA-256 `5151a7471566797f1821cecaee0b22e3f0d4b04570fc16706009341184e74420`, 4/4 payload khớp. [Chỉ mục c4](test-reports/evidence/README.md) giữ snapshot này; report hợp lệ ở c4 chưa chứng minh nhánh report thiếu/sai bị chặn.
+
+Remediation bổ sung `validate-secret-audit.py` và `test-secret-audit.py`: summary schema v2 chỉ PASS khi **cả hai report tồn tại, đúng list/object schema, findings hợp lệ và đều rỗng, cả hai scanner exit0**. Exit/finding không nhất quán, JSON lỗi/duplicate key/NaN, symlink, thiếu report, lỗi scanner hoặc output cũ đều fail closed. Ba file output cũ được loại trước invocation. Chỉ report rỗng đã validate mới được publish; mọi report có finding hoặc sai cấu trúc đều bị giữ lại ngoài artifact và xóa khỏi thư mục publish, chỉ lưu digest/count/error summary an toàn. Cách này còn tránh lộ giá trị qua `Match` hoặc extension fields dù trường `Secret` đã redacted. Không echo nội dung finding thô.
+
+Bộ **23 mock-scanner end-to-end cases** gồm **1 valid-empty case được chấp nhận và 22 cases phải FAIL** (kể cả finding hợp lệ cần chặn merge): thiếu current/history; malformed/null/object/string; finding identity/line sai; không redacted; raw `Match` và raw extension field; exit0 có finding; exit1 rỗng; operational error; finding hợp lệ với exit1; duplicate JSON key; NaN; symlink và stale empty reports. Đây là test guard, không phải pentest hoặc bằng chứng live secret đã đổi. Lượt CI ở HEAD remediation **chưa được ghi nhận tại đây**; cần run/ZIP/provenance/manifest mới trước review lại.
+
+Download Gitleaks thêm `curl --retry 3` cùng connect/max-time có giới hạn; version và archive checksum pin giữ nguyên. Retry giảm lỗi mạng tạm thời, không đổi điều kiện fail khi không lấy/kiểm được scanner.
+
 ### Cấu hình scanner
 
 - Scanner: [Gitleaks v8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1), dùng bộ rule mặc định mở rộng bằng `.gitleaks.toml`.
@@ -20,7 +30,7 @@ Preflight trên clone đầy đủ tại source `b3159dd817cd17b0a67c9f93a713def
 - Git tree lấy bằng `git archive HEAD`; không gom credential cục bộ, untracked files hoặc output build vào artifact.
 - `.gitignore` hiện loại `.env`, `.env.*` trừ `.env.example`, `secrets.json`, `appsettings.Local.json` và `appsettings.*.local.json`. Guard có kiểm riêng file `.env` đã bị tracked.
 
-Chạy rule mặc định trước khi thêm ngoại lệ cho 140 finding ở cây hiện hành và 141 ở lịch sử. Đã đọc các finding redacted và xác nhận chúng chỉ thuộc hai cấu trúc sau:
+Ở lần kiểm cấu hình ban đầu, rule mặc định báo các false positive trước khi thêm ngoại lệ hẹp. Các finding redacted của lần đó chỉ thuộc hai cấu trúc dưới đây; đây là lịch sử hiệu chỉnh rule, không phải số finding ở HEAD hiện tại:
 
 | Loại | Ngoại lệ áp dụng | Vì sao không phải credential |
 |---|---|---|

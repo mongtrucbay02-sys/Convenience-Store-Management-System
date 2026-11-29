@@ -6,6 +6,16 @@ on:
     branches: [develop]
   workflow_dispatch:
   workflow_call:
+    outputs:
+      artifact_id:
+        description: Immutable browser artifact ID
+        value: ${{ jobs.pos-browser.outputs.artifact_id }}
+      artifact_digest:
+        description: Browser ZIP SHA-256 from upload-artifact
+        value: ${{ jobs.pos-browser.outputs.artifact_digest }}
+      evidence_binding:
+        description: Verified source, checkout, run, attempt and manifest binding
+        value: ${{ jobs.pos-browser.outputs.evidence_binding }}
 
 permissions:
   contents: read
@@ -19,6 +29,10 @@ jobs:
     name: Browser POS cashier -> receipt (isolated PG17)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+      evidence_binding: ${{ steps.bind.outputs.binding }}
     services:
       postgres:
         image: postgres:17-alpine
@@ -67,7 +81,11 @@ jobs:
       - name: Record tested source and evidence checksums
         if: always()
         run: python3 scripts/ci/write-qa-evidence.py artifacts/browser-e2e
+      - name: Bind actual browser evidence to this job
+        id: bind
+        run: python3 scripts/ci/emit-candidate-evidence.py browser artifacts/browser-e2e
       - name: Upload browser TRX, traces and redacted synthetic screenshots
+        id: upload
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

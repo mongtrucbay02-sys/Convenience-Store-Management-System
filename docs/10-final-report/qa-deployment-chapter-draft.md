@@ -2,7 +2,7 @@
 
 **Đã có DOCX thực tế:** [qa-deployment-huy-2026-11-29.docx](qa-deployment-huy-2026-11-29.docx). **PPTX:** [qa-deployment-huy-2026-11-29.pptx](slides/qa-deployment-huy-2026-11-29.pptx).
 
-Nguồn evidence sau merge được chốt tại develop `b3159dd817cd17b0a67c9f93a713def62429344a`; không gán số liệu cho HEAD mới chưa chạy. PR #304 đã merge; nghiệm thu toàn hệ thống và Release Gate vẫn HOLD. Bản chương/slide cần reviewer xác nhận trước khi tích các mục duyệt tài liệu.
+Nguồn evidence của DOCX/PPTX được giữ tại develop `b3159dd817cd17b0a67c9f93a713def62429344a` (**904/904 + Chromium 1/1**), theo đề nghị Thăng cập nhật số liệu sau merge PR308. Lượt R1 chỉ sửa citation/hyperlink SRS trong DOCX và speaker notes slide 5/7 sang bản dự thảo 29/11 tại `ecc72e4`, đồng nhất với Markdown [S1] và mapping. [Comparison](../06-testing/test-cases/srs-reference-review-20261129.json) xác nhận 27 Must/BM/HN/TC không đổi tiêu chí. [Evidence c4](../06-testing/test-reports/evidence/README.md) được lưu riêng, chưa chép số liệu vào Office hoặc nhận CI cho HEAD remediation mới. PR304 đã merge; Release HOLD và [RV308-08 human review](../06-testing/pr308-remediation-handoff-20261129.md#5-rv308-08--review-tài-liệu-và-xác-nhận-cá-nhân) vẫn PENDING.
 
 SMART MART
 KIỂM THỬ VÀ TRIỂN KHAI
@@ -152,7 +152,7 @@ Không điền thay tự đánh giá, thời lượng hay cam kết cá nhân c�
 
 Mốc bằng chứng: source/checkout b3159dd817cd17b0a67c9f93a713def62429344a. Trạng thái tài liệu: bản bàn giao để review, 29/11/2026. Tham chiếu [S1]–[S14] là nguồn được dẫn trong nội dung.
 
-[S1] [SRS gốc v1.0.3, PR #301, ff68536; mục 5 (NFR)](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/srs/SRS_ban-cuoi_du-thao_28-11-2026.docx)
+[S1] [SRS bản cuối dự thảo29/11, PR #301, ecc72e4; mục5 kế thừa tiêu chí v1.0.3](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx)
 
 [S2] [PR #304; phê duyệt của Yến và lịch sử merge](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304)
 

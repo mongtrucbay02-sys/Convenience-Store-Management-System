@@ -6,6 +6,16 @@ on:
     branches: [main, develop]
   workflow_dispatch:
   workflow_call:
+    outputs:
+      artifact_id:
+        description: Immutable regression artifact ID
+        value: ${{ jobs.build-and-test.outputs.artifact_id }}
+      artifact_digest:
+        description: Regression ZIP SHA-256 from upload-artifact
+        value: ${{ jobs.build-and-test.outputs.artifact_digest }}
+      evidence_binding:
+        description: Verified source, checkout, run, attempt and manifest binding
+        value: ${{ jobs.build-and-test.outputs.evidence_binding }}
 
 permissions:
   contents: read
@@ -15,10 +25,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  candidate-policy:
+    name: Candidate evidence policy (no database)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout policy source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify verdict and artifact rejection cases
+        run: |
+          python3 scripts/ci/require-candidate-gates.py --self-test
+          python3 scripts/ci/test-candidate-evidence.py
+
   build-and-test:
     name: Build and test
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+      evidence_binding: ${{ steps.bind.outputs.binding }}
     services:
       postgres:
         image: postgres:17-alpine
@@ -94,7 +123,12 @@ jobs:
         if: always()
         run: python3 scripts/ci/write-qa-evidence.py artifacts/test-results
 
+      - name: Bind actual regression evidence to this job
+        id: bind
+        run: python3 scripts/ci/emit-candidate-evidence.py regression artifacts/test-results
+
       - name: Upload test results
+        id: upload
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

@@ -2,9 +2,11 @@
   "schema_version": 1,
   "source_srs": {
     "pr": 301,
-    "sha": "ff68536fd6e8fcae4fed20975c3fcd2487b66101",
-    "status": "OPEN_DRAFT_SOURCE_NOT_FINAL_APPROVAL",
-    "path": "docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md"
+    "sha": "ecc72e43b37bd02a49f1105783c2d6a07a65c26b",
+    "status": "OPEN_REVIEW_DRAFT_DOCUMENT_NOT_FINAL_APPROVAL",
+    "path": "docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md",
+    "word_path": "docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx",
+    "word_sha256": "bb7ebf1bb0055ed7e859c5d4353b22a81587c511fe63d78eb3640bdc6ab2b07e"
   },
   "execution": {
     "source_sha": "b3159dd817cd17b0a67c9f93a713def62429344a",
@@ -2422,5 +2424,14 @@
       "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
       "remaining": "Lịch sử danh mục hiện theo catalog đã có case ghi nhận; không tự coi thay đổi phân loại là SRS đã duyệt."
     }
-  ]
+  ],
+  "source_srs_reference_history": [
+    {
+      "pr": 301,
+      "sha": "ff68536fd6e8fcae4fed20975c3fcd2487b66101",
+      "status": "OPEN_DRAFT_SOURCE_NOT_FINAL_APPROVAL",
+      "path": "docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md"
+    }
+  ],
+  "source_reference_comparison": "srs-reference-review-20261129.json"
 }

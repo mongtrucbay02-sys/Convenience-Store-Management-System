@@ -1,10 +1,10 @@
 # Test Plan — Smart Mart
 
-Version 1.3 — RV304 reconciliation. Canonical plan cho #264 / PR #304; owner Tester/DevOps, reviewer độc lập chưa ký nhận. [QA status](qa-acceptance-status-20261128.md) phân biệt kết quả đã chạy, lịch sử và các gate còn mở; [rolling QA report](test-reports/2026-11-27-qa-regression.md) là báo cáo kết quả duy nhất.
+Version 1.4 — đồng bộ nguồn SRS theo R1 của PR308, giữ execution RV304/b315 làm lịch sử. Canonical plan cho #264; owner Tester/DevOps, per-UC/release acceptance còn cần reviewer. [QA status](qa-acceptance-status-20261128.md) phân biệt kết quả đã chạy, lịch sử và các gate còn mở; [rolling QA report](test-reports/2026-11-27-qa-regression.md) là báo cáo kết quả duy nhất.
 
 ## 1. Scope và căn cứ
 
-Một cửa hàng; AUTH, SP, NH, KHO, POS, KH, KM, DT, BC. Runtime .NET 10 MVC/Razor, EF Core/Npgsql, PostgreSQL 17. 27 ID Must lấy từ SRS v1.0.3 qua [PR #301 của Thăng tại ff68536](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ff68536fd6e8fcae4fed20975c3fcd2487b66101/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). PR nguồn còn open/unmerged; danh tính UC đã có nguồn nhưng SRS revision và per-UC acceptance cuối còn chờ review.
+Một cửa hàng; AUTH, SP, NH, KHO, POS, KH, KM, DT, BC. Runtime .NET 10 MVC/Razor, EF Core/Npgsql, PostgreSQL 17. 27 ID Must lấy từ SRS v1.0.3 qua [PR #301 của Thăng tại ecc72e4](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). PR nguồn còn open/unmerged; danh tính UC đã có nguồn nhưng SRS revision và per-UC acceptance cuối còn chờ review. [Đối chiếu R1](test-cases/srs-reference-review-20261129.json) giữ nguyên 27 ID/issue, 9 tiêu chí BM, 5 HN và 3 TC; execution b315/139b vẫn là các snapshot lịch sử, không được đổi SHA theo nguồn SRS mới.
 
 Không dùng các tài liệu candidate/SIMULATED `acceptance-criteria.md`, `moscow-priority.md` hoặc FR/NFR đề xuất làm chứng cứ nghiệm thu chính thức. Loại trừ bank integration, PII thật và destructive tests trên production/shared Supabase.
 
@@ -15,7 +15,7 @@ Nguồn: [quyết định](https://github.com/mongtrucbay02-sys/Convenience-Stor
 - KEEP KH-01–05, NH-09, BC-09–11, KM-05/06; CUT DT-03/06 và KH-07; DISABLED KH-06; LOCKED KH-08 ở server, gồm direct requests.
 - Sau cutoff được phê duyệt: `diem_cong=0`, `so_tien_mot_diem=NULL`, không `TICH_DIEM`/tăng điểm; missing-rule fallback hoặc future active rule không được bật lại accrual. Giữ 31 bảng, quy tắc và lịch sử.
 - Hủy/trả hóa đơn mới không điểm không sinh loyalty movement; lịch sử chỉ reversal hợp lệ, không lặp/âm điểm, stock/cash/refund atomic. Giữ BC-10 và khuyến mãi.
-- KH-08 đã có code khóa endpoint/service cùng CI PASS ở Draft/unmerged [PR #305](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/305), head `62624297503554bb6e0b8247bccb6d9d8b8a5e41`, [run 46160292820](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160292820). PR đó không triển khai KH-06 và chưa đồng nghĩa candidate #304 đã tích hợp freeze.
+- KH-08 có evidence code khóa endpoint/service tại **mốc lịch sử** [PR #305](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/305), head `62624297503554bb6e0b8247bccb6d9d8b8a5e41`, [run 46160292820](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160292820). Scope KH-06 nằm ở dependency [PR #307](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/307). Cả hai cần tích hợp/retest theo [RV308-06](pr308-remediation-handoff-20261129.md#4-rv308-06--sha-tích-hợp-cuối); không dùng run cũ để chứng minh HEAD dependency hiện hành hoặc develop đã có freeze.
 - LF-01…08 trong [matrix](test-cases/candidate-regression.md) vẫn NOT RUN trên scope cuối tích hợp. D5 privilege narrowing và live rollout cần migration/backup/approval riêng. Không ghi PASS active functionality cho chức năng CUT/DISABLED.
 
 ## 2. Chiến lược và môi trường
@@ -90,7 +90,7 @@ Defect rubric: test ID, SHA, actor/login, HTTP/SQLSTATE, repro, expected/actual,
 
 ## 6. Official 27 Must traceability
 
-[Matrix 27 dòng](test-cases/candidate-regression.md) dùng `MUST-01…27`/official UC. Tên file giữ để link ổn định. 25/27 ở source PR #301 chỉ là có class liên quan tại baseline 877; không phải 25 UC đã nghiệm thu. Bốn HTTP gaps NH-02/POS-02/KHO-01/NH-04 đã có test PASS tại 9460e39; vẫn cần evidence/actor/negative/reviewer theo từng UC.
+[Matrix 27 dòng](test-cases/candidate-regression.md) dùng `MUST-01…27`/official UC. Tên file giữ để link ổn định. Nguồn PR301 hiện hành `ecc72e4` ghi **27/27 có test liên quan** tại baseline b315 (904/904 và Chromium 1/1 riêng); nguồn ff68536 trước đó ghi 25/27 tại baseline 877. Cả hai là mức liên kết test, không phải số UC đã nghiệm thu. Bốn HTTP gaps NH-02/POS-02/KHO-01/NH-04 đã có test PASS tại 9460e39 và execution b315 được lưu nguyên; vẫn cần evidence/actor/negative/reviewer theo từng UC.
 
 NH-03 chính thức là ngừng hợp tác/xóa NCC; xác nhận nhập kho là NH-06. POS-08 là giữ/gọi đơn; bán đồng thời món cuối thuộc POS-07. Không dùng các nhãn candidate cũ để trace official Must. Bổ sung method, expected, result, SHA/artifact, actor và hai reviewer; row count trùng nhau không chứng minh coverage.
 

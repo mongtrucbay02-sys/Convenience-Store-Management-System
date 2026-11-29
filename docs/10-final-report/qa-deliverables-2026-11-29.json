@@ -10,16 +10,16 @@
     {
       "path": "qa-deployment-huy-2026-11-29.docx",
       "format": "docx",
-      "bytes": 139631,
-      "sha256": "2982fbc35b814fc2b5c3f351e88637577e5777adead1d22a02f53fa601cb3b2c",
+      "bytes": 139630,
+      "sha256": "08f7d45fd4aed0cfa2cdc01df800f6fa302fabb4449d4c9d2c36377473d0c62d",
       "rendered_pages_or_slides": 8,
       "visually_reviewed_pages_or_slides": 8
     },
     {
       "path": "slides/qa-deployment-huy-2026-11-29.pptx",
       "format": "pptx",
-      "bytes": 176801,
-      "sha256": "65b4bc9886167f82e3e5c15c8887d36143aed433eed352b1ce03878eea824b59",
+      "bytes": 176535,
+      "sha256": "fbebeb3529242c6745b7a44141d6b0ba2f5b3e19865d9da2dff7d3364a791ec0",
       "rendered_pages_or_slides": 10,
       "visually_reviewed_pages_or_slides": 10
     }
@@ -41,7 +41,9 @@
     "native_table_count": 6,
     "editable_diagram_count": 2,
     "artifact_tool_reimport": "PASS",
-    "native_powerpoint_execution_verified": false
+    "native_powerpoint_execution_verified": false,
+    "citation_revision_visual_review": "PASS_ALL_10_SLIDES",
+    "speaker_notes_5_7_reference_verified": true
   },
   "document_validation": {
     "renderer": "LibreOfficeDev 26.8.0.0.alpha0 via documents render_docx.py",
@@ -49,7 +51,9 @@
     "visual_review": "PASS",
     "final_render_identical_after_unused_template_media_cleanup": true,
     "page_size": "A4",
-    "body_font": "Times New Roman 13 pt"
+    "body_font": "Times New Roman 13 pt",
+    "citation_revision_rendered_pages": 8,
+    "citation_revision_visual_review": "PASS_ALL_8_PAGES"
   },
   "remaining_review_dependencies": [
     "Thang: report/SRS/traceability review and integration into the shared report",
@@ -58,5 +62,43 @@
     "Huy: personally confirm AI diary and contribution statements before using them as self-attestation"
   ],
   "release_gate": "HOLD",
-  "claim_boundary": "Deliverable creation and layout verification are complete. Human review, per-use-case acceptance, full NFR acceptance and system release are not self-approved."
+  "claim_boundary": "Deliverable creation and layout verification are complete. Human review, per-use-case acceptance, full NFR acceptance and system release are not self-approved.",
+  "snapshot_reference_note": {
+    "binary_change_scope": "SRS citation/hyperlink only in DOCX and speaker notes 5/7; no test metrics or slide content changed.",
+    "binary_bytes_unchanged": false,
+    "test_snapshot": "b3159dd817cd17b0a67c9f93a713def62429344a",
+    "regression": 904,
+    "browser": 1,
+    "embedded_srs_reference_sha": "ecc72e43b37bd02a49f1105783c2d6a07a65c26b",
+    "embedded_srs_reference_path": "docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx",
+    "embedded_reference_is_historical": false,
+    "srs_status": "PR301 current draft; not a claim that PR301 is merged or accepted.",
+    "previous_srs_reference_sha": "ff68536fd6e8fcae4fed20975c3fcd2487b66101",
+    "comparison": "../06-testing/test-cases/srs-reference-review-20261129.json",
+    "next_metric_update": "After approved merge/integration, with exact merge SHA and Thang review; do not relabel old test results."
+  },
+  "human_review_status": {
+    "Thang_document_traceability": "PENDING",
+    "Yen_independent_evidence": "PENDING",
+    "Trang_template_and_native_powerpoint": "PENDING",
+    "Huy_personal_ai_and_contribution_attestation": "PENDING",
+    "automated_render_or_manifest_is_human_approval": false
+  },
+  "citation_revision": {
+    "review_item": "R1",
+    "updated_on": "2026-11-29",
+    "docx_changed_parts": [
+      "word/document.xml",
+      "word/_rels/document.xml.rels"
+    ],
+    "pptx_changed_parts": [
+      "ppt/notesSlides/notesSlide5.xml",
+      "ppt/notesSlides/notesSlide7.xml"
+    ],
+    "other_package_parts_identical": true,
+    "pre_revision_docx_sha256": "2982fbc35b814fc2b5c3f351e88637577e5777adead1d22a02f53fa601cb3b2c",
+    "pre_revision_pptx_sha256": "65b4bc9886167f82e3e5c15c8887d36143aed433eed352b1ce03878eea824b59",
+    "test_execution_snapshots_preserved": true,
+    "native_powerpoint_execution_verified": false
+  }
 }

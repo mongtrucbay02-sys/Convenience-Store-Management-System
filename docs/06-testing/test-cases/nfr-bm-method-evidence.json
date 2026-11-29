@@ -1,6 +1,6 @@
 {
-  "source_srs_sha": "ff68536fd6e8fcae4fed20975c3fcd2487b66101",
-  "source_srs_path": "docs/srs/SRS_ban-cuoi_du-thao_28-11-2026.docx",
+  "source_srs_sha": "ecc72e43b37bd02a49f1105783c2d6a07a65c26b",
+  "source_srs_path": "docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx",
   "source_test_sha": "139b28dde140bff92114b30fa78ebb8d667357cb",
   "run_id": 46231442100,
   "artifact_id": 15297933194,
@@ -223,5 +223,15 @@
       "passed_mapped_variants": 0,
       "methods": []
     }
-  }
+  },
+  "source_srs_state": "OPEN_UNMERGED_REVIEW_DRAFT_NOT_FINAL_APPROVAL",
+  "source_srs_sha256": "bb7ebf1bb0055ed7e859c5d4353b22a81587c511fe63d78eb3640bdc6ab2b07e",
+  "source_reference_history": [
+    {
+      "sha": "ff68536fd6e8fcae4fed20975c3fcd2487b66101",
+      "path": "docs/srs/SRS_ban-cuoi_du-thao_28-11-2026.docx"
+    }
+  ],
+  "source_reference_comparison": "srs-reference-review-20261129.json",
+  "historical_execution_notice": "Selected 915-case evidence remains pinned to 139b28dd. Current source delivery is indexed separately at ../test-reports/evidence/pr308-c4efad30.json; remediation HEAD requires fresh CI."
 }

@@ -1,5 +1,7 @@
 # Đối chiếu và bổ sung công việc từng tuần của Huy — 29/11/2026
 
+**Mốc review bổ sung:** [c4efad30 evidence index](test-reports/evidence/README.md) ghi 915/915 regression, 4/4 browser và benchmark schema v2 ở đúng source; các bảng 139b bên dưới là lịch sử. Review RV308 yêu cầu sửa policy/safety/documentation; source remediation chưa được nhận PASS từ c4. [Owner, kế hoạch và retest](pr308-remediation-handoff-20261129.md) phân biệt phần Huy thực hiện với các release/human-review gates còn mở. Giữ Release HOLD.
+
 ## 1. Phạm vi và trạng thái
 
 Đối chiếu toàn bộ **28 issue có assignee `tahuy280726-blip`**, gồm cả issue đã đóng, với kế hoạch tuần ghi ngay trong body và quyết định hợp nhất BL-R08 tại [#264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264). Tại thời điểm kiểm tra: **7 issue OPEN, 21 CLOSED `not_planned`**. Đóng để hợp nhất không có nghĩa công việc kỹ thuật đã PASS. Không tìm thấy issue tuần 1–2 trong tập phân công này; không suy ra hai tuần đó đã hoàn thành.
@@ -72,7 +74,7 @@ Tại source `139b28dde140bff92114b30fa78ebb8d667357cb`, **7/7 workflow SUCCESS*
 | Gitleaks current/history 0 finding, 480 reachable commits trong CI merge checkout | [Run 46231442107](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442107), artifact 15298645103 |
 | Isolation A2/2, B5/5, order/fault15/15; NFR proxy 1/1; hai baseline backup thành công | Ledger và [rolling report](test-reports/2026-11-27-qa-regression.md) |
 
-Chrome/Edge dùng đúng channel; không dùng local Chromium override. Kết quả thuộc `139b28dd`, không gán cho commit bổ sung số đo được tạo sau đó. Phần đo mới mở rộng đúng báo cáo tháng, bốn danh sách phân trang, workload năm actor và thời gian checkout→receipt trên browser; phải có CI tại HEAD mới trước khi nhận số đo. Bảng final-head trong [PR #308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) và #264 là đầu mối bàn giao cuối. Dữ liệu ghi/restore luôn trên PG17 cô lập; không tác động shared Supabase.
+Chrome/Edge dùng đúng channel; không dùng local Chromium override. Kết quả thuộc `139b28dd`, không gán cho commit bổ sung số đo được tạo sau đó. Phần đo mở rộng đúng báo cáo tháng, bốn danh sách phân trang, workload năm actor và thời gian checkout→receipt trên browser có evidence riêng tại c4efad30 trong chỉ mục; không được gán cho 139b hoặc HEAD remediation sau c4. Bảng final-head trong [PR #308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) và #264 là đầu mối bàn giao cuối. Dữ liệu ghi/restore luôn trên PG17 cô lập; không tác động shared Supabase.
 
 ## 5. Điều kiện cần người phụ trách chốt
 

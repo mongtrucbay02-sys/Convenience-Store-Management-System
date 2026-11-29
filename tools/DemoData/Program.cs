@@ -33,7 +33,7 @@ internal static class Program
             if (args.Length != 3 || args[0] is not ("seed" or "verify") ||
                 !DateOnly.TryParseExact(args[1], "yyyy-MM-dd", CultureInfo.InvariantCulture,
                     DateTimeStyles.None, out var anchor))
-                throw new ArgumentException("Usage: DemoData seed|verify YYYY-MM-DD OUTPUT.json. Set SMARTMART_DEMO_ISOLATED=1 and SMARTMART_DEMO_CONNECTION; seed also needs SMARTMART_DEMO_PASSWORD.");
+                throw new ArgumentException("Usage: DemoData seed|verify YYYY-MM-DD OUTPUT.json. Use scripts/ci/run-demo-rehearsal.sh for seed; direct seed requires its container/server/database ownership proof. Read-only verify needs SMARTMART_DEMO_ISOLATED=1 and SMARTMART_DEMO_CONNECTION.");
             if (Environment.GetEnvironmentVariable("SMARTMART_DEMO_ISOLATED") != "1")
                 throw new InvalidOperationException("Explicit isolated-database acknowledgement is required.");
             var connection = new NpgsqlConnectionStringBuilder(
@@ -47,7 +47,12 @@ internal static class Program
             var version = Convert.ToInt32(await db.DocMotGiaTriAsync("SHOW server_version_num", default));
             if (version is < 170000 or >= 180000)
                 throw new InvalidOperationException("This rehearsal requires PostgreSQL 17.");
-            if (args[0] == "seed") await Seed(db, anchor);
+            if (args[0] == "seed")
+            {
+                // Every ownership check is read-only and precedes schema/data writes.
+                await RunnerOwnership.RequireAsync(db, connection);
+                await Seed(db, anchor);
+            }
             var result = await Verify(db, anchor);
             var output = Path.GetFullPath(args[2]);
             Directory.CreateDirectory(Path.GetDirectoryName(output)!);

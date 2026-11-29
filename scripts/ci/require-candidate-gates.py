@@ -7,13 +7,17 @@ import json
 import os
 from pathlib import Path
 import re
-import subprocess
+
+from candidate_evidence import (
+    EvidenceError, GitHubArtifacts, KINDS, context_from_environment,
+    json_object, parse_outputs, verify_artifact,
+)
 
 
 REQUIRED = ("regression", "browser", "demo", "policy")
 
 
-def validate(needs, source_sha, checkout_sha):
+def validate_verdicts(needs, source_sha, checkout_sha):
     if not isinstance(needs, dict) or set(needs) != set(REQUIRED):
         raise ValueError("Missing or unexpected QA job verdicts.")
     for job in REQUIRED:
@@ -33,6 +37,29 @@ def validate(needs, source_sha, checkout_sha):
     }
 
 
+def verify_candidate(needs, context, client):
+    context.validate()
+    result = validate_verdicts(needs, context.source_sha, context.checkout_sha)
+    # Validate every declared identity before any network download. A success
+    # verdict alone never permits publishing, even for the current checkout.
+    identities = [parse_outputs(needs[kind].get("outputs"), kind, context) for kind in KINDS]
+    if len({identity[0] for identity in identities}) != len(KINDS):
+        raise EvidenceError("A single artifact cannot stand in for multiple QA jobs.")
+    evidence = {kind: verify_artifact(needs[kind]["outputs"], kind, context, client) for kind in KINDS}
+    result.update(run_id=context.run_id, run_attempt=context.run_attempt,
+                  base_sha=context.base_sha, repository=context.repository, qa_evidence=evidence)
+    return result
+
+
+def write_candidate(needs, context, client, output):
+    result = verify_candidate(needs, context, client)
+    # Nothing is written until all three actual ZIPs pass every check.
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
 def self_test():
     sha = "a" * 40
     cases = 0
@@ -42,7 +69,7 @@ def self_test():
         needs = {job: {"result": outcome} for job, outcome in zip(REQUIRED, outcomes)}
         should_allow = all(outcome == "success" for outcome in outcomes)
         try:
-            result = validate(needs, sha, sha)
+            result = validate_verdicts(needs, sha, sha)
         except ValueError:
             if should_allow:
                 raise AssertionError("A valid all-success candidate was blocked.")
@@ -65,7 +92,7 @@ def self_test():
     ]
     for needs, source, checkout in invalid:
         try:
-            validate(needs, source, checkout)
+            validate_verdicts(needs, source, checkout)
         except ValueError:
             pass
         else:
@@ -82,15 +109,16 @@ def main():
     if args.self_test:
         self_test()
         return
-    needs = json.loads(os.environ.get("QA_NEEDS", "null"))
-    source = os.environ.get("QA_SOURCE_SHA", "")
-    checkout = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    result = validate(needs, source, checkout)
-    output = Path(args.output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print("All current-source QA gates passed. Candidate packaging allowed; release remains HOLD.")
+    needs = json_object(os.environ.get("QA_NEEDS", "null"))
+    context = context_from_environment()
+    validate_verdicts(needs, context.source_sha, context.checkout_sha)
+    write_candidate(needs, context, GitHubArtifacts(context, os.environ.get("GITHUB_TOKEN")), args.output)
+    print("All current-source QA artifacts verified by API, ZIP digest, complete manifest and provenance. "
+          "Candidate packaging allowed; release remains HOLD.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (EvidenceError, ValueError, OSError) as error:
+        raise SystemExit("Candidate blocked: " + str(error)) from None

@@ -10,8 +10,11 @@
 <link rel="stylesheet"
       href="~/css/receipt.css"
       asp-append-version="true" />
+<link rel="stylesheet" href="~/css/pos-flow.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/k80-print.css" asp-append-version="true" />
 
 <div class="receipt-page">
+    <partial name="_PosSteps" model="4" />
 
     <!-- TIÊU ĐỀ TRANG -->
     <div class="receipt-heading">
@@ -30,7 +33,7 @@
         </div>
 
         <!-- POS-07 bước 7: hỏi "In hóa đơn?" ngay sau khi thanh toán thành công -->
-        <div class="receipt-print-prompt" id="printPrompt" role="alertdialog"
+        <div class="receipt-print-prompt" id="printPrompt" role="group"
              aria-labelledby="printPromptTitle">
             <div>
                 <strong id="printPromptTitle">In hóa đơn?</strong>

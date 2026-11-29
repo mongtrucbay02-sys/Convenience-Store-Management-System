@@ -72,7 +72,7 @@
         @if(Model.Code=="BC-11") {
             <div class="col-sm-6 col-lg-4"><label for="promotionId" class="form-label">Chương trình</label><select name="PromotionId" id="promotionId" class="form-select" asp-items="@(ViewData["ReportPromotions"] as Microsoft.AspNetCore.Mvc.Rendering.SelectListItem[])"><option value="">Tất cả</option></select></div>
         }
-        <div class="col-sm-6 col-lg-2 d-flex gap-2">
+        <div class="col-sm-6 col-lg-2 d-flex gap-2 sm-report-actions">
             <button class="btn btn-primary" type="submit">Xem</button>
             @if (Model.Message is null)
             {
@@ -94,7 +94,7 @@
     </div>
 </form>
 
-<div class="row g-3 mb-3">
+<div class="row g-3 mb-3 sm-report-metrics">
     @foreach (var metric in Model.Metrics)
     {
         <div class="col-6 col-lg-@(12 / Math.Clamp(Model.Metrics.Count, 1, 6))"><div class="card h-100"><div class="card-body py-3"><div class="small text-muted">@metric.Label</div><div class="fs-5 fw-semibold">@(metric.Format == "currency" ? metric.Value.ToString("N0", vi) + " ₫" : metric.Format == "percent" ? (metric.Value / 10m).ToString("N1", vi) + "%" : metric.Value.ToString("N0", vi))</div></div></div></div>
@@ -103,11 +103,11 @@
 
 @if (!string.IsNullOrWhiteSpace(Model.Message))
 {
-    <div class="alert alert-info" role="status">@Model.Message</div>
+    <partial name="~/Views/Shared/_UiNotice.cshtml" model="new UiNotice(Model.Message)" />
 }
 @if (TempData["ReportExportError"] is string exportError)
 {
-    <div class="alert alert-danger" role="alert">@exportError</div>
+    <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(exportError, "danger")' />
 }
 
 @if (Model.Chart.Count > 0 && Model.Code != "BC-06")
@@ -123,7 +123,8 @@
                     <span><span class="text-success" aria-hidden="true">■</span> Lợi nhuận gộp</span>
                 </div>
             }
-            <div class="position-relative d-flex mb-5" role="img" aria-label="Biểu đồ cột @Model.Title" style="height:220px">
+            <div class="sm-chart-scroll" role="region" tabindex="0" aria-label="Biểu đồ @Model.Title; số liệu chi tiết ở bảng bên dưới">
+            <div class="position-relative d-flex mb-5 sm-column-chart" role="img" aria-label="Biểu đồ cột @Model.Title" style="height:220px">
                 <div class="position-absolute start-0 end-0 border-top border-secondary" aria-hidden="true" style="bottom:@BarPosition(0)"></div>
                 @foreach (var point in Model.Chart)
                 {
@@ -137,6 +138,7 @@
                         @if(Model.Code is "BC-09" or "BC-10" or "BC-11"){<span class="position-absolute text-center small" style="top:100%;padding-top:6px;max-width:100%;overflow:hidden">@point.Label</span>}
                     </div>
                 }
+            </div>
             </div>
             <div class="d-flex @(Model.Chart.Count == 1 ? "justify-content-center" : "justify-content-between") small text-muted mt-2">
                 <span>@Model.Chart.First().Label</span>
@@ -161,7 +163,7 @@
 
 <section class="card"><div class="card-body">
     <h2 class="h6">Chi tiết số liệu · @Model.Range.From.ToString("dd/MM/yyyy") – @Model.Range.To.ToString("dd/MM/yyyy") (UTC+7)</h2>
-    <div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0"><thead><tr>@foreach (var column in Model.Columns){<th scope="col">@column</th>}</tr></thead><tbody>
+    <sm-table label="Chi tiết số liệu báo cáo"><table class="table table-sm table-hover align-middle mb-0"><thead><tr>@foreach (var column in Model.Columns){<th scope="col">@column</th>}</tr></thead><tbody>
     @foreach (var row in Model.Rows)
     {
         <tr data-row-key="@row.Key">
@@ -184,7 +186,7 @@
             }
         </tr>
     }
-    </tbody></table></div>
+    </tbody></table></sm-table>
     @if (Model.Rows.Count == 0){<div class="text-muted py-3">Không có dữ liệu trong khoảng đã chọn</div>}
 </div></section>
 

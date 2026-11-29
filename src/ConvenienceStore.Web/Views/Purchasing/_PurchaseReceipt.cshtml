@@ -1,0 +1,62 @@
+@model ConvenienceStore.Web.Data.Entities.PhieuNhap
+@{
+    var vi = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+    string Money(long amount) => amount.ToString("N0", vi) + " đ";
+    string status = Model.TrangThai switch
+    {
+        "NHAP" => "BẢN NHÁP — CHƯA NHẬP KHO",
+        "DA_NHAP_KHO" => "ĐÃ NHẬP KHO",
+        "DA_HUY" => "ĐÃ HỦY — KHÔNG CÓ GIÁ TRỊ NHẬP KHO",
+        _ => Model.TrangThai
+    };
+}
+<article class="purchase-receipt" aria-labelledby="purchase-receipt-title">
+    <div class="purchase-receipt-heading">
+        <p class="purchase-receipt-brand">SMART MART</p>
+        <h1 id="purchase-receipt-title">PHIẾU NHẬP HÀNG</h1>
+        <p>Mã phiếu: <strong>@Model.MaPhieu</strong></p>
+        <p class="purchase-receipt-status">@status</p>
+    </div>
+    <dl class="purchase-receipt-info">
+        <dt>Nhà cung cấp</dt><dd>@Model.NhaCungCap.Ten</dd>
+        <dt>Ngày nhập</dt><dd>@Model.NgayNhap.ToString("dd/MM/yyyy", vi)</dd>
+        <dt>Người lập</dt><dd>@Model.NguoiLap.HoTen · @Model.NgayLap.ToString("dd/MM/yyyy HH:mm", vi)</dd>
+        @if (!string.IsNullOrWhiteSpace(Model.SoChungTuNcc))
+        {
+            <dt>Chứng từ nhà cung cấp</dt><dd>@Model.SoChungTuNcc</dd>
+        }
+        @if (Model.NguoiXacNhan is { } approver)
+        {
+            <dt>Người xác nhận</dt><dd>@approver.HoTen · @Model.XacNhanLuc?.ToString("dd/MM/yyyy HH:mm", vi)</dd>
+        }
+    </dl>
+    <div class="purchase-receipt-table table-responsive" tabindex="0" role="region" aria-label="Chi tiết phiếu nhập, có thể cuộn ngang">
+        <table>
+            <caption>Các mặt hàng nhập kho</caption>
+            <thead><tr><th scope="col">Sản phẩm</th><th scope="col">Đơn vị</th><th scope="col">Số lượng</th><th scope="col">Giá nhập</th><th scope="col">Thành tiền</th></tr></thead>
+            <tbody>
+            @foreach (var line in Model.CtPhieuNhaps)
+            {
+                <tr><td>@line.TenSanPham</td><td>@line.DonViTinh</td><td>@line.SoLuong</td><td>@Money(line.GiaNhap)</td><td>@Money((long)line.SoLuong * line.GiaNhap)</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="purchase-receipt-total">
+        <p><strong>Tổng cộng: @Money(Model.TongTien)</strong></p>
+        <p>@Model.CtPhieuNhaps.Count mặt hàng · @Model.CtPhieuNhaps.Sum(line => (long)line.SoLuong) đơn vị</p>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.GhiChu))
+    {
+        <p>Ghi chú: @Model.GhiChu</p>
+    }
+    @if (Model.TrangThai == "DA_HUY" && !string.IsNullOrWhiteSpace(Model.LyDoHuy))
+    {
+        <p>Lý do hủy: @Model.LyDoHuy</p>
+    }
+    <div class="purchase-receipt-signatures">
+        <div><strong>Người giao hàng</strong><span>Ký, ghi rõ họ tên</span></div>
+        <div><strong>Người nhận hàng</strong><span>Ký, ghi rõ họ tên</span></div>
+    </div>
+    <p class="purchase-receipt-footnote">Phiếu nội bộ · Trạng thái trên phiếu phản ánh dữ liệu tại thời điểm mở bản in.</p>
+</article>

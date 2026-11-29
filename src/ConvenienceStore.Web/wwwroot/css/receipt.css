@@ -1,4 +1,4 @@
-﻿
+
 /* ==========================================
    SMART MART - RECEIPT.CSS
    POS-07: HOÀN TẤT ĐƠN VÀ IN HÓA ĐƠN K80
@@ -309,93 +309,7 @@
    11. IN HÓA ĐƠN K80
    ========================================== */
 
-@media print {
 
-    @page {
-        size: 80mm auto;
-        margin: 0;
-    }
-
-    html,
-    body {
-        width: 80mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-    }
-
-    /* Ẩn các phần không thuộc hóa đơn */
-    .receipt-heading,
-    .receipt-success,
-    .receipt-actions,
-    header,
-    nav,
-    aside,
-    footer,
-    .sidebar,
-    .navbar,
-    .topbar {
-        display: none !important;
-    }
-
-    /* Bỏ giới hạn từ layout */
-    .receipt-page,
-    .receipt-wrapper {
-        display: block !important;
-        width: 80mm !important;
-        max-width: 80mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    /* Chỉ giữ phần giấy in */
-    .receipt-paper {
-        display: block !important;
-        width: 80mm !important;
-        max-width: 80mm !important;
-        margin: 0 !important;
-        padding: 3mm !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        box-sizing: border-box !important;
-        font-size: 11px !important;
-    }
-
-        .receipt-paper,
-        .receipt-paper * {
-            color: #000000 !important;
-            text-shadow: none !important;
-        }
-
-    .receipt-store h2 {
-        font-size: 18px !important;
-    }
-
-    .receipt-table {
-        font-size: 10px !important;
-    }
-
-        .receipt-table tr {
-            break-inside: avoid;
-            page-break-inside: avoid;
-        }
-
-    .receipt-line {
-        border-top: 1px dashed #000000 !important;
-    }
-
-    .receipt-total {
-        border-top: 1px dashed #000000 !important;
-        border-bottom: 1px dashed #000000 !important;
-    }
-
-    .receipt-footer {
-        margin-top: 15px;
-    }
-}
 
 /* Thông báo lỗi khi xử lý hóa đơn */
 .receipt-alert-error {
@@ -418,21 +332,7 @@
 }
 
 /* Giữ nội dung rõ nét khi in */
-@media print {
-    .receipt-alert-error {
-        display: none !important;
-    }
 
-    .receipt-table tr {
-        break-inside: avoid;
-        page-break-inside: avoid;
-    }
-
-    .receipt-paper {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-}
 
 .receipt-print-status {
     margin: 12px 0;
@@ -456,8 +356,3 @@
 .receipt-return + .receipt-return { border-top: 1px solid #e2e8f0; margin-top: 18px; padding-top: 12px; }
 .receipt-return h3 { font-size: 16px; overflow-wrap: anywhere; }
 @media(max-width: 800px) { .receipt-details-grid { grid-template-columns: minmax(0, 1fr); } }
-@media print {
-    .receipt-related, .receipt-print-status { display: none !important; }
-    .shell, .main, .content, .receipt-details-grid { display: block !important; width: 80mm !important; max-width: 80mm !important; margin: 0 !important; padding: 0 !important; }
-    .receipt-stamp { border-color: #000 !important; break-inside: avoid; }
-}

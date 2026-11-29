@@ -2,14 +2,15 @@
 @using ConvenienceStore.Web.Modules.Auth.Security
 @{ ViewData["Title"] = "Lập phiếu xuất hủy"; }
 <h1>Lập phiếu xuất hủy</h1>
-@if (TempData["Loi"] is string error) { <p class="alert alert-danger">@error</p> }
+@if (TempData["Loi"] is string error) { <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(error, "danger")' /> }
 @if (Model.Count == 0) { <p>Không có sản phẩm còn tồn.</p> }
 else
 {
     <p>Nhập số lượng cho sản phẩm cần xuất hủy.</p>
     <form asp-action="CreateDisposal" method="post">
-        <table class="table">
-            <thead><tr><th>Sản phẩm</th><th>Tồn hiện tại</th><th>Số lượng hủy</th><th>Lý do</th><th>Ghi chú</th>@if (User.IsInRole(BangQuyen.Admin)) { <th>Giá vốn hiện tại</th> }</tr></thead>
+        <sm-table label="Sản phẩm lập phiếu xuất hủy">
+        <table class="table table-hover align-middle">
+            <thead><tr><th scope="col">Sản phẩm</th><th scope="col">Tồn hiện tại</th><th scope="col">Số lượng hủy</th><th scope="col">Lý do</th><th scope="col">Ghi chú</th>@if (User.IsInRole(BangQuyen.Admin)) { <th scope="col">Giá vốn hiện tại</th> }</tr></thead>
             <tbody>
             @for (var i = 0; i < Model.Count; i++)
             {
@@ -23,6 +24,7 @@ else
             }
             </tbody>
         </table>
+        </sm-table>
         <button class="btn btn-outline-secondary" name="submit" value="false">Lưu nháp</button>
         <button class="btn btn-primary" name="submit" value="true">Lưu và gửi duyệt</button>
     </form>

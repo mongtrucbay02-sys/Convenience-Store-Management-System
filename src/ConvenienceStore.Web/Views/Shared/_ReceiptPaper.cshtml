@@ -1,6 +1,6 @@
 @model ConvenienceStore.Web.Models.Pos.PosInvoiceViewModel
 @{ var culture = new System.Globalization.CultureInfo("vi-VN"); string Money(long amount) => amount.ToString("N0", culture) + " đ"; }
-<div class="receipt-paper" id="receipt-print-area">
+<article class="receipt-paper" id="receipt-print-area" aria-label="Hóa đơn thanh toán khổ K80">
 
             <!-- THÔNG TIN CỬA HÀNG -->
             <div class="receipt-store">
@@ -65,7 +65,7 @@
             <hr class="receipt-line" />
 
             <!-- DANH SÁCH SẢN PHẨM -->
-            <table class="receipt-table">
+            <table class="receipt-table" aria-label="Chi tiết sản phẩm trên hóa đơn">
                 <thead>
                     <tr>
                         <th scope="col">Sản phẩm</th>
@@ -155,4 +155,4 @@
                 <p>Không phải hóa đơn điện tử theo quy định thuế.</p>
             </div>
 
-        </div>
+        </article>

@@ -1,4 +1,4 @@
-﻿@model ConvenienceStore.Web.Models.Pos.PosCheckoutViewModel
+@model ConvenienceStore.Web.Models.Pos.PosCheckoutViewModel
 
 @{
     ViewData["Title"] = "Thanh toán tiền mặt";
@@ -32,7 +32,7 @@
 
     .cash-grid {
         display: grid;
-        grid-template-columns: 0.9fr 1.1fr;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
         gap: 22px;
         align-items: start;
     }
@@ -309,6 +309,8 @@
                     <input id="cashReceived"
                            name="cashReceived"
                            type="number"
+                           inputmode="numeric"
+                           aria-describedby="cashPreview"
                            min="0"
                            step="1"
                            required
@@ -319,11 +321,11 @@
                     <span>VNĐ</span>
                 </div>
 
-                <label class="cash-label mt-4">
+                <p class="cash-label mt-4" id="cash-denominations-title">
                     Mệnh giá gợi ý
-                </label>
+                </p>
 
-                <div class="cash-denominations">
+                <div class="cash-denominations" role="group" aria-labelledby="cash-denominations-title">
                     @foreach (long amount in new long[]
                     {
                         10000, 20000, 50000,
@@ -372,14 +374,14 @@
 
             @if (!string.IsNullOrEmpty(Model.Error))
             {
-                <div class="alert alert-danger mt-3">
+                <div class="alert alert-danger mt-3" role="alert">
                     @Model.Error
                 </div>
             }
 
             @if (Model.Change.HasValue)
             {
-                <div class="alert alert-success mt-3">
+                <div class="alert alert-success mt-3" role="status">
                     Khách đưa:
                     <strong>
                         @Model.CashReceived!.Value.ToString("N0") đ
@@ -411,7 +413,7 @@
 
             @if (!string.IsNullOrEmpty(Model.Message))
             {
-                <div class="cash-message">
+                <div class="cash-message" role="status">
                     @Model.Message
                 </div>
             }

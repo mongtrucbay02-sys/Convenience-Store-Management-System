@@ -32,8 +32,12 @@ public sealed partial class PostgreSqlRuntimeTests
                 var invoiceId = await db.InsertIdAsync(
                     """
                     INSERT INTO hoa_don(ma_hoa_don,gio_hang_id,thu_ngan_id,thanh_toan_luc,
-                       trang_thai,tong_tien_hang,tong_giam,tong_thanh_toan,tien_khach_dua,tien_thua)
-                    VALUES(@code,@cart,2,@paid,@status,20000,0,20000,20000,0)
+                       trang_thai,tong_tien_hang,tong_giam,tong_thanh_toan,tien_khach_dua,tien_thua,
+                       nguoi_huy_id,huy_luc,ly_do_huy)
+                    VALUES(@code,@cart,2,@paid,@status,20000,0,20000,20000,0,
+                       CASE WHEN @status='DA_HUY' THEN 1 ELSE NULL END,
+                       CASE WHEN @status='DA_HUY' THEN @paid ELSE NULL END,
+                       CASE WHEN @status='DA_HUY' THEN 'Huy kiem thu BC02' ELSE NULL END)
                     """, default, ("@code", "HD-BC-MONTH-" + i), ("@cart", cartId),
                     ("@paid", paidAt[i]), ("@status", status));
                 await db.ChayAsync(
@@ -90,7 +94,7 @@ public sealed partial class PostgreSqlRuntimeTests
         foreach (var path in new[]
         {
             "/api/reports/revenue?period=custom&from=2026-12-01&to=2026-11-01",
-            "/api/reports/revenue?period=notAPeriod"
+            "/api/reports/revenue?period=custom&from=2025-01-01&to=2026-11-01"
         })
         {
             using var invalid = await admin.GetAsync(path);

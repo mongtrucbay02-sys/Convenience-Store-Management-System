@@ -6,7 +6,9 @@ Mỗi ledger thuộc đúng source/run/attempt ghi trong tệp; thêm snapshot m
 |---|---|---|
 | `b3159dd8` sau merge PR304 | 904/904 regression + Chromium 1/1; lịch sử và nguồn số liệu DOCX/PPTX | [Rolling report, mục 1.1](../2026-11-27-qa-regression.md#11-verified-post-merge-baseline--develop-b3159dd8) |
 | `139b28dd` PR308 lần đầu | 915/915 + 4/4 browser; chưa có NFR schema v2/receipt timing bổ sung | [Ledger giữ nguyên](pr308-139b28dd.json) |
-| `cb1ed502` PR308 sau review đầu | 10 ZIP/75 payload, 915/915, browser 4/4, isolation 22/22; candidate **NOT RUN** | [Review ledger và giới hạn](pr308-cb1ed502-review-ledger.md) |\n| `c4efad30` PR308 trước remediation RV308 | 915/915 + 4/4 browser, NFR v2 740 + 75, các artifact dưới | [Ledger](pr308-c4efad30.json), [xác minh nội dung](pr308-c4efad30-verification.json) |
+| `cb1ed502` PR308 sau review đầu | 10 ZIP/75 payload, 915/915, browser 4/4, isolation 22/22; candidate **NOT RUN** | [Review ledger và giới hạn](pr308-cb1ed502-review-ledger.md) |
+| `81b692a7` PR308 manual candidate | RV308-10 6/6 same-run jobs, 4 ZIP/319 payload, 21/21 evidence bindings; Yến xác nhận technical PASS; Release HOLD | [Candidate ledger và independent review](pr308-81b692a7-candidate-ledger.md) |
+| `c4efad30` PR308 trước remediation RV308 | 915/915 + 4/4 browser, NFR v2 740 + 75, các artifact dưới | [Ledger](pr308-c4efad30.json), [xác minh nội dung](pr308-c4efad30-verification.json) |
 
 ## c4efad30 — 11 ZIP / 348 payload
 
@@ -38,3 +40,9 @@ Regression TRX SHA-256: `7ebe1d3ad79b7e8f4173adb042c7093df47f02067477a99abf9803a
 ## Sau RV308-09–15
 
 Validator và test negative mới được sửa trên nhánh PR308 sau `cb1ed502`; **không áp kết quả CI của cb1 cho các SHA mới**. Theo dõi các run chính xác tại [PR #308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308/checks) và #264; candidate `workflow_dispatch` cùng run vẫn là một gate riêng, không đồng nghĩa CD hoặc phê duyệt phát hành. Giữ bản cũ bất biến.
+
+## Cập nhật sau technical review RV308-10 (30/11/2026)
+
+- Snapshot [run 46272224257](pr308-81b692a7-candidate-ledger.md) gắn **duy nhất** với source `81b692a7fc8d1221c6b28219f812aedce8b3af59`, run attempt 1. [Yến xác nhận 4 ZIP / 319 payload và Technical Merge Gate PASS trong phạm vi QA candidate](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308#pullrequestreview-6103897480); release vẫn HOLD.
+- Dòng `candidate NOT RUN` trong các snapshot lịch sử `cb1ed502`, `c4efad30`, `fdc74720` là trạng thái **tại thời điểm những SHA đó**, không phủ nhận candidate `81b692a7` đã chạy.
+- Kết quả candidate đã review không chuyển sang HEAD mới của các commit tài liệu; RV308-15 vẫn chờ xác nhận cá nhân, SRS/Word/PPTX, template và PowerPoint thực tế. Không tự ghi approval.

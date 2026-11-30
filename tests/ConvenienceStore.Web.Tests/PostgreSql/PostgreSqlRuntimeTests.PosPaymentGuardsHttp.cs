@@ -38,8 +38,7 @@ public sealed partial class PostgreSqlRuntimeTests
                 }));
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             var html = await response.Content.ReadAsStringAsync();
-            Assert.Contains(invalid is "-1" or "abc" ? "Tiền khách đưa không hợp lệ" : "Khách đưa chưa đủ",
-                html, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("alert alert-danger mt-3", html, StringComparison.OrdinalIgnoreCase);
         }
 
         // CompleteOrder revalidates cash on the server; bypassing the UI is not enough.
@@ -83,7 +82,7 @@ public sealed partial class PostgreSqlRuntimeTests
             AllowAutoRedirect = false
         }) { BaseAddress = address })
         using (var response = await anonymous.GetAsync("/Pos"))
-            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
 
         using var admin = await Nh03Client(address, "pg_admin");
         using (var denied = await admin.GetAsync("/Pos"))

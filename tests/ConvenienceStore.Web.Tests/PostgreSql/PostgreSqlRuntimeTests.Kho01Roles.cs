@@ -1,6 +1,6 @@
 using System.Net;
-using System.Text;
 using ConvenienceStore.Web.Modules.Auth.Services;
+using ConvenienceStore.Web.Shared.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace ConvenienceStore.Web.Tests.PostgreSql;

@@ -15,11 +15,11 @@
 4. **Mục báo cáo cá nhân:** phần AI log 3.2 và đóng góp 3.3 là *bản nháp đề xuất*, Huy phải kiểm tra nội dung đúng việc đã trực tiếp làm và tự xác nhận; không ký thay Huy.
 5. **Review còn cần người thật:** Thăng review nội dung/SRS/truy vết; Yến audit độ đúng của các claim/evidence; Trang xác nhận template nhóm và chạy native PowerPoint. Render/manifest do tác giả báo cáo không tương đương approval.
 
-## RV308-10 — Candidate Gate vẫn cần chạy trực tiếp
+## RV308-10 — Candidate Gate đã PASS tại source SHA 81b692a7 (bổ sung xác minh 30/11)
 
-Workflow `.github/workflows/qa-release-candidate.yml` **chỉ** có `workflow_dispatch`, không có trigger PR/push. Lần kiểm tra này không có chức năng GitHub dispatch trong connector; **KHÔNG ĐƯỢC ĐÁNH DẤU PASS**.
+Workflow `.github/workflows/qa-release-candidate.yml` **chỉ** có `workflow_dispatch`, không có trigger PR/push. Sau biên bản ban đầu, Huy đã kích hoạt qua GitHub CLI. GitHub Actions [run 46272224257](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46272224257) là `workflow_dispatch`, attempt 1, **source/checkout SHA `81b692a7fc8d1221c6b28219f812aedce8b3af59`**; 6/6 jobs `SUCCESS`, bao gồm package consumer cùng-run. [Yến đã review độc lập và đánh giá RV308-10 PASS](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308#pullrequestreview-6103897480): 4 ZIP / 319 payload khớp checksum, 21/21 binding checks, `gates.json` có `release_gate=HOLD` và `deployed=false`. Các kết quả này **chỉ gắn với SHA đã chạy**, không tự kế thừa cho commit sửa tài liệu về sau.
 
-Lệnh thực hiện từ GitHub Actions UI: mở [QA release candidate gate](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/workflows/qa-release-candidate.yml) → **Run workflow** → chọn `qa/huy-weekly-completion-20261129`, xác nhận SHA hiện hành → chạy.
+Lệnh workflow dispatch bên dưới chỉ là **hướng dẫn tái kiểm nếu HEAD đổi hoặc reviewer yêu cầu**, không phải việc còn thiếu ở SHA `81b692a7`: mở [QA release candidate gate](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/workflows/qa-release-candidate.yml) → **Run workflow** → chọn nhánh QA và kiểm SHA → chạy.
 
 Các điều kiện reviewer kiểm sau dispatch:
 - Toàn bộ **policy, regression, browser, demo và package** SUCCESS trong **cùng run**, không dùng 7 producer runs PR độc lập thay thế.
@@ -31,6 +31,12 @@ Các điều kiện reviewer kiểm sau dispatch:
 
 ## Kết luận
 
-**RV308-10: NOT RUN / P1 OPEN. RV308-15: CONTENT REVIEWED IN MARKDOWN, BINARY/POWERPOINT/HUMAN SIGN-OFF PENDING.** Merge Gate: REQUEST CHANGES; Release Gate: HOLD. Không merge, deploy, seed, restore hoặc migration Supabase dùng chung; không tự nhận xác nhận của Yến/Thăng/Trang/Huy.
+**RV308-10: PASS tại SHA `81b692a7` theo Yến; Technical Merge Gate PASS trong phạm vi QA candidate của SHA đó. RV308-15: CONTENT REVIEWED IN MARKDOWN, BINARY/POWERPOINT/HUMAN SIGN-OFF PENDING.** PR còn OPEN, không suy diễn đã được toàn nhóm phê duyệt hoặc được phép merge. Release Gate: HOLD. Không merge, deploy, seed, restore hoặc migration Supabase dùng chung; không tự nhận xác nhận của Yến/Thăng/Trang/Huy.
 
 Sau khi workflow thực chạy: đính kèm link run, run attempt, exact HEAD, kết quả từng job, artifact IDs + SHA-256 ZIP và manifest/payload proof tại PR #308 và #264; mời reviewer quyết định lại.
+
+## Ghi chú đồng bộ sau review Yến (30/11/2026)
+
+- Yến đã xác nhận *technical* candidate PASS, nhưng yêu cầu bổ sung snapshot run `46272224257` tại #264/ledger và không commit chỉ để sửa định dạng rồi làm mất SHA đã kiểm. Nội dung sửa này chỉ là biên bản, **không chạy lại candidate tại commit mới**; giữ rõ source evidence `81b692a7`. Tránh phát biểu candidate tự động PASS trên HEAD tài liệu mới.
+- Phần đang chờ theo RV308-15: Huy tự xác nhận nhật ký AI và đóng góp; Thăng rà soát Word/PPTX/SRS và ghép tài liệu; Trang xác nhận template và kiểm native PowerPoint; Yến duyệt claim QA/DB theo phạm vi. Không tự ký thay.
+- Các release blockers RV308-04/05/06 và #293/#264/#242, tích hợp #305/#306/#307/#309, NFR staging/UAT/in K80/HTTPS chưa được xóa chỉ vì candidate thành công.

@@ -43,7 +43,8 @@ public sealed class Sp02ProductHttpTests(CsdlPostgreSqlTam db) : IClassFixture<C
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync()); var item = json.RootElement;
         Assert.Equal(ids.Active, item.GetProperty("id").GetInt64()); Assert.Equal(10000, item.GetProperty("giaBan").GetInt32());
         Assert.Equal(7, item.GetProperty("tonKho").GetInt32()); Assert.Equal(5, item.GetProperty("nguongToiThieu").GetInt32());
-        Assert.Equal(admin ? JsonValueKind.Number : JsonValueKind.Null, item.GetProperty("giaVon").ValueKind);
+        Assert.Equal(admin, item.TryGetProperty("giaVon", out var cost));
+        if (admin) Assert.Equal(JsonValueKind.Number, cost.ValueKind);
         Assert.Equal(admin ? JsonValueKind.Object : JsonValueKind.Null, item.GetProperty("lichSuGia").ValueKind);
         var scheduled = item.GetProperty("giaDaLenLich"); Assert.Equal(1, scheduled.GetProperty("total").GetInt32());
         Assert.Equal(99900, scheduled.GetProperty("items")[0].GetProperty("giaBan").GetInt32());

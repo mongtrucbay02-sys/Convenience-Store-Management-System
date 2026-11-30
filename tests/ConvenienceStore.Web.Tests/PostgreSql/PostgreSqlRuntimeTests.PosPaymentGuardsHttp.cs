@@ -51,7 +51,7 @@ public sealed partial class PostgreSqlRuntimeTests
                     ["__RequestVerificationToken"] = token,
                     ["cashReceived"] = invalid
                 }));
-            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
             Assert.NotNull(response.Headers.Location);
             Assert.Contains("/Pos/Cash", response.Headers.Location!.OriginalString,
                 StringComparison.OrdinalIgnoreCase);

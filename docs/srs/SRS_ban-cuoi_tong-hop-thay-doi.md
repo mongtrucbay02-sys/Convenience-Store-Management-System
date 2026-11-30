@@ -1,6 +1,6 @@
 # SRS bản cuối – tổng hợp thay đổi so với SRS v1.0.3 (T9-02, issue #257)
 
-Soạn 23/11/2026, cập nhật phạm vi 28/11/2026, remediation Markdown 29/11/2026 · #1 Phạm Gia Thăng. Gộp mọi thay đổi đã ghi trong repo để sửa **một lần** tệp Word SRS v1.0.3 (thư mục tài liệu chung của nhóm, tuần 3) thành SRS bản cuối.
+Soạn 23/11/2026, cập nhật phạm vi 28/11/2026, remediation Markdown 29/11/2026, AUTH-04/C2 và Word/PDF 30/11/2026 · #1 Phạm Gia Thăng. Gộp mọi thay đổi đã ghi trong repo để sửa **một lần** tệp Word SRS v1.0.3 (thư mục tài liệu chung của nhóm, tuần 3) thành SRS bản cuối.
 
 Nguồn:
 - `docs/srs/SRS_v1.1_danh-sach-thay-doi.md` (PR #231) và `docs/srs/SRS_v1.2_danh-sach-thay-doi.md`.
@@ -8,7 +8,7 @@ Nguồn:
 - ADR-002 (PR #231) và ADR-003 (PR #281).
 - Kết quả X1 → X10 đăng ở issue #257 ngày 27/11.
 
-Đối chiếu code tại `develop` `b3159dd` (29/11/2026): CI 904/904 (run 46219441132), E2E Chromium 1/1 (run 46219441163). Phạm vi theo quyết định của #5 ngày 28/11 ở #257 (đồng ý cùng #3; #5 xác nhận phương án đóng băng tích điểm).
+Đối chiếu code tại `develop` `b3159dd` (29/11/2026): CI 904/904 (run 46219441132), E2E Chromium 1/1 (run 46219441163). Phạm vi theo quyết định của #5 ngày 28/11 ở #257 (đồng ý cùng #3; #5 xác nhận phương án đóng băng tích điểm). Ngày 30/11, #5 quyết định qua tin nhắn nhóm: **cắt AUTH-04**; **triển khai web HTTPS để sau** (#242) – cần ghi lại tại #257 để truy vết.
 
 Cột "Trạng thái":
 - **Đã chốt**: có quyết định. Gồm các mục X1 → X10 không bị phản đối trước 20:00 ngày 25/11.
@@ -24,7 +24,7 @@ Sửa ngày 28/11 theo review của #2 ở PR #301 (SRS-R01 → R10). Mục nào
 | Mã | Mục SRS | Sửa thành | Nguồn | Trạng thái |
 | --- | --- | --- | --- | --- |
 | C1 | 2.4, 2.5, 7.2 vấn đề 3 | Giao diện ASP.NET Core MVC (Razor) + Bootstrap, jQuery; trang đăng nhập HTML gọi REST. Tham chiếu ADR-002 | v1.2 | Đã cài đặt; **Đã chốt** (X1) |
-| C2 | 2.4 (triển khai) | Ghi đúng hiện trạng triển khai tại thời điểm nộp. Đến 28/11: **chưa có bản web trực tuyến HTTPS**; ứng dụng chạy bằng `dotnet run`, kết nối CSDL qua biến môi trường. #242 (deploy HTTPS) đóng "not planned" 24/11 rồi **mở lại 27/11**, chưa có quyết định | v1.2; #242 | **Chờ quyết định** (#5, #4) |
+| C2 | 2.4 (triển khai) | Ghi đúng hiện trạng triển khai tại thời điểm nộp. Đến 30/11: **chưa có bản web trực tuyến HTTPS**; ứng dụng chạy bằng `dotnet run`, kết nối CSDL qua biến môi trường. #242 (deploy HTTPS) đóng "not planned" 24/11, **mở lại 27/11** | v1.2; #242 | **Hoãn** – #5 quyết định 30/11: triển khai web để sau, chưa có hạn chót. Đến khi có bản trực tuyến, SRS ghi "chưa có"; NFR-BM-09 chưa kiểm chứng |
 | C3 / S5 | 3.4 AUTH-07 | AUTH-07 chỉ sửa họ tên, SĐT, email; đổi vai trò qua AUTH-10 | v1.1, v1.2 | Đã cài đặt |
 | C4 | KH-01 | Tìm theo SĐT hoặc tên; mã khách là id nội bộ dạng `KH000012` | v1.2 | **Đã chốt** (X2) |
 | C5 | 6.x, POS-09 | Đơn hủy lưu trong `gio_hang` (`DA_HUY`), không bảng riêng | v1.2 | Đã cài đặt |
@@ -83,7 +83,7 @@ Use case cắt được SRS ghi "Không thuộc bản nộp" kèm lý do (thiế
 | NH-09 Lịch sử nhập theo NCC | #146 | Could | Có (#294, 26/11; 31 test `SupplierPurchaseHistoryTests`) | **Giữ** – đã chốt 28/11 (#5, #3; #257) |
 | DT-03 Đổi hàng | #238 | Could | Có code ở PR #291 (chưa gộp) | **Cắt – không thuộc bản nộp.** Chốt 28/11 (#5, #3; #257); #238 đóng "not planned". Không gộp nguyên trạng #291; chỉ tách phần DT-07 và sửa lỗi còn cần |
 | DT-06 Duyệt đổi trả ngoại lệ | #239 | Could | Có code ở PR #291 (chưa gộp) | **Cắt – không thuộc bản nộp.** Chốt 28/11; #239 đóng "not planned" |
-| AUTH-04 Xem/cập nhật hồ sơ cá nhân | #110 | Could | **Không** (issue đóng 04/11 chỉ kèm tệp giao diện; `GET/PUT /api/v1/me` không có trong code) | **Đề xuất** ghi không thuộc bản nộp (mức Could) – **chờ #5 quyết định**. Phát hiện khi đối chiếu API ngày 28/11 |
+| AUTH-04 Xem/cập nhật hồ sơ cá nhân | #110 | Could | **Không** (issue đóng 04/11 chỉ kèm tệp giao diện; `GET/PUT /api/v1/me` không có trong code) | **Cắt – không thuộc bản nộp.** #5 quyết định 30/11 (tin nhắn nhóm; cần ghi lại tại #257). Phát hiện khi đối chiếu API ngày 28/11 |
 | DT-08 Cấu hình chính sách đổi trả | #253 | Could | Không (đổi trả vẫn dùng bảng `chinh_sach_doi_tra`, chỉ thiếu màn hình chỉnh) | **Cắt** (X7; #253 đóng "not planned" 26/11) |
 | KH-07 Cấu hình quy tắc tích điểm | #189 | Could | Không có màn hình cấu hình | **Cắt – không thuộc bản nộp.** Chốt 28/11; #189 đóng "not planned" |
 | KH-06 Tích điểm tự động khi thanh toán | #186 | Should | Có (POS-07 cộng điểm theo `quy_tac_tich_diem`) | **Tạm tắt (DISABLED / FREEZE)** – chốt 28/11: hóa đơn mới sau mốc tắt không cộng điểm; giữ nguyên điểm và lịch sử đã có, vẫn thu hồi hợp lệ khi hủy/trả. **Việc tắt chưa áp dụng và chưa nghiệm thu** |
@@ -96,7 +96,7 @@ Tham khảo: [báo cáo module tuần 8](../05-implementation/week8-bc-kh-km-rep
 
 | Mã | Nội dung | Ghi vào SRS cuối |
 | --- | --- | --- |
-| NFR-BM-09 | Bản triển khai trực tuyến dùng HTTPS | **Chưa kiểm chứng**: chưa có bản web trực tuyến (#242 đang mở). Lưu ý: đây là HTTPS giữa trình duyệt và web; khác với TLS `VerifyFull` giữa backend và Supabase (#286, #298), phần này đã có |
+| NFR-BM-09 | Bản triển khai trực tuyến dùng HTTPS | **Chưa kiểm chứng**: chưa có bản web trực tuyến (#242 mở; #5 quyết định 30/11 triển khai sau). Lưu ý: đây là HTTPS giữa trình duyệt và web; khác với TLS `VerifyFull` giữa backend và Supabase (#286, #298), phần này đã có |
 | NFR-HN-01 → 05 | Thời gian phản hồi ≤ 1–3 giây, ≥ 5 người dùng đồng thời (dữ liệu mẫu 1.000 sản phẩm, 10.000 hóa đơn) | **ĐÃ ĐO HTTP PROXY — CHƯA NGHIỆM THU SRS.** #304 đã merge; #308 mở rộng benchmark (OPEN/unmerged); không nạp workload lên Supabase chung. Xem đối chiếu HN-01–05 bên dưới; #176 còn mở |
 | NFR kiểm thử | Test tự động | Tại `b3159dd` (29/11): **904/904** test trên PostgreSQL 17 cô lập (CI run 46219441132); **E2E Chromium 1/1** – đăng nhập, thêm hàng, thanh toán tiền mặt, hóa đơn, đối chiếu tồn và quỹ (run 46219441163). Có thêm diễn tập sao lưu/khôi phục schema và đo hiệu năng proxy HTTP (#4, PR #304). CI dùng quyền rộng hơn Supabase, nên **không chứng minh quyền ghi trên Supabase** |
 
@@ -138,13 +138,13 @@ Baseline code đã tích hợp: `b3159dd817cd17b0a67c9f93a713def62429344a`; 904/
 | R13 | `36f77043c138216825301f7cc403fb7d6a31c4d5` | Đã phân biệt kiến trúc, tích hợp, duyệt cấu trúc và nghiệm thu DB |
 | R14 | `20b80e21ba7237a5c889d6d42ba3bb1882b1fb48`, `a57ca30c756255e77731775f0722cd8448f6cf04` | Đã đồng bộ HTTP proxy, giữ ngưỡng và giới hạn nghiệm thu |
 | R15 | Commit cập nhật mục này | Đồng bộ metadata và PR body; chờ review độc lập |
-| R16 | Chưa thực hiện | Word/PDF và tracked changes cần xác minh/đồng bộ |
+| R16 | Commit Word/PDF ngày 30/11 (`SRS_ban-cuoi_du-thao_30-11-2026`) | Đã đồng bộ Word theo dõi thay đổi với Markdown: phạm vi 3.2 (AUTH-04 cắt, #242 hoãn), tiêu đề AUTH-04, mục 2.4 và bảng 7.4 (C2 HTTPS, trạng thái CSDL theo R13, NFR-HN đo proxy chưa nghiệm thu theo R14); xuất lại PDF hiển thị thay đổi. Chờ review |
 
 Các thay đổi R11–R15 được thực hiện với hỗ trợ ChatGPT; đây là nhật ký remediation tại PR, không thay thế xác nhận cá nhân hoặc nhật ký AI chung của nhóm. Không tự approve, không merge, không thay đổi phạm vi đã chốt. Merge Gate chờ review, Release Gate HOLD.
 
 ## 6. Việc còn lại để ra SRS bản cuối
 
 1. ~~Đọc phản hồi X1 → X10 sau 20:00 25/11~~: không có phản đối; kết quả đã đăng ở #257 ngày 27/11.
-2. ~~Chờ #5 chốt phạm vi~~: #5 chốt ngày 28/11 ở #257 – giữ NH-09, BC-09/10/11, KM-05/06; cắt DT-03, DT-06, KH-07; KH-06 tạm tắt, KH-08 khóa (chưa nghiệm thu). Còn chờ: **AUTH-04** (đề xuất cắt) và **C2 triển khai web** (#242).
+2. ~~Chờ #5 chốt phạm vi~~: #5 chốt ngày 28/11 ở #257 – giữ NH-09, BC-09/10/11, KM-05/06; cắt DT-03, DT-06, KH-07; KH-06 tạm tắt, KH-08 khóa (chưa nghiệm thu). ~~Còn chờ AUTH-04 và C2~~: #5 quyết định 30/11 – **AUTH-04 cắt**, **C2 triển khai web để sau** (#242 mở).
 2a. Ma trận 27 use case Must, issue, test và ngưỡng NFR chính thức: `docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md`.
-3. #1 sửa tệp Word theo mục 1–5 (bật theo dõi thay đổi), kèm bản PDF hiển thị các thay đổi để review: `docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx` và `.pdf`. Sau khi #5 chốt: chấp nhận thay đổi, xuất PDF bản cuối.
+3. #1 sửa tệp Word theo mục 1–5 (bật theo dõi thay đổi), kèm bản PDF hiển thị các thay đổi để review: `docs/srs/SRS_ban-cuoi_du-thao_30-11-2026.docx` và `.pdf`. Sau khi #5 chốt: chấp nhận thay đổi, xuất PDF bản cuối.

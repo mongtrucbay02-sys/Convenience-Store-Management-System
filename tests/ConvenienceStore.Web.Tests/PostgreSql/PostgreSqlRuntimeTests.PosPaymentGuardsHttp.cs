@@ -38,7 +38,8 @@ public sealed partial class PostgreSqlRuntimeTests
                 }));
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             var html = await response.Content.ReadAsStringAsync();
-            Assert.Contains("Error", html, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains(invalid is "-1" or "abc" ? "Tiền khách đưa không hợp lệ" : "Khách đưa chưa đủ",
+                html, StringComparison.OrdinalIgnoreCase);
         }
 
         // CompleteOrder revalidates cash on the server; bypassing the UI is not enough.
@@ -50,7 +51,7 @@ public sealed partial class PostgreSqlRuntimeTests
                     ["__RequestVerificationToken"] = token,
                     ["cashReceived"] = invalid
                 }));
-            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
             Assert.NotNull(response.Headers.Location);
             Assert.Contains("/Pos/Cash", response.Headers.Location!.OriginalString,
                 StringComparison.OrdinalIgnoreCase);

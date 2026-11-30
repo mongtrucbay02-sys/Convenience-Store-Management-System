@@ -89,7 +89,7 @@ public sealed partial class PostgreSqlRuntimeTests
             Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
 
         // A genuine admin token from a permitted page still cannot bypass role guards.
-        var token = await Nh03Token(admin, "/CashLedger");
+        var token = await Nh03Token(admin, "/NhapHang/Tao");
         using (var denied = await admin.PostAsync("/Pos/Add",
             new FormUrlEncodedContent(new Dictionary<string, string>
             {

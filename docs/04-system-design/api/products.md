@@ -1,5 +1,7 @@
 # Products and categories API
 
+> **Trạng thái (đối chiếu `develop` `b3159dd`, 30/11/2026, F302-R11):** **IMPLEMENTED API.** Toàn bộ 13 thao tác `/api/v1/products…` và 7 thao tác `/api/v1/categories…` trong tệp này có trong code, khớp đường dẫn và phương thức (xem `DOI-CHIEU-API-CODE_30-11-2026.md`). Một số màn hình SP còn có trang Razor MVC riêng; không suy ra mọi luồng giao diện đều gọi REST. Lược đồ và mã lỗi chưa đối chiếu từng trường. Các ghi chú MySQL trước 24/11 là lịch sử; bằng chứng hiện hành chạy trên PostgreSQL 17.
+
 All endpoints use the existing session cookie, permission policies and common error envelope (`code`, `message`, `details`, `traceId`). Unsafe API methods require `X-XSRF-TOKEN` matching that session. Responses must not be cached.
 
 All Products API controllers carry the `SP` tag. Legacy MVC bookmark `/Products/Products/Index` is GET-only, enforces SanPhamXem and forced-password restrictions, and redirects authorized AD/NK/TN users to `/Products`. It no longer depends on the obsolete welcome service. Runtime inventory tests validate all controller dependencies, unique attribute route/method pairs, API-document coverage, permission policies, scoped DI and the single runtime DbContext/category token.

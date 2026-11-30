@@ -1,6 +1,20 @@
 # Hướng dẫn tạo migration đầu tiên (InitialCreate) từ ERD v1
 
-> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại.
+> **Dùng tài liệu hiện hành thay cho tệp này (30/11/2026, F302-R14):**
+> - [ADR-003](../adr/ADR-003-chuyen-csdl-postgresql-supabase.md)
+> - [Publish trên PostgreSQL](../07-deployment/postgresql-publish.md)
+> - [Smoke Supabase trong CI](../07-deployment/supabase-smoke-ci.md)
+> - [Sao lưu/khôi phục](../07-deployment/backup-restore.md)
+> - [Security contract](../04-system-design/database/security-contract/security-contract.md)
+>
+> Phân biệt ba môi trường:
+> - CSDL tạm trong CI: tạo và xóa mỗi lượt test.
+> - Vai trò triển khai đã được duyệt: dùng để chạy migration qua quy trình có phê duyệt.
+> - Vai trò runtime `smartmart_backend`: không chạy migration hay seed.
+>
+> **Không** chạy migration hoặc seed lên Supabase dùng chung theo hướng dẫn trong tệp này.
+
+> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
 
 Ngày 19/10/2026 · Thang Pham (#1)
 

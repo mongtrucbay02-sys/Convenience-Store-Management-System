@@ -102,3 +102,19 @@ Nếu đến hạn đóng băng tính năng (27/11) chưa đạt điều kiện 
 | 6. Điều kiện hoàn tất | CI trên PostgreSQL 17: **877/877** (lượt `cc20336`, 26/11); #1 chạy lại cục bộ 27/11 cũng 877/877. Smoke **đọc** Supabase đạt. **Ghi** dữ liệu trên Supabase và luồng demo chưa có bằng chứng (#293). Migration `PostgreSqlBaseline` duyệt bổ sung ngày 28/11 (`docs/quan-ly/T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md`); đối chiếu Supabase thật ngày 28/11: cấu trúc, trigger, policy khớp |
 | 7. Trước demo, bảo vệ (04/12) | Còn phải làm: mở project Supabase, Admin chốt số dư mở quỹ |
 
+### 7.1. Nguồn căn cứ CSDL theo loại (cập nhật 30/11/2026, F302-R04, F302-R07)
+
+Mỗi nguồn dưới đây chứng minh một việc khác nhau. Không dùng nguồn này thay cho nguồn khác.
+
+| Loại | Nguồn | Trạng thái | Không chứng minh |
+|---|---|---|---|
+| Quyết định kiến trúc | ADR này (#281) | Đã chấp nhận 23/11 | Đã triển khai hay nghiệm thu |
+| Migration/baseline | `20261124050401_PostgreSqlBaseline` + `PostgreSqlBaseline.sql` (#286) | Đã gộp vào `develop` 24/11. Biên bản duyệt cấu trúc 28/11 ở `docs/quan-ly/T9-…` (PR #302, chưa duyệt độc lập) | Quyền trên Supabase thật (phần `GRANT` của baseline rộng hơn); việc áp lên Supabase hiện có; phê duyệt phát hành |
+| Ánh xạ EF | `CuaHangDbContext` + model snapshot | Khớp catalog theo test `Model_MatchesReadOnlySupabaseCatalog` | Hành vi giao tác |
+| Schema quan sát được | `supabase-schema-contract.json` (23/11), `observed-contract.json` (26/11, #300); đối chiếu dashboard 28/11 | 31 bảng, 3 view, 17 trigger, RLS bật 31/31 | Toàn bộ catalog trực tiếp; mọi ràng buộc chạy đúng |
+| ACL/RLS hiện trạng (AS-IS) | Security contract #300 (đã gộp tài liệu ngày 28/11) | 13 phát hiện; D1–D7 là đề xuất | D1–D7 đã áp dụng |
+| ACL/RLS mục tiêu (TO-BE), tích điểm | #306 (HEAD `887736d`, OPEN): D5 V2 – Core A và B2 có điều kiện, B1/B3 HOLD | Đang review thiết kế, chưa áp dụng, chưa có phê duyệt của người | Thay D5 V1 – chỉ thay sau khi được duyệt |
+| Yêu cầu | SRS bản cuối (#301) | Chờ review | Hành vi đã hiện thực |
+| Bằng chứng chạy thực tế | CI PostgreSQL 17 cô lập (904/904 tại `b3159dd`); smoke **đọc** Supabase (#298, #299) | Đạt trong phạm vi tương ứng | Quyền ghi trên Supabase (#293); vai trò triển khai; sao lưu/khôi phục dữ liệu thật |
+
+Baseline **không** phải chuẩn quyền trên Supabase và **không** phải phê duyệt phát hành. Mục 4 (điều kiện hoàn tất) chưa được đánh dấu xong chỉ vì CI xanh hoặc PR tài liệu đã gộp. Release Gate: HOLD.

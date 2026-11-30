@@ -6,6 +6,12 @@ info:
     Hợp đồng API cho BC-01 → BC-08, KH-01 → KH-08, KM-01 → KM-06 và hai điểm giao với POS
     (POS-03 tra cứu/gắn khách, POS-04 áp khuyến mãi). Issue #21, người soạn: #5.
 
+    **HISTORICAL DESIGN – KHÔNG PHẢI HỢP ĐỒNG API HIỆN HÀNH (ghi chú 30/11/2026, F302-R09).**
+    Bản thiết kế giai đoạn 3 (23/10), khôi phục ngày 28/11 sau khi tệp bị hỏng ở commit `12b6415`; nội dung
+    bên dưới giữ nguyên làm lịch sử. Phạm vi bản nộp (#257): KH-07 (`/loyalty-settings`) cắt, KH-08
+    (`/point-adjustments`) khóa, KH-06 (tích điểm tự động) tạm tắt; khách hàng làm bằng trang MVC. Không dùng
+    tệp này làm căn cứ kích hoạt lại endpoint. Đối chiếu với code: `DOI-CHIEU-API-CODE_30-11-2026.md`.
+
     **Trạng thái: bản nháp chờ review.** Quy ước chung chưa được chốt ở issue #4 (route prefix,
     versioning, casing, envelope, phân trang, mã lỗi). Bản này dùng các giá trị tạm sau, đổi một chỗ
     khi #4 chốt:

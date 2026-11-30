@@ -18,7 +18,14 @@
 | 4. Không phá trigger và CHECK | **Đạt.** 17 trigger: 6 chặn sửa/xóa sổ lịch sử, 1 bảo vệ hóa đơn, 10 cập nhật `ngay_cap_nhat`. 89 CHECK (ENUM MySQL chuyển thành `varchar + CHECK`) | `supabase-schema-contract.json`: 203 ràng buộc = 31 PK + 62 FK + 21 UNIQUE + 89 CHECK; test `Model_MatchesReadOnlySupabaseCatalog` |
 | 5. `dotnet test` đạt trên CSDL đích (từ 23/11: PostgreSQL 17) | **Đạt.** CI lượt `cc20336`: 877/877; #1 chạy lại cục bộ ngày 27/11 trên PostgreSQL 17.12 (Docker): 877/877 | Log CI; tệp TRX cục bộ |
 
-**Kết luận: duyệt bổ sung** migration `PostgreSqlBaseline` về **cấu trúc**, với hai ghi chú:
+**Kết luận: duyệt bổ sung** migration `PostgreSqlBaseline` về **cấu trúc**, trong phạm vi bằng chứng ở bảng trên, với hai ghi chú.
+
+**Phạm vi kết luận (thu hẹp 30/11/2026, F302-R05):**
+- Các số 31 bảng, 62 FK, 21 UNIQUE, 89 CHECK, 17 trigger, 3 view là số đếm trong SQL baseline và `supabase-schema-contract.json`, kèm test so mô hình EF với catalog.
+- Khớp số đếm, catalog và ánh xạ **không chứng minh mọi hành vi**. Ràng buộc và trigger hoạt động đúng trong giao tác, quyền ghi thực tế, áp dụng migration và nghiệm thu phát hành là các cổng riêng, **còn mở**.
+- Tiêu chí 4 và 5 "Đạt" nghĩa là có cấu trúc tương ứng và test hiện có đạt, chưa phải nghiệm thu hành vi.
+
+Hai ghi chú:
 - (a) Phần cấp quyền trong baseline (`GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES` cho `smartmart_backend`) **rộng hơn** Supabase thật. Phần quyền theo PR #300; không dùng baseline làm căn cứ quyền.
 - (b) #286 được gộp trước lượt duyệt này (gộp với một người duyệt code). Ghi nhận là sai lệch quy trình.
 
@@ -37,7 +44,13 @@ Ràng buộc (PK/FK/UNIQUE/CHECK) không xem được qua dashboard nếu không
 
 ## 3. Việc cần làm
 
-1. #2 ghi rõ dữ liệu trên Supabase do ai, bằng cách nào ghi vào (ứng dụng với `smartmart_backend`, seed bằng `postgres`, hay SQL tay). Nếu do ứng dụng ghi thì đó là bằng chứng ghi cho #293.
+1. #2 ghi rõ dữ liệu trên Supabase do ai, bằng cách nào ghi vào (ứng dụng với `smartmart_backend`, seed bằng `postgres`, hay SQL tay). *(Sửa 30/11, F302-R06)* Dữ liệu đang có trên Supabase, hay lời xác nhận "từng ghi qua ứng dụng", **chưa đủ** để nghiệm thu #293. Bằng chứng ghi cần có:
+   - commit nguồn (source SHA);
+   - phiên và vai trò hiện tại (`current_user`/`session_user`);
+   - thời điểm và use case;
+   - giao tác, cùng đối soát dữ liệu trước và sau.
+
+   PR tài liệu này không chạy thử ghi trên Supabase.
 2. Sao lưu Supabase trước khi áp bất kỳ migration nào ở PR #300 (B08), và trước buổi demo 04/12.
 3. #5 gắn tag bản lùi MySQL (commit trước #282), như ADR-003 mục 4 bước 1, nếu nhóm còn muốn giữ đường lùi.
 4. Tài liệu CSDL dùng làm căn cứ từ nay:

@@ -1,6 +1,6 @@
 # T9-03 – Checklist nghiệm thu hồ sơ, gắn tag bản cuối và nộp sản phẩm
 
-Soạn 23/11/2026, kiểm tra lại 28/11/2026 · #1 Phạm Gia Thăng.
+Soạn 23/11/2026, kiểm tra lại 28/11, cập nhật trạng thái 30/11/2026 (F302-R13) · #1 Phạm Gia Thăng. Không đánh dấu CSDL, 27 Must hay phát hành là "đạt" chỉ vì có biên bản duyệt cấu trúc hoặc bảng ánh xạ test.
 - Gắn tag và tạo Release do **#5 Trung** (admin GitHub, trưởng nhóm) thực hiện.
 - #1 nghiệm thu hồ sơ hai lần: **trước** khi gắn tag (28/11, bảng dưới) và **sau** khi gắn tag (29/11, đối chiếu đúng commit của tag).
 - Issue #258 (gắn tag, nộp) đã đóng "not planned"; checklist này thay cho issue đó.
@@ -13,12 +13,12 @@ Trạng thái: ✅ xong · ⏳ đang làm/chờ review · ❌ chưa có.
 | Điều kiện | Trạng thái | Ghi chú |
 | --- | --- | --- |
 | #232, #270, #271, #230, #231, #272, #275 gộp | ✅ | |
-| CSDL PostgreSQL 17 (ADR-003, #286); CI `develop` 877/877 | ✅ | #1 chạy lại cục bộ 27/11: 877/877 |
-| Duyệt CSDL `PostgreSqlBaseline` | ✅ | Biên bản 28/11 (PR #302) |
-| Phạm vi use case chốt trong SRS bản cuối | ⏳ | PR #301; DT-03, DT-06 phụ thuộc #291 |
-| PR #291 (DT-03/06/07) | ⏳ | Đang bị yêu cầu sửa |
+| CSDL PostgreSQL 17 (ADR-003, #286); CI `develop` xanh | ✅ | Hiện tại `b3159dd` (29/11): 904/904, E2E Chromium 1/1. Ảnh chụp `cc20336` (26–27/11): 877/877. Số 915/915 và 4 trình duyệt của #308 là nhánh QA riêng, chưa phải `develop` |
+| Duyệt CSDL `PostgreSqlBaseline` | ⏳ | Có biên bản duyệt **cấu trúc** 28/11 (PR #302), chưa được duyệt độc lập. Không phải nghiệm thu CSDL hay phát hành |
+| Phạm vi use case chốt trong SRS bản cuối | ⏳ | #5 chốt 28/11 (#257) và 30/11. Giữ: NH-09, BC-09/10/11, KM-05/06, DT-02/07. Cắt: DT-03/06/08, KH-07, AUTH-04. KH-06 tạm tắt (mục tiêu, chưa áp dụng). KH-08 khóa (#305, còn yêu cầu sửa). HTTPS (#242) để sau. SRS PR #301: Markdown R11–R15 (#2), Word/PDF R16 (30/11); chờ review |
+| PR #291 (DT-03/06/07) | — | Đã đóng. DT-03/06 cắt; DT-02/07 theo PR #307 (OPEN, đang bị yêu cầu sửa) |
 | Đóng băng tính năng, sửa lỗi theo test report (#260, #262, #266) | ⏳ | |
-| Ghi dữ liệu trên Supabase bằng `smartmart_backend`, luồng demo (#293, PR #300 WR-06 → 10) | ❌ | 4 lỗi P0 khóa `vai_tro`, chưa sửa code |
+| Ghi dữ liệu trên Supabase bằng `smartmart_backend`, luồng demo (#293, PR #300 WR-06 → 10) | ❌ | 4 lỗi P0 khóa `vai_tro`, chưa sửa code. Thiết kế D5 V2 ở #306 đang review, chưa áp dụng |
 | `develop` → `main` (PR #277), CI xanh trên `main` | ❌ | `main` thiếu khoảng 175 commit. Gộp bằng **"Create a merge commit"**, không squash |
 | README ghi đúng cách chạy bản nộp | ✅ | `README.md`: .NET 10, PostgreSQL 17, `.env` theo `.env.example` |
 | Tag bản lùi MySQL (ADR-003 mục 4) | ❌ | Tùy nhóm quyết định |
@@ -26,18 +26,18 @@ Trạng thái: ✅ xong · ⏳ đang làm/chờ review · ❌ chưa có.
 ## 2. Gắn tag (do #5)
 
 - Tag bản cuối trên `main`, ví dụ `v1.0-nop-cuoi-ky`, kèm GitHub Release: phạm vi đã làm, use case cắt, cách chạy, link báo cáo, slide, video.
-- Rubric (Sử dụng GitHub, 20%) yêu cầu "có release gắn tag". Ngày 28/11 repo **chưa có tag hay Release nào**.
+- Rubric (Sử dụng GitHub, 20%) yêu cầu "có release gắn tag". Đến 30/11 repo **vẫn chưa có tag hay Release nào**.
 
 ## 3. Hồ sơ nộp (kiểm 28/11)
 
 | Hạng mục | Người | Vị trí | Trạng thái |
 | --- | --- | --- | --- |
-| Báo cáo cuối kỳ | #1 tổng hợp | PR #303 → Google Docs | ⏳ Phần #1 xong; chương thành viên: Huy có bản nháp (PR #304), Hoài có bản Word (PR #292), Trung có `week8-bc-kh-km-report.md`; Yến (#236), Trang (#254) chưa có |
-| SRS bản cuối (Word, PDF) | #1 | PR #301 | ⏳ Word bật theo dõi thay đổi; xuất PDF sau khi chốt DT-03/06 |
+| Báo cáo cuối kỳ | #1 tổng hợp | PR #303 → Google Docs | ⏳ Phần #1 xong; chương thành viên: Huy: PR #304 đã gộp, #308 đang review, Hoài có bản Word (PR #292), Trung có `week8-bc-kh-km-report.md`; Yến (#236), Trang (#254): báo cáo/bàn giao ở #309 đang review |
+| SRS bản cuối (Word, PDF) | #1 | PR #301 | ⏳ Word/PDF `SRS_ban-cuoi_du-thao_30-11-2026` theo dõi thay đổi (R16); chờ review, sau đó chấp nhận thay đổi và xuất PDF bản cuối |
 | Ma trận 27 Must, NFR chính thức | #1 | PR #301 | ✅ |
-| Tài liệu CSDL (ADR-003, biên bản duyệt, đối chiếu Supabase) | #1 | PR #302 | ✅ chờ review |
+| Tài liệu CSDL (ADR-003, biên bản duyệt, đối chiếu Supabase) | #1 | PR #302 | ⏳ bị yêu cầu sửa F302-R01 → R15; đã sửa 30/11, chờ review lại |
 | Security contract | #2 | PR #300 | ⏳ đề xuất, D1 → D7 chờ duyệt |
-| Test report cuối | #4 | PR #304 (#264) | ⏳ bị yêu cầu sửa QA-01 → 07 |
+| Test report cuối | #4 | PR #304 (#264), #308 | ⏳ #304 đã gộp 29/11; #308 (mở rộng: 915/915, 4 trình duyệt, dữ liệu demo) đang review |
 | Mã nguồn theo tag | #5 | Release | ❌ |
 | HDSD | #6 | #255 | ❌ issue đóng "not planned" – báo cáo mục 5.1 thay thế |
 | Slide | #6 ghép | #268 | ⏳ issue đóng "not planned" nhưng lịch giao #6 ngày 29/11; 10 slide của #1 ở `docs/10-final-report/slides/` |

@@ -1,0 +1,1175 @@
+{
+  "format_version": 1,
+  "status": "OBSERVED_AS_IS_NOT_DEPLOYMENT_APPROVAL",
+  "repository": "mongtrucbay02-sys/Convenience-Store-Management-System",
+  "develop_sha": "f102268690e5ae22a571c71e9c4a887ab2258ca9",
+  "reviewed_pr305_head": "8284f5450a38454cb6202f9b2a5d2f6c0ead447c",
+  "project": "convenience-store",
+  "writes": 0,
+  "limitations": [
+    "Catalog observed with postgres; not direct runtime login or TLS verification.",
+    "Not backup/restore evidence or release acceptance."
+  ],
+  "counts": {
+    "tables": 31,
+    "views": 3,
+    "sequences": 20,
+    "functions": 3,
+    "policies": 31,
+    "triggers": 17,
+    "rls_tables": 31
+  },
+  "snapshot": {
+    "role": {
+      "oid": "19152",
+      "rolname": "smartmart_backend",
+      "rolsuper": false,
+      "rolconfig": null,
+      "rolinherit": false,
+      "rolcanlogin": true,
+      "rolcreatedb": false,
+      "rolbypassrls": false,
+      "rolconnlimit": -1,
+      "rolcreaterole": false,
+      "rolvaliduntil": null,
+      "rolreplication": false
+    },
+    "rules": [
+      {
+        "id": 1,
+        "dang_bat": true,
+        "ngay_tao": "2026-11-23T15:59:57.134913+00:00",
+        "hieu_luc_tu": "2026-11-16T11:59:57.140872+00:00",
+        "nguoi_tao_id": null,
+        "so_tien_mot_diem": 10000
+      }
+    ],
+    "schema": {
+      "acl": [
+        "postgres=UC/postgres",
+        "smartmart_backend=U/postgres"
+      ],
+      "owner": "postgres"
+    },
+    "objects": [
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "chinh_sach_doi_tra_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "chuong_trinh_khuyen_mai_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "danh_muc_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "giao_dich_tien_mat_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "gio_hang_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "hoa_don_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "hoan_tien_hoa_don_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "khach_hang_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "lich_su_diem_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "lich_su_gia_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "nha_cung_cap_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "phien_dang_nhap_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "phieu_doi_tra_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "phieu_kiem_ke_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "phieu_nhap_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "phieu_xuat_huy_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "quy_tac_tich_diem_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "san_pham_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "tai_khoan_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=rwU/postgres",
+          "smartmart_backend=rU/postgres"
+        ],
+        "rls": false,
+        "kind": "S",
+        "name": "the_kho_id_seq",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "bo_dem_chung_tu",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "chinh_sach_doi_tra",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arwd/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "chuong_trinh_khuyen_mai",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arwd/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "ct_gio_hang",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=ar/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "ct_hoa_don",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "ct_kiem_ke",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=ar/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "ct_phieu_doi_tra",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "ct_phieu_nhap",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "ct_xuat_huy",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arwd/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "danh_muc",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=ar/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "giao_dich_tien_mat",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arwd/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "gio_hang",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "hoa_don",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=ar/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "hoan_tien_hoa_don",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "khach_hang",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arwd/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "khuyen_mai_san_pham",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=ar/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "lich_su_diem",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "lich_su_gia",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "nha_cung_cap",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "phien_dang_nhap",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "phieu_doi_tra",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "phieu_kiem_ke",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "phieu_nhap",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "phieu_xuat_huy",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "quy_tac_tich_diem",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "quy_tien_mat",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "san_pham",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "tai_khoan",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=ar/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "the_kho",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=arw/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "ton_kho",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=r/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "vai_tro",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=r/postgres"
+        ],
+        "rls": false,
+        "kind": "v",
+        "name": "v_chuong_trinh_khuyen_mai",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=r/postgres"
+        ],
+        "rls": false,
+        "kind": "v",
+        "name": "v_gia_ban_hien_hanh",
+        "force": false,
+        "owner": "postgres"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "smartmart_backend=r/postgres"
+        ],
+        "rls": false,
+        "kind": "v",
+        "name": "v_luot_dung_khuyen_mai",
+        "force": false,
+        "owner": "postgres"
+      }
+    ],
+    "identity": {
+      "version": "17.12",
+      "read_only": "on",
+      "current_user": "postgres",
+      "session_user": "postgres"
+    },
+    "policies": [
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "bo_dem_chung_tu",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "chinh_sach_doi_tra",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "chuong_trinh_khuyen_mai",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "ct_gio_hang",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "ct_hoa_don",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "ct_kiem_ke",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "ct_phieu_doi_tra",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "ct_phieu_nhap",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "ct_xuat_huy",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "danh_muc",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "giao_dich_tien_mat",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "gio_hang",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "hoa_don",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "hoan_tien_hoa_don",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "khach_hang",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "khuyen_mai_san_pham",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "lich_su_diem",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "lich_su_gia",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "nha_cung_cap",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "phien_dang_nhap",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "phieu_doi_tra",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "phieu_kiem_ke",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "phieu_nhap",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "phieu_xuat_huy",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "quy_tac_tich_diem",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "quy_tien_mat",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "san_pham",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "tai_khoan",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "the_kho",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "ton_kho",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(CURRENT_USER = 'smartmart_backend'::name)",
+        "roles": [
+          "smartmart_backend"
+        ],
+        "tablename": "vai_tro",
+        "permissive": "PERMISSIVE",
+        "policyname": "smartmart_backend_trusted_server",
+        "schemaname": "smartmart",
+        "with_check": "(CURRENT_USER = 'smartmart_backend'::name)"
+      }
+    ],
+    "triggers": [
+      {
+        "name": "trg_chuong_trinh_khuyen_mai_updated",
+        "table": "chuong_trinh_khuyen_mai",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_chuong_trinh_khuyen_mai_updated BEFORE UPDATE ON smartmart.chuong_trinh_khuyen_mai FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      },
+      {
+        "name": "tr_ct_hoa_don_append_only",
+        "table": "ct_hoa_don",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER tr_ct_hoa_don_append_only BEFORE DELETE OR UPDATE ON smartmart.ct_hoa_don FOR EACH ROW EXECUTE FUNCTION smartmart.fn_prevent_history_mutation()"
+      },
+      {
+        "name": "tr_ct_phieu_doi_tra_append_only",
+        "table": "ct_phieu_doi_tra",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER tr_ct_phieu_doi_tra_append_only BEFORE DELETE OR UPDATE ON smartmart.ct_phieu_doi_tra FOR EACH ROW EXECUTE FUNCTION smartmart.fn_prevent_history_mutation()"
+      },
+      {
+        "name": "trg_danh_muc_updated",
+        "table": "danh_muc",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_danh_muc_updated BEFORE UPDATE ON smartmart.danh_muc FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      },
+      {
+        "name": "tr_giao_dich_tien_mat_append_only",
+        "table": "giao_dich_tien_mat",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER tr_giao_dich_tien_mat_append_only BEFORE DELETE OR UPDATE ON smartmart.giao_dich_tien_mat FOR EACH ROW EXECUTE FUNCTION smartmart.fn_prevent_history_mutation()"
+      },
+      {
+        "name": "trg_gio_hang_updated",
+        "table": "gio_hang",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_gio_hang_updated BEFORE UPDATE ON smartmart.gio_hang FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      },
+      {
+        "name": "tr_hoa_don_guard",
+        "table": "hoa_don",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER tr_hoa_don_guard BEFORE DELETE OR UPDATE ON smartmart.hoa_don FOR EACH ROW EXECUTE FUNCTION smartmart.fn_guard_hoa_don()"
+      },
+      {
+        "name": "tr_hoan_tien_hoa_don_append_only",
+        "table": "hoan_tien_hoa_don",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER tr_hoan_tien_hoa_don_append_only BEFORE DELETE OR UPDATE ON smartmart.hoan_tien_hoa_don FOR EACH ROW EXECUTE FUNCTION smartmart.fn_prevent_history_mutation()"
+      },
+      {
+        "name": "trg_khach_hang_updated",
+        "table": "khach_hang",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_khach_hang_updated BEFORE UPDATE ON smartmart.khach_hang FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      },
+      {
+        "name": "tr_lich_su_diem_append_only",
+        "table": "lich_su_diem",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER tr_lich_su_diem_append_only BEFORE DELETE OR UPDATE ON smartmart.lich_su_diem FOR EACH ROW EXECUTE FUNCTION smartmart.fn_prevent_history_mutation()"
+      },
+      {
+        "name": "trg_nha_cung_cap_updated",
+        "table": "nha_cung_cap",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_nha_cung_cap_updated BEFORE UPDATE ON smartmart.nha_cung_cap FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      },
+      {
+        "name": "trg_phieu_nhap_updated",
+        "table": "phieu_nhap",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_phieu_nhap_updated BEFORE UPDATE ON smartmart.phieu_nhap FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      },
+      {
+        "name": "trg_quy_tien_mat_updated",
+        "table": "quy_tien_mat",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_quy_tien_mat_updated BEFORE UPDATE ON smartmart.quy_tien_mat FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      },
+      {
+        "name": "trg_san_pham_updated",
+        "table": "san_pham",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_san_pham_updated BEFORE UPDATE ON smartmart.san_pham FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      },
+      {
+        "name": "trg_tai_khoan_updated",
+        "table": "tai_khoan",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_tai_khoan_updated BEFORE UPDATE ON smartmart.tai_khoan FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      },
+      {
+        "name": "tr_the_kho_append_only",
+        "table": "the_kho",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER tr_the_kho_append_only BEFORE DELETE OR UPDATE ON smartmart.the_kho FOR EACH ROW EXECUTE FUNCTION smartmart.fn_prevent_history_mutation()"
+      },
+      {
+        "name": "trg_ton_kho_updated",
+        "table": "ton_kho",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER trg_ton_kho_updated BEFORE UPDATE ON smartmart.ton_kho FOR EACH ROW EXECUTE FUNCTION smartmart.fn_updated_at()"
+      }
+    ],
+    "functions": [
+      {
+        "acl": [
+          "postgres=X/postgres"
+        ],
+        "args": "",
+        "name": "fn_guard_hoa_don",
+        "owner": "postgres",
+        "definer": false
+      },
+      {
+        "acl": [
+          "postgres=X/postgres"
+        ],
+        "args": "",
+        "name": "fn_prevent_history_mutation",
+        "owner": "postgres",
+        "definer": false
+      },
+      {
+        "acl": [
+          "postgres=X/postgres"
+        ],
+        "args": "",
+        "name": "fn_updated_at",
+        "owner": "postgres",
+        "definer": false
+      }
+    ],
+    "column_acl": [],
+    "memberships": [
+      {
+        "set": false,
+        "admin": true,
+        "member": "postgres",
+        "granted": "smartmart_backend",
+        "inherit": false
+      }
+    ],
+    "captured_at_utc": "2026-11-28T19:04:35.618324+00:00"
+  }
+}

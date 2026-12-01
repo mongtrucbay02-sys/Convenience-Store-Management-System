@@ -1,5 +1,7 @@
 # PR #305 — B02 fail-closed và bàn giao F305-R01–R10
 
+> **Snapshot lịch sử.** Bàn giao hiện hành theo HEAD 42bb543/base 86b1180 và CI 979/979 tại [báo cáo ngày 02/12](2026-12-02-pr305-final-handoff.md). Giữ nguyên số liệu/provenance cũ bên dưới; không coi 895/901/local 946 là CI của HEAD mới. Hồ sơ bổ sung đang cục bộ, không phải approval/rollout.
+
 Trạng thái: đã kiểm chứng cục bộ theo evidence bên dưới; CI HEAD mới, human review và release vẫn chờ.
 Refs #257, #266, #293, #264, PR #305/#306.
 

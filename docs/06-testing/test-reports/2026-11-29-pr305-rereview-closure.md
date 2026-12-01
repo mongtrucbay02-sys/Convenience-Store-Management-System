@@ -1,5 +1,7 @@
 # PR #305 — F305-05/07/08/09 re-review follow-up
 
+> **Snapshot lịch sử.** Bàn giao hiện hành theo HEAD 42bb543/base 86b1180 và CI 979/979 tại [báo cáo ngày 02/12](2026-12-02-pr305-final-handoff.md). Giữ nguyên số liệu/provenance cũ bên dưới; không coi 895/901/local 946 là CI của HEAD mới. Hồ sơ bổ sung đang cục bộ, không phải approval/rollout.
+
 Ngày 29/11/2026. Refs #266, #257, #293, #305. Published HEAD: `8284f5450a38454cb6202f9b2a5d2f6c0ead447c`; base `f102268690e5ae22a571c71e9c4a887ab2258ca9`; merge snapshot `be2237f9ec30daf45da1602a9bccb44fca45724a`.
 Nhánh cục bộ `fix/bc-kh-km-scope-locks-20261128`. Đoạn này ghi nhận mốc chuẩn bị trước commit 05a3805; xem trạng thái publish bổ sung bên dưới. Không nhầm các snapshot CI 895 và 901 với phần B02 mới.
 

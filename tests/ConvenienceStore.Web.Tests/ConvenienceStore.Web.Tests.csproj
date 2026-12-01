@@ -25,6 +25,8 @@
     <None Update="PostgreSql\supabase-schema-contract.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\docs\db\schema_v1.sql" Link="SchemaReference\schema_v1.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\docs\db\schema_postgresql.sql" Link="SchemaReference\schema_postgresql.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\docs\07-deployment\loyalty-freeze-rollout-20261129.md" Link="DeploymentReference\loyalty-freeze-rollout-20261129.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\docs\db\seed_postgresql_reference.sql" Link="DeploymentReference\seed_postgresql_reference.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

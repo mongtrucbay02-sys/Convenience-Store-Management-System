@@ -67,3 +67,7 @@ B03 review → B04 SP/NH/KHO, B05 AUTH, B06 POS/DT/quỹ, B07 KH (Yến; ưu ti�
 - [Re-review của Thăng](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/300#pullrequestreview-6094976022) đồng ý D1/D3/D4 về hướng nghiệp vụ; guard, lock protocol và test vẫn cần xác minh. [REC baseline](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/300#issuecomment-7236995868) chốt kỹ thuật đề xuất lúc 16h, không phải approval. [Phản hồi SRS REC-08–10](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/300#issuecomment-7238059808) sau mốc: BR-BC-02 làm rõ, CP-03/R3 phù hợp, KHO-04 E2 bổ sung yêu cầu cần #5 duyệt.
 - WR-06 V2 đang thiết kế, xem security-contract.md; không coi V1 hoặc V2 là migration đã nghiệm thu. Phân công triển khai chi tiết cần phối hợp owner #260/#262/#266; không tự đổi assignee.
 - Merge tài liệu đề xuất chỉ kết thúc vòng tổng hợp B03; không đóng #293, không cấp quyền thực tế, không phê duyệt release.
+
+## Bổ sung sau #300 — 29/11/2026
+
+Scope mới tại #257: KH-06 DISABLED/FREEZE, KH-07 CUT, KH-08 LOCKED/FREEZE; KH-05/BC-10 KEEP. Xem [D5 Loyalty bổ sung](loyalty-freeze-d5-20261129.md). Phần trên và các evidence B01/B02 giữ nguyên ý nghĩa snapshot lịch sử; không dùng dòng KH-07 pending cũ làm quyết định scope hiện tại. D5 SELECT-only cho rule vẫn là ứng viên chờ review/rollout, không GRANT/REVOKE trong bản bổ sung. Giữ INSERT ledger cho thu hồi lịch sử.

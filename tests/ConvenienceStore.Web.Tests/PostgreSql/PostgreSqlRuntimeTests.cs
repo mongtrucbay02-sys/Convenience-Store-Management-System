@@ -257,17 +257,47 @@ public sealed partial class PostgreSqlRuntimeTests : IAsyncLifetime
     [InlineData("TN")]
     public async Task ProductionHttp_LoginPermissionsPagesAndReports(string? role)
     {
-        await Product();var address=await StartWeb();
+        await Product();
+        long customerId;
+        await using (var setup = Db())
+            customerId = await new CustomerService(setup).SaveAsync(null,
+                new() { Name = "HTTP freeze", Phone = "0903111222" }, 1, default);
+        var address=await StartWeb();
         var cookies=new CookieContainer();
         using var client=new HttpClient(new HttpClientHandler {CookieContainer=cookies,AllowAutoRedirect=false}) {BaseAddress=address};
         Assert.Equal(HttpStatusCode.OK,(await client.GetAsync("/login.html")).StatusCode);
         if(role is null)
         {
             Assert.Equal(HttpStatusCode.Unauthorized,(await client.GetAsync("/api/reports/revenue")).StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsync($"/Customers/Adjust/{customerId}",
+                new FormUrlEncodedContent(new Dictionary<string,string> { ["Points"]="100", ["Reason"]="test" }))).StatusCode);
             return;
         }
         var login=await client.PostAsJsonAsync("/api/v1/auth/login",new {tenDangNhap=role=="AD"?"pg_admin":"pg_cashier",matKhau=Password});
         Assert.True(login.IsSuccessStatusCode,await login.Content.ReadAsStringAsync());
+        using (var adjustment = await client.PostAsync($"/Customers/Adjust/{customerId}",
+            new FormUrlEncodedContent(new Dictionary<string,string> { ["Points"]="100", ["Reason"]="test" })))
+        {
+            Assert.Equal(HttpStatusCode.Forbidden, adjustment.StatusCode);
+            if (role == "AD")
+            {
+                var problem = await adjustment.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>();
+                Assert.Equal(403, problem.GetProperty("status").GetInt32());
+                Assert.Equal("CHUC_NANG_DANG_KHOA", problem.GetProperty("code").GetString());
+                Assert.Equal("KH-08", problem.GetProperty("feature").GetString());
+            }
+        }
+        var historyPage = await client.GetAsync($"/Customers/History/{customerId}");
+        Assert.Equal(HttpStatusCode.OK, historyPage.StatusCode);
+        var historyHtml = await historyPage.Content.ReadAsStringAsync();
+        Assert.DoesNotContain("/Customers/Adjust", historyHtml);
+        Assert.DoesNotContain("name=\"Points\"", historyHtml);
+        Assert.DoesNotContain("name=\"Reason\"", historyHtml);
+        await using (var verify = Db())
+        {
+            Assert.Equal(0, (await verify.KhachHangs.AsNoTracking().SingleAsync(k => k.Id == customerId)).DiemHienCo);
+            Assert.False(await verify.LichSuDiems.AnyAsync(l => l.KhachHangId == customerId));
+        }
         foreach(var path in new[]{"/Products","/Customers"})
         {
             var page=await client.GetAsync(path);
@@ -316,19 +346,19 @@ public sealed partial class PostgreSqlRuntimeTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Customers_CreateEditDuplicateAdjustAndDelete_PreservesPointHistory()
+    public async Task Customers_CreateEditDuplicateRejectAdjustmentAndDeleteUnreferencedCustomer()
     {
         await using var db=Db();var customers=new CustomerService(db);
         var id=await customers.SaveAsync(null,new(){Name="Khách PG",Phone="0901234567",BirthDate=new DateTime(2000,1,2)},1,default);
         Assert.Equal("090****567",Assert.Single(await customers.SearchAsync("0901234567",false,default)).Phone);
         await Assert.ThrowsAsync<LoiNghiepVu>(()=>customers.SaveAsync(null,new(){Name="Trùng",Phone="0901234567"},1,default));
         var input=await customers.GetInputAsync(id,default);input.Name="Đã sửa";await customers.SaveAsync(id,input,1,default);
-        await customers.AdjustAsync(id,new(){Points=5,Reason="Bù điểm"},1,default);
-        await Assert.ThrowsAsync<LoiNghiepVu>(()=>customers.AdjustAsync(id,new(){Points=-6,Reason="Không âm"},1,default));
-        Assert.Equal(5, (await customers.HistoryAsync(id,true,default)).Customer.Points);
+        var frozen=await Assert.ThrowsAsync<LoiNghiepVu>(()=>customers.AdjustAsync(id,new(){Points=5,Reason="Bù điểm"},1,default));
+        Assert.Equal(403,frozen.MaHttp);
+        Assert.Equal(0, (await customers.HistoryAsync(id,true,default)).Customer.Points);
+        Assert.Empty(await db.LichSuDiems.Where(l=>l.KhachHangId==id).ToListAsync());
         await customers.DeleteAsync(id,default);
-        Assert.Equal("DA_AN",(await db.KhachHangs.AsNoTracking().SingleAsync(k=>k.Id==id)).TrangThai);
-        Assert.Single(await db.LichSuDiems.Where(l=>l.KhachHangId==id).ToListAsync());
+        Assert.False(await db.KhachHangs.AsNoTracking().AnyAsync(k=>k.Id==id));
     }
 
     [Fact]

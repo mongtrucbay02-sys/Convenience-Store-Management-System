@@ -1,0 +1,158 @@
+[
+  {
+    "testName": "ConvenienceStore.Web.Tests.LockedCustomerFeatureTests.AnonymousAdjustmentRequiresAuthentication",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.LockedCustomerFeatureTests.DirectHelperAdjustmentIsBlockedBeforeTransactionOrDatabaseAccess",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.LockedCustomerFeatureTests.DirectRequestsCannotBypassScopeLock(role: \"AD\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.LockedCustomerFeatureTests.DirectRequestsCannotBypassScopeLock(role: \"NK\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.LockedCustomerFeatureTests.DirectRequestsCannotBypassScopeLock(role: \"TN\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.LockedCustomerFeatureTests.DirectServiceCallIsBlockedBeforeDatabaseAccess",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.LockedCustomerFeatureTests.HistoryAndCustomerReportsRemainInScope",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Customers_FrozenAdjustmentAndAnonymizationPreserveHistoricalPointLedger",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Kh08_ValidAntiforgeryCannotBypassFreezeOrExpiredProductionSession(expireSession: False)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Kh08_ValidAntiforgeryCannotBypassFreezeOrExpiredProductionSession(expireSession: True)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_CheckoutUsesOnlyAnExplicitEffectiveRule(state: \"effective-false\", expectedPoints: 0)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_CheckoutUsesOnlyAnExplicitEffectiveRule(state: \"empty\", expectedPoints: 0)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_CheckoutUsesOnlyAnExplicitEffectiveRule(state: \"future-false\", expectedPoints: 0)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_CheckoutUsesOnlyAnExplicitEffectiveRule(state: \"future-true\", expectedPoints: 0)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_CheckoutUsesOnlyAnExplicitEffectiveRule(state: \"historical-true\", expectedPoints: 4)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_ConcurrentCancellationRecoversOnce",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_FreshReferenceSeedIsDisabledAndRepeatDoesNotDuplicateOrAward",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_HistoricalRecoveryCapsAtBalanceAndPreservesInvoice(cancel: False, balance: 0)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_HistoricalRecoveryCapsAtBalanceAndPreservesInvoice(cancel: False, balance: 1)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_HistoricalRecoveryCapsAtBalanceAndPreservesInvoice(cancel: False, balance: 4)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_HistoricalRecoveryCapsAtBalanceAndPreservesInvoice(cancel: True, balance: 0)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_HistoricalRecoveryCapsAtBalanceAndPreservesInvoice(cancel: True, balance: 1)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_HistoricalRecoveryCapsAtBalanceAndPreservesInvoice(cancel: True, balance: 4)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_RecoveryFailureRollsBackPointsStockCashAndDocuments(cancel: False)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_RecoveryFailureRollsBackPointsStockCashAndDocuments(cancel: True)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_ReferenceSeedPreservesExistingRulesAndHistoricalSnapshots(frozen: False)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_ReferenceSeedPreservesExistingRulesAndHistoricalSnapshots(frozen: True)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyB02_TwoPartialReturnsRecoverOriginalPointsOnlyOnceInTotal",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyDisabled_FutureEnabledRuleIsNotEffectiveYet",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyDisabled_HistoricalInvoiceStillRecoversItsSnapshotPoints(cancel: False)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyDisabled_HistoricalInvoiceStillRecoversItsSnapshotPoints(cancel: True)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyDisabled_NewCheckoutAndCancellationPreserveOldBalanceWithoutNewPointEvents",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyDisabled_NewInvoiceReturnDoesNotCreateRecoveryLedger",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyRolloutTemplate_AppendsDisabledRuleOnceWithoutRewritingHistory",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyRolloutTemplate_PostconditionFailureRollsBackAppendedRule",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyRolloutTemplate_RejectsEitherUnapprovedIdentityWithoutWrites(wrongCurrent: False)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyRolloutTemplate_RejectsEitherUnapprovedIdentityWithoutWrites(wrongCurrent: True)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyRolloutTemplate_RejectsFutureRuleAndRollsBackWithoutAppending",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.LoyaltyRolloutTemplate_RejectsUnfilledApprovalPlaceholders",
+    "outcome": "Passed"
+  }
+]

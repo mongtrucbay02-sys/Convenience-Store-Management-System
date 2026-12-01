@@ -31,13 +31,23 @@ public sealed class CustomerDatabaseTests(CsdlKhoFixture fixture)
     }
 
     [Fact]
-    public async Task Adjust_RollbackNegative_AndAnonymizeWithoutDeletingLedger()
+    public async Task AdjustFrozen_PreservesHistoricalBalanceAndAnonymizesWithoutDeletingLedger()
     {
         await using var db = fixture.TaoDbContext();
         var service = new CustomerService(db);
         var id = await service.SaveAsync(null, Input(), fixture.TaiKhoanAdminId, default);
-        await service.AdjustAsync(id, new() { Points = 5, Reason = "Bù điểm" }, fixture.TaiKhoanAdminId, default);
-        await Assert.ThrowsAsync<LoiNghiepVu>(() => service.AdjustAsync(id, new() { Points = -6, Reason = "Sai" }, fixture.TaiKhoanAdminId, default));
+        // Historical snapshot predates the freeze; setup only, never an enabled adjustment route.
+        await fixture.ChayAsync("""
+            UPDATE khach_hang SET diem_hien_co=5 WHERE id=@id;
+            INSERT INTO lich_su_diem(khach_hang_id,loai,so_diem,diem_sau,ly_do,nguoi_thuc_hien_id)
+            VALUES(@id,'DIEU_CHINH',5,5,'Lịch sử trước khóa',@actor)
+            """, ("@id", id), ("@actor", fixture.TaiKhoanAdminId));
+        foreach (var points in new[] { 5, -6 })
+        {
+            var error = await Assert.ThrowsAsync<LoiNghiepVu>(() => service.AdjustAsync(id,
+                new() { Points = points, Reason = "Không được thay đổi" }, fixture.TaiKhoanAdminId, default));
+            Assert.Equal(403, error.MaHttp);
+        }
         var history = await service.HistoryAsync(id, true, default);
         Assert.Equal(5u, history.Customer.Points);
         Assert.Single(history.Points);
@@ -88,6 +98,41 @@ public sealed class CustomerDatabaseTests(CsdlKhoFixture fixture)
         Assert.Null(await cart.SetCustomerAsync(null));
         Assert.Equal(0, (await cart.GetCartAsync()).Discount);
         Assert.Null((await cart.GetCartAsync()).CustomerId);
+    }
+
+    [Theory]
+    [InlineData(5)]
+    [InlineData(-2)]
+    [InlineData(0)]
+    public async Task HelperCannotAdjustInsideTransactionAndCommitLeavesBalanceAndLedgerUnchanged(int delta)
+    {
+        await using var db = fixture.TaoDbContext();
+        var id = await new CustomerService(db).SaveAsync(null, Input(), fixture.TaiKhoanAdminId, default);
+        // An immutable historical event exists before the scope freeze.
+        await fixture.ChayAsync("""
+            UPDATE khach_hang SET diem_hien_co=5 WHERE id=@id;
+            INSERT INTO lich_su_diem(khach_hang_id,loai,so_diem,diem_sau,ly_do,nguoi_thuc_hien_id)
+            VALUES(@id,'DIEU_CHINH',5,5,'Lịch sử trước khóa',@actor)
+            """, ("@id", id), ("@actor", fixture.TaiKhoanAdminId));
+        var before = await db.KhachHangs.AsNoTracking().SingleAsync(k => k.Id == id);
+        var ledgerBefore = await db.LichSuDiems.AsNoTracking().Where(l => l.KhachHangId == id)
+            .Select(l => new { l.Id, l.Loai, l.SoDiem, l.DiemSau, l.LyDo, l.NguoiThucHienId, l.ThoiDiem })
+            .ToArrayAsync();
+        await using (var tx = await db.Database.BeginTransactionAsync())
+        {
+            var error = await Assert.ThrowsAsync<LoiNghiepVu>(() => CustomerPoints.ChangeAsync(db,
+                id, delta, "DIEU_CHINH", fixture.TaiKhoanAdminId, null, null, "Caller nội bộ", default));
+            Assert.Equal(403, error.MaHttp);
+            Assert.Equal("CHUC_NANG_DANG_KHOA", error.Ma);
+            // A denial must not depend on the caller rolling its transaction back.
+            await tx.CommitAsync();
+        }
+        var after = await db.KhachHangs.AsNoTracking().SingleAsync(k => k.Id == id);
+        Assert.Equal(before.DiemHienCo, after.DiemHienCo);
+        Assert.Equal(before.PhienBan, after.PhienBan);
+        Assert.Equal(ledgerBefore, await db.LichSuDiems.AsNoTracking().Where(l => l.KhachHangId == id)
+            .Select(l => new { l.Id, l.Loai, l.SoDiem, l.DiemSau, l.LyDo, l.NguoiThucHienId, l.ThoiDiem })
+            .ToArrayAsync());
     }
 
     [Fact]

@@ -1,5 +1,22 @@
 # Từ điển dữ liệu — Sản phẩm và Nhập hàng
 
+## Bổ sung PostgreSQL DB-05 — 29/11/2026
+
+Phần thiết kế MySQL bên dưới được giữ làm lịch sử. Schema hiện hành là PostgreSQL
+`smartmart`; mục này mô tả **TO-BE của migration**
+`20261129123820_AddBusinessCheckConstraints`, chưa áp dụng trên Supabase Live.
+Đối chiếu AS-IS và bằng chứng tại [báo cáo DB-05](../db-05-business-check-constraints.md).
+
+| Bảng.cột vật lý | Kiểu / null | TO-BE CHECK bổ sung |
+|---|---|---|
+| `ct_phieu_nhap.gia_nhap` | bigint, NOT NULL | `ck_ctpn_gia_nhap`: `gia_nhap >= 0`; giá nhập0 hợp lệ |
+| `ct_phieu_nhap.so_luong` | bigint, NOT NULL | `ck_ctpn_so_luong_max`: `so_luong <= 2147483647`; giữ CHECK cũ `so_luong > 0` |
+| `phieu_nhap.tong_tien` | bigint, NOT NULL | `ck_pn_tong_tien`: `tong_tien >= 0` |
+
+Không đổi kiểu bigint, khóa ghép `(phieu_nhap_id, san_pham_id)`, FK hoặc generated
+`thanh_tien = so_luong * gia_nhap`. Tổng phiếu bằng tổng dòng và kiểm overflow vẫn
+do backend xử lý; ba CHECK này không thay thế invariant liên bảng/lifecycle.
+
 ## 1. Trạng thái tài liệu và quy ước
 
 Tài liệu này mô tả thiết kế logic cho MySQL 8.0 trong phạm vi T3-09. Workspace hiện không có SRS v1.0.1, đặc tả 81 Use Case, bảng MoSCoW, ERD Kho, ERD Tài khoản/Vai trò hoặc hợp đồng dịch vụ kho. Vì vậy:

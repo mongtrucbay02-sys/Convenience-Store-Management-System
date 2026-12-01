@@ -1,0 +1,121 @@
+{
+  "purpose": "DB-05 read-only preflight; not a migration or runtime write test",
+  "base_sha": "b3159dd817cd17b0a67c9f93a713def62429344a",
+  "query": "SELECT jsonb_build_object(\n'checked_at_utc', clock_timestamp(),\n'server_version',current_setting('server_version'),\n'audit_user',current_user,\n'smartmart_tables',(SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='smartmart' AND c.relkind='r'),\n'violations',jsonb_build_object(\n'ck_ctpn_gia_nhap',(SELECT count(*) FROM smartmart.ct_phieu_nhap WHERE (gia_nhap>=0) IS FALSE),\n'ck_ctpn_so_luong_max',(SELECT count(*) FROM smartmart.ct_phieu_nhap WHERE (so_luong<=2147483647) IS FALSE),\n'ck_pn_tong_tien',(SELECT count(*) FROM smartmart.phieu_nhap WHERE (tong_tien>=0) IS FALSE),\n'ck_ctgh_gia_hop_le',(SELECT count(*) FROM smartmart.ct_gio_hang WHERE (don_gia>0 AND don_gia%100=0 AND giam_don_vi>=0) IS FALSE),\n'ck_cthd_gia_hop_le',(SELECT count(*) FROM smartmart.ct_hoa_don WHERE (don_gia>0 AND don_gia%100=0 AND giam_don_vi>=0) IS FALSE),\n'ck_ctdt_don_gia_thuc_tra',(SELECT count(*) FROM smartmart.ct_phieu_doi_tra WHERE (don_gia_thuc_tra>=0) IS FALSE)),\n'price_breakdown',jsonb_build_object(\n'ct_gio_hang',(SELECT jsonb_build_object('rows',count(*),'zero_price',count(*) FILTER(WHERE don_gia=0),'negative_price',count(*) FILTER(WHERE don_gia<0),'price_not_multiple_100',count(*) FILTER(WHERE don_gia%100<>0),'negative_discount',count(*) FILTER(WHERE giam_don_vi<0)) FROM smartmart.ct_gio_hang),\n'ct_hoa_don',(SELECT jsonb_build_object('rows',count(*),'zero_price',count(*) FILTER(WHERE don_gia=0),'negative_price',count(*) FILTER(WHERE don_gia<0),'price_not_multiple_100',count(*) FILTER(WHERE don_gia%100<>0),'negative_discount',count(*) FILTER(WHERE giam_don_vi<0)) FROM smartmart.ct_hoa_don)),\n'existing_checks',(SELECT jsonb_agg(jsonb_build_object('table',c.relname,'name',k.conname,'definition',pg_get_constraintdef(k.oid),'validated',k.convalidated) ORDER BY c.relname,k.conname) FROM pg_constraint k JOIN pg_class c ON c.oid=k.conrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='smartmart' AND k.contype='c' AND c.relname IN ('ct_phieu_nhap','phieu_nhap','ct_gio_hang','ct_hoa_don','ct_phieu_doi_tra'))\n) AS db05_read_only_audit;",
+  "result": {
+    "audit_user": "postgres",
+    "violations": {
+      "ck_pn_tong_tien": 0,
+      "ck_ctpn_gia_nhap": 0,
+      "ck_ctgh_gia_hop_le": 0,
+      "ck_cthd_gia_hop_le": 0,
+      "ck_ctpn_so_luong_max": 0,
+      "ck_ctdt_don_gia_thuc_tra": 0
+    },
+    "checked_at_utc": "2026-11-29T12:11:47.545415+00:00",
+    "server_version": "17.12",
+    "existing_checks": [
+      {
+        "name": "ck_ctgh_giam",
+        "table": "ct_gio_hang",
+        "validated": true,
+        "definition": "CHECK (((giam_don_vi <= don_gia) AND ((giam_don_vi % (100)::bigint) = 0)))"
+      },
+      {
+        "name": "ck_ctgh_km",
+        "table": "ct_gio_hang",
+        "validated": true,
+        "definition": "CHECK (((khuyen_mai_id IS NOT NULL) OR (giam_don_vi = 0)))"
+      },
+      {
+        "name": "ck_ctgh_so_luong",
+        "table": "ct_gio_hang",
+        "validated": true,
+        "definition": "CHECK ((so_luong > 0))"
+      },
+      {
+        "name": "ck_cthd_giam",
+        "table": "ct_hoa_don",
+        "validated": true,
+        "definition": "CHECK (((giam_don_vi <= don_gia) AND ((giam_don_vi % (100)::bigint) = 0)))"
+      },
+      {
+        "name": "ck_cthd_km",
+        "table": "ct_hoa_don",
+        "validated": true,
+        "definition": "CHECK (((khuyen_mai_id IS NOT NULL) OR (giam_don_vi = 0)))"
+      },
+      {
+        "name": "ck_cthd_so_luong",
+        "table": "ct_hoa_don",
+        "validated": true,
+        "definition": "CHECK ((so_luong > 0))"
+      },
+      {
+        "name": "ck_ct_phieu_doi_tra_cach_xu_ly_enum",
+        "table": "ct_phieu_doi_tra",
+        "validated": true,
+        "definition": "CHECK (((cach_xu_ly)::text = ANY ((ARRAY['NHAP_LAI'::character varying, 'HUY'::character varying])::text[])))"
+      },
+      {
+        "name": "ck_ct_phieu_doi_tra_ly_do_enum",
+        "table": "ct_phieu_doi_tra",
+        "validated": true,
+        "definition": "CHECK (((ly_do)::text = ANY ((ARRAY['LOI_SAN_PHAM'::character varying, 'HET_HAN'::character varying, 'KHONG_DUNG_NHU_CAU'::character varying, 'KHAC'::character varying])::text[])))"
+      },
+      {
+        "name": "ck_ctdt_khac",
+        "table": "ct_phieu_doi_tra",
+        "validated": true,
+        "definition": "CHECK ((((ly_do)::text <> 'KHAC'::text) OR (ghi_chu_ly_do IS NOT NULL)))"
+      },
+      {
+        "name": "ck_ctdt_so_luong",
+        "table": "ct_phieu_doi_tra",
+        "validated": true,
+        "definition": "CHECK ((so_luong > 0))"
+      },
+      {
+        "name": "ck_ctpn_so_luong",
+        "table": "ct_phieu_nhap",
+        "validated": true,
+        "definition": "CHECK ((so_luong > 0))"
+      },
+      {
+        "name": "ck_phieu_nhap_trang_thai_enum",
+        "table": "phieu_nhap",
+        "validated": true,
+        "definition": "CHECK (((trang_thai)::text = ANY ((ARRAY['NHAP'::character varying, 'DA_NHAP_KHO'::character varying, 'DA_HUY'::character varying])::text[])))"
+      },
+      {
+        "name": "ck_pn_huy",
+        "table": "phieu_nhap",
+        "validated": true,
+        "definition": "CHECK ((((trang_thai)::text <> 'DA_HUY'::text) OR ((nguoi_huy_id IS NOT NULL) AND (huy_luc IS NOT NULL) AND (ly_do_huy IS NOT NULL))))"
+      },
+      {
+        "name": "ck_pn_xac_nhan",
+        "table": "phieu_nhap",
+        "validated": true,
+        "definition": "CHECK ((((trang_thai)::text <> 'DA_NHAP_KHO'::text) OR ((nguoi_xac_nhan_id IS NOT NULL) AND (xac_nhan_luc IS NOT NULL))))"
+      }
+    ],
+    "price_breakdown": {
+      "ct_hoa_don": {
+        "rows": 48,
+        "zero_price": 0,
+        "negative_price": 0,
+        "negative_discount": 0,
+        "price_not_multiple_100": 0
+      },
+      "ct_gio_hang": {
+        "rows": 48,
+        "zero_price": 0,
+        "negative_price": 0,
+        "negative_discount": 0,
+        "price_not_multiple_100": 0
+      }
+    },
+    "smartmart_tables": 31
+  }
+}

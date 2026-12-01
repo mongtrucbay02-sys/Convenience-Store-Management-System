@@ -8,15 +8,15 @@ public sealed class PostgreSqlSchemaTests(CsdlPostgreSqlTam database) : IClassFi
 {
     private async Task<long> Count(string sql)=>Convert.ToInt64(await database.DocMotGiaTriAsync(sql));
     [Fact]
-    public async Task Baseline_Creates31Tables89Checks62ForeignKeys17Triggers3InvokerViews()
+    public async Task CurrentSchema_Creates31Tables95Checks62ForeignKeys17Triggers3InvokerViews()
     {
         Assert.Equal(31,await Count("SELECT COUNT(*) FROM pg_tables WHERE schemaname='smartmart'"));
-        Assert.Equal(89,await Count("SELECT COUNT(*) FROM pg_constraint WHERE connamespace='smartmart'::regnamespace AND contype='c'"));
+        Assert.Equal(95,await Count("SELECT COUNT(*) FROM pg_constraint WHERE connamespace='smartmart'::regnamespace AND contype='c'"));
         Assert.Equal(62,await Count("SELECT COUNT(*) FROM pg_constraint WHERE connamespace='smartmart'::regnamespace AND contype='f'"));
         Assert.Equal(17,await Count("SELECT COUNT(*) FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='smartmart' AND NOT t.tgisinternal"));
         Assert.Equal(3,await Count("SELECT COUNT(*) FROM pg_class WHERE relnamespace='smartmart'::regnamespace AND relkind='v' AND 'security_invoker=true'=ANY(reloptions)"));
         await using var db=database.TaoDbContext();
-        Assert.Single(await db.Database.GetAppliedMigrationsAsync());
+        Assert.Equal(2, (await db.Database.GetAppliedMigrationsAsync()).Count());
         Assert.Empty(await db.Database.GetPendingMigrationsAsync());
         Assert.False(db.Database.HasPendingModelChanges());
     }

@@ -212,15 +212,17 @@ public sealed class PostgreSqlPosCheckoutStore(
                     d.DungSai(1)),
                 cancellationToken);
 
-            if (quyTac is null || quyTac.DangBat)
+            // Loyalty freeze is fail-closed: no effective rule (including future-only)
+            // must not implicitly enable awards. Explicit historical TRUE rules still apply.
+            if (quyTac is { DangBat: true })
             {
-                if (quyTac?.SoTienMotDiem <= 0)
+                if (quyTac.SoTienMotDiem <= 0)
                 {
                     throw new InvalidOperationException(
                         "Quy tắc tích điểm không hợp lệ.");
                 }
 
-                soTienMotDiem = quyTac?.SoTienMotDiem ?? 10000;
+                soTienMotDiem = quyTac.SoTienMotDiem;
 
                 diemCong =
                     ConvenienceStore.Web.Modules.Customers.Models.CustomerRules

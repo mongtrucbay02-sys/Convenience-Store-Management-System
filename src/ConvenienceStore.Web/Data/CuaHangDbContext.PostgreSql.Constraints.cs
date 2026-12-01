@@ -4,7 +4,7 @@ namespace ConvenienceStore.Web.Data;
 
 public partial class CuaHangDbContext
 {
-    // Giữ metadata từ catalog để model khớp schema; không chạy DDL trên CSDL.
+    // Giữ metadata baseline và CHECK nghiệp vụ bổ sung; DDL chỉ qua migration.
     private static void ConfigurePostgreSqlConstraints(ModelBuilder modelBuilder)
     {
         var tables = modelBuilder.Model.GetEntityTypes().Where(e => e.GetSchema() == "smartmart" && e.GetTableName() is not null)
@@ -17,16 +17,21 @@ public partial class CuaHangDbContext
         Check("ct_xuat_huy", "ck_ct_xuat_huy_ly_do_enum", "((ly_do)::text = ANY ((ARRAY['HONG'::character varying, 'HET_HAN'::character varying, 'MAT'::character varying, 'KHAC'::character varying])::text[]))");
         Check("ct_phieu_doi_tra", "ck_ctdt_khac", "(((ly_do)::text <> 'KHAC'::text) OR (ghi_chu_ly_do IS NOT NULL))");
         Check("ct_phieu_doi_tra", "ck_ctdt_so_luong", "(so_luong > 0)");
+        Check("ct_phieu_doi_tra", "ck_ctdt_don_gia_thuc_tra", "(don_gia_thuc_tra >= 0)");
         Check("ct_gio_hang", "ck_ctgh_giam", "((giam_don_vi <= don_gia) AND ((giam_don_vi % (100)::bigint) = 0))");
         Check("ct_gio_hang", "ck_ctgh_km", "((khuyen_mai_id IS NOT NULL) OR (giam_don_vi = 0))");
         Check("ct_gio_hang", "ck_ctgh_so_luong", "(so_luong > 0)");
+        Check("ct_gio_hang", "ck_ctgh_gia_hop_le", "(don_gia > 0 AND don_gia % 100 = 0 AND giam_don_vi >= 0)");
         Check("ct_hoa_don", "ck_cthd_giam", "((giam_don_vi <= don_gia) AND ((giam_don_vi % (100)::bigint) = 0))");
         Check("ct_hoa_don", "ck_cthd_km", "((khuyen_mai_id IS NOT NULL) OR (giam_don_vi = 0))");
         Check("ct_hoa_don", "ck_cthd_so_luong", "(so_luong > 0)");
+        Check("ct_hoa_don", "ck_cthd_gia_hop_le", "(don_gia > 0 AND don_gia % 100 = 0 AND giam_don_vi >= 0)");
         Check("ct_kiem_ke", "ck_ctkk_thuc_te", "((so_luong_thuc_te IS NULL) OR (so_luong_thuc_te >= 0))");
         Check("chuong_trinh_khuyen_mai", "ck_ctkm_gia_tri", "((((loai_giam)::text = 'PHAN_TRAM'::text) AND ((gia_tri >= 1) AND (gia_tri <= 100)) AND ((giam_toi_da IS NULL) OR ((giam_toi_da > 0) AND ((giam_toi_da % (100)::bigint) = 0)))) OR (((loai_giam)::text = 'SO_TIEN'::text) AND (gia_tri > 0) AND ((gia_tri % (100)::bigint) = 0) AND (giam_toi_da IS NULL)))");
         Check("chuong_trinh_khuyen_mai", "ck_ctkm_thoi_gian", "(ket_thuc_luc > bat_dau_luc)");
         Check("ct_phieu_nhap", "ck_ctpn_so_luong", "(so_luong > 0)");
+        Check("ct_phieu_nhap", "ck_ctpn_gia_nhap", "(gia_nhap >= 0)");
+        Check("ct_phieu_nhap", "ck_ctpn_so_luong_max", "(so_luong <= 2147483647)");
         Check("ct_xuat_huy", "ck_ctxh_khac", "(((ly_do)::text <> 'KHAC'::text) OR (ghi_chu_ly_do IS NOT NULL))");
         Check("ct_xuat_huy", "ck_ctxh_so_luong", "(so_luong > 0)");
         Check("danh_muc", "ck_danh_muc_trang_thai_enum", "((trang_thai)::text = ANY ((ARRAY['HOAT_DONG'::character varying, 'DA_AN'::character varying])::text[]))");
@@ -74,6 +79,7 @@ public partial class CuaHangDbContext
         Check("phieu_kiem_ke", "ck_pkk_tu_choi", "(((trang_thai)::text <> 'BI_TU_CHOI'::text) OR (ly_do_tu_choi IS NOT NULL))");
         Check("phieu_nhap", "ck_pn_huy", "(((trang_thai)::text <> 'DA_HUY'::text) OR ((nguoi_huy_id IS NOT NULL) AND (huy_luc IS NOT NULL) AND (ly_do_huy IS NOT NULL)))");
         Check("phieu_nhap", "ck_pn_xac_nhan", "(((trang_thai)::text <> 'DA_NHAP_KHO'::text) OR ((nguoi_xac_nhan_id IS NOT NULL) AND (xac_nhan_luc IS NOT NULL)))");
+        Check("phieu_nhap", "ck_pn_tong_tien", "(tong_tien >= 0)");
         Check("phieu_xuat_huy", "ck_pxh_duyet", "(((trang_thai)::text <> ALL ((ARRAY['BI_TU_CHOI'::character varying, 'DA_XUAT_HUY'::character varying])::text[])) OR ((nguoi_duyet_id IS NOT NULL) AND (duyet_luc IS NOT NULL)))");
         Check("phieu_xuat_huy", "ck_pxh_tu_choi", "(((trang_thai)::text <> 'BI_TU_CHOI'::text) OR (ly_do_tu_choi IS NOT NULL))");
         Check("quy_tac_tich_diem", "ck_qttd_so_tien", "(so_tien_mot_diem > 0)");

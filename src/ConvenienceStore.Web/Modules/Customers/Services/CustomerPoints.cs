@@ -12,13 +12,17 @@ public static class CustomerPoints
     public static async Task<long> ChangeAsync(CuaHangDbContext db, long customerId, long delta,
         string type, long actor, long? invoiceId, long? returnId, string? reason, CancellationToken ct)
     {
+        // KH-08 is frozen at every write entry point, including internal transaction callers.
+        // Do not block historical recovery events used by returns and invoice cancellation.
+        if (type == "DIEU_CHINH")
+            throw new LoiNghiepVu("CHUC_NANG_DANG_KHOA", StatusCodes.Status403Forbidden,
+                "KH-08 đang khóa trong phạm vi hiện tại.");
         if (db.Database.CurrentTransaction == null)
             throw new InvalidOperationException("Thay đổi điểm phải cùng giao dịch nghiệp vụ.");
         bool valid = type switch {
             "TICH_DIEM" => delta > 0 && invoiceId.HasValue && !returnId.HasValue,
             "THU_HOI_HUY_HOA_DON" => delta < 0 && invoiceId.HasValue && !returnId.HasValue,
             "THU_HOI_TRA_HANG" => delta < 0 && invoiceId.HasValue && returnId.HasValue,
-            "DIEU_CHINH" => delta != 0 && !string.IsNullOrWhiteSpace(reason) && reason.Length <= 500,
             _ => false
         };
         if (!valid) throw LoiNghiepVu.DuLieuKhongHopLe("points", "Biến động điểm không hợp lệ.");

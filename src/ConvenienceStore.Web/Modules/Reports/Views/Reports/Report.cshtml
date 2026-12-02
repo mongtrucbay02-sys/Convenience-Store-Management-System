@@ -66,7 +66,7 @@
             <div class="col-sm-6 col-lg-2"><label class="form-label" for="productId">Sản phẩm ID</label><input class="form-control" id="productId" type="number" min="1" name="ProductId" value="@Model.Query.ProductId" /></div>
         }
         @if(Model.Code=="BC-09") {
-            <div class="col-sm-6 col-lg-3"><label for="returnReason" class="form-label">Lý do trả</label><select name="ReturnReason" id="returnReason" class="form-select"><option value="">Tất cả</option>@foreach(var reason in ConvenienceStore.Web.Modules.Reports.Services.WeekEightReportsService.Reasons){<option value="@reason.Key" selected="@(Model.Query.ReturnReason==reason.Key)">@reason.Value</option>}</select></div>
+            <div class="col-sm-6 col-lg-3"><label for="returnReason" class="form-label">Lý do trả</label><select name="ReturnReason" id="returnReason" class="form-select"><option value="">Tất cả</option>@foreach(var reason in ConvenienceStore.Web.Modules.Reports.Services.CustomerReportsService.Reasons){<option value="@reason.Key" selected="@(Model.Query.ReturnReason==reason.Key)">@reason.Value</option>}</select></div>
             <div class="col-sm-6 col-lg-3"><label for="cashierId" class="form-label">Thu ngân</label><select name="CashierId" id="cashierId" class="form-select" asp-items="@(ViewData["ReportCashiers"] as Microsoft.AspNetCore.Mvc.Rendering.SelectListItem[])"><option value="">Tất cả</option></select></div>
         }
         @if(Model.Code=="BC-11") {

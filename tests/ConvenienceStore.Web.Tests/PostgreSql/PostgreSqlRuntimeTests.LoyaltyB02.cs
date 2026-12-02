@@ -1,6 +1,6 @@
 using ConvenienceStore.Web.Modules.Returns.Models;
 using ConvenienceStore.Web.Modules.Returns.Services;
-using ConvenienceStore.Web.Services.Pos;
+using ConvenienceStore.Web.Modules.Pos.Services;
 using ConvenienceStore.Web.Shared.Data;
 using ConvenienceStore.Web.Shared.Errors;
 using Microsoft.EntityFrameworkCore;

@@ -6,7 +6,7 @@ using ConvenienceStore.Web.Modules.Products.DTOs;
 using ConvenienceStore.Web.Modules.Products.Services;
 using ConvenienceStore.Web.Modules.Promotions.Models;
 using ConvenienceStore.Web.Modules.Promotions.Services;
-using ConvenienceStore.Web.Services.Pos;
+using ConvenienceStore.Web.Modules.Pos.Services;
 using ConvenienceStore.Web.Shared.Data;
 using ConvenienceStore.Web.Shared.Errors;
 using Microsoft.EntityFrameworkCore;

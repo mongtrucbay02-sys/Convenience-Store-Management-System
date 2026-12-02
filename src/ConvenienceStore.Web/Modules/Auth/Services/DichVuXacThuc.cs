@@ -1,4 +1,4 @@
-using ConvenienceStore.Web.Services.Pos;
+using ConvenienceStore.Web.Modules.Pos.Services;
 using Microsoft.EntityFrameworkCore.Storage;
 using System.Data.Common;
 using ConvenienceStore.Web.Data;

@@ -1,7 +1,7 @@
 using ConvenienceStore.Web.Data.Entities;
 using ConvenienceStore.Web.Modules.Products.DTOs;
 using ConvenienceStore.Web.Modules.Products.Services;
-using ConvenienceStore.Web.Services.Pos;
+using ConvenienceStore.Web.Modules.Pos.Services;
 using ConvenienceStore.Web.Tests.HaTang;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

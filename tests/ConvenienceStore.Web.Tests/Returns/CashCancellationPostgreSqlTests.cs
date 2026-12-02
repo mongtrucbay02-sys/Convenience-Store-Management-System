@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using ConvenienceStore.Web.Data;
 using ConvenienceStore.Web.Modules.Returns.Services;
-using ConvenienceStore.Web.Services.Pos;
+using ConvenienceStore.Web.Modules.Pos.Services;
 using ConvenienceStore.Web.Shared.Data;
 using ConvenienceStore.Web.Shared.Errors;
 using ConvenienceStore.Web.Tests.Inventory;

@@ -54,7 +54,7 @@ public sealed class StockOverviewController(CuaHangDbContext db) : Controller
         ViewBag.Term = term;
         ViewBag.Page = page;
         ViewBag.HasNext = rows.Count > 50;
-        return View("~/Views/Inventory/Stock.cshtml", rows.Take(50).ToList());
+        return View("~/Modules/Inventory/Views/Stock.cshtml", rows.Take(50).ToList());
     }
 
     [HttpGet("{id}/TheKho")]
@@ -88,7 +88,7 @@ public sealed class StockOverviewController(CuaHangDbContext db) : Controller
         ViewBag.To = to?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
         ViewBag.Page = page;
         ViewBag.HasNext = rows.Count > 50;
-        return View("~/Views/Inventory/History.cshtml", rows.Take(50).ToList());
+        return View("~/Modules/Inventory/Views/History.cshtml", rows.Take(50).ToList());
     }
 
     [HttpGet("CanhBao")]
@@ -102,7 +102,7 @@ public sealed class StockOverviewController(CuaHangDbContext db) : Controller
                     .Where(line => line.PhieuNhap.TrangThai == "DA_NHAP_KHO")
                     .OrderByDescending(line => line.PhieuNhap.XacNhanLuc).ThenByDescending(line => line.PhieuNhapId)
                     .Select(line => line.PhieuNhap.NhaCungCap.Ten).FirstOrDefault())).ToListAsync(ct);
-        return View("~/Views/Inventory/Alerts.cshtml", rows);
+        return View("~/Modules/Inventory/Views/Alerts.cshtml", rows);
     }
 
     [HttpGet("Nguong")]
@@ -113,7 +113,7 @@ public sealed class StockOverviewController(CuaHangDbContext db) : Controller
         var rows = await db.TonKhos.AsNoTracking().OrderBy(row => row.SanPham.TenSanPham)
             .Select(row => new StockAlertRow(row.SanPhamId, row.SanPham.Ma, row.SanPham.TenSanPham,
                 row.SoLuongTon, row.NguongToiThieu, null)).ToListAsync(ct);
-        return View("~/Views/Inventory/Thresholds.cshtml", rows);
+        return View("~/Modules/Inventory/Views/Thresholds.cshtml", rows);
     }
 
     [HttpPost("Nguong")]

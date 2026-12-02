@@ -4,7 +4,7 @@ using ConvenienceStore.Web.Modules.Reports.Services;
 using ConvenienceStore.Web.Modules.Promotions.Services;
 using ConvenienceStore.Web.Modules.Returns.Models;
 using ConvenienceStore.Web.Modules.Returns.Services;
-using ConvenienceStore.Web.Services.Pos;
+using ConvenienceStore.Web.Modules.Pos.Services;
 using ConvenienceStore.Web.Shared.Data;
 using ConvenienceStore.Web.Shared.Errors;
 using Microsoft.EntityFrameworkCore;
@@ -47,7 +47,7 @@ public sealed partial class PostgreSqlRuntimeTests
         Assert.Equal(5, (await db.KhachHangs.AsNoTracking().SingleAsync(k => k.Id == customer)).DiemHienCo);
         Assert.Single(await db.LichSuDiems.Where(l => l.KhachHangId == customer).ToListAsync());
         Assert.False(await db.LichSuDiems.AnyAsync(l => l.HoaDonId == invoice.Id));
-        var report = await new WeekEightReportsService(new PostgreSqlWeekEightReportDataSource(db,
+        var report = await new CustomerReportsService(new PostgreSqlCustomerReportDataSource(db,
             new PromotionUsageStore(db)), TimeProvider.System).GetAsync("BC-10", new ReportQuery { Period = "today" }, default);
         Assert.Equal(0, report.Metrics.Single(m => m.Label == "Điểm đã cộng").Value);
         await new PosInvoiceCancellationService(db, Stock(db), TimeProvider.System, new CashLedgerService())

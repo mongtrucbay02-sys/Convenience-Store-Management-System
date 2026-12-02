@@ -1,0 +1,15 @@
+@model int
+<ol class="pos-flow-steps" aria-label="Tiến trình thanh toán">
+    <li class="pos-flow-step @(Model == 1 ? "active" : "done")" aria-current="@(Model == 1 ? "step" : null)">
+        <span class="pos-flow-number" aria-hidden="true">@(Model > 1 ? "✓" : "1")</span>
+        <div><strong>Giỏ hàng</strong><small>Chọn và chỉnh sửa sản phẩm</small></div>
+    </li>
+    <li class="pos-flow-step @(Model == 2 ? "active" : Model > 2 ? "done" : "")" aria-current="@(Model == 2 ? "step" : null)">
+        <span class="pos-flow-number" aria-hidden="true">@(Model > 2 ? "✓" : "2")</span>
+        <div><strong>Phương thức</strong><small>Chọn thanh toán tiền mặt</small></div>
+    </li>
+    <li class="pos-flow-step @(Model == 3 ? "active" : Model > 3 ? "done" : "")" aria-current="@(Model == 3 ? "step" : null)">
+        <span class="pos-flow-number" aria-hidden="true">@(Model > 3 ? "✓" : "3")</span>
+        <div><strong>@(Model > 3 ? "Đã hoàn tất" : "Xác nhận")</strong><small>@(Model > 3 ? "Đơn hàng đã được lưu" : "Nhận tiền và tính tiền thừa")</small></div>
+    </li>
+</ol>

@@ -1,5 +1,25 @@
 # Data Dictionary – ERD Hóa đơn / Đổi trả
 
+## Bổ sung PostgreSQL DB-05 — 29/11/2026
+
+Phần ERD MySQL bên dưới được giữ làm lịch sử. Các cột PostgreSQL hiện hữu sau đây
+đều là bigint, NOT NULL. Đây là **TO-BE của migration**
+`20261129123820_AddBusinessCheckConstraints`, chưa áp dụng trên Supabase Live.
+Xem [báo cáo DB-05](../db-05-business-check-constraints.md) để phân biệt AS-IS/TO-BE.
+
+| Bảng | CHECK bổ sung | Ý nghĩa |
+|---|---|---|
+| `ct_gio_hang` | `ck_ctgh_gia_hop_le`: `don_gia > 0 AND don_gia % 100 = 0 AND giam_don_vi >= 0` | Giá bán dương, bội100; giảm giá không âm |
+| `ct_hoa_don` | `ck_cthd_gia_hop_le`: cùng biểu thức trên | Bảo vệ snapshot dòng hóa đơn khi INSERT |
+| `ct_phieu_doi_tra` | `ck_ctdt_don_gia_thuc_tra`: `don_gia_thuc_tra >= 0` | Đơn giá thực trả0 được phép ở database; không tự mở rộng luồng trả hàng |
+
+Giữ CHECK cũ về giảm giá không vượt đơn giá, bội100 của giảm giá, tham chiếu khuyến
+mãi, số lượng dương; giữ generated columns và trigger append-only. Giảm100% có
+thể cho thành tiền dòng0, nhưng đơn giá niêm yết vẫn phải dương. Không thay đổi
+cột, FK, index, ACL/RLS hoặc trigger; không cập nhật lại lịch sử hóa đơn/đổi trả.
+
+> **Tài liệu lịch sử (phần MySQL bên dưới).** Phần này ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/04-system-design/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó. Mục "Bổ sung PostgreSQL DB-05" phía trên là nội dung PostgreSQL hiện hành (TO-BE của migration, chưa áp dụng trên Supabase Live).
+
 > Thiết kế đề xuất cho Issue #9; chưa phải schema đã được nhóm duyệt. Kiểu dữ liệu tham chiếu MySQL theo ERD sản phẩm/nhập hàng trong ảnh.
 
 ## USERS

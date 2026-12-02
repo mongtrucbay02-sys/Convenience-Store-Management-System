@@ -1,0 +1,25 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model ConvenienceStore.Web.Modules.Returns.Models.ReturnSlipDetails
+@{
+    Layout = null;
+    ViewData["Print"] = true;
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>In lại phiếu @Model.Slip.Code</title>
+    <link rel="stylesheet" href="~/css/return-order.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/k80-print.css" asp-append-version="true" />
+</head>
+<body class="return-print-document">
+    <main class="return-order slip-print">
+        <div class="return-no-print">
+            <a asp-action="Details" asp-route-id="@Model.Slip.Id">Về chi tiết phiếu</a>
+            <button type="button" onclick="window.print()">In phiếu K80</button>
+        </div>
+        @await Html.PartialAsync("~/Modules/Returns/Views/_SlipReceipt.cshtml", Model)
+    </main>
+</body>
+</html>

@@ -3,7 +3,7 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @model PromotionListResponse
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Khuyến mãi";
     var vi = CultureInfo.GetCultureInfo("vi-VN");
     var isAdmin = (bool)(ViewData["IsAdmin"] ?? false);
@@ -31,7 +31,8 @@
     };
     async Task StatusButton(PromotionDto p, PromotionTargetStatus target, string label, string css)
     {
-        <form method="post" asp-action="ChangeStatus" asp-route-id="@p.Id" class="d-inline" onsubmit="return confirm('@label chương trình @p.Code?');">
+        <form method="post" asp-action="ChangeStatus" asp-route-id="@p.Id" class="d-inline" data-confirm="@label chương trình @p.Code?">
+            <input type="hidden" name="version" value="@p.Version" />
             <input type="hidden" name="target" value="@target" />
             <button type="submit" class="btn btn-sm @css">@label</button>
         </form>
@@ -41,7 +42,7 @@
         : $"{p.DiscountValue.ToString("N0", vi)} ₫ / sản phẩm";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <h1 class="h3 mb-0">Khuyến mãi</h1>
     @if (isAdmin)
     {
@@ -51,11 +52,11 @@
 
 @if (TempData["Message"] is string okMessage)
 {
-    <div class="alert alert-success py-2">@okMessage</div>
+    <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(okMessage, "success")' />
 }
 @if (TempData["Error"] is string errMessage)
 {
-    <div class="alert alert-danger py-2">@errMessage</div>
+    <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(errMessage, "danger")' />
 }
 
 <form method="get" class="row g-2 align-items-end mb-3">
@@ -92,12 +93,12 @@
 }
 else
 {
-    <div class="table-responsive">
+    <sm-table label="Danh sách khuyến mãi">
         <table class="table table-sm align-middle" id="promotions">
             <thead>
                 <tr>
-                    <th></th><th>Mã</th><th>Tên</th><th>Giảm</th><th>Sản phẩm áp dụng</th>
-                    <th>Thời gian</th><th>Đối tượng</th><th>Trạng thái</th><th class="text-end">Lượt dùng</th>@if (isAdmin) { <th></th> }
+                    <th scope="col">Ảnh</th><th scope="col">Mã</th><th scope="col">Tên</th><th scope="col">Giảm</th><th scope="col">Sản phẩm áp dụng</th>
+                    <th scope="col">Thời gian</th><th scope="col">Đối tượng</th><th scope="col">Trạng thái</th><th scope="col" class="text-end">Lượt dùng</th>@if (isAdmin) { <th scope="col">Thao tác</th> }
                 </tr>
             </thead>
             <tbody>
@@ -121,6 +122,8 @@ else
                         @if (isAdmin)
                         {
                             <td class="text-nowrap text-end">
+                                <a class="btn btn-outline-secondary btn-sm" asp-action="Usage" asp-route-id="@p.Id">Lịch sử sử dụng</a>
+                                <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@p.Id">Xóa</a>
                                 @if (p.DisplayStatus != PromotionDisplayStatus.Ended)
                                 {
                                     <a class="btn btn-outline-secondary btn-sm" asp-action="Edit" asp-route-id="@p.Id">Sửa</a>
@@ -140,11 +143,11 @@ else
                 }
             </tbody>
         </table>
-    </div>
+    </sm-table>
 
     @if (Model.TotalPages > 1)
     {
-        <nav>
+        <nav aria-label="Phân trang khuyến mãi">
             <ul class="pagination pagination-sm">
                 @for (var i = 1; i <= Model.TotalPages; i++)
                 {

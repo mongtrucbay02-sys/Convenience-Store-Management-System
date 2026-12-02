@@ -1,0 +1,104 @@
+/* Shared Razor controls: keep overflow inside data regions, never hide the page. */
+.smartmart-app { overflow-wrap: anywhere; }
+.smartmart-app :where(main, .content, .card, .card-body, .row > *, .sm-field) { min-width: 0; }
+.smartmart-app :where(input, select, textarea) { max-width: 100%; }
+.smartmart-app :where(.form-control, .form-select) { min-width: 0; }
+.smartmart-app .pagination { flex-wrap: wrap; }
+.smartmart-app :where(.btn, button, input, select, textarea, a):focus-visible,
+.smartmart-app .sm-table-region:focus-visible {
+    outline: 3px solid #a53908;
+    outline-offset: 3px;
+}
+.smartmart-app .skip-content:focus {
+    background: #fff;
+    color: #063f31;
+    padding: .75rem 1rem;
+    border: 2px solid #063f31;
+    border-radius: .5rem;
+    z-index: 1050;
+}
+.smartmart-app .skip-content { position: fixed; inset: .75rem auto auto .75rem; }
+.sm-field { display: grid; gap: .35rem; align-content: start; }
+.sm-field > .form-label { margin: 0; font-size: .875rem; font-weight: 650; }
+.smartmart-filter-row > .sm-field { flex: 1 1 10rem; }
+.smartmart-filter-row > .sm-field.sm-field-search { flex-grow: 2; }
+.sm-table-region {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-gutter: stable;
+}
+.sm-table-region > table { min-width: 40rem; margin-bottom: 0; }
+.sm-table-region > table th { white-space: nowrap; }
+.sm-table-region > table td { overflow-wrap: anywhere; }
+.sm-table-region :where(input:not([type="hidden"]), select) { min-width: 7rem; }
+.sm-table-region .sm-product-cell { min-width: 12rem; max-width: 25rem; }
+.sm-table-region .sm-number { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sm-notice { display: grid; gap: .25rem; }
+.sm-notice-title { font-size: .875rem; }
+.sm-confirm-dialog {
+    width: min(30rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    padding: 1.5rem;
+    border: 1px solid #e5d8c3;
+    border-radius: 1rem;
+    color: #133a30;
+    background: #fffdf7;
+    box-shadow: 0 1rem 4rem #063f3140;
+}
+.sm-confirm-dialog::backdrop { background: #052e2566; }
+.sm-confirm-dialog .smartmart-form-actions { justify-content: flex-end; margin-bottom: 0; }
+.sm-confirm-dialog .btn { min-height: 44px; }
+.sm-menu-toggle { display: none; }
+.sidebar .sidebar-brand-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.sidebar [aria-current="page"] { background: #08775b; box-shadow: inset 3px 0 #e0f354; }
+.sidebar-nav-content { display: flex; flex-direction: column; flex: 1; gap: 1rem; }
+.sidebar-nav-content .sidebar-account { overflow-wrap: anywhere; }
+.sm-report-metrics .card-body { overflow-wrap: anywhere; }
+.sm-dashboard-chart > * { min-width: 0; }
+.sm-chart-scroll { overflow-x: auto; max-width: 100%; }
+.sm-chart-scroll > .sm-column-chart { min-width: 28rem; }
+.sm-report-actions { flex-wrap: wrap; }
+.sm-pagination { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-block: 1rem; }
+.sm-pagination a { min-height: 44px; display: inline-flex; align-items: center; }
+
+@media (max-width: 767px) {
+    .smartmart-app .sm-report-metrics > [class*="col-"] { width: 100%; }
+    .smartmart-app .sm-report-actions > .btn { flex: 1 1 auto; }
+    .smartmart-app .smartmart-action-row > .btn { min-height: 44px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+    .smartmart-app .sm-report-metrics > [class*="col-"] { width: 50%; }
+}
+@media (max-width: 620px) {
+    .smartmart-workspace .sidebar { gap: .75rem; }
+    .smartmart-workspace .sidebar .brand { font-size: 1.2rem; letter-spacing: -.025em; }
+    .smartmart-workspace .sidebar .brand-mark { width: 36px; height: 36px; flex-shrink: 0; }
+    .sm-menu-toggle:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: .5rem .75rem;
+        border: 1px solid #fff5e4aa;
+        color: #fff5e4;
+        background: transparent;
+    }
+    .sidebar-nav-content[hidden] { display: none; }
+    .smartmart-workspace .sidebar nav { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .smartmart-workspace .sidebar nav a, .smartmart-workspace .sidebar summary { min-height: 44px; display: block; }
+    .smartmart-workspace .sidebar .sidebar-submenu { max-width: none; }
+    .smartmart-workspace .sidebar .sidebar-account { display: grid; }
+    .smartmart-workspace .top { align-items: flex-start; flex-wrap: wrap; }
+    .smartmart-workspace .top strong { min-width: 0; }
+    .smartmart-workspace .content { padding: 1rem .75rem; }
+    .smartmart-app .smartmart-filter-row > .sm-field { flex-basis: 100%; }
+    .smartmart-app .smartmart-filter-row > button { min-height: 44px; width: 100%; }
+    .sm-confirm-dialog { padding: 1rem; }
+}
+@media print {
+    .sm-confirm-dialog, .sm-menu-toggle, .skip-content { display: none !important; }
+}

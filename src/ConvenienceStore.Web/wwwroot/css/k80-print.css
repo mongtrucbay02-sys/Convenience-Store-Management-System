@@ -1,0 +1,83 @@
+/* POS-07/POS-11 and DT-02 share an 80 mm print surface.
+   A finite 200 mm page is intentional: CSS does not allow `size: 80mm auto`.
+   Longer documents paginate; select the corresponding K80 paper in the driver. */
+.return-receipt {
+    width: 80mm;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+.return-print-document { margin: 0; font: 14px/1.4 Arial, sans-serif; }
+.slip-print { width: min(100%, 80mm); margin: 0 auto; }
+.slip-print .return-receipt { padding: 4mm; }
+.slip-print .return-line { padding: 6px 0; border: 0; border-bottom: 1px dashed; border-radius: 0; }
+.return-no-print { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1rem 0; }
+.receipt-print-prompt-actions { flex-wrap: wrap; min-width: 0; }
+.receipt-info-row > :last-child { min-width: 0; }
+.receipt-info-row > :first-child { max-width: 60%; }
+
+@media print {
+    @page { size: 80mm 200mm; margin: 0; }
+
+    html, body, .shell, .main, .content,
+    .receipt-page, .receipt-wrapper, .receipt-details-grid,
+    .return-order, .slip-print {
+        display: block !important;
+        width: 80mm !important;
+        max-width: 80mm !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    .sidebar, .top, .topbar, .navbar, .admin-footer, .skip-content,
+    body > header, body > footer, dialog,
+    .receipt-page > :not(.receipt-wrapper):not(.receipt-details-grid),
+    .receipt-details-grid > :not(.receipt-wrapper),
+    .return-order > :not(.return-receipt),
+    .return-no-print, .d-print-none {
+        display: none !important;
+    }
+
+    .receipt-paper, .return-receipt {
+        display: block !important;
+        box-sizing: border-box !important;
+        width: 80mm !important;
+        max-width: 80mm !important;
+        margin: 0 !important;
+        padding: 3mm !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        font: 11px/1.45 Arial, sans-serif !important;
+        overflow-wrap: anywhere;
+    }
+    .receipt-paper *, .return-receipt * {
+        color: #000 !important;
+        background-color: transparent !important;
+        text-shadow: none !important;
+    }
+    .receipt-store h2 { font-size: 18px !important; }
+    .return-receipt h1, .return-receipt h2 { font-size: 15px; }
+    .receipt-table { width: 100%; table-layout: fixed; font-size: 10px !important; }
+    .receipt-table thead { display: table-header-group; }
+    .receipt-table tr, .receipt-info-row, .receipt-stamp, .return-line, .return-sign {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .receipt-title, .return-receipt h1, .return-receipt h2 { break-after: avoid; }
+    .receipt-line { border-top: 1px dashed #000 !important; margin: 8px 0; }
+    .receipt-title { margin: 8px 0; }
+    .receipt-total { border-top: 1px dashed #000 !important; border-bottom: 1px dashed #000 !important; }
+    .receipt-footer { margin-top: 10px; break-inside: avoid; page-break-inside: avoid; }
+    .receipt-stamp { border-color: #000 !important; margin: 6px 0; padding: 3px; }
+    .return-line { margin: 10px 0; padding: 6px 0; border: 0; border-bottom: 1px dashed #000; border-radius: 0; }
+    .return-receipt p { orphans: 2; widows: 2; }
+}

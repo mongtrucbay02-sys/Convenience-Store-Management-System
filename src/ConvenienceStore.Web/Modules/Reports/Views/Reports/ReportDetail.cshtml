@@ -3,23 +3,27 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @model OperationalReportResponse
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = Model.Title;
     var vi = CultureInfo.GetCultureInfo("vi-VN");
-    var backAction = Model.Code switch { "BC-02 detail" => "Revenue", "BC-03 detail" => "Products", "BC-04 detail" => "Categories", "BC-05 detail" => "Cashiers", "BC-06 detail" => "Inventory", "BC-07 detail" => "Purchases", _ => "GrossProfit" };
+    var backAction = Model.Code switch { "BC-02 detail" => "Revenue", "BC-03 detail" => "Products", "BC-04 detail" => "Categories", "BC-05 detail" => "Cashiers", "BC-06 detail" => "Inventory", "BC-07 detail" => "Purchases", "BC-09 detail"=>"Returns", "BC-10 detail"=>"Customers", "BC-11 detail"=>"Promotions", _ => "GrossProfit" };
 }
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <div><div class="small text-muted">@Model.Code</div><h1 class="h3 mb-0">@Model.Title</h1></div>
     <a class="btn btn-outline-secondary" asp-area="Reports" asp-controller="Reports" asp-action="@backAction"
+       asp-route-ReturnReason="@Model.Query.ReturnReason" asp-route-CashierId="@Model.Query.CashierId" asp-route-PromotionId="@Model.Query.PromotionId"
+       asp-route-GroupBy="@Model.Query.GroupBy" asp-route-CategoryId="@Model.Query.CategoryId"
+       asp-route-ProductId="@Model.Query.ProductId" asp-route-SupplierId="@Model.Query.SupplierId"
+       asp-route-StockStatus="@Model.Query.StockStatus" asp-route-TopN="@Model.Query.TopN" asp-route-SortBy="@Model.Query.SortBy"
        asp-route-Period="@Model.Query.Period" asp-route-From="@Model.Query.From?.ToString("yyyy-MM-dd")" asp-route-To="@Model.Query.To?.ToString("yyyy-MM-dd")">Quay lại báo cáo</a>
 </div>
-<div class="row g-3 mb-3">
+<div class="row g-3 mb-3 sm-report-metrics">
     @foreach (var metric in Model.Metrics)
     {
         <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body py-3"><div class="small text-muted">@metric.Label</div><div class="fs-5 fw-semibold">@(metric.Format == "currency" ? metric.Value.ToString("N0", vi) + " ₫" : metric.Format == "percent" ? (metric.Value / 10m).ToString("N1", vi) + "%" : metric.Value.ToString("N0", vi))</div></div></div></div>
     }
 </div>
-@if (Model.Message is not null){<div class="alert alert-info">@Model.Message</div>}
-<section class="card"><div class="card-body"><div class="table-responsive"><table class="table table-sm table-hover"><thead><tr>@foreach (var c in Model.Columns){<th>@c</th>}</tr></thead><tbody>
+@if (Model.Message is not null){<partial name="~/Views/Shared/_UiNotice.cshtml" model="new UiNotice(Model.Message)" />}
+<section class="card"><div class="card-body"><sm-table label="Chi tiết dòng báo cáo"><table class="table table-sm table-hover"><thead><tr>@foreach (var c in Model.Columns){<th scope="col">@c</th>}</tr></thead><tbody>
 @foreach(var row in Model.Rows){<tr>@foreach(var cell in row.Cells){<td>@cell</td>}</tr>}
-</tbody></table></div>@if(Model.Rows.Count == 0){<div class="text-muted">Không có dữ liệu trong khoảng đã chọn</div>}</div></section>
+</tbody></table></sm-table>@if(Model.Rows.Count == 0){<div class="text-muted">Không có dữ liệu trong khoảng đã chọn</div>}</div></section>

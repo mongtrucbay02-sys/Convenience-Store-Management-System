@@ -1,0 +1,12 @@
+@model ConvenienceStore.Web.Shared.UI.UiNotice
+@{
+    var tone = Model.Tone is "success" or "warning" or "danger" ? Model.Tone : "info";
+    var title = tone switch { "success" => "Đã lưu", "warning" => "Lưu ý", "danger" => "Chưa hoàn tất", _ => "Thông tin" };
+}
+@if (!string.IsNullOrWhiteSpace(Model.Text))
+{
+    <div class="alert alert-@tone sm-notice" role="@(tone == "danger" ? "alert" : "status")" data-ui-notice="@tone">
+        <strong class="sm-notice-title">@title</strong>
+        <span>@Model.Text</span>
+    </div>
+}

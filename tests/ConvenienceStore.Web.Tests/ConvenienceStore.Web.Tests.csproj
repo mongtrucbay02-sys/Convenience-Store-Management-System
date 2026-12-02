@@ -10,17 +10,22 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.58.0" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
-    <!-- Cùng phiên bản với ConvenienceStore.Web để tránh xung đột EF Core (cảnh báo MSB3277). -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\tools\SupabaseSmoke\SupabaseSmoke.csproj" />
+    <ProjectReference Include="..\..\src\ConvenienceStore.Web\ConvenienceStore.Web.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Using Include="Xunit" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\src\ConvenienceStore.Web\ConvenienceStore.Web.csproj" />
+    <None Include="..\..\database\security\observed-contract.json" Link="SchemaReference\observed-security-contract.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="PostgreSql\supabase-schema-contract.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\schema_postgresql.sql" Link="SchemaReference\schema_postgresql.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\docs\07-deployment\loyalty-freeze-rollout-20261129.md" Link="DeploymentReference\loyalty-freeze-rollout-20261129.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\seed_postgresql_reference.sql" Link="DeploymentReference\seed_postgresql_reference.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

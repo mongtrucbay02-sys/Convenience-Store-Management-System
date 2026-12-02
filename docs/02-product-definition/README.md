@@ -1,6 +1,6 @@
 # Giai đoạn 2 — Product Definition · Smart Mart
 
-> **Trục chính:** [01 Khảo sát](../01-survey/) → **02 Định nghĩa sản phẩm** → [03 Yêu cầu](../03-requirements/) → 04 Thiết kế → 05 Hiện thực → 06 Kiểm thử → 07 Triển khai → 08 Nghiệm thu · [Mục lục tài liệu](../README.md)
+> **Trục chính:** [01 Khảo sát](../01-survey) → **02 Định nghĩa sản phẩm** → [03 Yêu cầu](../03-requirements) → 04 Thiết kế → 05 Hiện thực → 06 Kiểm thử → 07 Triển khai → 08 Nghiệm thu · [Mục lục tài liệu](../README.md)
 
 > **SIMULATED / DỮ LIỆU GIẢ LẬP — KHÔNG PHẢI KHẢO SÁT THỰC TẾ.** Toàn bộ kết quả được xây dựng từ hồ sơ khảo sát giả lập Giai đoạn 1 trong PR #227. Không trình bày đây là yêu cầu đã được khách hàng thật chấp thuận.
 

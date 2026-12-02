@@ -5,7 +5,7 @@ Khu vực tổng hợp: không tạo nội dung mới, mà trích từ `00`–`0
 | Tài liệu | Nội dung |
 |---|---|
 | [bao-cao-cuoi-ky.md](bao-cao-cuoi-ky.md) | **Khung báo cáo thống nhất** theo 5 mục gợi ý của giảng viên, có bảng liên hệ lý thuyết Sommerville và minh chứng GitHub |
-| [bao-cao-cuoi-ky_ban-nhap_v1_28-11-2026.docx](bao-cao-cuoi-ky_ban-nhap_v1_28-11-2026.docx) | Bản Word nháp ngày 28/11 (#1) – dàn trang lại theo khung trên |
+| [Bao-cao-cuoi-ky_Nhom7_ban-tong-hop_PhamGiaThang_02-12-2026.docx](Bao-cao-cuoi-ky_Nhom7_ban-tong-hop_PhamGiaThang_02-12-2026.docx) | **Báo cáo cuối kỳ bản tổng hợp (Word, 29 trang)** – #1 Phạm Gia Thăng tổng hợp và viết theo phân công của nhóm ([issue #257](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257), giao ngày 28/11). Đủ 5 mục theo gợi ý của giảng viên; phần từng module soạn từ tài liệu của người phụ trách và do người đó kiểm tra; số liệu tại tag `v1.0.0`. Bản chính đang sửa chung trên Google Docs của nhóm, tệp này xuất ngày 02/12 |
 | [slides/](slides/) | Slide tổng quan – phân tích (#1), slide kiểm thử – triển khai (#4) |
 | [drafts/](drafts/) | Phần viết riêng của từng thành viên: phân tích thiết kế (#1), SP – NH – KHO (#2), POS – DT (#3), kiểm thử – triển khai (#4), khảo sát – giao diện (#6) |
 | [assets/](assets/) | Ảnh repo GitHub cho mục 3.1 (`github/`), ảnh giao diện thật (`ui/`), sơ đồ kiến trúc/ERD/màn hình POS – DT (`pos-dt-240/`) |

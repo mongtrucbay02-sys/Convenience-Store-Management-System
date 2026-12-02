@@ -13,7 +13,7 @@ Nguồn: "Câu hỏi bảo vệ bắt buộc" trong Project Guidelines mục 5 (
 | # | Câu hỏi | Người trả lời | Ý chính / minh chứng |
 | --- | --- | --- | --- |
 | 1 | Sản phẩm làm lại từ phần mềm nào, giải quyết vấn đề gì? | #1 | Hướng 2 của Guidelines; KiotViet, Sapo, MISA dư thừa cho cửa hàng đơn lẻ; vision slide 3 |
-| 2 | Vì sao chọn MVP này? Use case nào bị cắt và vì sao? | #1, #5 | 27 Must; thứ tự cắt theo Kế hoạch v3 mục 1.4; #5 chốt 28/11 và 30/11 (#257): cắt DT-03/06/08, KH-07, AUTH-04; KH-06 tạm tắt, KH-08 khóa; HTTPS để sau |
+| 2 | Vì sao chọn MVP này? Use case nào bị cắt và vì sao? | #1, #5 | 27 Must; thứ tự cắt theo Kế hoạch v3 mục 1.4; #5 chốt 28/11 và 30/11 (#257): cắt DT-03/06/08, KH-07, AUTH-04; KH-06 tạm tắt, KH-08 khóa ở máy chủ; HTTPS hoãn sang sau buổi bảo vệ, demo chạy trên máy |
 | 3 | Khảo sát người dùng thật ở đâu? | #6 | Phải nói thật: tài liệu giai đoạn 1 là giả lập (AI-001); nếu có khảo sát thật thì đưa số liệu |
 | 4 | Vì sao chỉ một cửa hàng, không làm đa chi nhánh hay chấm công? | #1 | Vision theo SRS: cửa hàng đơn lẻ; đa chi nhánh, chấm công ngoài phạm vi (SRS 1.2) để giữ MVP vừa sức 6 người |
 
@@ -27,8 +27,8 @@ Nguồn: "Câu hỏi bảo vệ bắt buộc" trong Project Guidelines mục 5 (
 | 8 | Hủy hóa đơn ảnh hưởng tồn, điểm, quỹ thế nào? | #3, #5 | Một giao tác: trả tồn, thu hồi điểm, ghi hoàn tiền và chi quỹ; chỉ hủy được một lần |
 | 9 | Báo cáo lợi nhuận gộp tính giá vốn thế nào? | #5 | Giá vốn bình quân gia quyền lưu trên dòng hóa đơn lúc bán |
 | 10 | Bảo mật: phiên, mật khẩu, phân quyền? | #1 | Cookie HttpOnly, token băm, XSRF, 27 mã quyền kiểm ở máy chủ |
-| 11 | Test nào chứng minh chức năng chạy đúng? Vì sao không dùng InMemory? | #4, #5 | Toàn bộ test chạy trên PostgreSQL 17 cô lập trong CI cho mỗi PR: `develop` `b3159dd` 904/904 và E2E Chromium 1/1 (29/11); lượt cũ `cc20336` 877/877. Đây là bằng chứng test, không phải nghiệm thu từng use case; InMemory không kiểm được trigger, CHECK, khóa dòng |
-| 12 | Vì sao đổi từ MySQL sang PostgreSQL/Supabase ở cuối kỳ? Đã chuyển xong chưa? | #2, #5 | ADR-003: lý do, phương án đã cân nhắc; chuyển xong 24/11 (#286), CI 904/904 tại `b3159dd`. Có biên bản duyệt cấu trúc, chưa nghiệm thu CSDL. Thừa nhận: không gắn tag bản lùi; ghi trên Supabase kiểm chứng ở #293 |
+| 11 | Test nào chứng minh chức năng chạy đúng? Vì sao không dùng InMemory? | #4, #5 | Toàn bộ test chạy trên PostgreSQL 17 cô lập trong CI cho mỗi PR: `develop` `94e59cf` 979/979 và E2E Chromium 1/1 (02/12); lượt cũ `b3159dd` 904/904, `cc20336` 877/877. Đây là bằng chứng test, không phải nghiệm thu từng use case; InMemory không kiểm được trigger, CHECK, khóa dòng |
+| 12 | Vì sao đổi từ MySQL sang PostgreSQL/Supabase ở cuối kỳ? Đã chuyển xong chưa? | #2, #5 | ADR-003: lý do, phương án đã cân nhắc; chuyển xong 24/11 (#286), CI 979/979 tại `94e59cf`. Có biên bản duyệt cấu trúc; DB-05 thêm 6 CHECK (#310); chưa nghiệm thu CSDL, chưa áp dụng lên Supabase (DB-06 HOLD). Thừa nhận: không gắn tag bản lùi; ghi trên Supabase kiểm chứng ở #293 |
 
 ### 3. Quy trình, AI và đóng góp
 

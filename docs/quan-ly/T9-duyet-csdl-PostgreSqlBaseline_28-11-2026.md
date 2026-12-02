@@ -25,6 +25,8 @@
 - Khớp số đếm, catalog và ánh xạ **không chứng minh mọi hành vi**. Ràng buộc và trigger hoạt động đúng trong giao tác, quyền ghi thực tế, áp dụng migration và nghiệm thu phát hành là các cổng riêng, **còn mở**.
 - Tiêu chí 4 và 5 "Đạt" nghĩa là có cấu trúc tương ứng và test hiện có đạt, chưa phải nghiệm thu hành vi.
 
+**Sau biên bản (cập nhật 02/12/2026, F302-R17):** #310 gộp migration tăng dần `20261129123820_AddBusinessCheckConstraints`, thêm 6 CHECK. TO-BE: 95 CHECK, 209 ràng buộc; số đếm baseline ở bảng trên giữ nguyên làm lịch sử. Catalog Supabase Live chưa có 6 CHECK này. Việc áp dụng lên Supabase thuộc DB-06 (PENDING/HOLD, xem ADR-003 mục 7.1).
+
 Hai ghi chú:
 - (a) Phần cấp quyền trong baseline (`GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES` cho `smartmart_backend`) **rộng hơn** Supabase thật. Phần quyền theo PR #300; không dùng baseline làm căn cứ quyền.
 - (b) #286 được gộp trước lượt duyệt này (gộp với một người duyệt code). Ghi nhận là sai lệch quy trình.

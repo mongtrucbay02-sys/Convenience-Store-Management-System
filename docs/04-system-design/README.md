@@ -19,7 +19,7 @@ Mô tả **hệ thống được thiết kế ra sao** để đáp ứng yêu c�
 └── ui/                  Thiết kế giao diện (Figma/SVG)
 ```
 
-## Hiện trạng kiến trúc và CSDL (cập nhật 30/11/2026, F302-R02, R12)
+## Hiện trạng kiến trúc và CSDL (cập nhật 30/11, 02/12/2026 – F302-R02, R12, R17 → R19, R22; `develop` `94e59cf`)
 
 **Kiến trúc đang chạy.** Một ứng dụng ASP.NET Core (.NET 10), dạng **modular monolith** – không phải microservices:
 - Module nằm trong `src/ConvenienceStore.Web/Modules/`.
@@ -36,8 +36,10 @@ Các sơ đồ sequence (ví dụ KHO-04, NH-06) đã đổi nhãn CSDL sang Pos
 |---|---|---|
 | Cấu trúc 31 bảng, 3 view, ràng buộc, trigger | `src/ConvenienceStore.Web/Data/Migrations/Sql/PostgreSqlBaseline.sql` (#286), `tests/ConvenienceStore.Web.Tests/PostgreSql/supabase-schema-contract.json` | Hiện hành. Biên bản duyệt cấu trúc: `docs/quan-ly/T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md` |
 | Ánh xạ thực thể ↔ bảng | `supabase-entity-mapping-20261123.md` | Hiện hành (đọc catalog) |
-| Quyền, RLS | `database/security-contract/` (#300 AS-IS); #306 (TO-BE, đang review) | Đề xuất, chưa áp dụng |
-| **ERD và từ điển dữ liệu hợp nhất 31 bảng PostgreSQL** | Chưa có | **PENDING** – chủ tài liệu CSDL do #5 phân công. Các ERD/từ điển theo module bên dưới viết cho MySQL (giai đoạn 3) cùng phần bổ sung 23/11; dùng để tham khảo, đối chiếu với baseline khi cần |
+| CHECK bổ sung DB-05 | `database/db-05-business-check-constraints.md`; migration `20261129123820_AddBusinessCheckConstraints` (#310, đã gộp 01/12) | 6 CHECK; TO-BE 95 CHECK, 209 ràng buộc. Chưa áp dụng trên Supabase Live |
+| Áp dụng baseline lên Supabase (DB-06) | ADR-003 mục 7.1 | **PENDING / HOLD** – chủ CSDL (#2) thiết kế, diễn tập |
+| Quyền, RLS | `database/security-contract/` (#300, AS-IS); `security-contract/d5-loyalty-freeze/` (#306, đã gộp thiết kế 01/12: Core A và B2 có điều kiện, B1/B3 HOLD) | Thiết kế, **chưa áp dụng**, chờ người có thẩm quyền duyệt |
+| **ERD và từ điển dữ liệu hợp nhất 31 bảng PostgreSQL** | Chưa có | **PENDING** – chủ tài liệu: chủ CSDL (#2), theo phân công của #5; #1 không tự thiết kế schema. Các ERD/từ điển theo module bên dưới viết cho MySQL (giai đoạn 3) cùng phần bổ sung 23/11; dùng để tham khảo, đối chiếu với baseline khi cần |
 
 Schema contract JSON không thay cho ERD/từ điển dữ liệu đầy đủ.
 

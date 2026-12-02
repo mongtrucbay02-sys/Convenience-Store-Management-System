@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "writes": 0,
+  "checkedAtUtc": "2026-11-28T18:46:45.5742088+00:00",
+  "currentUser": "smartmart_backend",
+  "sessionUser": "smartmart_backend",
+  "roleVerified": true,
+  "readOnly": true,
+  "tlsMode": "VerifyFull",
+  "metadata": {
+    "tables": [
+      {
+        "rls": true,
+        "name": "khach_hang",
+        "delete": false,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "ownedByRuntime": false
+      },
+      {
+        "rls": true,
+        "name": "lich_su_diem",
+        "delete": false,
+        "insert": true,
+        "select": true,
+        "update": false,
+        "ownedByRuntime": false
+      },
+      {
+        "rls": true,
+        "name": "quy_tac_tich_diem",
+        "delete": false,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "ownedByRuntime": false
+      },
+      {
+        "rls": true,
+        "name": "vai_tro",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false,
+        "ownedByRuntime": false
+      }
+    ],
+    "effectiveRule": {
+      "id": 1,
+      "enabled": true,
+      "effectiveAt": "2026-11-16T11:59:57.140872\u002B00:00",
+      "amountPerPoint": 10000
+    },
+    "futureRuleCount": 0,
+    "ledgerAppendOnlyTrigger": 1
+  },
+  "rollback": "completed"
+}

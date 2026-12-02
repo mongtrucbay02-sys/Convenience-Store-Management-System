@@ -147,7 +147,7 @@ public sealed class KhoiTaoAdminDauTienTests(CsdlPostgreSqlTam csdl) : IAsyncLif
     public async Task HaiTienTrinhKhoiTaoDongThoi_ChiTaoMotAdmin()
     {
         // Separate PostgreSQL connections race for the same AD role row.
-        // The initializer's FOR UPDATE lock must serialize the first write.
+        // The initializer's transaction-scoped advisory lock must serialize the first write.
         var settings = new AdminDauTienOptions
         {
             TenDangNhap = "admin.concurrent",

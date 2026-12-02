@@ -147,9 +147,12 @@ public sealed partial class KhoiTaoAdminDauTien(
 
         await using var giaoTac = await ketNoi.BeginTransactionAsync(ct);
 
-        // Khóa dòng vai trò AD để hai tiến trình khởi động cùng lúc không cùng tạo Admin.
+        // Khóa tư vấn theo giao dịch để hai tiến trình khởi động cùng lúc không cùng tạo Admin.
+        // Không dùng FOR UPDATE trên vai_tro: role runtime chỉ có quyền SELECT trên bảng này.
+        await DocMotGiaTriAsync(ketNoi, giaoTac,
+            "SELECT pg_advisory_xact_lock(hashtext('smartmart:khoi-tao-admin-dau-tien'))", ct);
         var vaiTroAdminId = await DocMotGiaTriAsync(ketNoi, giaoTac,
-            "SELECT id FROM vai_tro WHERE ma = @ma FOR UPDATE", ct, ("@ma", MaVaiTroAdmin));
+            "SELECT id FROM vai_tro WHERE ma = @ma", ct, ("@ma", MaVaiTroAdmin));
         if (vaiTroAdminId is null)
         {
             log.LogError("Chưa tạo tài khoản Admin đầu tiên: bảng vai_tro chưa có dòng 'AD'. Hãy chạy migration.");

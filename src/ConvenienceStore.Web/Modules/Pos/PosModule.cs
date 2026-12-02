@@ -1,6 +1,5 @@
 using ConvenienceStore.Web.Modules.Auth.Security;
 using ConvenienceStore.Web.Modules.Pos.Services;
-using ConvenienceStore.Web.Modules.Reports;
 
 namespace ConvenienceStore.Web.Modules.Pos;
 
@@ -33,7 +32,7 @@ public static class PosModule
             options.AddPolicy(MaQuyen.BanHang, policy => policy
                 .RequireAuthenticatedUser()
                 .RequireAssertion(context =>
-                    context.User.IsInRole(AuthorizationPolicies.AdminRole)
+                    context.User.IsInRole(BangQuyen.Admin)
                     || context.User.HasClaim(ThongTinXacThuc.ClaimQuyen, MaQuyen.BanHang)));
 
             // Xem hóa đơn (POS-10, POS-11)
@@ -44,7 +43,7 @@ public static class PosModule
             // Chỉ Admin được hủy hóa đơn đã thanh toán (POS-12)
             options.AddPolicy(MaQuyen.HoaDonHuy, policy => policy
                 .RequireAuthenticatedUser()
-                .RequireRole(AuthorizationPolicies.AdminRole));
+                .RequireRole(BangQuyen.Admin));
         });
 
         return services;

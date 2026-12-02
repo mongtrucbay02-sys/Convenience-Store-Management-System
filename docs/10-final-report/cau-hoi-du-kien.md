@@ -40,5 +40,6 @@ Nguồn: "Câu hỏi bảo vệ bắt buộc" trong Project Guidelines mục 5 (
 | 16 | Phần đóng góp của bạn trên GitHub là gì? | Mỗi người | Mỗi người chuẩn bị 2–3 PR hoặc commit tiêu biểu; bảng đóng góp ở Phụ lục A báo cáo |
 | 17 | Vì sao nhiều issue đóng mà không có code, hoặc có code mà issue vẫn mở? | #5, #1 | `Closes #` chỉ tự đóng khi PR vào nhánh mặc định; đã rà và sửa trạng thái ngày 22/11 |
 | 18 | Nếu bỏ tính năng AI, sản phẩm còn giá trị không? | #1 | Có: giá trị chính là tồn kho khớp chứng từ và bán hàng một màn hình |
+| 19 | Người dùng có kiểm soát được output AI không? | #1, #5 | AI-01 chưa hiện thực, chỉ có thiết kế ở ADR-001 mục 3.11. Theo thiết kế: gợi ý AI chỉ hiển thị để người dùng xem, sửa hoặc bỏ; không tự ghi dữ liệu; ghi rõ là do AI tạo. Nói thẳng là chưa làm và lý do (ưu tiên 27 Must, thời gian) |
 
 Câu 16 là câu chắc chắn được hỏi (Rubric). Thành viên không có commit hoặc PR trên repo cần chuẩn bị minh chứng khác ngay.

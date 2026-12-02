@@ -2,7 +2,7 @@
 
 Học phần INFO2005 – Công nghệ phần mềm · Nhóm 7 · Kho mã nguồn: <https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System>
 
-> Bản Markdown này là **khung nội dung thống nhất** của báo cáo, bám đúng 5 mục gợi ý của giảng viên. Mỗi mục trỏ tới tài liệu gốc trong `docs/00`–`09` và minh chứng trên GitHub (issue, PR, release). Bản Word nộp cuối được dàn trang từ khung này. Các chỗ `[ẢNH: …]` là vị trí chèn ảnh chụp màn hình.
+> Bản Markdown này là **khung nội dung thống nhất** của báo cáo, bám đúng 5 mục gợi ý của giảng viên. Mỗi mục trỏ tới tài liệu gốc trong `docs/00`–`09` và minh chứng trên GitHub (issue, PR, release). Bản Word nộp cuối được dàn trang từ khung này. Ảnh nằm trong `assets/github` (repo) và `assets/ui` (giao diện).
 
 ---
 
@@ -62,7 +62,7 @@ Chi tiết: [architecture.md](../04-system-design/architecture.md).
 
 | Module | Use case | Thiết kế | Mã nguồn |
 |---|---|---|---|
-| Sản phẩm | SP-01 → 09 | [API products](../04-system-design/api/products.md), [ERD sản phẩm – nhập hàng](../04-system-design/database/product-purchase/) | `Modules/Products` |
+| Sản phẩm | SP-01 → 09 | [API products](../04-system-design/api/products.md), [ERD sản phẩm – nhập hàng](../04-system-design/database/product-purchase/); chi tiết: [phần SP/NH/KHO](drafts/bao-cao-sp-nh-kho-236.md) | `Modules/Products` |
 | Nhập hàng, Kho | NH-01 → 09, KHO-01 → 08 | [sequence NH-06](../04-system-design/sequences/nh-06/), [sequence KHO-04](../04-system-design/sequences/kho-04/) | `Modules/Purchasing`, `Modules/Inventory` |
 | Bán hàng, Đổi trả | POS-01 → 12, DT-01 → 08 | [API sales](../04-system-design/api/sales.md), [API returns](../04-system-design/api/returns.md), [sequence POS-07](../04-system-design/sequences/pos/POS-07-sequence.md) | `Modules/Pos`, `Modules/Returns` |
 | Khách hàng, Khuyến mãi, Báo cáo | KH-01 → 08, KM-01 → 06, BC-01 → 12 | [OpenAPI báo cáo – KH – KM](../04-system-design/api/openapi-report-customer-promotion.yaml), [sequence KH-06/BC-08](../04-system-design/sequences/kh06-bc08.md) | `Modules/Customers`, `Modules/Promotions`, `Modules/Reports` |
@@ -87,10 +87,28 @@ Giao diện: mockup và hướng dẫn trong [04-system-design/ui](../04-system-
 
 ### 3.1. Cách nhóm dùng Issues, Commits, Milestones, Releases, README
 
-- **Issues:** mỗi use case/task là một issue, có người được gán, milestone, nhãn module (`SP`, `POS`, …) và loại việc (`code`, `tài liệu`, `kiểm thử`…). Lỗi dùng mẫu Bug report. `[ẢNH: danh sách issue lọc theo milestone]`
-- **Milestones:** mỗi tuần một sprint (Tuần 3 → Tuần 10), cuối sprint có issue biên bản demo (#32, #68, #100, #192, #241). `[ẢNH: trang Milestones]`
-- **Pull Request & review:** nhánh `feature/*`, `fix/*` → PR vào `develop` → review + CI xanh → merge (ví dụ #207, #286, #294, #305, #310). `[ẢNH: một PR có review và checks]`
-- **Releases:** tag `v1.0.0` trên `main` sinh GitHub Release kèm gói chạy được. `[ẢNH: trang Releases]`
+- **Issues:** mỗi use case/task là một issue, có người được gán, milestone, nhãn module (`SP`, `POS`, …) và loại việc (`code`, `tài liệu`, `kiểm thử`…). Lỗi dùng mẫu Bug report.
+
+  ![Danh sách issue của milestone Tuần 8, có nhãn loại việc và module](assets/github/01-issues-milestone-tuan8.png)
+
+- **Milestones:** mỗi tuần một sprint (Tuần 3 → Tuần 10), cuối sprint có issue biên bản demo (#32, #68, #100, #192, #241).
+
+  ![Các milestone sprint đã hoàn thành 100%](assets/github/02-milestones.png)
+
+- **Pull Request & review:** nhánh `feature/*`, `fix/*` → PR vào `develop` → review + CI xanh → merge (ví dụ #207, #286, #294, #305, #310, #312). PR #312 (tái cấu trúc) được trưởng nhóm approve; commit sửa lỗi phát hiện khi chạy thử được thêm vào cùng PR trước khi merge:
+
+  ![PR #312: review approve và các commit](assets/github/03-pr312-review.png)
+
+  CI chạy tự động trên PR: `Guard`, `Build & test (PostgreSQL 17)` và `E2E POS` đều đạt:
+
+  ![PR #312: 3 job CI/E2E đều đạt](assets/github/04-pr312-checks.png)
+
+- **Releases:** đẩy tag `v1.0.0` trên `main` → workflow `release.yml` build, đóng gói và tạo Release kèm `smartmart-v1.0.0.zip`.
+
+  ![Release SmartMart v1.0.0](assets/github/05-release-v1.0.0.png)
+
+  ![Gói phát hành và người đóng góp](assets/github/06-release-assets.png)
+
 - **README:** giới thiệu, kiến trúc, cách chạy, kiểm thử, quy trình và thành viên ([README](../../README.md)).
 
 Chi tiết quy trình: [00-project-management](../00-project-management/README.md#3-quy-trình-trên-github).
@@ -136,7 +154,11 @@ Nhóm ghi mỗi lần dùng AI theo cấu trúc **AI gợi ý → thành viên k
 
 ### 5.1. Sản phẩm / MVP
 
-`[ẢNH: màn hình POS – assets/ui/pos-cash-1366-viewport.png]` `[ẢNH: hóa đơn K80 – assets/ui/invoice-reprint-1366-viewport.png]` `[ẢNH: báo cáo tồn kho – assets/ui/report-inventory-1366-viewport.png]`
+![Màn hình thanh toán POS](assets/ui/pos-cash-1366-viewport.png)
+
+![In lại hóa đơn K80](assets/ui/invoice-reprint-1366-viewport.png)
+
+![Báo cáo tồn kho](assets/ui/report-inventory-1366-viewport.png)
 
 Kịch bản demo: đăng nhập NK → nhập hàng (NH-04 → 06) → xem tồn và thẻ kho → đăng nhập TN → bán hàng có khuyến mãi, gắn khách tích điểm (POS-01 → 07) → in hóa đơn → trả hàng (DT-02) → đăng nhập AD → xem báo cáo doanh thu, lợi nhuận, tồn kho.
 

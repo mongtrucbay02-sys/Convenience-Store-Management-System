@@ -7,8 +7,8 @@ Khu vực tổng hợp: không tạo nội dung mới, mà trích từ `00`–`0
 | [bao-cao-cuoi-ky.md](bao-cao-cuoi-ky.md) | **Khung báo cáo thống nhất** theo 5 mục gợi ý của giảng viên, có bảng liên hệ lý thuyết Sommerville và minh chứng GitHub |
 | [bao-cao-cuoi-ky_ban-nhap_v1_28-11-2026.docx](bao-cao-cuoi-ky_ban-nhap_v1_28-11-2026.docx) | Bản Word nháp ngày 28/11 (#1) – dàn trang lại theo khung trên |
 | [slides/](slides/) | Slide tổng quan – phân tích (#1), slide kiểm thử – triển khai (#4) |
-| [drafts/](drafts/) | Phần viết riêng của từng thành viên: phân tích thiết kế (#1), POS – DT (#3), kiểm thử – triển khai (#4), khảo sát – giao diện (#6) |
-| [assets/](assets/) | Ảnh giao diện thật (`ui/`), sơ đồ kiến trúc/ERD/màn hình POS – DT (`pos-dt-240/`) |
+| [drafts/](drafts/) | Phần viết riêng của từng thành viên: phân tích thiết kế (#1), SP – NH – KHO (#2), POS – DT (#3), kiểm thử – triển khai (#4), khảo sát – giao diện (#6) |
+| [assets/](assets/) | Ảnh repo GitHub cho mục 3.1 (`github/`), ảnh giao diện thật (`ui/`), sơ đồ kiến trúc/ERD/màn hình POS – DT (`pos-dt-240/`) |
 | [cau-hoi-du-kien.md](cau-hoi-du-kien.md) | Câu hỏi vấn đáp dự kiến và cách trả lời |
 | [doi-chieu-rubric-INFO2005.md](doi-chieu-rubric-INFO2005.md) | Đối chiếu báo cáo, slide, repo với rubric |
 | [checklist-nop-cuoi-ky.md](checklist-nop-cuoi-ky.md) | Checklist nộp bài |
@@ -25,7 +25,7 @@ Khu vực tổng hợp: không tạo nội dung mới, mà trích từ `00`–`0
 
 ## Trước khi nộp
 
-- [ ] Chèn ảnh chụp repo (Issues, Milestones, một PR có review + checks, Releases) vào mục 3.1.
+- [x] Chèn ảnh chụp repo (Issues, Milestones, một PR có review + checks, Releases) vào mục 3.1.
 - [ ] Chèn ảnh demo vào mục 5.1 (có sẵn trong `assets/ui`).
 - [ ] Mỗi thành viên rà lại dòng của mình ở mục 3.3 và nhật ký AI.
-- [ ] Release `v1.0.0` đã tạo trên GitHub; số liệu test trong mục 5.2 lấy từ lượt CI của commit được gắn tag.
+- [x] Release `v1.0.0` đã tạo trên GitHub; số liệu test trong mục 5.2 lấy từ lượt CI của commit được gắn tag.

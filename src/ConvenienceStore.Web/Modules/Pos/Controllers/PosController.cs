@@ -98,21 +98,9 @@ public sealed class PosController : Controller
     private async Task<IActionResult> CartResponseAsync()
     {
         if (Request.Headers["X-Pos-Cart"] != "1") return RedirectToAction(nameof(Index));
-        var error = TempData["Error"] as string;
-        var message = error ?? TempData["Success"] as string;
+        ViewData["CartMessage"] = TempData["Error"] ?? TempData["Success"];
         Response.Headers.CacheControl = "no-store";
-        var cart = await _cart.GetCartAsync();
-        string Money(long value) => value.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) + " đ";
-        return Json(new {
-            message, success = error is null, cart.TotalQuantity, cart.PromotionsChanged,
-            subtotalText = Money(cart.Subtotal), discountText = Money(cart.Discount),
-            totalText = Money(cart.Total), hasDiscount = cart.Discount > 0,
-            items = cart.Items.Select(item => new {
-                productId = item.ProductId.ToString(CultureInfo.InvariantCulture), item.Name, item.Quantity,
-                unitPriceText = Money(item.UnitPrice), totalText = Money(item.Total),
-                discountText = Money(item.Discount), hasDiscount = item.Discount > 0, item.PromotionName
-            })
-        });
+        return PartialView("~/Modules/Pos/Views/Pos/_Cart.cshtml", await _cart.GetCartAsync());
     }
     [HttpPost]
     [ValidateAntiForgeryToken]

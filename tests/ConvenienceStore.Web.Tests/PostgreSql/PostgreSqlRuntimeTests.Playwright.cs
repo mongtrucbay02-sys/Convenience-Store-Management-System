@@ -88,7 +88,7 @@ public sealed partial class PostgreSqlRuntimeTests
                 () => page.Locator(".pos-product form[action*='/Pos/Add'] button[type=submit]").First.ClickAsync(),
                 response => response.Request.Method == "POST" && new Uri(response.Url).AbsolutePath == "/Pos/Add");
             Assert.Equal(200, added.Status);
-            Assert.Contains("application/json", added.Headers["content-type"]);
+            Assert.Contains("text/html", added.Headers["content-type"]);
             await Assertions.Expect(page.Locator(".pos-cart-badge")).ToHaveTextAsync("Giỏ hàng: 1 sản phẩm");
 
             await page.GotoAsync("/Pos/Checkout");

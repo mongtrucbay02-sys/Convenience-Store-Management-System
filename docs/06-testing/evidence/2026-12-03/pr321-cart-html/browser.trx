@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="560cc833-b159-4408-acea-47e3085a097b" name="Admin@LAPTOP-12OGD3V1 2026-12-03 02:18:14" runUser="LAPTOP-12OGD3V1\Admin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T02:18:14.9121047+07:00" queuing="2026-12-03T02:18:14.9121053+07:00" start="2026-12-03T02:17:35.3939884+07:00" finish="2026-12-03T02:18:30.1019219+07:00" />
+  <TestSettings name="default" id="505b8c86-2485-4626-84d5-a27612b45b6a">
+    <Deployment runDeploymentRoot="Admin_LAPTOP-12OGD3V1_2026-12-03_02_18_14" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c56bf920-75cc-44d9-911d-3ae743d5261f" testId="da1c3128-b3cd-efc8-1b29-a11f4dbbb929" testName="ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.PosCartHtml_QuantityValidationAndLostResponseRecoveryPreserveCommittedCart" computerName="LAPTOP-12OGD3V1" duration="00:00:13.5918925" startTime="2026-12-03T02:18:14.8799530+07:00" endTime="2026-12-03T02:18:29.9524326+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c56bf920-75cc-44d9-911d-3ae743d5261f" />
+    <UnitTestResult executionId="64c03a5b-bb19-4143-82fd-c105fbc1205b" testId="11aba412-f596-8d97-5d88-4736de6af299" testName="ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation(browserTarget: &quot;chromium&quot;)" computerName="LAPTOP-12OGD3V1" duration="00:00:30.9393926" startTime="2026-12-03T02:17:38.3550868+07:00" endTime="2026-12-03T02:18:14.8415009+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="64c03a5b-bb19-4143-82fd-c105fbc1205b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation(browserTarget: &quot;chromium&quot;)" storage="c:\users\admin\documents\codex\2026-11-02\ng-i-ph-tr-ch-5\work\smartmart-main-check-20261202\tests\conveniencestore.web.tests\bin\release\net10.0\conveniencestore.web.tests.dll" id="11aba412-f596-8d97-5d88-4736de6af299">
+      <Execution id="64c03a5b-bb19-4143-82fd-c105fbc1205b" />
+      <TestMethod codeBase="C:\Users\Admin\Documents\Codex\2026-11-02\ng-i-ph-tr-ch-5\work\smartmart-main-check-20261202\tests\ConvenienceStore.Web.Tests\bin\Release\net10.0\ConvenienceStore.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests" name="PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation" />
+    </UnitTest>
+    <UnitTest name="ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.PosCartHtml_QuantityValidationAndLostResponseRecoveryPreserveCommittedCart" storage="c:\users\admin\documents\codex\2026-11-02\ng-i-ph-tr-ch-5\work\smartmart-main-check-20261202\tests\conveniencestore.web.tests\bin\release\net10.0\conveniencestore.web.tests.dll" id="da1c3128-b3cd-efc8-1b29-a11f4dbbb929">
+      <Execution id="c56bf920-75cc-44d9-911d-3ae743d5261f" />
+      <TestMethod codeBase="C:\Users\Admin\Documents\Codex\2026-11-02\ng-i-ph-tr-ch-5\work\smartmart-main-check-20261202\tests\ConvenienceStore.Web.Tests\bin\Release\net10.0\ConvenienceStore.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests" name="PosCartHtml_QuantityValidationAndLostResponseRecoveryPreserveCommittedCart" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="da1c3128-b3cd-efc8-1b29-a11f4dbbb929" executionId="c56bf920-75cc-44d9-911d-3ae743d5261f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11aba412-f596-8d97-5d88-4736de6af299" executionId="64c03a5b-bb19-4143-82fd-c105fbc1205b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.01] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.51]   Discovering: ConvenienceStore.Web.Tests&#xD;
+[xUnit.net 00:00:01.24]   Discovered:  ConvenienceStore.Web.Tests&#xD;
+[xUnit.net 00:00:01.33]   Starting:    ConvenienceStore.Web.Tests&#xD;
+[xUnit.net 00:00:53.09]   Finished:    ConvenienceStore.Web.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

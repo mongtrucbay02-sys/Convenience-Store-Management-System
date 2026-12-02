@@ -62,10 +62,4 @@ public sealed class ReturnOrdersController(ReturnOrderService service) : Control
     [HttpGet("Receipts/{id:long}")]
     public async Task<IActionResult> Receipt(long id,CancellationToken ct)=>
         View("~/Modules/Returns/Views/Receipt.cshtml",await service.ReceiptAsync(id,User,ct));
-    [HttpGet("Exchange")]
-    public async Task<IActionResult> Exchange(long invoiceId,CancellationToken ct)
-    {
-        await service.FormAsync(invoiceId,User,ct);
-        return View("~/Modules/Returns/Views/Exchange.cshtml",invoiceId);
-    }
 }

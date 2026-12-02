@@ -39,7 +39,7 @@
     @if (preview.NeedsApproval)
     {
         <div class="return-warning">
-            Phiếu sẽ ở trạng thái CHỜ DUYỆT theo DT-06. Chưa hoàn tiền, chưa thay đổi tồn kho hoặc điểm.
+            Không thể lập phiếu cho giao dịch này vì luồng duyệt ngoại lệ đã tạm ngừng.
             @if (preview.Expired)
             {
                 <p>Quá thời hạn đổi trả.</p>
@@ -54,24 +54,24 @@
             }
         </div>
     }
-    <form method="post" asp-controller="ReturnOrders" asp-action="Create">
-        <input type="hidden" name="Request.InvoiceId" value="@Model.Request.InvoiceId" />
-        <input type="hidden" name="Request.ConfirmationToken" value="@preview.ConfirmationToken" />
-        @for (int i = 0; i < Model.Request.Lines.Count; i++)
-        {
-            var line = Model.Request.Lines[i];
-            <input type="hidden" name="Request.Lines[@i].ProductId" value="@line.ProductId" />
-            <input type="hidden" name="Request.Lines[@i].Quantity" value="@line.Quantity" />
-            <input type="hidden" name="Request.Lines[@i].Reason" value="@line.Reason" />
-            <input type="hidden" name="Request.Lines[@i].Note" value="@line.Note" />
-            <input type="hidden" name="Request.Lines[@i].Condition" value="@line.Condition" />
-            <input type="hidden" name="Request.Lines[@i].Handling" value="@line.Handling" />
-        }
-        @if (!preview.NeedsApproval)
-        {
+    else
+    {
+        <form method="post" asp-controller="ReturnOrders" asp-action="Create">
+            <input type="hidden" name="Request.InvoiceId" value="@Model.Request.InvoiceId" />
+            <input type="hidden" name="Request.ConfirmationToken" value="@preview.ConfirmationToken" />
+            @for (int i = 0; i < Model.Request.Lines.Count; i++)
+            {
+                var line = Model.Request.Lines[i];
+                <input type="hidden" name="Request.Lines[@i].ProductId" value="@line.ProductId" />
+                <input type="hidden" name="Request.Lines[@i].Quantity" value="@line.Quantity" />
+                <input type="hidden" name="Request.Lines[@i].Reason" value="@line.Reason" />
+                <input type="hidden" name="Request.Lines[@i].Note" value="@line.Note" />
+                <input type="hidden" name="Request.Lines[@i].Condition" value="@line.Condition" />
+                <input type="hidden" name="Request.Lines[@i].Handling" value="@line.Handling" />
+            }
             <label><input type="checkbox" name="Request.CashConfirmed" value="true" required /> Xác nhận hoàn tiền mặt khi phiếu hoàn tất</label>
-        }
-        <button type="submit">@(preview.NeedsApproval ? "Gửi chờ duyệt" : "Hoàn tất phiếu trả")</button>
-        <a asp-controller="ReturnOrders" asp-action="New" asp-route-invoiceId="@preview.InvoiceId">Quay lại chọn hàng</a>
-    </form>
+            <button type="submit">Hoàn tất phiếu trả</button>
+        </form>
+    }
+    <a asp-controller="ReturnOrders" asp-action="New" asp-route-invoiceId="@preview.InvoiceId">Quay lại chọn hàng</a>
 </div>

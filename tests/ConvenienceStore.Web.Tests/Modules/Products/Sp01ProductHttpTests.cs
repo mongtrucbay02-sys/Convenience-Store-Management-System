@@ -41,7 +41,8 @@ public sealed class Sp01ProductHttpTests(CsdlPostgreSqlTam db) : IClassFixture<C
         Assert.Equal(count, list.GetArrayLength());
         Assert.All(list.EnumerateArray(), row => {
             Assert.Equal(7, row.GetProperty("tonKho").GetInt32());
-            Assert.Equal(seesCost ? JsonValueKind.Number : JsonValueKind.Null, row.GetProperty("giaVon").ValueKind);
+            Assert.Equal(seesCost, row.TryGetProperty("giaVon", out var cost));
+            if (seesCost) Assert.Equal(JsonValueKind.Number, cost.ValueKind);
             Assert.Equal(ids.Category, row.GetProperty("danhMuc").GetProperty("id").GetInt64());
         });
         Assert.Equal(role == "TN" ? 10000 : 20000, list[0].GetProperty("giaBan").GetInt32());

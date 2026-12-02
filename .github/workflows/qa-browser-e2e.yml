@@ -5,12 +5,23 @@ on:
   push:
     branches: [develop]
   workflow_dispatch:
+  workflow_call:
+    outputs:
+      artifact_id:
+        description: Immutable browser artifact ID
+        value: ${{ jobs.pos-browser.outputs.artifact_id }}
+      artifact_digest:
+        description: Browser ZIP SHA-256 from upload-artifact
+        value: ${{ jobs.pos-browser.outputs.artifact_digest }}
+      evidence_binding:
+        description: Verified source, checkout, run, attempt and manifest binding
+        value: ${{ jobs.pos-browser.outputs.evidence_binding }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: qa-browser-${{ github.event.pull_request.number || github.ref }}
+  group: qa-browser-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -18,6 +29,10 @@ jobs:
     name: Browser POS cashier -> receipt (isolated PG17)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+      evidence_binding: ${{ steps.bind.outputs.binding }}
     services:
       postgres:
         image: postgres:17-alpine
@@ -48,9 +63,9 @@ jobs:
         run: dotnet restore ConvenienceStoreManagement.slnx
       - name: Build app and tests
         run: dotnet build ConvenienceStoreManagement.slnx -c Release --no-restore
-      - name: Install Chromium and OS libraries
+      - name: Install Chromium, Chrome, Edge, Firefox and OS libraries
         shell: pwsh
-        run: ./tests/ConvenienceStore.Web.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+        run: ./tests/ConvenienceStore.Web.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium chrome msedge firefox
       - name: Run real-browser test on disposable local database
         env:
           ConnectionStrings__CuaHangPostgreSqlTest: "Host=127.0.0.1;Port=${{ job.services.postgres.ports['5432'] }};Database=postgres;Username=postgres;Password=ci-only-postgres-password;Pooling=false;"
@@ -66,7 +81,11 @@ jobs:
       - name: Record tested source and evidence checksums
         if: always()
         run: python3 scripts/ci/write-qa-evidence.py artifacts/browser-e2e
+      - name: Bind actual browser evidence to this job
+        id: bind
+        run: python3 scripts/ci/emit-candidate-evidence.py browser artifacts/browser-e2e
       - name: Upload browser TRX, traces and redacted synthetic screenshots
+        id: upload
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

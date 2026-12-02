@@ -1,5 +1,9 @@
 # 06 — Kiểm thử
 
+## Đầu mối QA hiện hành
+
+[QA status](qa-acceptance-status-20261128.md), [rolling report](test-reports/2026-11-27-qa-regression.md) và [evidence index](test-reports/evidence/README.md) phân biệt b3159dd8 (904/1), 139b28dd (915/4) và c4efad30 (915/4 + NFR schema v2) theo đúng source/run. C4 là snapshot trước remediation RV308, không phải PASS cho HEAD mới. [Owner/retest RV308](pr308-remediation-handoff-20261129.md) và [đối chiếu nguồn SRS](test-cases/srs-reference-review-20261129.json) giữ acceptance/human review/Release HOLD riêng. Các đợt bên dưới là lịch sử có ngày/SHA, không mô tả runtime hiện hành.
+
 > **Trục chính:** 01 Khảo sát → 02 Định nghĩa sản phẩm → 03 Yêu cầu → 04 Thiết kế → 05 Hiện thực → **06 Kiểm thử** → 07 Triển khai → 08 Nghiệm thu
 
 ## Mục đích
@@ -20,8 +24,8 @@ Chứng minh hệ thống **làm đúng yêu cầu** ở `03` và **đúng thi�
 | [`test-reports/2026-11-24-supabase-smoke.md`](test-reports/2026-11-24-supabase-smoke.md) | Kiểm tra workflow Supabase chỉ đọc và các ca thiếu cấu hình/schema | PostgreSQL riêng và Supabase thật đều đọc được 34/34 đối tượng; GitHub workflow chưa chạy |
 | [`test-reports/2026-11-23-supabase-entities.md`](test-reports/2026-11-23-supabase-entities.md) | Catalog Supabase 31 bảng, SELECT chỉ đọc và hồi quy model MySQL | Ánh xạ đã kiểm tra; E2E PostgreSQL/staging chưa xác nhận |
 | [`test-reports/2026-11-23-postgresql-runtime.md`](test-reports/2026-11-23-postgresql-runtime.md) | Chuyển SQL PostgreSQL, test ghi/HTTP/publish và trạng thái Supabase/staging | 759/759 Release đạt cục bộ; CI mới/staging chưa xác nhận |
-| `test-plan.md` | Chiến lược: unit / integration / API / UI, môi trường, tiêu chí đạt | Chưa có |
-| `test-cases/` | Test case thủ công theo module, mã `TC-<module>-xx`, liên kết mã chức năng | Chưa có |
+| [test-plan.md](test-plan.md) | Chiến lược: unit / integration / API / UI, môi trường, tiêu chí đạt | Đã có; release/human acceptance chưa hoàn tất |
+| [test-cases/](test-cases/candidate-regression.md) | Mapping27 Must, method/result và NFR-BM theo source riêng | Đã có mapping; không đồng nghĩa mọi UC đã nghiệm thu |
 | `automated-tests.md` | Mô tả bộ test tự động trong `tests/ConvenienceStore.Web.Tests/` và cách chạy `dotnet test` | Chưa có |
 | [`ci-github-actions.md`](ci-github-actions.md) | CI .NET 10/PostgreSQL 17 riêng cho PR, kết quả TRX và cách bật check bắt buộc sau khi chạy thật | Đã viết workflow; chờ run GitHub/review |
 | [`test-reports/`](test-reports/2026-11-22-integration-ui-e2e.md) | Kết quả từng đợt kiểm thử (`YYYY-MM-DD-<dot>.md`) | Có báo cáo tích hợp/UI ngày 22/11/2026, đang review |

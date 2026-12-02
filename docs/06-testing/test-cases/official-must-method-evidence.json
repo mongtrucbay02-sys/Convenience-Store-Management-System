@@ -1,0 +1,2437 @@
+{
+  "schema_version": 1,
+  "source_srs": {
+    "pr": 301,
+    "sha": "ecc72e43b37bd02a49f1105783c2d6a07a65c26b",
+    "status": "OPEN_REVIEW_DRAFT_DOCUMENT_NOT_FINAL_APPROVAL",
+    "path": "docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md",
+    "word_path": "docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx",
+    "word_sha256": "bb7ebf1bb0055ed7e859c5d4353b22a81587c511fe63d78eb3640bdc6ab2b07e"
+  },
+  "execution": {
+    "source_sha": "b3159dd817cd17b0a67c9f93a713def62429344a",
+    "checkout_sha": "b3159dd817cd17b0a67c9f93a713def62429344a",
+    "workflow_run": 46219441132,
+    "artifact_id": 15292424460,
+    "zip_sha256": "9cd1d0c707c9eefed4a8d5f4295ab9e1e4fdf424009cc1b0ecd3c2992bee38ca",
+    "total": 904,
+    "passed": 904,
+    "failed": 0,
+    "skipped": 0
+  },
+  "meaning": "Selected named results establish only the listed checks, not full use-case acceptance. Tests reused by multiple rows must not be added together as unique tests.",
+  "rows": [
+    {
+      "test_id": "MUST-01",
+      "use_case": "AUTH-01",
+      "title": "Đăng nhập",
+      "issue": 23,
+      "priority": "Must",
+      "actor": "AD/TN/NK",
+      "criterion": "Đăng nhập đúng tạo phiên/quyền; sai mật khẩu lần 5 khóa tạm; tên không tồn tại không tiết lộ tài khoản.",
+      "methods": [
+        "DichVuXacThucTests.DangNhap_DungMatKhau_TaoPhien_TraQuyenVaManHinh",
+        "DichVuXacThucTests.DangNhap_Sai4Lan_401_Lan5_KhoaTam15Phut",
+        "DichVuXacThucTests.DangNhap_KhongCoTenDangNhap_401CungCauVoiSaiMatKhau",
+        "PostgreSqlRuntimeTests.Auth_CreateLoginChangePasswordLogout_AndLockAfterFiveFailures"
+      ],
+      "sources": [
+        {
+          "method": "DichVuXacThucTests.DangNhap_DungMatKhau_TaoPhien_TraQuyenVaManHinh",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuXacThucTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuXacThucTests.DangNhap_Sai4Lan_401_Lan5_KhoaTam15Phut",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuXacThucTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuXacThucTests.DangNhap_KhongCoTenDangNhap_401CungCauVoiSaiMatKhau",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuXacThucTests.cs"
+          ]
+        },
+        {
+          "method": "PostgreSqlRuntimeTests.Auth_CreateLoginChangePasswordLogout_AndLockAfterFiveFailures",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Auth_CreateLoginChangePasswordLogout_AndLockAfterFiveFailures",
+          "short_method": "PostgreSqlRuntimeTests.Auth_CreateLoginChangePasswordLogout_AndLockAfterFiveFailures",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Auth_CreateLoginChangePasswordLogout_AndLockAfterFiveFailures",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "DangNhap_KhongCoTenDangNhap_401CungCauVoiSaiMatKhau",
+          "short_method": "DichVuXacThucTests.DangNhap_KhongCoTenDangNhap_401CungCauVoiSaiMatKhau",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DangNhap_KhongCoTenDangNhap_401CungCauVoiSaiMatKhau",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "DangNhap_DungMatKhau_TaoPhien_TraQuyenVaManHinh",
+          "short_method": "DichVuXacThucTests.DangNhap_DungMatKhau_TaoPhien_TraQuyenVaManHinh",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DangNhap_DungMatKhau_TaoPhien_TraQuyenVaManHinh",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "DangNhap_Sai4Lan_401_Lan5_KhoaTam15Phut",
+          "short_method": "DichVuXacThucTests.DangNhap_Sai4Lan_401_Lan5_KhoaTam15Phut",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DangNhap_Sai4Lan_401_Lan5_KhoaTam15Phut",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 4,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Đối chiếu mọi E của SRS và runtime role cuối; chưa là UAT."
+    },
+    {
+      "test_id": "MUST-02",
+      "use_case": "AUTH-02",
+      "title": "Đăng xuất",
+      "issue": 24,
+      "priority": "Must",
+      "actor": "Người đã đăng nhập",
+      "criterion": "Phiên bị hủy không tái sử dụng; hủy đúng giỏ đang bán của người đăng xuất, không ảnh hưởng giỏ mới khi replay.",
+      "methods": [
+        "DichVuXacThucTests.DangXuat_HuyPhien_KhongDungLaiDuoc",
+        "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart"
+      ],
+      "sources": [
+        {
+          "method": "DichVuXacThucTests.DangXuat_HuyPhien_KhongDungLaiDuoc",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuXacThucTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuXacThucTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "short_method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart(hasItems: True, directCancel: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "short_method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart(hasItems: False, directCancel: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "short_method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart(hasItems: False, directCancel: True)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "short_method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart(hasItems: True, directCancel: True)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "DangXuat_HuyPhien_KhongDungLaiDuoc",
+          "short_method": "DichVuXacThucTests.DangXuat_HuyPhien_KhongDungLaiDuoc",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DangXuat_HuyPhien_KhongDungLaiDuoc",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 5,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Review tiêu chí và exact-role còn chờ."
+    },
+    {
+      "test_id": "MUST-03",
+      "use_case": "AUTH-03",
+      "title": "Đổi mật khẩu",
+      "issue": 25,
+      "priority": "Must",
+      "actor": "Người đã đăng nhập/forced-change",
+      "criterion": "Mật khẩu mới hợp lệ thay mật khẩu cũ; sai mật khẩu hiện tại bị từ chối; forced-change chặn MVC/API cho tới khi đổi.",
+      "methods": [
+        "DichVuXacThucTests.DoiMatKhau_ThanhCong_MatKhauCuHetDung_TatCoBatBuoc",
+        "DichVuXacThucTests.DoiMatKhau_SaiMatKhauHienTai_422SaiMatKhauHienTai",
+        "DichVuXacThucTests.DoiMatKhau_KhongDatChinhSach_VaKhongKhop_BaoTungTruong",
+        "PostgreSqlRuntimeTests.SM01_ForcedPassword_BlocksMvcAndApi_ThenAllowsChangeAndLogout"
+      ],
+      "sources": [
+        {
+          "method": "DichVuXacThucTests.DoiMatKhau_ThanhCong_MatKhauCuHetDung_TatCoBatBuoc",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuXacThucTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuXacThucTests.DoiMatKhau_SaiMatKhauHienTai_422SaiMatKhauHienTai",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuXacThucTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuXacThucTests.DoiMatKhau_KhongDatChinhSach_VaKhongKhop_BaoTungTruong",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuXacThucTests.cs"
+          ]
+        },
+        {
+          "method": "PostgreSqlRuntimeTests.SM01_ForcedPassword_BlocksMvcAndApi_ThenAllowsChangeAndLogout",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/IntegrationRegressionTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "SM01_ForcedPassword_BlocksMvcAndApi_ThenAllowsChangeAndLogout",
+          "short_method": "PostgreSqlRuntimeTests.SM01_ForcedPassword_BlocksMvcAndApi_ThenAllowsChangeAndLogout",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.SM01_ForcedPassword_BlocksMvcAndApi_ThenAllowsChangeAndLogout",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "DoiMatKhau_KhongDatChinhSach_VaKhongKhop_BaoTungTruong",
+          "short_method": "DichVuXacThucTests.DoiMatKhau_KhongDatChinhSach_VaKhongKhop_BaoTungTruong",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DoiMatKhau_KhongDatChinhSach_VaKhongKhop_BaoTungTruong",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "DoiMatKhau_ThanhCong_MatKhauCuHetDung_TatCoBatBuoc",
+          "short_method": "DichVuXacThucTests.DoiMatKhau_ThanhCong_MatKhauCuHetDung_TatCoBatBuoc",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DoiMatKhau_ThanhCong_MatKhauCuHetDung_TatCoBatBuoc",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "DoiMatKhau_SaiMatKhauHienTai_422SaiMatKhauHienTai",
+          "short_method": "DichVuXacThucTests.DoiMatKhau_SaiMatKhauHienTai_422SaiMatKhauHienTai",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.DoiMatKhau_SaiMatKhauHienTai_422SaiMatKhauHienTai",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 4,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "WR-07/08 và exact-role thuộc #293; không lấy service PASS thay runtime acceptance."
+    },
+    {
+      "test_id": "MUST-04",
+      "use_case": "AUTH-05",
+      "title": "Xem danh sách tài khoản",
+      "issue": 26,
+      "priority": "Must",
+      "actor": "AD",
+      "criterion": "Tìm kiếm/lọc/phân trang/sắp xếp; ký tự đặc biệt không làm hỏng truy vấn; tham số sai bị từ chối.",
+      "methods": [
+        "DichVuTaiKhoanTests.XemDanhSach_TimKiemLocPhanTrangSapXep",
+        "DichVuTaiKhoanTests.XemDanhSach_KyTuDacBietTrongTuKhoa_KhongLamHongTruyVan",
+        "DichVuTaiKhoanTests.XemDanhSach_ThamSoSai_422"
+      ],
+      "sources": [
+        {
+          "method": "DichVuTaiKhoanTests.XemDanhSach_TimKiemLocPhanTrangSapXep",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuTaiKhoanTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuTaiKhoanTests.XemDanhSach_KyTuDacBietTrongTuKhoa_KhongLamHongTruyVan",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuTaiKhoanTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuTaiKhoanTests.XemDanhSach_ThamSoSai_422",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuTaiKhoanTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "XemDanhSach_TimKiemLocPhanTrangSapXep",
+          "short_method": "DichVuTaiKhoanTests.XemDanhSach_TimKiemLocPhanTrangSapXep",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.XemDanhSach_TimKiemLocPhanTrangSapXep",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "XemDanhSach_ThamSoSai_422",
+          "short_method": "DichVuTaiKhoanTests.XemDanhSach_ThamSoSai_422",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.XemDanhSach_ThamSoSai_422(sort: null, vaiTro: \"QL\", trangThai: null, truongLoi: \"vaiTro\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "XemDanhSach_KyTuDacBietTrongTuKhoa_KhongLamHongTruyVan",
+          "short_method": "DichVuTaiKhoanTests.XemDanhSach_KyTuDacBietTrongTuKhoa_KhongLamHongTruyVan",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.XemDanhSach_KyTuDacBietTrongTuKhoa_KhongLamHongTruyVan",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "XemDanhSach_ThamSoSai_422",
+          "short_method": "DichVuTaiKhoanTests.XemDanhSach_ThamSoSai_422",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.XemDanhSach_ThamSoSai_422(sort: null, vaiTro: null, trangThai: \"KHOA_TAM\", truongLoi: \"trangThai\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "XemDanhSach_ThamSoSai_422",
+          "short_method": "DichVuTaiKhoanTests.XemDanhSach_ThamSoSai_422",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.XemDanhSach_ThamSoSai_422(sort: \"matKhau\", vaiTro: null, trangThai: null, truongLoi: \"sort\")",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 5,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Các method chọn ở tầng dịch vụ; cần HTTP role-negative và full SRS sign-off."
+    },
+    {
+      "test_id": "MUST-05",
+      "use_case": "AUTH-06",
+      "title": "Tạo tài khoản",
+      "issue": 27,
+      "priority": "Must",
+      "actor": "AD/bootstrap được phép",
+      "criterion": "Tài khoản mới bắt buộc đổi mật khẩu, mật khẩu được băm; trùng tên/SĐT/email bị từ chối; bootstrap chạy lại không thêm Admin.",
+      "methods": [
+        "DichVuTaiKhoanTests.Tao_ThanhCong_HoatDong_BatBuocDoiMatKhau_MatKhauDaBam",
+        "DichVuTaiKhoanTests.Tao_TrungTenDangNhap_KhongPhanBietHoaThuong_409",
+        "DichVuTaiKhoanTests.Tao_TrungSoDienThoaiVaEmail_409TrungDuLieu",
+        "KhoiTaoAdminDauTienTests.ChayLai_KhongTaoTrung"
+      ],
+      "sources": [
+        {
+          "method": "DichVuTaiKhoanTests.Tao_ThanhCong_HoatDong_BatBuocDoiMatKhau_MatKhauDaBam",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuTaiKhoanTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuTaiKhoanTests.Tao_TrungTenDangNhap_KhongPhanBietHoaThuong_409",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuTaiKhoanTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuTaiKhoanTests.Tao_TrungSoDienThoaiVaEmail_409TrungDuLieu",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuTaiKhoanTests.cs"
+          ]
+        },
+        {
+          "method": "KhoiTaoAdminDauTienTests.ChayLai_KhongTaoTrung",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/KhoiTaoAdminDauTienTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "Tao_TrungTenDangNhap_KhongPhanBietHoaThuong_409",
+          "short_method": "DichVuTaiKhoanTests.Tao_TrungTenDangNhap_KhongPhanBietHoaThuong_409",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.Tao_TrungTenDangNhap_KhongPhanBietHoaThuong_409",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "Tao_ThanhCong_HoatDong_BatBuocDoiMatKhau_MatKhauDaBam",
+          "short_method": "DichVuTaiKhoanTests.Tao_ThanhCong_HoatDong_BatBuocDoiMatKhau_MatKhauDaBam",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.Tao_ThanhCong_HoatDong_BatBuocDoiMatKhau_MatKhauDaBam",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.KhoiTaoAdminDauTienTests",
+          "method": "ChayLai_KhongTaoTrung",
+          "short_method": "KhoiTaoAdminDauTienTests.ChayLai_KhongTaoTrung",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.KhoiTaoAdminDauTienTests.ChayLai_KhongTaoTrung",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "Tao_TrungSoDienThoaiVaEmail_409TrungDuLieu",
+          "short_method": "DichVuTaiKhoanTests.Tao_TrungSoDienThoaiVaEmail_409TrungDuLieu",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.Tao_TrungSoDienThoaiVaEmail_409TrungDuLieu",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 4,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "WR-07 bootstrap/race và TO-BE ACL chưa được chứng minh bởi các case này."
+    },
+    {
+      "test_id": "MUST-06",
+      "use_case": "AUTH-10",
+      "title": "Gán vai trò và phân quyền",
+      "issue": 28,
+      "priority": "Must",
+      "actor": "AD",
+      "criterion": "Đúng ma trận 27 quyền; đổi vai trò tăng version; không hạ Admin hoạt động cuối; role sai/tài khoản không có bị từ chối.",
+      "methods": [
+        "QuyenVaTokenTests.MaQuyen_Du27Ma_KhongTrung",
+        "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+        "DichVuTaiKhoanTests.GanVaiTro_DoiVaiTro_TangPhienBan",
+        "DichVuTaiKhoanTests.GanVaiTro_HaAdminCuoiCung_409",
+        "DichVuTaiKhoanTests.GanVaiTro_VaiTroSai_422_TaiKhoanKhongCo_404"
+      ],
+      "sources": [
+        {
+          "method": "QuyenVaTokenTests.MaQuyen_Du27Ma_KhongTrung",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/QuyenVaTokenTests.cs"
+          ]
+        },
+        {
+          "method": "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/QuyenVaTokenTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuTaiKhoanTests.GanVaiTro_DoiVaiTro_TangPhienBan",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuTaiKhoanTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuTaiKhoanTests.GanVaiTro_HaAdminCuoiCung_409",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuTaiKhoanTests.cs"
+          ]
+        },
+        {
+          "method": "DichVuTaiKhoanTests.GanVaiTro_VaiTroSai_422_TaiKhoanKhongCo_404",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuTaiKhoanTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests",
+          "method": "BangQuyen_DungMaTranDacTa",
+          "short_method": "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"AD\", quyen: \"BAN_HANG\", coQuyen: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests",
+          "method": "BangQuyen_DungMaTranDacTa",
+          "short_method": "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"TN\", quyen: \"BAN_HANG\", coQuyen: True)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "GanVaiTro_DoiVaiTro_TangPhienBan",
+          "short_method": "DichVuTaiKhoanTests.GanVaiTro_DoiVaiTro_TangPhienBan",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.GanVaiTro_DoiVaiTro_TangPhienBan",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests",
+          "method": "BangQuyen_DungMaTranDacTa",
+          "short_method": "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"NK\", quyen: \"PHIEU_NHAP_LAP\", coQuyen: True)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "GanVaiTro_VaiTroSai_422_TaiKhoanKhongCo_404",
+          "short_method": "DichVuTaiKhoanTests.GanVaiTro_VaiTroSai_422_TaiKhoanKhongCo_404",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.GanVaiTro_VaiTroSai_422_TaiKhoanKhongCo_404",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests",
+          "method": "BangQuyen_DungMaTranDacTa",
+          "short_method": "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"TN\", quyen: \"TAI_KHOAN_CA_NHAN\", coQuyen: True)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests",
+          "method": "BangQuyen_DungMaTranDacTa",
+          "short_method": "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"NK\", quyen: \"KIEM_KE_XUAT_HUY_DUYET\", coQuyen: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests",
+          "method": "GanVaiTro_HaAdminCuoiCung_409",
+          "short_method": "DichVuTaiKhoanTests.GanVaiTro_HaAdminCuoiCung_409",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuTaiKhoanTests.GanVaiTro_HaAdminCuoiCung_409",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests",
+          "method": "BangQuyen_DungMaTranDacTa",
+          "short_method": "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"AD\", quyen: \"QUAN_TRI_TAI_KHOAN\", coQuyen: True)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests",
+          "method": "BangQuyen_DungMaTranDacTa",
+          "short_method": "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"TN\", quyen: \"QUAN_TRI_TAI_KHOAN\", coQuyen: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests",
+          "method": "MaQuyen_Du27Ma_KhongTrung",
+          "short_method": "QuyenVaTokenTests.MaQuyen_Du27Ma_KhongTrung",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.MaQuyen_Du27Ma_KhongTrung",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests",
+          "method": "BangQuyen_DungMaTranDacTa",
+          "short_method": "QuyenVaTokenTests.BangQuyen_DungMaTranDacTa",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.QuyenVaTokenTests.BangQuyen_DungMaTranDacTa(vaiTro: \"AD\", quyen: \"PHIEU_NHAP_LAP\", coQuyen: True)",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 12,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Effective database ACL/role transition cần #293; không coi claims là quyền DB."
+    },
+    {
+      "test_id": "MUST-07",
+      "use_case": "SP-01",
+      "title": "Xem/tìm/lọc sản phẩm",
+      "issue": 56,
+      "priority": "Must",
+      "actor": "AD/NK/TN theo projection",
+      "criterion": "Tìm không dấu và lọc/tồn đúng; phiên và role áp trước khi trả dữ liệu; query sai dùng error contract.",
+      "methods": [
+        "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+        "Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql",
+        "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+        "Sp01ProductPostgreSqlTests.AccentsStablePagesCurrentPriceAndCancellationTranslateOnPostgreSql"
+      ],
+      "sources": [
+        {
+          "method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp01ProductHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp01ProductHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp01ProductHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp01ProductPostgreSqlTests.AccentsStablePagesCurrentPriceAndCancellationTranslateOnPostgreSql",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp01ProductPostgreSqlTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"giaBanTu=200&giaBanDen=100\", status: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "SearchFiltersStockAndRoleProjectionUsePostgreSql",
+          "short_method": "Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql(role: \"AD\", count: 2, seesCost: True)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"unknownFilter=1\", status: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "RealSessionEnforcesListAccess",
+          "short_method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.RealSessionEnforcesListAccess(actor: \"TN\", status: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"sort=tenSanPham;DROP TABLE san_pham\", status: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductPostgreSqlTests",
+          "method": "AccentsStablePagesCurrentPriceAndCancellationTranslateOnPostgreSql",
+          "short_method": "Sp01ProductPostgreSqlTests.AccentsStablePagesCurrentPriceAndCancellationTranslateOnPostgreSql",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductPostgreSqlTests.AccentsStablePagesCurrentPriceAndCancellationTranslateOnPostgreSql",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "RealSessionEnforcesListAccess",
+          "short_method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.RealSessionEnforcesListAccess(actor: \"FORGED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"page=nope\", status: 400)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "RealSessionEnforcesListAccess",
+          "short_method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.RealSessionEnforcesListAccess(actor: \"NK\", status: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"size=-1\", status: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "SearchFiltersStockAndRoleProjectionUsePostgreSql",
+          "short_method": "Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql(role: \"NK\", count: 2, seesCost: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "RealSessionEnforcesListAccess",
+          "short_method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.RealSessionEnforcesListAccess(actor: \"AD\", status: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "RealSessionEnforcesListAccess",
+          "short_method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.RealSessionEnforcesListAccess(actor: \"FORCED\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "RealSessionEnforcesListAccess",
+          "short_method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.RealSessionEnforcesListAccess(actor: \"REVOKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"giaBanTu=-1\", status: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"page=2147483647&size=100\", status: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "RealSessionEnforcesListAccess",
+          "short_method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.RealSessionEnforcesListAccess(actor: \"EXPIRED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "RealSessionEnforcesListAccess",
+          "short_method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.RealSessionEnforcesListAccess(actor: \"LOCKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"trangThai=INVALID\", status: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"sort=giaVon\", status: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "SearchFiltersStockAndRoleProjectionUsePostgreSql",
+          "short_method": "Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.SearchFiltersStockAndRoleProjectionUsePostgreSql(role: \"TN\", count: 1, seesCost: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "InvalidQueryUsesSafeErrorContract",
+          "short_method": "Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.InvalidQueryUsesSafeErrorContract(query: \"page=0\", status: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests",
+          "method": "RealSessionEnforcesListAccess",
+          "short_method": "Sp01ProductHttpTests.RealSessionEnforcesListAccess",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp01ProductHttpTests.RealSessionEnforcesListAccess(actor: null, status: 401)",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 23,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Chưa thay nghiệm thu từng E/SRS và môi trường phát hành."
+    },
+    {
+      "test_id": "MUST-08",
+      "use_case": "SP-03",
+      "title": "Thêm sản phẩm",
+      "issue": 58,
+      "priority": "Must",
+      "actor": "AD/NK được phép; TN/anonymous âm quyền",
+      "criterion": "Tạo đọc lại đúng; mã trùng không thêm; giá/tồn khởi tạo atomic; thiếu CSRF và cạnh tranh trùng mã không ghi dở.",
+      "methods": [
+        "Sp03ProductHttpTests.CreateReadBackAndDuplicateCodeRespectInitialPriceOnly",
+        "Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation",
+        "Sp03ProductHttpTests.ValidationHiddenCategoryCsrfAndDuplicateRaceAreAtomic",
+        "Sp03ProductPostgreSqlTests.InventoryFailureRollsBackProductAndInitialPrice"
+      ],
+      "sources": [
+        {
+          "method": "Sp03ProductHttpTests.CreateReadBackAndDuplicateCodeRespectInitialPriceOnly",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp03ProductHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp03ProductHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp03ProductHttpTests.ValidationHiddenCategoryCsrfAndDuplicateRaceAreAtomic",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp03ProductHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp03ProductPostgreSqlTests.InventoryFailureRollsBackProductAndInitialPrice",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp03ProductPostgreSqlTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests",
+          "method": "ValidationHiddenCategoryCsrfAndDuplicateRaceAreAtomic",
+          "short_method": "Sp03ProductHttpTests.ValidationHiddenCategoryCsrfAndDuplicateRaceAreAtomic",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.ValidationHiddenCategoryCsrfAndDuplicateRaceAreAtomic",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests",
+          "method": "RealSessionBlocksUnauthorizedCreation",
+          "short_method": "Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"FORCED\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests",
+          "method": "RealSessionBlocksUnauthorizedCreation",
+          "short_method": "Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"TN\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests",
+          "method": "RealSessionBlocksUnauthorizedCreation",
+          "short_method": "Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: null, status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests",
+          "method": "RealSessionBlocksUnauthorizedCreation",
+          "short_method": "Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"LOCKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductPostgreSqlTests",
+          "method": "InventoryFailureRollsBackProductAndInitialPrice",
+          "short_method": "Sp03ProductPostgreSqlTests.InventoryFailureRollsBackProductAndInitialPrice",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductPostgreSqlTests.InventoryFailureRollsBackProductAndInitialPrice",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests",
+          "method": "RealSessionBlocksUnauthorizedCreation",
+          "short_method": "Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"REVOKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests",
+          "method": "CreateReadBackAndDuplicateCodeRespectInitialPriceOnly",
+          "short_method": "Sp03ProductHttpTests.CreateReadBackAndDuplicateCodeRespectInitialPriceOnly",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.CreateReadBackAndDuplicateCodeRespectInitialPriceOnly(role: \"NK\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests",
+          "method": "RealSessionBlocksUnauthorizedCreation",
+          "short_method": "Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.RealSessionBlocksUnauthorizedCreation(actor: \"EXPIRED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests",
+          "method": "CreateReadBackAndDuplicateCodeRespectInitialPriceOnly",
+          "short_method": "Sp03ProductHttpTests.CreateReadBackAndDuplicateCodeRespectInitialPriceOnly",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp03ProductHttpTests.CreateReadBackAndDuplicateCodeRespectInitialPriceOnly(role: \"AD\")",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 10,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "WR-03/TO-BE effective grants và SRS sign-off còn riêng."
+    },
+    {
+      "test_id": "MUST-09",
+      "use_case": "SP-04",
+      "title": "Sửa sản phẩm",
+      "issue": 59,
+      "priority": "Must",
+      "actor": "AD/NK được phép",
+      "criterion": "Không overpost giá/tồn/mã; ghi song song có đúng 1 thành công và 1 xung đột; metadata/lịch sử hóa đơn được bảo toàn.",
+      "methods": [
+        "Sp04ProductHttpTests.MetadataUpdatePersistsButCannotOverpostPriceStockOrCode",
+        "Sp04ProductHttpTests.ConcurrentHttpUpdatesReturnOneSuccessAndOneConflict",
+        "Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites",
+        "Sp04ProductPostgreSqlTests.InvoiceSnapshotIsPreservedAndUnitCannotChangeAfterStockReachesZero"
+      ],
+      "sources": [
+        {
+          "method": "Sp04ProductHttpTests.MetadataUpdatePersistsButCannotOverpostPriceStockOrCode",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp04ProductHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp04ProductHttpTests.ConcurrentHttpUpdatesReturnOneSuccessAndOneConflict",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp04ProductHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp04ProductHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp04ProductPostgreSqlTests.InvoiceSnapshotIsPreservedAndUnitCannotChangeAfterStockReachesZero",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp04ProductPostgreSqlTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests",
+          "method": "MetadataUpdatePersistsButCannotOverpostPriceStockOrCode",
+          "short_method": "Sp04ProductHttpTests.MetadataUpdatePersistsButCannotOverpostPriceStockOrCode",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests.MetadataUpdatePersistsButCannotOverpostPriceStockOrCode(role: \"AD\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductPostgreSqlTests",
+          "method": "InvoiceSnapshotIsPreservedAndUnitCannotChangeAfterStockReachesZero",
+          "short_method": "Sp04ProductPostgreSqlTests.InvoiceSnapshotIsPreservedAndUnitCannotChangeAfterStockReachesZero",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductPostgreSqlTests.InvoiceSnapshotIsPreservedAndUnitCannotChangeAfterStockReachesZero",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests",
+          "method": "SessionAndPermissionGuardMetadataWrites",
+          "short_method": "Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites(actor: \"REVOKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests",
+          "method": "SessionAndPermissionGuardMetadataWrites",
+          "short_method": "Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites(actor: \"LOCKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests",
+          "method": "MetadataUpdatePersistsButCannotOverpostPriceStockOrCode",
+          "short_method": "Sp04ProductHttpTests.MetadataUpdatePersistsButCannotOverpostPriceStockOrCode",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests.MetadataUpdatePersistsButCannotOverpostPriceStockOrCode(role: \"NK\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests",
+          "method": "SessionAndPermissionGuardMetadataWrites",
+          "short_method": "Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites(actor: \"EXPIRED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests",
+          "method": "ConcurrentHttpUpdatesReturnOneSuccessAndOneConflict",
+          "short_method": "Sp04ProductHttpTests.ConcurrentHttpUpdatesReturnOneSuccessAndOneConflict",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests.ConcurrentHttpUpdatesReturnOneSuccessAndOneConflict",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests",
+          "method": "SessionAndPermissionGuardMetadataWrites",
+          "short_method": "Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites(actor: \"TN\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests",
+          "method": "SessionAndPermissionGuardMetadataWrites",
+          "short_method": "Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites(actor: null, status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests",
+          "method": "SessionAndPermissionGuardMetadataWrites",
+          "short_method": "Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp04ProductHttpTests.SessionAndPermissionGuardMetadataWrites(actor: \"FORCED\", status: 403)",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 10,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Cần review tiêu chí trên SHA phát hành."
+    },
+    {
+      "test_id": "MUST-10",
+      "use_case": "SP-05",
+      "title": "Cập nhật giá bán",
+      "issue": 60,
+      "priority": "Must",
+      "actor": "AD",
+      "criterion": "Giá tức thời/lịch có lịch sử; giá quá khứ/phiên bản cũ/CSRF sai bị từ chối; hai yêu cầu không append giá hai lần.",
+      "methods": [
+        "Sp05PricingHttpTests.ScheduleCancelAndImmediatePriceKeepAuditAndCurrentContract",
+        "Sp05PricingHttpTests.InvalidPastInactiveMissingCrossProductAndCsrfAreRejected",
+        "Sp05PricingHttpTests.ConcurrentPriceRequestsCannotAppendTwice",
+        "Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice"
+      ],
+      "sources": [
+        {
+          "method": "Sp05PricingHttpTests.ScheduleCancelAndImmediatePriceKeepAuditAndCurrentContract",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp05PricingHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp05PricingHttpTests.InvalidPastInactiveMissingCrossProductAndCsrfAreRejected",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp05PricingHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp05PricingHttpTests.ConcurrentPriceRequestsCannotAppendTwice",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp05PricingHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp05PricingHttpTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "short_method": "Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice(actor: \"NK\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "ConcurrentPriceRequestsCannotAppendTwice",
+          "short_method": "Sp05PricingHttpTests.ConcurrentPriceRequestsCannotAppendTwice",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.ConcurrentPriceRequestsCannotAppendTwice",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "short_method": "Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice(actor: null, status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "short_method": "Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice(actor: \"TN\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "short_method": "Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice(actor: \"EXPIRED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "ScheduleCancelAndImmediatePriceKeepAuditAndCurrentContract",
+          "short_method": "Sp05PricingHttpTests.ScheduleCancelAndImmediatePriceKeepAuditAndCurrentContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.ScheduleCancelAndImmediatePriceKeepAuditAndCurrentContract",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "InvalidPastInactiveMissingCrossProductAndCsrfAreRejected",
+          "short_method": "Sp05PricingHttpTests.InvalidPastInactiveMissingCrossProductAndCsrfAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.InvalidPastInactiveMissingCrossProductAndCsrfAreRejected",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "short_method": "Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice(actor: \"FORCED\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "short_method": "Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice(actor: \"LOCKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests",
+          "method": "OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "short_method": "Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp05PricingHttpTests.OnlyRealAdminSessionCanChangeOrCancelPrice(actor: \"REVOKED\", status: 401)",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 10,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Cần review SRS/TO-BE và ảnh hưởng giỏ đang bán cuối."
+    },
+    {
+      "test_id": "MUST-11",
+      "use_case": "SP-07",
+      "title": "Xem danh sách danh mục",
+      "issue": 62,
+      "priority": "Must",
+      "actor": "AD/NK/TN theo policy",
+      "criterion": "HTML/API cùng nội dung; chuỗi không tin cậy được encode; session/query/error contract được áp dụng.",
+      "methods": [
+        "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+        "CategoryHttpFeatureTests.PopulatedPageAndApiAgreeAndEncodeUntrustedCategoryNames",
+        "CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract",
+        "CategoryPostgreSqlTests.StablePagesCountAllAssignedProductsAndDoNotTrackEntities"
+      ],
+      "sources": [
+        {
+          "method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/CategoryHttpFeatureTests.cs"
+          ]
+        },
+        {
+          "method": "CategoryHttpFeatureTests.PopulatedPageAndApiAgreeAndEncodeUntrustedCategoryNames",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/CategoryHttpFeatureTests.cs"
+          ]
+        },
+        {
+          "method": "CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/CategoryHttpFeatureTests.cs"
+          ]
+        },
+        {
+          "method": "CategoryPostgreSqlTests.StablePagesCountAllAssignedProductsAndDoNotTrackEntities",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/CategoryPostgreSqlTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/api/v1/categories\", actor: \"LOCKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/Categories\", actor: \"NK\", status: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "InvalidQueryHasCommonErrorContract",
+          "short_method": "CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract(query: \"page=abc\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/api/v1/categories\", actor: \"EXPIRED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryPostgreSqlTests",
+          "method": "StablePagesCountAllAssignedProductsAndDoNotTrackEntities",
+          "short_method": "CategoryPostgreSqlTests.StablePagesCountAllAssignedProductsAndDoNotTrackEntities",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryPostgreSqlTests.StablePagesCountAllAssignedProductsAndDoNotTrackEntities",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/Categories\", actor: \"LOCKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/api/v1/categories\", actor: \"AD\", status: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/api/v1/categories\", actor: \"REVOKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/Categories\", actor: null, status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "InvalidQueryHasCommonErrorContract",
+          "short_method": "CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract(query: \"size=0\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/Categories\", actor: \"AD\", status: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/Categories\", actor: \"REVOKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/Categories\", actor: \"EXPIRED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/Categories\", actor: \"FORCED\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/api/v1/categories\", actor: \"FORGED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "PopulatedPageAndApiAgreeAndEncodeUntrustedCategoryNames",
+          "short_method": "CategoryHttpFeatureTests.PopulatedPageAndApiAgreeAndEncodeUntrustedCategoryNames",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.PopulatedPageAndApiAgreeAndEncodeUntrustedCategoryNames",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/api/v1/categories\", actor: null, status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/api/v1/categories\", actor: \"FORCED\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "InvalidQueryHasCommonErrorContract",
+          "short_method": "CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract(query: \"page=0\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "InvalidQueryHasCommonErrorContract",
+          "short_method": "CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract(query: \"page=-1\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/Categories\", actor: \"TN\", status: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/api/v1/categories\", actor: \"NK\", status: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/Categories\", actor: \"FORGED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "InvalidQueryHasCommonErrorContract",
+          "short_method": "CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.InvalidQueryHasCommonErrorContract(query: \"page=2147483647&size=100\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests",
+          "method": "BothSurfacesUseRealSessions",
+          "short_method": "CategoryHttpFeatureTests.BothSurfacesUseRealSessions",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.CategoryHttpFeatureTests.BothSurfacesUseRealSessions(path: \"/api/v1/categories\", actor: \"TN\", status: 200)",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 25,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Cần review toàn bộ tiêu chí và browser tương thích."
+    },
+    {
+      "test_id": "MUST-12",
+      "use_case": "SP-08",
+      "title": "Thêm/sửa danh mục",
+      "issue": 63,
+      "priority": "Must",
+      "actor": "AD",
+      "criterion": "Create/update dùng DB thật; trùng/stale version bị từ chối; sai role/CSRF không ghi; form xác thực đúng.",
+      "methods": [
+        "Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin",
+        "Sp08CategoryHttpTests.CreateUpdateDuplicateAndStaleVersionUseRealDatabase",
+        "Sp08CategoryHttpTests.MissingXsrfAndInvalidInputAreRejected",
+        "Sp08CategoryHttpTests.RazorPostValidatesBindingAndPersistsWithAntiforgery"
+      ],
+      "sources": [
+        {
+          "method": "Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp08CategoryHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp08CategoryHttpTests.CreateUpdateDuplicateAndStaleVersionUseRealDatabase",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp08CategoryHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp08CategoryHttpTests.MissingXsrfAndInvalidInputAreRejected",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp08CategoryHttpTests.cs"
+          ]
+        },
+        {
+          "method": "Sp08CategoryHttpTests.RazorPostValidatesBindingAndPersistsWithAntiforgery",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp08CategoryHttpTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "CreateEnforcesSessionAndAdmin",
+          "short_method": "Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin(actor: \"REVOKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "CreateEnforcesSessionAndAdmin",
+          "short_method": "Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin(actor: null, status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "CreateEnforcesSessionAndAdmin",
+          "short_method": "Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin(actor: \"FORCED\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "CreateEnforcesSessionAndAdmin",
+          "short_method": "Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin(actor: \"EXPIRED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "CreateEnforcesSessionAndAdmin",
+          "short_method": "Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin(actor: \"TN\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "CreateEnforcesSessionAndAdmin",
+          "short_method": "Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin(actor: \"NK\", status: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "MissingXsrfAndInvalidInputAreRejected",
+          "short_method": "Sp08CategoryHttpTests.MissingXsrfAndInvalidInputAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.MissingXsrfAndInvalidInputAreRejected",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "CreateUpdateDuplicateAndStaleVersionUseRealDatabase",
+          "short_method": "Sp08CategoryHttpTests.CreateUpdateDuplicateAndStaleVersionUseRealDatabase",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.CreateUpdateDuplicateAndStaleVersionUseRealDatabase",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "CreateEnforcesSessionAndAdmin",
+          "short_method": "Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.CreateEnforcesSessionAndAdmin(actor: \"LOCKED\", status: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests",
+          "method": "RazorPostValidatesBindingAndPersistsWithAntiforgery",
+          "short_method": "Sp08CategoryHttpTests.RazorPostValidatesBindingAndPersistsWithAntiforgery",
+          "test_name": "ConvenienceStore.Web.Tests.Modules.Products.Sp08CategoryHttpTests.RazorPostValidatesBindingAndPersistsWithAntiforgery",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 10,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Review criteria/TO-BE còn chờ."
+    },
+    {
+      "test_id": "MUST-13",
+      "use_case": "KHO-01",
+      "title": "Xem tồn kho hiện tại",
+      "issue": 89,
+      "priority": "Must",
+      "actor": "AD/NK/TN có TonKhoXem trong code",
+      "criterion": "Lọc tồn/cảnh báo đúng, assertion decode HTML cả positive/negative; xem danh sách không ghi tồn/thẻ kho/hóa đơn.",
+      "methods": [
+        "PostgreSqlRuntimeTests.Kho01_HttpStockListFiltersAndNoMutation",
+        "DichVuKhoTests.LayTonKho_KhongKhoa_TraDungThuTuVaCoDuoiNguong"
+      ],
+      "sources": [
+        {
+          "method": "PostgreSqlRuntimeTests.Kho01_HttpStockListFiltersAndNoMutation",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Kho01Nh04Http.cs"
+          ]
+        },
+        {
+          "method": "DichVuKhoTests.LayTonKho_KhongKhoa_TraDungThuTuVaCoDuoiNguong",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Inventory/DichVuKhoTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Inventory.DichVuKhoTests",
+          "method": "LayTonKho_KhongKhoa_TraDungThuTuVaCoDuoiNguong",
+          "short_method": "DichVuKhoTests.LayTonKho_KhongKhoa_TraDungThuTuVaCoDuoiNguong",
+          "test_name": "ConvenienceStore.Web.Tests.Inventory.DichVuKhoTests.LayTonKho_KhongKhoa_TraDungThuTuVaCoDuoiNguong",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Kho01_HttpStockListFiltersAndNoMutation",
+          "short_method": "PostgreSqlRuntimeTests.Kho01_HttpStockListFiltersAndNoMutation",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Kho01_HttpStockListFiltersAndNoMutation",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 2,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "HTTP hiện chỉ AD; cần NK/TN và đối chiếu SRS. Không ghi TN bị cấm: BangQuyen cấp TonKhoXem cho cả 3 vai trò."
+    },
+    {
+      "test_id": "MUST-14",
+      "use_case": "NH-01",
+      "title": "Danh sách NCC",
+      "issue": 65,
+      "priority": "Must",
+      "actor": "AD/NK; TN/anonymous bị chặn",
+      "criterion": "Tìm tên Việt không dấu; lọc trạng thái hợp lệ; role/session guard trên danh sách NCC.",
+      "methods": [
+        "PurchasingParityTests.SM13_SupplierSearchPreservesVietnameseCaseAndAccentInsensitiveBehavior",
+        "PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists",
+        "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected"
+      ],
+      "sources": [
+        {
+          "method": "PurchasingParityTests.SM13_SupplierSearchPreservesVietnameseCaseAndAccentInsensitiveBehavior",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PurchasingParityTests.cs"
+          ]
+        },
+        {
+          "method": "PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PurchasingParityTests.cs"
+          ]
+        },
+        {
+          "method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PurchasingParityTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?supplierId=-1\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "short_method": "PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists(role: \"AD\", expected: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?supplierId=0\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?status=INVALID\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "short_method": "PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists(role: \"FORCED\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "short_method": "PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists(role: null, expected: 401)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "short_method": "PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists(role: \"TN\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhaCungCap?status=INVALID\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "short_method": "PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_RealSessionAndRoleGuardBothLists(role: \"NK\", expected: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?from=bad-date\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM13_SupplierSearchPreservesVietnameseCaseAndAccentInsensitiveBehavior",
+          "short_method": "PurchasingParityTests.SM13_SupplierSearchPreservesVietnameseCaseAndAccentInsensitiveBehavior",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM13_SupplierSearchPreservesVietnameseCaseAndAccentInsensitiveBehavior",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?from=2026-11-03&to=2026-11-01\")",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 12,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "NH-03 stop/delete là case riêng ngoài27Must; không gán nhầm NH-06."
+    },
+    {
+      "test_id": "MUST-15",
+      "use_case": "NH-02",
+      "title": "Thêm/sửa NCC",
+      "issue": 66,
+      "priority": "Must",
+      "actor": "AD; NK theo policy",
+      "criterion": "Tạo/sửa đọc lại đúng, SĐT trùng không thêm; stale version409; thiếu token400; dữ liệu giữ nguyên sau lỗi.",
+      "methods": [
+        "PostgreSqlRuntimeTests.Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf"
+      ],
+      "sources": [
+        {
+          "method": "PostgreSqlRuntimeTests.Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Nh02Http.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf",
+          "short_method": "PostgreSqlRuntimeTests.Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Nh02_HttpCreateEditDuplicatePhoneStaleVersionAndCsrf",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 1,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Case mới Nh02_CashierCannotCreateOrEditSupplier_EvenWithValidCsrf cần evidence tại SHA mới, không thuộc904baseline."
+    },
+    {
+      "test_id": "MUST-16",
+      "use_case": "NH-04",
+      "title": "Tạo phiếu nhập nháp",
+      "issue": 92,
+      "priority": "Must",
+      "actor": "AD; NK theo policy",
+      "criterion": "Nháp có header/dòng 4 × 9.000 = 36.000; tồn giữ 8; chưa có thẻ kho; đọc lại details đúng.",
+      "methods": [
+        "PostgreSqlRuntimeTests.Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock"
+      ],
+      "sources": [
+        {
+          "method": "PostgreSqlRuntimeTests.Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Kho01Nh04Http.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock",
+          "short_method": "PostgreSqlRuntimeTests.Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Nh04_HttpCreateDraftPersistsLinesAndDoesNotMoveStock",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 1,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "NK/negative role, nhiều dòng/invalid và WR-06 terminal/race exact-role còn thiếu."
+    },
+    {
+      "test_id": "MUST-17",
+      "use_case": "NH-06",
+      "title": "Xác nhận nhập kho",
+      "issue": 94,
+      "priority": "Must",
+      "actor": "AD/NK",
+      "criterion": "Xác nhận tạo thẻ kho/chuyển trạng thái; tồn và giá vốn cập nhật đúng; xác nhận lần 2 không nhập trùng.",
+      "methods": [
+        "TichHopDichVuKhoTests.Nh06_XacNhanNhapKho_GhiTheKhoTheoMaPhieu_ChuyenDaNhapKho",
+        "PostgreSqlRuntimeTests.Purchasing_ConfirmTwiceCannotDoubleStockAndUpdatesAverageCost"
+      ],
+      "sources": [
+        {
+          "method": "TichHopDichVuKhoTests.Nh06_XacNhanNhapKho_GhiTheKhoTheoMaPhieu_ChuyenDaNhapKho",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Inventory/TichHopDichVuKhoTests.cs"
+          ]
+        },
+        {
+          "method": "PostgreSqlRuntimeTests.Purchasing_ConfirmTwiceCannotDoubleStockAndUpdatesAverageCost",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Inventory.TichHopDichVuKhoTests",
+          "method": "Nh06_XacNhanNhapKho_GhiTheKhoTheoMaPhieu_ChuyenDaNhapKho",
+          "short_method": "TichHopDichVuKhoTests.Nh06_XacNhanNhapKho_GhiTheKhoTheoMaPhieu_ChuyenDaNhapKho",
+          "test_name": "ConvenienceStore.Web.Tests.Inventory.TichHopDichVuKhoTests.Nh06_XacNhanNhapKho_GhiTheKhoTheoMaPhieu_ChuyenDaNhapKho",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Purchasing_ConfirmTwiceCannotDoubleStockAndUpdatesAverageCost",
+          "short_method": "PostgreSqlRuntimeTests.Purchasing_ConfirmTwiceCannotDoubleStockAndUpdatesAverageCost",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Purchasing_ConfirmTwiceCannotDoubleStockAndUpdatesAverageCost",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 2,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "WR-06 TO-BE/race theo #293 cần acceptance riêng."
+    },
+    {
+      "test_id": "MUST-18",
+      "use_case": "NH-07",
+      "title": "Tra cứu phiếu nhập",
+      "issue": 95,
+      "priority": "Must",
+      "actor": "AD/NK",
+      "criterion": "Kết hợp NCC/ngày inclusive/trạng thái, thứ tự ổn định; trang sau giữ đầy đủ bộ lọc; sai filter bị từ chối.",
+      "methods": [
+        "PurchasingParityTests.SM08_SupplierAndInclusiveDateFilters_CombineWithStatusAndStableOrder",
+        "PurchasingParityTests.SM08_NextPagePreservesSupplierDateStatusAndSearchFilters",
+        "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected"
+      ],
+      "sources": [
+        {
+          "method": "PurchasingParityTests.SM08_SupplierAndInclusiveDateFilters_CombineWithStatusAndStableOrder",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PurchasingParityTests.cs"
+          ]
+        },
+        {
+          "method": "PurchasingParityTests.SM08_NextPagePreservesSupplierDateStatusAndSearchFilters",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PurchasingParityTests.cs"
+          ]
+        },
+        {
+          "method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PurchasingParityTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?supplierId=-1\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?supplierId=0\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?status=INVALID\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhaCungCap?status=INVALID\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SupplierAndInclusiveDateFilters_CombineWithStatusAndStableOrder",
+          "short_method": "PurchasingParityTests.SM08_SupplierAndInclusiveDateFilters_CombineWithStatusAndStableOrder",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SupplierAndInclusiveDateFilters_CombineWithStatusAndStableOrder",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_NextPagePreservesSupplierDateStatusAndSearchFilters",
+          "short_method": "PurchasingParityTests.SM08_NextPagePreservesSupplierDateStatusAndSearchFilters",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_NextPagePreservesSupplierDateStatusAndSearchFilters",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?from=bad-date\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests",
+          "method": "SM08_SM13_InvalidFiltersAreRejected",
+          "short_method": "PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PurchasingParityTests.SM08_SM13_InvalidFiltersAreRejected(path: \"/NhapHang?from=2026-11-03&to=2026-11-01\")",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 8,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Chưa thay toàn bộ ngoại lệ SRS/reviewer."
+    },
+    {
+      "test_id": "MUST-19",
+      "use_case": "POS-01",
+      "title": "Tạo đơn/tìm/thêm giỏ",
+      "issue": 33,
+      "priority": "Must",
+      "actor": "TN",
+      "criterion": "Tìm có/không dấu đúng; yêu cầu tạo đồng thời chỉ có1 giỏ; giá/khuyến mãi áp theo hiện trạng.",
+      "methods": [
+        "PostgreSqlRuntimeTests.Search_PreservesVietnameseAccentAndCaseInsensitiveContract",
+        "PostgreSqlRuntimeTests.Cart_ConcurrentFirstRequestsCreateOneActiveCart",
+        "PosPromotionDatabaseTests.Cart_AppliesPromotion_AndRemovesPausedPromotion"
+      ],
+      "sources": [
+        {
+          "method": "PostgreSqlRuntimeTests.Search_PreservesVietnameseAccentAndCaseInsensitiveContract",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.cs"
+          ]
+        },
+        {
+          "method": "PostgreSqlRuntimeTests.Cart_ConcurrentFirstRequestsCreateOneActiveCart",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.cs"
+          ]
+        },
+        {
+          "method": "PosPromotionDatabaseTests.Cart_AppliesPromotion_AndRemovesPausedPromotion",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PosPromotionCalculatorTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosPromotionDatabaseTests",
+          "method": "Cart_AppliesPromotion_AndRemovesPausedPromotion",
+          "short_method": "PosPromotionDatabaseTests.Cart_AppliesPromotion_AndRemovesPausedPromotion",
+          "test_name": "ConvenienceStore.Web.Tests.PosPromotionDatabaseTests.Cart_AppliesPromotion_AndRemovesPausedPromotion",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Search_PreservesVietnameseAccentAndCaseInsensitiveContract",
+          "short_method": "PostgreSqlRuntimeTests.Search_PreservesVietnameseAccentAndCaseInsensitiveContract",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Search_PreservesVietnameseAccentAndCaseInsensitiveContract",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Cart_ConcurrentFirstRequestsCreateOneActiveCart",
+          "short_method": "PostgreSqlRuntimeTests.Cart_ConcurrentFirstRequestsCreateOneActiveCart",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Cart_ConcurrentFirstRequestsCreateOneActiveCart",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 3,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Loyalty freeze và deployed-browser chưa được suy ra từ baseline."
+    },
+    {
+      "test_id": "MUST-20",
+      "use_case": "POS-02",
+      "title": "Sửa giỏ",
+      "issue": 34,
+      "priority": "Must",
+      "actor": "TN",
+      "criterion": "Sửa/xóa dòng; lượng âm/vượt tồn bị chặn; CSRF thiếu không đổi giỏ; tồn/hóa đơn/thẻ kho chưa biến động.",
+      "methods": [
+        "PostgreSqlRuntimeTests.Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice"
+      ],
+      "sources": [
+        {
+          "method": "PostgreSqlRuntimeTests.Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Pos02Http.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice",
+          "short_method": "PostgreSqlRuntimeTests.Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Pos02_HttpEditRemoveAndInvalidQuantity_DoNotChangeStockOrCreateInvoice",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 1,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Concurrent update/browser-negative chưa được phủ đầy đủ."
+    },
+    {
+      "test_id": "MUST-21",
+      "use_case": "POS-05",
+      "title": "Thanh toán tiền mặt",
+      "issue": 35,
+      "priority": "Must",
+      "actor": "TN",
+      "criterion": "Checkout ghi hóa đơn/tồn/quỹ atomic và tiền thừa; hoàn tất lại không bán trùng; HTTP đi tới receipt.",
+      "methods": [
+        "PostgreSqlRuntimeTests.Checkout_CommitsInvoiceStockPointsAndCash_AndPreventsDuplicateSale",
+        "PostgreSqlRuntimeTests.PosHttp_CashierCheckoutToReceipt"
+      ],
+      "sources": [
+        {
+          "method": "PostgreSqlRuntimeTests.Checkout_CommitsInvoiceStockPointsAndCash_AndPreventsDuplicateSale",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.cs"
+          ]
+        },
+        {
+          "method": "PostgreSqlRuntimeTests.PosHttp_CashierCheckoutToReceipt",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.PosHttp.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Checkout_CommitsInvoiceStockPointsAndCash_AndPreventsDuplicateSale",
+          "short_method": "PostgreSqlRuntimeTests.Checkout_CommitsInvoiceStockPointsAndCash_AndPreventsDuplicateSale",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Checkout_CommitsInvoiceStockPointsAndCash_AndPreventsDuplicateSale",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "PosHttp_CashierCheckoutToReceipt",
+          "short_method": "PostgreSqlRuntimeTests.PosHttp_CashierCheckoutToReceipt",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.PosHttp_CashierCheckoutToReceipt",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 2,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Cần biên tiền thiếu và phạm vi KH-06 DISABLED trên SHA tích hợp cuối."
+    },
+    {
+      "test_id": "MUST-22",
+      "use_case": "POS-07",
+      "title": "Hoàn tất/in hóa đơn",
+      "issue": 97,
+      "priority": "Must",
+      "actor": "TN",
+      "criterion": "Hai quầy tranh hàng cuối chỉ 1 thành công; lỗi sau trừ tồn rollback; receipt/reprint giữ snapshot.",
+      "methods": [
+        "PostgreSqlRuntimeTests.ConcurrentCheckout_LastItemSoldOnceAndCashLedgerRemainsConsistent",
+        "TichHopDichVuKhoTests.Pos07_LoiSauKhiTruTon_Rollback_KhongCoHoaDon_TonKhongDoi_NfrTv02",
+        "PosInvoiceReceiptRenderTests.SharedK80RendersOriginalReprintAndCancelledMarkers"
+      ],
+      "sources": [
+        {
+          "method": "PostgreSqlRuntimeTests.ConcurrentCheckout_LastItemSoldOnceAndCashLedgerRemainsConsistent",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.cs"
+          ]
+        },
+        {
+          "method": "TichHopDichVuKhoTests.Pos07_LoiSauKhiTruTon_Rollback_KhongCoHoaDon_TonKhongDoi_NfrTv02",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Inventory/TichHopDichVuKhoTests.cs"
+          ]
+        },
+        {
+          "method": "PosInvoiceReceiptRenderTests.SharedK80RendersOriginalReprintAndCancelledMarkers",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PosInvoiceReceiptRenderTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceReceiptRenderTests",
+          "method": "SharedK80RendersOriginalReprintAndCancelledMarkers",
+          "short_method": "PosInvoiceReceiptRenderTests.SharedK80RendersOriginalReprintAndCancelledMarkers",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceReceiptRenderTests.SharedK80RendersOriginalReprintAndCancelledMarkers(reprint: True, cancelled: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Inventory.TichHopDichVuKhoTests",
+          "method": "Pos07_LoiSauKhiTruTon_Rollback_KhongCoHoaDon_TonKhongDoi_NfrTv02",
+          "short_method": "TichHopDichVuKhoTests.Pos07_LoiSauKhiTruTon_Rollback_KhongCoHoaDon_TonKhongDoi_NfrTv02",
+          "test_name": "ConvenienceStore.Web.Tests.Inventory.TichHopDichVuKhoTests.Pos07_LoiSauKhiTruTon_Rollback_KhongCoHoaDon_TonKhongDoi_NfrTv02",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceReceiptRenderTests",
+          "method": "SharedK80RendersOriginalReprintAndCancelledMarkers",
+          "short_method": "PosInvoiceReceiptRenderTests.SharedK80RendersOriginalReprintAndCancelledMarkers",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceReceiptRenderTests.SharedK80RendersOriginalReprintAndCancelledMarkers(reprint: False, cancelled: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "ConcurrentCheckout_LastItemSoldOnceAndCashLedgerRemainsConsistent",
+          "short_method": "PostgreSqlRuntimeTests.ConcurrentCheckout_LastItemSoldOnceAndCashLedgerRemainsConsistent",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.ConcurrentCheckout_LastItemSoldOnceAndCashLedgerRemainsConsistent",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceReceiptRenderTests",
+          "method": "SharedK80RendersOriginalReprintAndCancelledMarkers",
+          "short_method": "PosInvoiceReceiptRenderTests.SharedK80RendersOriginalReprintAndCancelledMarkers",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceReceiptRenderTests.SharedK80RendersOriginalReprintAndCancelledMarkers(reprint: True, cancelled: True)",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 5,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Browser/printing, TO-BE và loyalty freeze theo issue riêng."
+    },
+    {
+      "test_id": "MUST-23",
+      "use_case": "POS-09",
+      "title": "Hủy đơn đang bán",
+      "issue": 36,
+      "priority": "Must",
+      "actor": "TN",
+      "criterion": "Hủy giỏ giữ tồn; logout hủy đúng giỏ không rỗng, replay không hủy giỏ mới; không thay bằng hủy hóa đơn đã trả tiền.",
+      "methods": [
+        "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+        "PostgreSqlRuntimeTests.HeldOrder_HoldRecallAndCancelKeepStockUnchanged"
+      ],
+      "sources": [
+        {
+          "method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/Auth/DichVuXacThucTests.cs"
+          ]
+        },
+        {
+          "method": "PostgreSqlRuntimeTests.HeldOrder_HoldRecallAndCancelKeepStockUnchanged",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "short_method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart(hasItems: True, directCancel: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "short_method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart(hasItems: False, directCancel: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "HeldOrder_HoldRecallAndCancelKeepStockUnchanged",
+          "short_method": "PostgreSqlRuntimeTests.HeldOrder_HoldRecallAndCancelKeepStockUnchanged",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.HeldOrder_HoldRecallAndCancelKeepStockUnchanged",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "short_method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart(hasItems: False, directCancel: True)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests",
+          "method": "Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "short_method": "DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart",
+          "test_name": "ConvenienceStore.Web.Tests.Auth.DichVuXacThucTests.Pos09_Logout_CancelsOnlyNonemptyCart_AndReplayPreservesNewCart(hasItems: True, directCancel: True)",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 5,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Cần per-UC sign-off; POS-12 là luồng riêng."
+    },
+    {
+      "test_id": "MUST-24",
+      "use_case": "POS-10",
+      "title": "Tra cứu hóa đơn",
+      "issue": 98,
+      "priority": "Must",
+      "actor": "TN chủ hóa đơn; AD",
+      "criterion": "Chủ/AD đọc và in lại; thu ngân khác bị từ chối; in lại không đổi tiền/điểm.",
+      "methods": [
+        "PosInvoiceDetailsTests.OwnerCanViewBothStatusesAndReprint",
+        "PosInvoiceDetailsTests.AdminCanViewOtherCashierWithoutSalesPermission",
+        "PosInvoiceDetailsTests.OtherCashierDenied",
+        "PosInvoiceDetailsTests.ReprintDoesNotChangeMoneyOrPoints",
+        "PosInvoiceStoreTests.ReadsSavedLinesPromotionsPaymentsPointsAndBothReturnLinks"
+      ],
+      "sources": [
+        {
+          "method": "PosInvoiceDetailsTests.OwnerCanViewBothStatusesAndReprint",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PosInvoiceDetailsTests.cs"
+          ]
+        },
+        {
+          "method": "PosInvoiceDetailsTests.AdminCanViewOtherCashierWithoutSalesPermission",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PosInvoiceDetailsTests.cs"
+          ]
+        },
+        {
+          "method": "PosInvoiceDetailsTests.OtherCashierDenied",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PosInvoiceDetailsTests.cs"
+          ]
+        },
+        {
+          "method": "PosInvoiceDetailsTests.ReprintDoesNotChangeMoneyOrPoints",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PosInvoiceDetailsTests.cs"
+          ]
+        },
+        {
+          "method": "PosInvoiceStoreTests.ReadsSavedLinesPromotionsPaymentsPointsAndBothReturnLinks",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PosInvoiceStoreTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests",
+          "method": "AdminCanViewOtherCashierWithoutSalesPermission",
+          "short_method": "PosInvoiceDetailsTests.AdminCanViewOtherCashierWithoutSalesPermission",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests.AdminCanViewOtherCashierWithoutSalesPermission",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceStoreTests",
+          "method": "ReadsSavedLinesPromotionsPaymentsPointsAndBothReturnLinks",
+          "short_method": "PosInvoiceStoreTests.ReadsSavedLinesPromotionsPaymentsPointsAndBothReturnLinks",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceStoreTests.ReadsSavedLinesPromotionsPaymentsPointsAndBothReturnLinks(cancelled: False)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests",
+          "method": "OwnerCanViewBothStatusesAndReprint",
+          "short_method": "PosInvoiceDetailsTests.OwnerCanViewBothStatusesAndReprint",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests.OwnerCanViewBothStatusesAndReprint(status: \"DA_HUY\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests",
+          "method": "OtherCashierDenied",
+          "short_method": "PosInvoiceDetailsTests.OtherCashierDenied",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests.OtherCashierDenied",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceStoreTests",
+          "method": "ReadsSavedLinesPromotionsPaymentsPointsAndBothReturnLinks",
+          "short_method": "PosInvoiceStoreTests.ReadsSavedLinesPromotionsPaymentsPointsAndBothReturnLinks",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceStoreTests.ReadsSavedLinesPromotionsPaymentsPointsAndBothReturnLinks(cancelled: True)",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests",
+          "method": "ReprintDoesNotChangeMoneyOrPoints",
+          "short_method": "PosInvoiceDetailsTests.ReprintDoesNotChangeMoneyOrPoints",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests.ReprintDoesNotChangeMoneyOrPoints",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests",
+          "method": "OwnerCanViewBothStatusesAndReprint",
+          "short_method": "PosInvoiceDetailsTests.OwnerCanViewBothStatusesAndReprint",
+          "test_name": "ConvenienceStore.Web.Tests.PosInvoiceDetailsTests.OwnerCanViewBothStatusesAndReprint(status: \"DA_THANH_TOAN\")",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 7,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Cần đối chiếu mọi filter/E của SRS và browser trên SHA cuối."
+    },
+    {
+      "test_id": "MUST-25",
+      "use_case": "BC-01",
+      "title": "Dashboard",
+      "issue": 45,
+      "priority": "Must",
+      "actor": "AD",
+      "criterion": "Doanh thu thuần=giá gốc−khuyến mãi−hoàn trả; ngày UTC+7; rỗng không sinh số giả; HTTP AD truy cập được.",
+      "methods": [
+        "DashboardServiceTests.NetRevenue_IsGrossMinusPromotionAndRefund_BR_BC_02",
+        "DashboardServiceTests.DayBoundary_UsesVietnamTime_BR_BC_03",
+        "DashboardServiceTests.NoTransactions_ReturnsZerosAndEmptyLists_E1",
+        "PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports"
+      ],
+      "sources": [
+        {
+          "method": "DashboardServiceTests.NetRevenue_IsGrossMinusPromotionAndRefund_BR_BC_02",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/DashboardServiceTests.cs"
+          ]
+        },
+        {
+          "method": "DashboardServiceTests.DayBoundary_UsesVietnamTime_BR_BC_03",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/DashboardServiceTests.cs"
+          ]
+        },
+        {
+          "method": "DashboardServiceTests.NoTransactions_ReturnsZerosAndEmptyLists_E1",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/DashboardServiceTests.cs"
+          ]
+        },
+        {
+          "method": "PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.DashboardServiceTests",
+          "method": "NoTransactions_ReturnsZerosAndEmptyLists_E1",
+          "short_method": "DashboardServiceTests.NoTransactions_ReturnsZerosAndEmptyLists_E1",
+          "test_name": "ConvenienceStore.Web.Tests.DashboardServiceTests.NoTransactions_ReturnsZerosAndEmptyLists_E1",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "ProductionHttp_LoginPermissionsPagesAndReports",
+          "short_method": "PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports(role: \"AD\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.DashboardServiceTests",
+          "method": "DayBoundary_UsesVietnamTime_BR_BC_03",
+          "short_method": "DashboardServiceTests.DayBoundary_UsesVietnamTime_BR_BC_03",
+          "test_name": "ConvenienceStore.Web.Tests.DashboardServiceTests.DayBoundary_UsesVietnamTime_BR_BC_03",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "ProductionHttp_LoginPermissionsPagesAndReports",
+          "short_method": "PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports(role: \"TN\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.DashboardServiceTests",
+          "method": "NetRevenue_IsGrossMinusPromotionAndRefund_BR_BC_02",
+          "short_method": "DashboardServiceTests.NetRevenue_IsGrossMinusPromotionAndRefund_BR_BC_02",
+          "test_name": "ConvenienceStore.Web.Tests.DashboardServiceTests.NetRevenue_IsGrossMinusPromotionAndRefund_BR_BC_02",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "ProductionHttp_LoginPermissionsPagesAndReports",
+          "short_method": "PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.ProductionHttp_LoginPermissionsPagesAndReports(role: null)",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 6,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Unit số liệu+HTTP access; cần đối soát UI và quyết địnhREC-D01."
+    },
+    {
+      "test_id": "MUST-26",
+      "use_case": "BC-02",
+      "title": "Doanh thu theo thời gian",
+      "issue": 105,
+      "priority": "Must",
+      "actor": "AD",
+      "criterion": "Ngày thanh toánUTC+7 và tổnggross/deductions/net khớp; hoàn trả khác kỳ vẫn vào đúng kỳ.",
+      "methods": [
+        "PostgreSqlRuntimeTests.Reports_UseVietnamMidnightForUtcPaidAt",
+        "OperationalReportsServiceTests.Revenue_UsesPaidAtInVietnamAndReconcilesGrossDeductionsNet",
+        "OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale"
+      ],
+      "sources": [
+        {
+          "method": "PostgreSqlRuntimeTests.Reports_UseVietnamMidnightForUtcPaidAt",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.cs"
+          ]
+        },
+        {
+          "method": "OperationalReportsServiceTests.Revenue_UsesPaidAtInVietnamAndReconcilesGrossDeductionsNet",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/OperationalReportsServiceTests.cs"
+          ]
+        },
+        {
+          "method": "OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/OperationalReportsServiceTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests",
+          "method": "DetailIncludesReturnOfPriorPeriodSale",
+          "short_method": "OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale",
+          "test_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale(code: \"BC-02\", key: \"2026-11-02\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests",
+          "method": "Reports_UseVietnamMidnightForUtcPaidAt",
+          "short_method": "PostgreSqlRuntimeTests.Reports_UseVietnamMidnightForUtcPaidAt",
+          "test_name": "ConvenienceStore.Web.Tests.PostgreSql.PostgreSqlRuntimeTests.Reports_UseVietnamMidnightForUtcPaidAt",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests",
+          "method": "DetailIncludesReturnOfPriorPeriodSale",
+          "short_method": "OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale",
+          "test_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale(code: \"BC-05\", key: \"cashier:7\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests",
+          "method": "DetailIncludesReturnOfPriorPeriodSale",
+          "short_method": "OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale",
+          "test_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale(code: \"BC-03\", key: \"product:1\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests",
+          "method": "DetailIncludesReturnOfPriorPeriodSale",
+          "short_method": "OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale",
+          "test_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests.DetailIncludesReturnOfPriorPeriodSale(code: \"BC-04\", key: \"category:1\")",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests",
+          "method": "Revenue_UsesPaidAtInVietnamAndReconcilesGrossDeductionsNet",
+          "short_method": "OperationalReportsServiceTests.Revenue_UsesPaidAtInVietnamAndReconcilesGrossDeductionsNet",
+          "test_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests.Revenue_UsesPaidAtInVietnamAndReconcilesGrossDeductionsNet",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 6,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Demo BC-02 và nghiệm thu cuối REC-D01 vẫn cần người phụ trách."
+    },
+    {
+      "test_id": "MUST-27",
+      "use_case": "BC-03",
+      "title": "Doanh thu sản phẩm/bán chạy",
+      "issue": 106,
+      "priority": "Must",
+      "actor": "AD",
+      "criterion": "Snapshot giảm giá và hoàn trả tách đúng; lọc danh mục áp cả bán/trả; báo cáo và chi tiết cùng tổng.",
+      "methods": [
+        "OperationalReportsServiceTests.ProductAndCategoryReports_UseStoredLineDiscountsAndSeparateReturns",
+        "OperationalReportsServiceTests.CategoryFilterAppliesToBothSalesAndReturns",
+        "ReportSnapshotPostgreSqlTests.UnequalLineDiscountsMatchGeneratedInvoiceTotalsAcrossReportsAndDetails"
+      ],
+      "sources": [
+        {
+          "method": "OperationalReportsServiceTests.ProductAndCategoryReports_UseStoredLineDiscountsAndSeparateReturns",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/OperationalReportsServiceTests.cs"
+          ]
+        },
+        {
+          "method": "OperationalReportsServiceTests.CategoryFilterAppliesToBothSalesAndReturns",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/OperationalReportsServiceTests.cs"
+          ]
+        },
+        {
+          "method": "ReportSnapshotPostgreSqlTests.UnequalLineDiscountsMatchGeneratedInvoiceTotalsAcrossReportsAndDetails",
+          "paths": [
+            "tests/ConvenienceStore.Web.Tests/ReportSnapshotPostgreSqlTests.cs"
+          ]
+        }
+      ],
+      "selected_test_results": [
+        {
+          "class_name": "ConvenienceStore.Web.Tests.ReportSnapshotPostgreSqlTests",
+          "method": "UnequalLineDiscountsMatchGeneratedInvoiceTotalsAcrossReportsAndDetails",
+          "short_method": "ReportSnapshotPostgreSqlTests.UnequalLineDiscountsMatchGeneratedInvoiceTotalsAcrossReportsAndDetails",
+          "test_name": "ConvenienceStore.Web.Tests.ReportSnapshotPostgreSqlTests.UnequalLineDiscountsMatchGeneratedInvoiceTotalsAcrossReportsAndDetails",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests",
+          "method": "ProductAndCategoryReports_UseStoredLineDiscountsAndSeparateReturns",
+          "short_method": "OperationalReportsServiceTests.ProductAndCategoryReports_UseStoredLineDiscountsAndSeparateReturns",
+          "test_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests.ProductAndCategoryReports_UseStoredLineDiscountsAndSeparateReturns",
+          "outcome": "Passed"
+        },
+        {
+          "class_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests",
+          "method": "CategoryFilterAppliesToBothSalesAndReturns",
+          "short_method": "OperationalReportsServiceTests.CategoryFilterAppliesToBothSalesAndReturns",
+          "test_name": "ConvenienceStore.Web.Tests.OperationalReportsServiceTests.CategoryFilterAppliesToBothSalesAndReturns",
+          "outcome": "Passed"
+        }
+      ],
+      "selected_passed": 3,
+      "execution": "PASS_AT_RECORDED_BASELINE",
+      "acceptance": "PENDING_INDEPENDENT_PER_UC_REVIEW",
+      "remaining": "Lịch sử danh mục hiện theo catalog đã có case ghi nhận; không tự coi thay đổi phân loại là SRS đã duyệt."
+    }
+  ],
+  "source_srs_reference_history": [
+    {
+      "pr": 301,
+      "sha": "ff68536fd6e8fcae4fed20975c3fcd2487b66101",
+      "status": "OPEN_DRAFT_SOURCE_NOT_FINAL_APPROVAL",
+      "path": "docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md"
+    }
+  ],
+  "source_reference_comparison": "srs-reference-review-20261129.json"
+}

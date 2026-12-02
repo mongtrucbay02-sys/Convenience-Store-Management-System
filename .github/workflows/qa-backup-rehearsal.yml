@@ -25,13 +25,31 @@ jobs:
         run: |
           set -euo pipefail
           container="qa-pg-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          container_id=''
           source_sha=$(git rev-parse HEAD)
           cleanup() {
-            docker rm -f "$container" >/dev/null 2>&1 || true
+            original_status=$?
+            trap - EXIT
+            set +e
             rm -f evidence/synthetic.dump
+            if [[ -n "$container_id" ]]; then
+              docker rm -f "$container_id" >/dev/null 2>&1
+              remove_status=$?
+              docker inspect "$container_id" >/dev/null 2>&1
+              inspect_status=$?
+              if [[ "$remove_status" -eq 0 && "$inspect_status" -ne 0 ]]; then
+                printf 'owned_container_removed=true\ncontainer_id=%s\n' "$container_id" > evidence/synthetic-cleanup.txt
+              else
+                printf 'owned_container_removed=false\ncontainer_id=%s\n' "$container_id" > evidence/synthetic-cleanup.txt
+                original_status=1
+              fi
+            fi
+            exit "$original_status"
           }
           trap cleanup EXIT
-          docker run -d --name "$container" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine
+          # Only remove a container whose immutable ID was returned by this exact docker run.
+          container_id=$(docker run -d --name "$container" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine)
+          [[ "$container_id" =~ ^[0-9a-f]{64}$ ]] || { echo 'Invalid runner-owned container ID' >&2; exit 1; }
           for i in $(seq 1 60); do
             if docker exec "$container" pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1; then break; fi
             sleep 1
@@ -65,6 +83,7 @@ jobs:
             evidence/checksum.txt
             evidence/qa_source.txt
             evidence/qa_restore.txt
+            evidence/synthetic-cleanup.txt
             evidence/provenance.json
             evidence/SHA256SUMS.txt
 
@@ -75,13 +94,31 @@ jobs:
         run: |
           set -euo pipefail
           container="qa-full-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          container_id=''
           source_sha=$(git rev-parse HEAD)
           cleanup() {
-            docker rm -f "$container" >/dev/null 2>&1 || true
+            original_status=$?
+            trap - EXIT
+            set +e
             rm -f evidence/smartmart-full.dump
+            if [[ -n "$container_id" ]]; then
+              docker rm -f "$container_id" >/dev/null 2>&1
+              remove_status=$?
+              docker inspect "$container_id" >/dev/null 2>&1
+              inspect_status=$?
+              if [[ "$remove_status" -eq 0 && "$inspect_status" -ne 0 ]]; then
+                printf 'owned_container_removed=true\ncontainer_id=%s\n' "$container_id" > evidence/full-cleanup.txt
+              else
+                printf 'owned_container_removed=false\ncontainer_id=%s\n' "$container_id" > evidence/full-cleanup.txt
+                original_status=1
+              fi
+            fi
+            exit "$original_status"
           }
           trap cleanup EXIT
-          docker run -d --name "$container" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine
+          # Only remove a container whose immutable ID was returned by this exact docker run.
+          container_id=$(docker run -d --name "$container" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine)
+          [[ "$container_id" =~ ^[0-9a-f]{64}$ ]] || { echo 'Invalid runner-owned container ID' >&2; exit 1; }
           for i in $(seq 1 60); do
             if docker exec "$container" pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1; then break; fi
             sleep 1
@@ -126,7 +163,9 @@ jobs:
             evidence/smartmart-full-checksum.txt
             evidence/full-smartmart_source.txt
             evidence/full-smartmart_restored.txt
+            evidence/full-cleanup.txt
             evidence/result.txt
+            evidence/synthetic-cleanup.txt
             evidence/checksum.txt
             evidence/qa_source.txt
             evidence/qa_restore.txt

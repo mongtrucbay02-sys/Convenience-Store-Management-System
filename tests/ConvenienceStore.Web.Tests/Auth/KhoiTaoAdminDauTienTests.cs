@@ -143,6 +143,35 @@ public sealed class KhoiTaoAdminDauTienTests(CsdlPostgreSqlTam csdl) : IAsyncLif
             "SELECT ho_ten FROM tai_khoan WHERE ten_dang_nhap = 'thang.pham'"));
     }
 
+    [Fact]
+    public async Task HaiTienTrinhKhoiTaoDongThoi_ChiTaoMotAdmin()
+    {
+        // Separate PostgreSQL connections race for the same AD role row.
+        // The initializer's FOR UPDATE lock must serialize the first write.
+        var settings = new AdminDauTienOptions
+        {
+            TenDangNhap = "admin.concurrent",
+            MatKhauTam = MatKhauHopLe
+        };
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var ready = 0;
+
+        async Task<KetQuaKhoiTaoAdmin> Start()
+        {
+            if (Interlocked.Increment(ref ready) == 2)
+                started.TrySetResult();
+            await started.Task;
+            return await ChayAsync(settings);
+        }
+
+        var results = await Task.WhenAll(Start(), Start());
+        Assert.Equal(1, results.Count(result => result == KetQuaKhoiTaoAdmin.DaTao));
+        Assert.Equal(1, results.Count(result => result == KetQuaKhoiTaoAdmin.DaCoAdmin));
+        Assert.Equal(1, await DemAdminAsync());
+        Assert.Equal(1L, Convert.ToInt64(await csdl.DocMotGiaTriAsync(
+            "SELECT COUNT(*) FROM tai_khoan WHERE ten_dang_nhap='admin.concurrent' AND bat_buoc_doi_mk=TRUE")));
+    }
+
     private async Task<KetQuaKhoiTaoAdmin> ChayAsync(AdminDauTienOptions cauHinh)
     {
         var khoiTao = new KhoiTaoAdminDauTien(Options.Create(cauHinh), NullLogger<KhoiTaoAdminDauTien>.Instance);

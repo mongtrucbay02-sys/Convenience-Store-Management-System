@@ -1,0 +1,28 @@
+name: QA D5 V2 design evidence
+
+on:
+  pull_request:
+    paths:
+      - 'docs/04-system-design/database/security-contract/d5-loyalty-freeze/**'
+      - 'docs/06-testing/evidence/d5-loyalty-freeze/baseline/**'
+      - 'scripts/ci/*d5-design-evidence.py'
+      - '.github/workflows/qa-d5-design-evidence.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-d5-design:
+    name: Verify D5 V2 static evidence and negative tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify baseline SHA, inventory and ACL assertions
+        run: python3 scripts/ci/verify-d5-design-evidence.py
+      - name: Reject tampered and insufficient evidence
+        run: python3 -m unittest discover -s scripts/ci -p 'test-d5-design-evidence.py' -v

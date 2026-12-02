@@ -1,15 +1,15 @@
 @using ConvenienceStore.Web.Modules.Products.DTOs
 @model PagedResultDto<ProductListItemDto>
-@{ Layout = "~/Views/Shared/_Layout.cshtml"; ViewData["Title"] = "Sản phẩm"; var query = ViewData["Query"] as ProductListQuery ?? new(); }
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Title"] = "Sản phẩm"; var query = ViewData["Query"] as ProductListQuery ?? new(); }
 <h1>Sản phẩm</h1>
-@if(User.HasClaim("quyen", "SAN_PHAM_SUA")){<a href="/Products/Create">Thêm sản phẩm</a>}
+@if(User.HasClaim("quyen", "SAN_PHAM_SUA")){<a class="btn btn-primary mb-3" href="/Products/Create">Thêm sản phẩm</a>}
 <form method="get" action="/Products" class="mb-3">
     <label>Từ khóa <input name="keyword" value="@query.Keyword" maxlength="200" /></label>
     <label>Danh mục <input name="danhMucId" list="product-categories" type="number" min="1" value="@query.DanhMucId" /></label>
     <datalist id="product-categories">
     @foreach(var category in ViewData["Categories"] as IReadOnlyList<CategoryListItemDto> ?? []){<option value="@category.Id">@category.Ten</option>}
     </datalist>
-    <a href="/Categories">Tra danh mục khác (nhập ID)</a>
+    <a class="btn btn-outline-primary btn-sm" href="/Categories">Tra danh mục khác (nhập ID)</a>
     <label>Trạng thái <select name="trangThai">
         <option value="">Tất cả</option>
         <option value="DANG_KINH_DOANH" selected="@(query.TrangThai == "DANG_KINH_DOANH")">Đang kinh doanh</option>
@@ -21,14 +21,14 @@
     @foreach(var sort in new[]{"tenSanPham","-tenSanPham","ma","-ma","giaBan","-giaBan","trangThai","-ngayTao"}){<option value="@sort" selected="@(query.Sort == sort)">@sort</option>}
     </select></label>
     <label>Số dòng <input name="size" type="number" min="1" max="100" value="@Model.Size" /></label>
-    <button type="submit">Tìm kiếm</button><a href="/Products">Xóa bộ lọc</a>
+    <button type="submit" class="btn btn-primary">Tìm kiếm</button><a class="btn btn-outline-primary btn-sm" href="/Products">Xóa bộ lọc</a>
 </form>
-@if(ViewData["ListError"] is string error){<p role="alert">@error</p><a href="/Products">Thử lại</a>}
+@if(ViewData["ListError"] is string error){<p role="alert">@error</p><a class="btn btn-outline-primary btn-sm" href="/Products">Thử lại</a>}
 else if(Model.Items.Count == 0){<p data-empty="products">Không tìm thấy sản phẩm</p>}
 else
 {
 <table class="table"><thead><tr><th>Mã</th><th>Tên</th><th>Danh mục</th><th>Đơn vị</th><th>Giá bán</th><th>Tồn kho</th><th>Trạng thái</th>@if(User.IsInRole("AD")){<th data-cost>Giá vốn</th>}</tr></thead>
-<tbody>@foreach(var p in Model.Items){<tr><td>@p.Ma</td><td><a href="/Products/@p.Id">@p.TenSanPham</a></td><td>@p.DanhMuc.Ten</td><td>@p.DonViTinh</td><td>@p.GiaBan</td><td>@p.TonKho</td><td>@p.TrangThai</td>@if(User.IsInRole("AD")){<td data-cost>@p.GiaVon</td>}</tr>}</tbody></table>
+<tbody>@foreach(var p in Model.Items){<tr><td>@p.Ma</td><td><a class="btn btn-outline-primary btn-sm" href="/Products/@p.Id">@p.TenSanPham</a></td><td>@p.DanhMuc.Ten</td><td>@p.DonViTinh</td><td>@p.GiaBan</td><td>@p.TonKho</td><td>@p.TrangThai</td>@if(User.IsInRole("AD")){<td data-cost>@p.GiaVon</td>}</tr>}</tbody></table>
 }
 <p>Trang @Model.Page · Tổng @Model.Total sản phẩm</p>
 @functions {
@@ -37,5 +37,5 @@ else
         return "/Products" + Microsoft.AspNetCore.Http.QueryString.Create(pairs);
     }
 }
-@if(Model.Page > 1){<a rel="prev" href="@PageLink(Model.Page - 1)">Trước</a>}
-@if((long)Model.Page * Model.Size < Model.Total){<a rel="next" href="@PageLink(Model.Page + 1)">Sau</a>}
+@if(Model.Page > 1){<a class="btn btn-outline-primary btn-sm" rel="prev" href="@PageLink(Model.Page - 1)">Trước</a>}
+@if((long)Model.Page * Model.Size < Model.Total){<a class="btn btn-outline-primary btn-sm" rel="next" href="@PageLink(Model.Page + 1)">Sau</a>}

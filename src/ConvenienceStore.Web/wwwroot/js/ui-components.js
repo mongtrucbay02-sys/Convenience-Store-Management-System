@@ -31,7 +31,10 @@
     const normalizePath = path => path.replace(/\/+$/, '').toLowerCase() || '/';
     const currentPath = normalizePath(window.location.pathname);
     document.querySelectorAll('.sidebar nav a[href]').forEach(link => {
-        if (normalizePath(new URL(link.href, window.location.href).pathname) === currentPath) {
+        const linkPath = normalizePath(new URL(link.href, window.location.href).pathname);
+        const isProductSection = (linkPath === '/products' || linkPath === '/categories')
+            && currentPath.startsWith(linkPath + '/');
+        if (linkPath === currentPath || isProductSection) {
             link.setAttribute('aria-current', 'page');
             const group = link.closest('details');
             if (group) group.open = true;

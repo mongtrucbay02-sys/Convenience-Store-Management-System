@@ -7,7 +7,7 @@ using Xunit;
 
 namespace ConvenienceStore.Web.Tests.Modules.Products;
 
-public class CategoriesControllerTests
+public class CategoriesApiControllerTests
 {
     private sealed class FakeCategoryService : ICategoryService
     {
@@ -40,7 +40,7 @@ public class CategoriesControllerTests
                 1, 1, 20)
         };
 
-        var controller = new CategoriesController(service);
+        var controller = new CategoriesApiController(service, null!, null!);
 
         var result = await controller.GetCategories(
             new CategoryListQuery(), CancellationToken.None);
@@ -57,7 +57,7 @@ public class CategoriesControllerTests
     public async Task EmptyCategories_ReturnsEmptyPagedResult()
     {
         var service = new FakeCategoryService();
-        var controller = new CategoriesController(service);
+        var controller = new CategoriesApiController(service, null!, null!);
 
         var result = await controller.GetCategories(
             new CategoryListQuery(), CancellationToken.None);
@@ -73,7 +73,7 @@ public class CategoriesControllerTests
     public async Task PageZero_ReturnsBadRequestWithoutCallingService()
     {
         var service = new FakeCategoryService();
-        var controller = new CategoriesController(service);
+        var controller = new CategoriesApiController(service, null!, null!);
 
         var result = await controller.GetCategories(
             new CategoryListQuery { Page = 0 }, CancellationToken.None);
@@ -86,7 +86,7 @@ public class CategoriesControllerTests
     public async Task SizeZero_ReturnsBadRequestWithoutCallingService()
     {
         var service = new FakeCategoryService();
-        var controller = new CategoriesController(service);
+        var controller = new CategoriesApiController(service, null!, null!);
 
         var result = await controller.GetCategories(
             new CategoryListQuery { Size = 0 }, CancellationToken.None);
@@ -99,7 +99,7 @@ public class CategoriesControllerTests
     public async Task ValidQuery_ForwardsQueryAndCancellationToken()
     {
         var service = new FakeCategoryService();
-        var controller = new CategoriesController(service);
+        var controller = new CategoriesApiController(service, null!, null!);
         var query = new CategoryListQuery { Page = 2, Size = 10 };
         using var cts = new CancellationTokenSource();
 
@@ -121,7 +121,7 @@ public class CategoriesControllerTests
     public async Task SizeOver100_ForwardsNormalizedSizeToService()
     {
         var service = new FakeCategoryService();
-        var controller = new CategoriesController(service);
+        var controller = new CategoriesApiController(service, null!, null!);
         var query = new CategoryListQuery { Page = 1, Size = 150 };
 
         await controller.GetCategories(query, CancellationToken.None);

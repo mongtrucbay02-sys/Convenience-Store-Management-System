@@ -35,7 +35,7 @@ internal static class Program
             if (args.Length != 3 || args[0] is not ("seed" or "verify") ||
                 !DateOnly.TryParseExact(args[1], "yyyy-MM-dd", CultureInfo.InvariantCulture,
                     DateTimeStyles.None, out var anchor))
-                throw new ArgumentException("Usage: DemoData seed|verify YYYY-MM-DD OUTPUT.json. Use scripts/ci/run-demo-rehearsal.sh for seed; direct seed requires its container/server/database ownership proof. Read-only verify needs SMARTMART_DEMO_ISOLATED=1 and SMARTMART_DEMO_CONNECTION.");
+                throw new ArgumentException("Usage: DemoData seed|verify YYYY-MM-DD OUTPUT.json. Use dotnet run --project tools/DemoData for seed; direct seed requires its container/server/database ownership proof. Read-only verify needs SMARTMART_DEMO_ISOLATED=1 and SMARTMART_DEMO_CONNECTION.");
             if (Environment.GetEnvironmentVariable("SMARTMART_DEMO_ISOLATED") != "1")
                 throw new InvalidOperationException("Explicit isolated-database acknowledgement is required.");
             var connection = new NpgsqlConnectionStringBuilder(
@@ -87,7 +87,7 @@ internal static class Program
         var password = Environment.GetEnvironmentVariable("SMARTMART_DEMO_PASSWORD");
         if (string.IsNullOrWhiteSpace(password) || password.Length < 16)
             throw new InvalidOperationException("Supply a unique synthetic demo password of at least 16 characters through SMARTMART_DEMO_PASSWORD.");
-        var schema = Path.Combine(FindRepository(), "docs", "db", "schema_postgresql.sql");
+        var schema = Path.Combine(FindRepository(), "database", "schema_postgresql.sql");
         await db.ChayAsync(await File.ReadAllTextAsync(schema), default);
         var baselineSchemaFingerprint = await SchemaFingerprint(db);
         var first = anchor.AddDays(1 - Days);
@@ -317,8 +317,8 @@ internal static class Program
     private static string FindRepository()
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-            if (File.Exists(Path.Combine(directory.FullName, "docs", "db", "schema_postgresql.sql"))) return directory.FullName;
-        throw new FileNotFoundException("Run the tool from the repository checkout containing docs/db/schema_postgresql.sql.");
+            if (File.Exists(Path.Combine(directory.FullName, "database", "schema_postgresql.sql"))) return directory.FullName;
+        throw new FileNotFoundException("Run the tool from the repository checkout containing database/schema_postgresql.sql.");
     }
     private static void Check(bool condition, string message)
     {

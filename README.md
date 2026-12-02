@@ -10,7 +10,7 @@ Toàn bộ tài liệu dự án nằm trong [`docs/`](docs/README.md), tổ ch�
 Quy trình thay đổi yêu cầu và danh sách người dự phòng: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Chạy thử
-Runtime: .NET 10 MVC/Razor, EF Core/Npgsql, PostgreSQL 17. See [configuration and migrations](docs/db/POSTGRESQL-MIGRATIONS.md). Cấu hình kết nối: tạo `src/ConvenienceStore.Web/.env` theo `.env.example` ([`CONTRIBUTING.md`](CONTRIBUTING.md) mục 4.2).
+Runtime: .NET 10 MVC/Razor, EF Core/Npgsql, PostgreSQL 17. See [configuration and migrations](docs/04-system-design/database/POSTGRESQL-MIGRATIONS.md). Cấu hình kết nối: tạo `src/ConvenienceStore.Web/.env` theo `.env.example` ([`CONTRIBUTING.md`](CONTRIBUTING.md) mục 4.2).
 
 ```bash
 dotnet build
@@ -36,9 +36,9 @@ Mở PR vào `develop`, vào tab **Checks**, chọn workflow và mở job tươn
 
 ### Browser E2E (#244)
 
-Evidence trên develop `b3159dd8` ([run 46219441163](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46219441163)) là mốc một Chromium. Bản mở rộng tại PR #308 source `139b28dd` đã có [browser run 46231442102](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442102) **4/4 PASS** cho `chromium`, `chrome`, `msedge`, `firefox`; Chrome/Edge dùng đúng channel. [Ledger](docs/06-testing/test-reports/evidence/pr308-139b28dd.json) ghi phiên bản, 12 quan sát viewport, hashes và provenance đã kiểm. **Mỗi HEAD sau đó cần CI riêng**; kết quả139b không bao gồm phép đo thời gian được thêm sau lượt này.
+Evidence trên develop `b3159dd8` ([run 46219441163](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46219441163)) là mốc một Chromium. Bản mở rộng tại PR #308 source `139b28dd` đã có [browser run 46231442102](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442102) **4/4 PASS** cho `chromium`, `chrome`, `msedge`, `firefox`; Chrome/Edge dùng đúng channel. Ledger ghi phiên bản, 12 quan sát viewport, hashes và provenance đã kiểm. **Mỗi HEAD sau đó cần CI riêng**; kết quả139b không bao gồm phép đo thời gian được thêm sau lượt này.
 
-[Workflow](.github/workflows/qa-browser-e2e.yml) tự chạy khi có PR hoặc push vào `develop`, và được gọi lại trong cổng tạo gói ứng viên. CI build bằng .NET 10, cài browser cùng thư viện hệ điều hành bằng PowerShell:
+Workflow tự chạy khi có PR hoặc push vào `develop`, và được gọi lại trong cổng tạo gói ứng viên. CI build bằng .NET 10, cài browser cùng thư viện hệ điều hành bằng PowerShell:
 
 ```powershell
 ./tests/ConvenienceStore.Web.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium chrome msedge firefox
@@ -69,7 +69,7 @@ Phạm vi tự động là **một luồng POS thành công chạy trên bốn b
 
 ### Dữ liệu demo, backup và gói ứng viên (#103, #242, #244)
 
-Xem [runbook dữ liệu demo và cổng tạo gói](docs/07-deployment/demo-data-and-candidate-gate.md), [workflow demo](.github/workflows/qa-demo-rehearsal.yml) và [workflow candidate](.github/workflows/qa-release-candidate.yml). Từ checkout cần kiểm tra, với Git, .NET 10, Docker, Python 3 và Bash:
+Xem [runbook dữ liệu demo và cổng tạo gói](docs/07-deployment/demo-data-and-candidate-gate.md), workflow demo và workflow candidate. Từ checkout cần kiểm tra, với Git, .NET 10, Docker, Python 3 và Bash:
 
 ```bash
 bash scripts/ci/run-demo-rehearsal.sh 2026-11-29 artifacts/demo-rehearsal
@@ -81,7 +81,7 @@ Cổng candidate yêu cầu cả bốn job `regression`, `browser`, `demo`, `pol
 
 ### Quét secret có thể chạy lại (#44)
 
-[Script audit](scripts/ci/audit-secrets.sh) dùng [cấu hình Gitleaks](.gitleaks.toml) và chạy trong [DB schema and secret guard](.github/workflows/db-and-secret-guard.yml). Trên Linux x64, từ checkout đã fetch các refs cần kiểm tra:
+Script audit dùng cấu hình Gitleaks và chạy trong DB schema and secret guard. Trên Linux x64, từ checkout đã fetch các refs cần kiểm tra:
 
 ```bash
 bash scripts/ci/audit-secrets.sh artifacts/secret-audit

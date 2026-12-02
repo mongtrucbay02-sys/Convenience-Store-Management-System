@@ -46,7 +46,7 @@
 
 ## 4. Không đồng nhất kế hoạch với trạng thái code
 - Các module nói trên là danh mục quyết định phạm vi **đề xuất**, không xác nhận hiện đã code/test đủ.
-- Tài liệu thiết kế hiện có ghi Đổi trả là *Sau MVP* (Issue #4) và khuyến mãi POS-04 ở tầng 2 (xem [`04-system-design/api/`](../04-system-design/api/)); cần kiểm lại Issues/PR/Decisions liên quan trước khi phê duyệt chính thức.
+- Tài liệu thiết kế hiện có ghi Đổi trả là *Sau MVP* (Issue #4) và khuyến mãi POS-04 ở tầng 2 (xem [`04-system-design/api/`](../04-system-design/api)); cần kiểm lại Issues/PR/Decisions liên quan trước khi phê duyệt chính thức.
 - Nếu nhóm chọn giữ KH/KM/DT trong bản demo hoặc rubric yêu cầu, phải nêu nguồn yêu cầu riêng và quyết định thay đổi phạm vi (scope change).
 
 ## 5. Quyết định cần phê duyệt

@@ -2,13 +2,13 @@
 
 **Bảng final-head trong [PR #308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) và [issue #264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264) là bàn giao cuối; các số liệu tại `139b28dd` trong tài liệu này là mốc lịch sử.**
 
-Snapshot đã xác minh tiếp theo là `c4efad3047cd1a1d8d0133a6def2a3be6bc41e19`: [index 11 ZIP/348 payload](test-reports/evidence/README.md), [ledger bất biến](test-reports/evidence/pr308-c4efad30.json), [kết quả nội dung](test-reports/evidence/pr308-c4efad30-verification.json). Regression **915/915**, browser **4/4**, NFR schema v2 **740 mẫu + 75 warmup / 33 nhóm**; đây là evidence **trước remediation RV308**, không phải CI của HEAD sửa review đang chuẩn bị. [Review 6101995553](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308#pullrequestreview-6101995553) vẫn REQUEST CHANGES; [owner/kế hoạch/retest RV308-04/05/06/08](pr308-remediation-handoff-20261129.md) giữ gate tương ứng mở. Release HOLD.
+Snapshot đã xác minh tiếp theo là `c4efad3047cd1a1d8d0133a6def2a3be6bc41e19`: index 11 ZIP/348 payload, ledger bất biến, kết quả nội dung. Regression **915/915**, browser **4/4**, NFR schema v2 **740 mẫu + 75 warmup / 33 nhóm**; đây là evidence **trước remediation RV308**, không phải CI của HEAD sửa review đang chuẩn bị. [Review 6101995553](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308#pullrequestreview-6101995553) vẫn REQUEST CHANGES; owner/kế hoạch/retest RV308-04/05/06/08 giữ gate tương ứng mở. Release HOLD.
 
 [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304) **đã được Yến APPROVED** tại [review 6099635757](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304#pullrequestreview-6099635757), sau khi xác minh evidence độc lập, và **đã được Trung merge vào `develop` lúc 29/11/2026 10:14:23 UTC+7** (03:14:23 UTC). Merge SHA: **`b3159dd817cd17b0a67c9f93a713def62429344a`**. Trạng thái Draft/REQUEST CHANGES ở các bản trước là lịch sử. Merge gate của PR đã hoàn tất; **Release Gate của hệ thống vẫn HOLD**.
 
 ## 0. Lịch sử bổ sung tuần — PR #308 tại 139b28dd
 
-Source `139b28dde140bff92114b30fa78ebb8d667357cb` đã hoàn tất 7/7 workflow: regression 915/915, browser 4/4, isolation A 2 / B 5 / order-fault 15, NFR proxy 1, hai baseline backup, secret scan 0 finding, demo/restore 31 bảng và gói candidate. Đã kiểm 11 ZIP / 348 payload; [ledger có SHA-256/provenance/kết quả từng phần](test-reports/evidence/pr308-139b28dd.json), [bảng dễ đọc](test-reports/2026-11-27-qa-regression.md). Chỉ dùng kết quả này cho 139b; thay đổi số đo hoặc tài liệu sau đó cần CI riêng theo bảng cuối [PR308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308). Review đóng góp mới chưa được tự phê duyệt; Release Gate HOLD.
+Source `139b28dde140bff92114b30fa78ebb8d667357cb` đã hoàn tất 7/7 workflow: regression 915/915, browser 4/4, isolation A 2 / B 5 / order-fault 15, NFR proxy 1, hai baseline backup, secret scan 0 finding, demo/restore 31 bảng và gói candidate. Đã kiểm 11 ZIP / 348 payload; ledger có SHA-256/provenance/kết quả từng phần, [bảng dễ đọc](test-reports/2026-11-27-qa-regression.md). Chỉ dùng kết quả này cho 139b; thay đổi số đo hoặc tài liệu sau đó cần CI riêng theo bảng cuối [PR308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308). Review đóng góp mới chưa được tự phê duyệt; Release Gate HOLD.
 
 ## 1. Bằng chứng trên develop sau merge PR304
 
@@ -21,7 +21,7 @@ Hai workflow dưới chạy theo sự kiện **push vào `develop`, attempt 1**.
 
 Đã tải hai ZIP, kiểm tính toàn vẹn, đối chiếu TRX counters với từng kết quả, provenance và **6 payload được liệt kê trong hai manifest SHA256SUMS**: provenance/TRX của regression và provenance/TRX/ảnh/trace của browser. Browser tách khỏi 904 ca thường. Không gán lượt NFR/backup/isolation cũ thành lượt chạy lại sau merge.
 
-Phần việc mới ở nhánh `qa/huy-weekly-completion-20261129` được tổng hợp trong [báo cáo hoàn thành theo tuần](huy-weekly-completion-20261129.md). Nhánh bổ sung đã có kết quả riêng tại 139b28dd ở mục 0; không lấy PASS trên `b3159dd8` để xác nhận test mới. Mỗi SHA sau 139b tiếp tục cần kết quả riêng.
+Phần việc mới ở nhánh `qa/huy-weekly-completion-20261129` được tổng hợp trong báo cáo hoàn thành theo tuần. Nhánh bổ sung đã có kết quả riêng tại 139b28dd ở mục 0; không lấy PASS trên `b3159dd8` để xác nhận test mới. Mỗi SHA sau 139b tiếp tục cần kết quả riêng.
 
 ### 1.1 Lịch sử sửa RV304 — source 9460e39
 
@@ -55,7 +55,7 @@ Việc ghi APPROVED ở đây dựa trên review thực tế của Yến và mer
 
 ## 3. Trạng thái theo issue và phần còn thiếu
 
-Trong inventory 28 issue được giao Huy, **21 issue đã đóng với lý do `not_planned` để hợp nhất công việc; 7 issue còn mở: #44, #103, #242, #244, #245, #264, #265**. Đóng để hợp nhất không phải nghiệm thu PASS. Bảng dưới ghi mốc đã xác minh và phần còn thiếu; tiến độ bổ sung theo tuần được tách tại [báo cáo tuần](huy-weekly-completion-20261129.md).
+Trong inventory 28 issue được giao Huy, **21 issue đã đóng với lý do `not_planned` để hợp nhất công việc; 7 issue còn mở: #44, #103, #242, #244, #245, #264, #265**. Đóng để hợp nhất không phải nghiệm thu PASS. Bảng dưới ghi mốc đã xác minh và phần còn thiếu; tiến độ bổ sung theo tuần được tách tại báo cáo tuần.
 
 | Issue | Đã có | Phần còn thiếu |
 |---|---|---|

@@ -4,7 +4,7 @@ Version 1.4 — đồng bộ nguồn SRS theo R1 của PR308, giữ execution RV
 
 ## 1. Scope và căn cứ
 
-Một cửa hàng; AUTH, SP, NH, KHO, POS, KH, KM, DT, BC. Runtime .NET 10 MVC/Razor, EF Core/Npgsql, PostgreSQL 17. 27 ID Must lấy từ SRS v1.0.3 qua [PR #301 của Thăng tại ecc72e4](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). PR nguồn còn open/unmerged; danh tính UC đã có nguồn nhưng SRS revision và per-UC acceptance cuối còn chờ review. [Đối chiếu R1](test-cases/srs-reference-review-20261129.json) giữ nguyên 27 ID/issue, 9 tiêu chí BM, 5 HN và 3 TC; execution b315/139b vẫn là các snapshot lịch sử, không được đổi SHA theo nguồn SRS mới.
+Một cửa hàng; AUTH, SP, NH, KHO, POS, KH, KM, DT, BC. Runtime .NET 10 MVC/Razor, EF Core/Npgsql, PostgreSQL 17. 27 ID Must lấy từ SRS v1.0.3 qua [PR #301 của Thăng tại ecc72e4](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). PR nguồn còn open/unmerged; danh tính UC đã có nguồn nhưng SRS revision và per-UC acceptance cuối còn chờ review. Đối chiếu R1 giữ nguyên 27 ID/issue, 9 tiêu chí BM, 5 HN và 3 TC; execution b315/139b vẫn là các snapshot lịch sử, không được đổi SHA theo nguồn SRS mới.
 
 Không dùng các tài liệu candidate/SIMULATED `acceptance-criteria.md`, `moscow-priority.md` hoặc FR/NFR đề xuất làm chứng cứ nghiệm thu chính thức. Loại trừ bank integration, PII thật và destructive tests trên production/shared Supabase.
 
@@ -15,7 +15,7 @@ Nguồn: [quyết định](https://github.com/mongtrucbay02-sys/Convenience-Stor
 - KEEP KH-01–05, NH-09, BC-09–11, KM-05/06; CUT DT-03/06 và KH-07; DISABLED KH-06; LOCKED KH-08 ở server, gồm direct requests.
 - Sau cutoff được phê duyệt: `diem_cong=0`, `so_tien_mot_diem=NULL`, không `TICH_DIEM`/tăng điểm; missing-rule fallback hoặc future active rule không được bật lại accrual. Giữ 31 bảng, quy tắc và lịch sử.
 - Hủy/trả hóa đơn mới không điểm không sinh loyalty movement; lịch sử chỉ reversal hợp lệ, không lặp/âm điểm, stock/cash/refund atomic. Giữ BC-10 và khuyến mãi.
-- KH-08 có evidence code khóa endpoint/service tại **mốc lịch sử** [PR #305](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/305), head `62624297503554bb6e0b8247bccb6d9d8b8a5e41`, [run 46160292820](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160292820). Scope KH-06 nằm ở dependency [PR #307](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/307). Cả hai cần tích hợp/retest theo [RV308-06](pr308-remediation-handoff-20261129.md#4-rv308-06--sha-tích-hợp-cuối); không dùng run cũ để chứng minh HEAD dependency hiện hành hoặc develop đã có freeze.
+- KH-08 có evidence code khóa endpoint/service tại **mốc lịch sử** [PR #305](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/305), head `62624297503554bb6e0b8247bccb6d9d8b8a5e41`, [run 46160292820](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160292820). Scope KH-06 nằm ở dependency [PR #307](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/307). Cả hai cần tích hợp/retest theo RV308-06; không dùng run cũ để chứng minh HEAD dependency hiện hành hoặc develop đã có freeze.
 - LF-01…08 trong [matrix](test-cases/candidate-regression.md) vẫn NOT RUN trên scope cuối tích hợp. D5 privilege narrowing và live rollout cần migration/backup/approval riêng. Không ghi PASS active functionality cho chức năng CUT/DISABLED.
 
 ## 2. Chiến lược và môi trường
@@ -59,7 +59,7 @@ Entry: scope/expected được review, build tái lập, synthetic seed, isolate
 
 ## 5. Security Contract #300 / #293
 
-PR #300 đã merge **tài liệu thiết kế**, không tự triển khai D1–D7, WR fixes hoặc ACL migration. [B02 observed contract](../04-system-design/database/security-contract/evidence/observed-contract.json) là AS-IS, không phải TO-BE.
+PR #300 đã merge **tài liệu thiết kế**, không tự triển khai D1–D7, WR fixes hoặc ACL migration. [B02 observed contract](../../database/security/observed-contract.json) là AS-IS, không phải TO-BE.
 
 ### Tách service và role
 

@@ -1,8 +1,8 @@
 # Báo cáo tích hợp PostgreSQL-only — 24/11/2026
 
-> Bổ sung NH-09 ngày 26/11/2026 (issue #146): source `254e9d4f3805ba342e3a5df427f0a10eda126b97`, nền develop `eb142df`; Release 0 lỗi/0 cảnh báo; full suite **857/857 PASS, 0 skipped**, gồm **31/31 NH-09** trên PostgreSQL 17.11 cô lập tại `127.0.0.1:55459`. [Triển khai và tự chấm 9,5/10](../../05-implementation/NH09.md), [bằng chứng](../evidence/2026-11-26/nh09/verification.json), [ma trận nghiệm thu](final-acceptance-matrix.md). Chưa kiểm tra UI trực quan/staging, CI/review PENDING. Đây là lượt chạy mới riêng, không thay các mốc lịch sử 24/11 bên dưới.
+> Bổ sung NH-09 ngày 26/11/2026 (issue #146): source `254e9d4f3805ba342e3a5df427f0a10eda126b97`, nền develop `eb142df`; Release 0 lỗi/0 cảnh báo; full suite **857/857 PASS, 0 skipped**, gồm **31/31 NH-09** trên PostgreSQL 17.11 cô lập tại `127.0.0.1:55459`. [Triển khai và tự chấm 9,5/10](../../05-implementation/modules/NH09.md), bằng chứng, [ma trận nghiệm thu](final-acceptance-matrix.md). Chưa kiểm tra UI trực quan/staging, CI/review PENDING. Đây là lượt chạy mới riêng, không thay các mốc lịch sử 24/11 bên dưới.
 
-> Bằng chứng tích hợp/test dưới đây ghi nhận snapshot trước khi commit. Trạng thái commit và kiểm tra bổ sung được ghi ở [báo cáo chuẩn bị GitHub](2026-11-24-commit-preparation.md); không suy ra có lần chạy test mới.
+> Bằng chứng tích hợp/test dưới đây ghi nhận snapshot trước khi commit. Trạng thái commit và kiểm tra bổ sung được ghi ở báo cáo chuẩn bị GitHub; không suy ra có lần chạy test mới.
 
 Kết quả cục bộ: **763/763 PASS, 0 FAIL, 0 skipped**; build Release **0 warning, 0 error**. Một ứng dụng .NET 10 MVC/Razor, một `CuaHangDbContext`, runtime EF Core/Npgsql duy nhất. Sẵn sàng review thay đổi; chưa đủ gate triển khai/nghiệm thu Supabase.
 
@@ -12,7 +12,7 @@ Kết quả cục bộ: **763/763 PASS, 0 FAIL, 0 skipped**; build Release **0 w
 - Lúc bắt đầu: HEAD và develop `0a0bd208431ee67ad8de6121ef7e0236ae2b0589`, working tree sạch. Merge-base với PR #282 cũ: `b2ed284f746b01de2333ce0ff7c0b9ce6a7ff8f5`; hai phía có 17/2 commit riêng, không trùng đường dẫn thay đổi. Patch 180 đường dẫn đã qua `git apply --check` trước khi áp dụng.
 - Trong lúc thực hiện, GitHub đã merge PR #282 lúc `2026-11-24T09:30:42Z`, head cuối `53a886c702b8ce1cc271c36b173a7cf1c66f4630`. Bảy file bổ sung smoke chỉ đọc được đối chiếu và tích hợp. Nhánh nguồn không còn trên remote; không prune/xóa nhánh từ phiên này.
 - Chỉ nhánh tích hợp được cập nhật tiến tới baseline mới. Hash 825 file làm việc không đổi trong thao tác cập nhật metadata; `main` và `develop` cục bộ giữ nguyên. Không tạo commit, push, merge/đóng PR hoặc xóa remote branch.
-- Kết quả test thuộc **working tree chưa commit**, không phải chứng nhận CI của commit nền. Hash tập source/config/test: `02c2fad6433dc56886de6fa657d97b9de33b76407c5ecc58a1a9ab64ea2c4fad` (546 file). Binary ứng dụng trong thư mục build, test, publish và smoke tool có cùng SHA-256; xem [summary máy đọc](2026-11-24-postgresql-integration.summary.json).
+- Kết quả test thuộc **working tree chưa commit**, không phải chứng nhận CI của commit nền. Hash tập source/config/test: `02c2fad6433dc56886de6fa657d97b9de33b76407c5ecc58a1a9ab64ea2c4fad` (546 file). Binary ứng dụng trong thư mục build, test, publish và smoke tool có cùng SHA-256; xem summary máy đọc.
 
 Môi trường thực đo: .NET SDK **10.0.401**; EF Core/Relational **10.0.12**; Npgsql và Npgsql EF provider **10.0.3**; PostgreSQL **17.11** native Windows tại `127.0.0.1:55439`, data directory riêng dưới `artifacts/postgresql-integration/pgdata`; cluster đã dừng sau kiểm tra. Không dùng PostgreSQL/Supabase chung để chạy fixture, migration, seed, reset hoặc test ghi.
 
@@ -63,4 +63,4 @@ Các ca smoke âm trả lỗi đúng là PASS của phép kiểm tra, không c�
 
 M1 và các phần port NH có bằng chứng cục bộ đã sẵn sàng review. Chưa đủ điều kiện merge/release hay tuyên bố nghiệm thu hoàn chỉnh: còn M0, CI exact commit, quyết định DT/SRS và UAT. Không tự chạy migration/seed/reset trên Supabase hiện có để làm các gate này xanh.
 
-Danh sách module/file, cách tích hợp và rủi ro chức năng: [implementation inventory](../../05-implementation/postgresql-only-integration-20261124.md). Quy trình baseline: [PostgreSQL migrations](../../db/POSTGRESQL-MIGRATIONS.md). Log/TRX/SQL đầy đủ ở `artifacts/postgresql-integration` (ignored, cục bộ); summary JSON bên cạnh báo cáo giữ số liệu và hash cho review.
+Danh sách module/file, cách tích hợp và rủi ro chức năng: [implementation inventory](../../05-implementation/modules/postgresql-only-integration-20261124.md). Quy trình baseline: [PostgreSQL migrations](../../04-system-design/database/POSTGRESQL-MIGRATIONS.md). Log/TRX/SQL đầy đủ ở `artifacts/postgresql-integration` (ignored, cục bộ); summary JSON bên cạnh báo cáo giữ số liệu và hash cho review.

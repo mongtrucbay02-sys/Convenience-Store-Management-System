@@ -4,13 +4,13 @@
 
 ## 1. Điều kiện đầu vào
 
-Owner xác nhận host/domain, .NET 10 runtime, PostgreSQL 17 private backend login, secret manager, TLS, release SHA, schema/adoption plan và cửa sổ rollout. Xem [PostgreSQL migrations/adoption](../db/POSTGRESQL-MIGRATIONS.md), [publish guide](postgresql-publish.md) và [runtime setup](../05-implementation/setup/postgresql-runtime-setup.md).
+Owner xác nhận host/domain, .NET 10 runtime, PostgreSQL 17 private backend login, secret manager, TLS, release SHA, schema/adoption plan và cửa sổ rollout. Xem [PostgreSQL migrations/adoption](../04-system-design/database/POSTGRESQL-MIGRATIONS.md), [publish guide](postgresql-publish.md) và [runtime setup](../05-implementation/setup/postgresql-runtime-setup.md).
 
 Implementation sửa RV304 đã được kiểm tại source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`: [CI 46174016725](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725) **904/904 PASS**, [artifact 15275295350](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016725/artifacts/15275295350); browser/NFR/baseline restore/isolation/guard cũng PASS trong [QA status](../06-testing/qa-acceptance-status-20261128.md). Đây là evidence cho implementation SHA, không tự là release approval hoặc PASS của commit tài liệu về sau. Latest PR HEAD theo bảng final-head ở [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304); release candidate cần đúng source/checkout, artifact/checksum và reviewer.
 
 ## 2. Build và release
 
-1. Tích hợp/review candidate, chạy SmartMart CI, schema/secret guard và các workflow QA liên quan trên chính revision đó; kiểm TRX, test totals và artifact. Browser [qa-browser-e2e.yml](../../.github/workflows/qa-browser-e2e.yml) đã tồn tại và chạy một happy path. Owner phải cấu hình/kiểm tra required checks và browser-before-deployment gate; chưa có bằng chứng deploy job đang cưỡng chế gate.
+1. Tích hợp/review candidate, chạy SmartMart CI, schema/secret guard và các workflow QA liên quan trên chính revision đó; kiểm TRX, test totals và artifact. Browser qa-browser-e2e.yml đã tồn tại và chạy một happy path. Owner phải cấu hình/kiểm tra required checks và browser-before-deployment gate; chưa có bằng chứng deploy job đang cưỡng chế gate.
 2. Có backup và restore evidence phù hợp dữ liệu release theo [runbook](backup-restore.md). Rehearsal baseline/reference không đủ thay demo/owner/ACL recovery. Supabase baseline adoption #283 cần approval; không apply initial baseline vào schema hiện có. Ứng dụng không auto-migrate; owner áp dụng migration đã duyệt theo kế hoạch riêng.
 3. Từ checkout sạch đúng SHA, restore/publish Release và kiểm tra dependency/config output:
 

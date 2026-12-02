@@ -1,6 +1,6 @@
 # BC/KH/KM — sửa lỗi và chuẩn bị nghiệm thu #266 / #288
 
-> Cập nhật 25/11: kết quả này là lịch sử của bản ngày 24/11. Review #289 phát hiện cách chia tổng KM theo tỷ trọng vẫn sai snapshot từng dòng và đơn giá vốn bị làm tròn sớm. Bản sửa và các gate còn lại được ghi riêng trong [F289-01…06](2026-11-25-pr289-review.md); không dùng 819/819 cũ làm bằng chứng cho bản sửa mới.
+> Cập nhật 25/11: kết quả này là lịch sử của bản ngày 24/11. Review #289 phát hiện cách chia tổng KM theo tỷ trọng vẫn sai snapshot từng dòng và đơn giá vốn bị làm tròn sớm. Bản sửa và các gate còn lại được ghi riêng trong F289-01…06; không dùng 819/819 cũ làm bằng chứng cho bản sửa mới.
 
 Ngày 24/11/2026. Trạng thái: **819/819 PASS cục bộ / chờ review**, không phải biên bản nghiệm thu cuối kỳ. Build Release 0 lỗi/cảnh báo; publish PostgreSQL-only đạt. 15 ca regression mới; không cộng các lượt filtered vào tổng full suite.
 
@@ -24,7 +24,7 @@ Ngày 24/11/2026. Trạng thái: **819/819 PASS cục bộ / chờ review**, kh�
 | BC-DISCOUNT-REMAINDER | Sau lọc sản phẩm, BC-08 tính lại tỷ lệ và bỏ phần dư: BC-03 thuần 45 nhưng BC-08 thuần 46 | Dùng cùng hàm phân bổ toàn hóa đơn trước khi lọc, gồm phần dư ở dòng cuối |
 | BC-NAVIGATION | Link chi tiết/quay lại bỏ danh mục, sản phẩm, NCC, trạng thái tồn hoặc nhóm/Top N/sắp xếp | Giữ bộ lọc ở cả hai chiều; test HTTP Razor thật kiểm tra link detail và back |
 
-Giảm trừ giá trị hàng đổi và phân bổ phần dư được làm rõ trong [đề xuất nghiệp vụ](../../03-requirements/week8-bc-km-clarifications.md); reviewer phải xác nhận trước khi coi là SRS đã được chốt. Không thay giá trị tiền mặt trong hóa đơn hoặc quỹ để làm báo cáo khớp.
+Giảm trừ giá trị hàng đổi và phân bổ phần dư được làm rõ trong [đề xuất nghiệp vụ](../../03-requirements/changes/week8-bc-km-clarifications.md); reviewer phải xác nhận trước khi coi là SRS đã được chốt. Không thay giá trị tiền mặt trong hóa đơn hoặc quỹ để làm báo cáo khớp.
 
 ## Các lượt kiểm thử
 
@@ -35,13 +35,13 @@ Giảm trừ giá trị hàng đổi và phân bổ phần dư được làm rõ
 | Sau sửa đợt đầu, BC/KH/KM | 134/134 PASS, không bỏ qua | `targeted.trx`; trước bổ sung test điều hướng, phần dư và trả kỳ trước; chưa dùng kết quả này chứng nhận bản cuối |
 | Trước sửa phần dư | 1/1 FAIL: mong 45, thực tế 46 | `before-rounding.trx` |
 | Full suite trước restore cuối | 819/819 PASS | `full.trx`; còn assets cũ, không dùng làm kết quả phát hành cuối |
-| Restore + rebuild solution Release | PASS, 0 warning, 0 error | SDK 10.0.401, EF Core 10.0.12, Npgsql/provider 10.0.3; [build log](../evidence/2026-11-24/bc-kh-km/build-final.txt) |
+| Restore + rebuild solution Release | PASS, 0 warning, 0 error | SDK 10.0.401, EF Core 10.0.12, Npgsql/provider 10.0.3; build log |
 | Publish sạch + runtime guard | PASS | `publish-final`: không có dependency/DLL MySQL/Pomelo hoặc cấu hình phát triển; `verify-postgresql-runtime.ps1` đạt |
 | Full suite cuối, sau restore/rebuild/publish | **819/819 PASS, failed=0, skipped=0**, 5 phút 25 giây | `full-final.trx`; đã chạy `verify-trx.ps1`; nguồn 7 file src/tests giữ nguyên hash từ trước đến sau lượt chạy |
 
 Khi đổi từ checkout cũ, lượt `--no-restore` ban đầu vẫn dùng assets có dependency MySQL; publish guard phát hiện và từ chối. Đã restore solution theo csproj mới. Chỉ dùng kết quả sau restore/publish PostgreSQL sạch làm kết luận cuối; không sửa guard hoặc bỏ assertion để đạt.
 
-Các TRX/log đầy đủ nằm trong `artifacts/acceptance-288` (ignored, cục bộ). [Verification JSON](../evidence/2026-11-24/bc-kh-km/verification.json) ghi base SHA, hash source, hash TRX và gói runtime. Đây là working tree chưa commit, không gán kết quả cho base SHA chưa chứa bản sửa. Không cộng kết quả filtered vào tổng full suite.
+Các TRX/log đầy đủ nằm trong `artifacts/acceptance-288` (ignored, cục bộ). Verification JSON ghi base SHA, hash source, hash TRX và gói runtime. Đây là working tree chưa commit, không gán kết quả cho base SHA chưa chứa bản sửa. Không cộng kết quả filtered vào tổng full suite.
 
 Chạy lại trên PostgreSQL 17 riêng có quyền tạo/xóa database fixture, không dùng Supabase chung:
 

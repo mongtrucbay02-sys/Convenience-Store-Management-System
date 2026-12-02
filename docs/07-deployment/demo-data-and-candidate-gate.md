@@ -101,7 +101,7 @@ Job `Package candidate after all QA gates` có `needs: [regression, browser, dem
 
 Artifact ứng viên gồm app publish, `gates.json`, provenance và manifest. `gates.json` giữ `release_gate: HOLD`, `deployed: false`. Không có bước deployment, deploy secret hoặc tự chạy migration trong workflow này.
 
-[Index c4efad30](../06-testing/test-reports/evidence/README.md) giữ demo/candidate đã xác minh trước RV308-01/03; package đó không chứng minh policy/ownership mới. CI hosted và candidate dispatch ở HEAD remediation cần evidence mới trước review lại. [Handoff RV308-04/05/06/08](../06-testing/pr308-remediation-handoff-20261129.md) ghi owner, giới hạn và điều kiện retest còn mở.
+Index c4efad30 giữ demo/candidate đã xác minh trước RV308-01/03; package đó không chứng minh policy/ownership mới. CI hosted và candidate dispatch ở HEAD remediation cần evidence mới trước review lại. Handoff RV308-04/05/06/08 ghi owner, giới hạn và điều kiện retest còn mở.
 
 Đây là cổng tạo gói phục vụ review và chuẩn bị triển khai. **#244 chưa được tuyên bố hoàn thành tiêu chí “test lỗi thì không deploy” trên một CD thực tế** cho tới khi pipeline triển khai được phê duyệt tại #242 sử dụng đúng cổng này và có bằng chứng fail/pass. Required checks/branch protection do chủ repo cấu hình; một workflow xanh không chứng minh nhánh đã được bảo vệ.
 

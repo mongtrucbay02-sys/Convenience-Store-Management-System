@@ -2,7 +2,7 @@
 
 ## Trạng thái thực thi
 
-**Đã có automation và bằng chứng Chromium thật.** Test `PostgreSqlRuntimeTests.PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation` trong [source Playwright](../../tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Playwright.cs) được chạy riêng bởi [qa-browser-e2e.yml](../../.github/workflows/qa-browser-e2e.yml), category `BrowserE2E`.
+**Đã có automation và bằng chứng Chromium thật.** Test `PostgreSqlRuntimeTests.PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation` trong [source Playwright](../../tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Playwright.cs) được chạy riêng bởi qa-browser-e2e.yml, category `BrowserE2E`.
 
 Lượt xác minh sau sửa RV304: source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`, base `f102268690e5ae22a571c71e9c4a887ab2258ca9`; [run 46174016717](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717), **1/1 PASS**. [Artifact 15275111076](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717/artifacts/15275111076) đã được tải/đọc và kiểm SHA256 `5db4ea394ab03e6b82c8d771fb5db487d52cefaa53ec30df127d2328037641be`. Bằng chứng này xác nhận implementation SHA đã nêu; kết quả của HEAD tài liệu/PR mới nhất được theo dõi trong [rolling QA report](test-reports/2026-11-27-qa-regression.md) và bảng final-head ở [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304), không suy đoán PASS cho commit về sau.
 

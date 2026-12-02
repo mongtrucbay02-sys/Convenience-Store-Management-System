@@ -39,17 +39,17 @@ flowchart TB
 
 | # | Thư mục | Câu hỏi trả lời | Đầu ra chính |
 |---|---|---|---|
-| 00 | [00-project-management](00-project-management/) | Ai làm gì, khi nào, theo quy ước nào? | Kế hoạch, phân công, biên bản, rủi ro, ma trận truy vết |
-| 01 | [01-survey](01-survey/) | Cửa hàng đang vận hành thế nào, vấn đề ở đâu? | Báo cáo khảo sát, quy trình hiện trạng |
-| 02 | [02-product-definition](02-product-definition/) | Ta xây sản phẩm gì, cho ai, phạm vi đến đâu? | Tầm nhìn, chân dung người dùng, phạm vi MVP / tầng 2 |
-| 03 | [03-requirements](03-requirements/) | Hệ thống phải làm được gì? | SRS, Use Case, quy tắc nghiệp vụ, MoSCoW, NFR |
-| 04 | [04-system-design](04-system-design/) | Hệ thống được thiết kế ra sao? | Kiến trúc, CSDL/ERD, hợp đồng API, giao diện |
-| 05 | [05-implementation](05-implementation/) | Code được viết và cấu hình thế nào? | Quy ước code, hướng dẫn môi trường, ghi chú module |
-| 06 | [06-testing](06-testing/) | Làm sao biết hệ thống đúng? | Kế hoạch kiểm thử, test case, báo cáo kết quả, lỗi |
-| 07 | [07-deployment](07-deployment/) | Đưa hệ thống lên môi trường chạy thế nào? | Hướng dẫn triển khai, cấu hình, release notes |
-| 08 | [08-validation](08-validation/) | Người dùng/khách hàng có chấp nhận không? | Kịch bản UAT, biên bản nghiệm thu, phản hồi |
-| 09 | [09-ai-usage](09-ai-usage/) | AI đã được dùng ở đâu, kiểm chứng ra sao? | Nhật ký dùng AI, chính sách, đánh giá |
-| 10 | [10-final-report](10-final-report/) | Dự án đã đạt được gì? | Báo cáo cuối kỳ, slide bảo vệ, phụ lục |
+| 00 | [00-project-management](00-project-management) | Ai làm gì, khi nào, theo quy ước nào? | Kế hoạch, phân công, biên bản, rủi ro, ma trận truy vết |
+| 01 | [01-survey](01-survey) | Cửa hàng đang vận hành thế nào, vấn đề ở đâu? | Báo cáo khảo sát, quy trình hiện trạng |
+| 02 | [02-product-definition](02-product-definition) | Ta xây sản phẩm gì, cho ai, phạm vi đến đâu? | Tầm nhìn, chân dung người dùng, phạm vi MVP / tầng 2 |
+| 03 | [03-requirements](03-requirements) | Hệ thống phải làm được gì? | SRS, Use Case, quy tắc nghiệp vụ, MoSCoW, NFR |
+| 04 | [04-system-design](04-system-design) | Hệ thống được thiết kế ra sao? | Kiến trúc, CSDL/ERD, hợp đồng API, giao diện |
+| 05 | [05-implementation](05-implementation) | Code được viết và cấu hình thế nào? | Quy ước code, hướng dẫn môi trường, ghi chú module |
+| 06 | [06-testing](06-testing) | Làm sao biết hệ thống đúng? | Kế hoạch kiểm thử, test case, báo cáo kết quả, lỗi |
+| 07 | [07-deployment](07-deployment) | Đưa hệ thống lên môi trường chạy thế nào? | Hướng dẫn triển khai, cấu hình, release notes |
+| 08 | [08-validation](08-validation) | Người dùng/khách hàng có chấp nhận không? | Kịch bản UAT, biên bản nghiệm thu, phản hồi |
+| 09 | [09-ai-usage](09-ai-usage) | AI đã được dùng ở đâu, kiểm chứng ra sao? | Nhật ký dùng AI, chính sách, đánh giá |
+| 10 | [10-final-report](10-final-report) | Dự án đã đạt được gì? | Báo cáo cuối kỳ, slide bảo vệ, phụ lục |
 
 ## 3. Cây thư mục
 

@@ -18,7 +18,7 @@ Lưu mọi tài liệu giúp nhóm biết **ai làm gì, khi nào, theo quy ư�
 | [`traceability-matrix.md`](traceability-matrix.md) | Ma trận truy vết yêu cầu → thiết kế → code → test → nghiệm thu | Khung sẵn |
 | `meetings/` | Biên bản họp, đặt tên `YYYY-MM-DD-<chu-de>.md` | Chưa có |
 | `status-reports/` | Báo cáo tiến độ định kỳ | Chưa có |
-| [`templates/`](templates/) | Mẫu tài liệu dùng chung | Có sẵn |
+| [`templates/`](templates) | Mẫu tài liệu dùng chung | Có sẵn |
 
 ## Liên kết với các khu vực khác
 - Mốc của từng giai đoạn trong `plan.md` tương ứng với tiêu chí hoàn thành trong README của `01`–`08`.

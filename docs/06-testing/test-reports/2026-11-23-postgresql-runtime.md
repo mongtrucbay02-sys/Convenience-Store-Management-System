@@ -45,5 +45,5 @@ Test PostgreSQL chỉ chấp nhận loopback, tự tạo/xóa smartmart_pgtest_G
 
 - [Cách cấu hình/chạy PostgreSQL](../../05-implementation/setup/postgresql-runtime-setup.md).
 - [Publish và staging](../../07-deployment/postgresql-publish.md).
-- [Bổ sung kỹ thuật SRS](../../03-requirements/postgresql-runtime-change-20261123.md), chờ nhóm review.
+- [Bổ sung kỹ thuật SRS](../../03-requirements/changes/postgresql-runtime-change-20261123.md), chờ nhóm review.
 - Bằng chứng cục bộ: outputs/postgres-runtime-20261123/full-regression/test-results/tests.trx, build-release.log, publish-smoke.json, seedcheck.log, supabase-readiness.json.

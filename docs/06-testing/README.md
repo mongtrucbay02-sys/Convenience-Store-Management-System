@@ -2,7 +2,7 @@
 
 ## Đầu mối QA hiện hành
 
-[QA status](qa-acceptance-status-20261128.md), [rolling report](test-reports/2026-11-27-qa-regression.md) và [evidence index](test-reports/evidence/README.md) phân biệt b3159dd8 (904/1), 139b28dd (915/4) và c4efad30 (915/4 + NFR schema v2) theo đúng source/run. C4 là snapshot trước remediation RV308, không phải PASS cho HEAD mới. [Owner/retest RV308](pr308-remediation-handoff-20261129.md) và [đối chiếu nguồn SRS](test-cases/srs-reference-review-20261129.json) giữ acceptance/human review/Release HOLD riêng. Các đợt bên dưới là lịch sử có ngày/SHA, không mô tả runtime hiện hành.
+[QA status](qa-acceptance-status-20261128.md), [rolling report](test-reports/2026-11-27-qa-regression.md) và evidence index phân biệt b3159dd8 (904/1), 139b28dd (915/4) và c4efad30 (915/4 + NFR schema v2) theo đúng source/run. C4 là snapshot trước remediation RV308, không phải PASS cho HEAD mới. Owner/retest RV308 và đối chiếu nguồn SRS giữ acceptance/human review/Release HOLD riêng. Các đợt bên dưới là lịch sử có ngày/SHA, không mô tả runtime hiện hành.
 
 > **Trục chính:** 01 Khảo sát → 02 Định nghĩa sản phẩm → 03 Yêu cầu → 04 Thiết kế → 05 Hiện thực → **06 Kiểm thử** → 07 Triển khai → 08 Nghiệm thu
 
@@ -19,9 +19,9 @@ Chứng minh hệ thống **làm đúng yêu cầu** ở `03` và **đúng thi�
 
 | Tài liệu | Mô tả | Trạng thái |
 |---|---|---|
-| [test-reports/2026-11-25-pr289-review.md](test-reports/2026-11-25-pr289-review.md) | F289-01…06: snapshot giảm giá, decimal, danh mục lịch sử, bigint, transaction và exact CI snapshot | 825/825 PASS cục bộ; F289-03 còn design gap, CI mới/review/UAT chưa xác nhận |
+| test-reports/2026-11-25-pr289-review.md | F289-01…06: snapshot giảm giá, decimal, danh mục lịch sử, bigint, transaction và exact CI snapshot | 825/825 PASS cục bộ; F289-03 còn design gap, CI mới/review/UAT chưa xác nhận |
 | [test-reports/2026-11-24-bc-kh-km-acceptance.md](test-reports/2026-11-24-bc-kh-km-acceptance.md) | Sửa #266, đối chiếu ma trận #288, giảm trừ đổi hàng/chi tiết/bộ lọc/ID64 và tài liệu KH/KM PostgreSQL | 819/819 PASS cục bộ, build/publish đạt; chưa CI/review/UAT cuối |
-| [test-reports/2026-11-24-commit-preparation.md](test-reports/2026-11-24-commit-preparation.md) | Commit theo nhóm, kiểm tra source/secret/archive và provenance test | Commit cục bộ; build chạy lại; test trước được tái sử dụng; chưa push/CI |
+| test-reports/2026-11-24-commit-preparation.md | Commit theo nhóm, kiểm tra source/secret/archive và provenance test | Commit cục bộ; build chạy lại; test trước được tái sử dụng; chưa push/CI |
 | [test-reports/2026-11-24-postgresql-integration.md](test-reports/2026-11-24-postgresql-integration.md) | PostgreSQL-only, SM-01/02/03/06/07/08/10/13, RLS và publish | 763/763 PASS cục bộ trên working tree baseline 2e8d94b; CI commit mới NOT RUN |
 | [`test-reports/2026-11-24-supabase-smoke.md`](test-reports/2026-11-24-supabase-smoke.md) | Kiểm tra workflow Supabase chỉ đọc và các ca thiếu cấu hình/schema | PostgreSQL riêng và Supabase thật đều đọc được 34/34 đối tượng; GitHub workflow chưa chạy |
 | [`test-reports/2026-11-23-supabase-entities.md`](test-reports/2026-11-23-supabase-entities.md) | Catalog Supabase 31 bảng, SELECT chỉ đọc và hồi quy model MySQL | Ánh xạ đã kiểm tra; E2E PostgreSQL/staging chưa xác nhận |

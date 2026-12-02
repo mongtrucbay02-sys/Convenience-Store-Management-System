@@ -10,9 +10,9 @@ Job **Build and test** dùng Ubuntu 24.04, .NET SDK `10.0.x`, service `postgres:
 
 1. Checkout mã; các action checkout/setup-dotnet/upload-artifact được ghim bằng commit SHA.
 2. Restore solution và build Release.
-3. Publish ứng dụng MVC/Razor rồi chạy [verify-postgresql-runtime.ps1](../../scripts/ci/verify-postgresql-runtime.ps1): bắt buộc Npgsql, EF Core 10 cùng phiên bản; từ chối MySQL/Pomelo và cấu hình development trong publish output.
+3. Publish ứng dụng MVC/Razor rồi chạy verify-postgresql-runtime.ps1: bắt buộc Npgsql, EF Core 10 cùng phiên bản; từ chối MySQL/Pomelo và cấu hình development trong publish output.
 4. Chạy toàn bộ project test ở Release với PostgreSQL 17 riêng, không restore/build lại.
-5. [verify-trx.ps1](../../scripts/ci/verify-trx.ps1) từ chối kết quả thiếu test, có lỗi, bị bỏ qua hoặc chưa thực thi đủ.
+5. verify-trx.ps1 từ chối kết quả thiếu test, có lỗi, bị bỏ qua hoặc chưa thực thi đủ.
 6. Upload TRX kể cả khi test lỗi; giữ artifact 7 ngày.
 
 ## PostgreSQL và cấu hình
@@ -33,6 +33,6 @@ Job **Build and test** dùng Ubuntu 24.04, .NET SDK `10.0.x`, service `postgres:
 
 ## Kiểm tra tại máy và giới hạn bằng chứng
 
-Các lệnh restore/build/publish/test hiện hành nằm trong [hướng dẫn migration](../db/POSTGRESQL-MIGRATIONS.md). Mọi test ghi chỉ dùng PostgreSQL 17 riêng; không chạy migration, seed, reset hoặc test ghi trên Supabase chung. Kết quả cục bộ không xác minh GitHub runner/service container.
+Các lệnh restore/build/publish/test hiện hành nằm trong [hướng dẫn migration](../04-system-design/database/POSTGRESQL-MIGRATIONS.md). Mọi test ghi chỉ dùng PostgreSQL 17 riêng; không chạy migration, seed, reset hoặc test ghi trên Supabase chung. Kết quả cục bộ không xác minh GitHub runner/service container.
 
-[Báo cáo 763/763 test](test-reports/2026-11-24-postgresql-integration.md) là bằng chứng của lần chạy trước khi commit. [Báo cáo chuẩn bị commit](test-reports/2026-11-24-commit-preparation.md) ghi rõ build chạy lại và kiểm tra hash source; không có lần test database mới trong lượt chuẩn bị này. Bằng chứng CI/MySQL lịch sử được giữ trong [báo cáo 23/11](test-reports/2026-11-23-ci-schema.md).
+[Báo cáo 763/763 test](test-reports/2026-11-24-postgresql-integration.md) là bằng chứng của lần chạy trước khi commit. Báo cáo chuẩn bị commit ghi rõ build chạy lại và kiểm tra hash source; không có lần test database mới trong lượt chuẩn bị này. Bằng chứng CI/MySQL lịch sử được giữ trong [báo cáo 23/11](test-reports/2026-11-23-ci-schema.md).

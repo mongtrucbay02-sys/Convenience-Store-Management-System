@@ -1,6 +1,6 @@
 # D5-01 — Đường cơ sở quan sát thực tế
 
-Snapshot: 2026-11-28 19:04:35 UTC / 29-11-2026 02:04:35 ICT. [JSON](../../../../06-testing/evidence/d5-loyalty-freeze/baseline/baseline.json), [SHA256SUMS](../../../../06-testing/evidence/d5-loyalty-freeze/baseline/SHA256SUMS). SHA-256: 2a7e33f09968281c6d0957eb3999e160e3acf1886c1fc6065ab1e281925a654c. Đã đọc lại từ GitHub và đối chiếu khớp ở lần lưu ban đầu. Phiên truy vấn catalog dùng postgres/postgres, transaction chỉ đọc; không phải bằng chứng đăng nhập runtime hoặc TLS. Không ghi dữ liệu.
+Snapshot: 2026-11-28 19:04:35 UTC / 29-11-2026 02:04:35 ICT. JSON, SHA256SUMS. SHA-256: 2a7e33f09968281c6d0957eb3999e160e3acf1886c1fc6065ab1e281925a654c. Đã đọc lại từ GitHub và đối chiếu khớp ở lần lưu ban đầu. Phiên truy vấn catalog dùng postgres/postgres, transaction chỉ đọc; không phải bằng chứng đăng nhập runtime hoặc TLS. Không ghi dữ liệu.
 
 31 bảng, 3 view, 20 sequence, 3 function, 31 policy, 17 trigger; 31 bảng bật RLS. Chủ sở hữu: postgres. Role smartmart_backend có LOGIN, NOINHERIT, NOSUPERUSER, NOBYPASSRLS, NOCREATEDB, NOCREATEROLE, NOREPLICATION. Membership quan sát được: postgres là thành viên của smartmart_backend (ADMIN true, SET/INHERIT false); chưa thấy runtime là thành viên role khác. Schema chỉ cấp USAGE cho runtime. Không quan sát thấy ACL cấp cột riêng. Các function chạy theo quyền người gọi (invoker), EXECUTE chỉ cấp cho chủ sở hữu trong schema đã ghi nhận. Snapshot không chứng minh ACL toàn cục/mặc định, toàn bộ object có thể gọi ở schema khác hoặc phạm vi công khai Data API.
 

@@ -4,7 +4,7 @@ Ngày đối chiếu 28/11/2026. Người viết báo cáo gốc: Nguyễn Thị
 
 ## Kết quả và nguồn mã
 
-Bản kết hợp sử dụng develop `cc20336566ff3ac12933e3c1c65c36a6553b2000` và PR #291 tại `ab05ee2fe5dcfa40b7095604aea5f91039376a2f`. Commit code đã kiểm thử: `5ecbd3d55b8c803b30c56f79132379d48da4b94e`. Build Release 0 lỗi, 0 cảnh báo; toàn bộ suite PostgreSQL 17.12 riêng đạt **900/900**, không failed/skipped. Bằng chứng: [verification.json](../06-testing/evidence/2026-11-28/pr291-292/verification.json); TRX gốc lưu cục bộ; chưa có CI của HEAD này.
+Bản kết hợp sử dụng develop `cc20336566ff3ac12933e3c1c65c36a6553b2000` và PR #291 tại `ab05ee2fe5dcfa40b7095604aea5f91039376a2f`. Commit code đã kiểm thử: `5ecbd3d55b8c803b30c56f79132379d48da4b94e`. Build Release 0 lỗi, 0 cảnh báo; toàn bộ suite PostgreSQL 17.12 riêng đạt **900/900**, không failed/skipped. Bằng chứng: verification.json; TRX gốc lưu cục bộ; chưa có CI của HEAD này.
 
 Giữ các sửa đối soát, decimal và bigint của develop, fix actor/Admin và contract API của #291. Đã bỏ cột snapshot chưa được duyệt; diff schema khớp develop. Đổi thường hoạt động; đổi ngoại lệ bị chặn trước ghi theo #239. Không ghi hoặc DDL Supabase chung.
 
@@ -36,7 +36,7 @@ DT-07 áp quyền trên cả danh sách, chi tiết và in. Admin xem toàn bộ
 
 Quyết định nghiệp vụ vẫn là duyệt toàn bộ phương án đổi. Chưa có thiết kế snapshot được Yến chấp thuận, nên giữ HOLD thay vì dùng giỏ chung, nhét JSON/hash vào ghi chú hoặc dùng file/bộ nhớ. Phiếu cũ chưa hoàn tất không được tự tiêu thụ giỏ hiện tại.
 
-Không có migration/entity/mapping mới trong diff so với develop. Schema baseline 31 bảng/3 view/307 cột giữ nguyên. [Contract và giới hạn hiện tại](../04-system-design/api/returns-dt03-dt06.md). Nhánh schema riêng chỉ là đề xuất; runtime không phụ thuộc nhánh đó.
+Không có migration/entity/mapping mới trong diff so với develop. Schema baseline 31 bảng/3 view/307 cột giữ nguyên. Contract và giới hạn hiện tại. Nhánh schema riêng chỉ là đề xuất; runtime không phụ thuộc nhánh đó.
 
 ## Danh sách use case và phạm vi
 
@@ -86,5 +86,5 @@ Còn chờ CI GitHub HEAD mới, review độc lập, UAT/staging POS/DT, mẫu 
 ## Tài liệu tham chiếu
 
 - [#240](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/240), [#257](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257), [PR #291](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/291), [PR #292](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/292).
-- [SRS tổng hợp](../srs/SRS_ban-cuoi_tong-hop-thay-doi.md), [ma trận nghiệm thu](../06-testing/test-reports/final-acceptance-matrix.md).
-- [Schema PostgreSQL](../db/schema_postgresql.sql), [sequence POS 07](../diagrams/pos/POS-07-sequence.md).
+- SRS tổng hợp, ma trận nghiệm thu.
+- Schema PostgreSQL, sequence POS 07.

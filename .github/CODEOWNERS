@@ -1,17 +1,29 @@
-# Mặc định
-*                                     @mongtrucbay02-sys @zlatanofficial111-netizen
+# Mặc định: trưởng nhóm và người tổng hợp tài liệu
+*                                         @mongtrucbay02-sys @zlatanofficial111-netizen
 
-# Tài liệu thiết kế
-/docs/                                @zlatanofficial111-netizen @mongtrucbay02-sys
+# Module nghiệp vụ: người phụ trách duyệt (xem CONTRIBUTING.md mục 2)
+/src/ConvenienceStore.Web/Modules/Auth/        @zlatanofficial111-netizen
+/src/ConvenienceStore.Web/Modules/Products/    @phanyen06ym-ien
+/src/ConvenienceStore.Web/Modules/Purchasing/  @phanyen06ym-ien
+/src/ConvenienceStore.Web/Modules/Inventory/   @phanyen06ym-ien @zlatanofficial111-netizen
+/src/ConvenienceStore.Web/Modules/Pos/         @thuhoai08041986-creator
+/src/ConvenienceStore.Web/Modules/Returns/     @thuhoai08041986-creator
+/src/ConvenienceStore.Web/Modules/Customers/   @mongtrucbay02-sys
+/src/ConvenienceStore.Web/Modules/Promotions/  @mongtrucbay02-sys
+/src/ConvenienceStore.Web/Modules/Reports/     @mongtrucbay02-sys
 
-# GitHub, CI
-/.github/                             @mongtrucbay02-sys @zlatanofficial111-netizen
+# Giao diện dùng chung
+/src/ConvenienceStore.Web/Views/          @caotrang250226-png
+/src/ConvenienceStore.Web/wwwroot/        @caotrang250226-png
+/src/ConvenienceStore.Web/Shared/UI/      @caotrang250226-png
 
 # Cấu trúc CSDL: chỉ #2 Yến duyệt (CONTRIBUTING.md mục 4)
-/src/ConvenienceStore.Web/Data/Migrations/          @phanyen06ym-ien
-/src/ConvenienceStore.Web/Data/Entities/            @phanyen06ym-ien
-/src/ConvenienceStore.Web/Data/CuaHangDbContext*.cs @phanyen06ym-ien
+/src/ConvenienceStore.Web/Data/           @phanyen06ym-ien
+/database/                                @phanyen06ym-ien
 
-# Giao diện: #6 duyệt
-/src/ConvenienceStore.Web/Views/      @caotrang250226-png @mongtrucbay02-sys
-/src/ConvenienceStore.Web/wwwroot/    @caotrang250226-png @mongtrucbay02-sys
+# Kiểm thử, CI/CD
+/tests/                                   @tahuy280726-blip
+/.github/                                 @tahuy280726-blip @mongtrucbay02-sys
+
+# Tài liệu
+/docs/                                    @zlatanofficial111-netizen @mongtrucbay02-sys

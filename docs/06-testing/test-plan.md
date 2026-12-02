@@ -1,6 +1,6 @@
 # Test Plan — Smart Mart
 
-Version 1.4 — đồng bộ nguồn SRS theo R1 của PR308, giữ execution RV304/b315 làm lịch sử. Canonical plan cho #264; owner Tester/DevOps, per-UC/release acceptance còn cần reviewer. [QA status](qa-acceptance-status-20261128.md) phân biệt kết quả đã chạy, lịch sử và các gate còn mở; [rolling QA report](test-reports/2026-11-27-qa-regression.md) là báo cáo kết quả duy nhất.
+Version 1.4 — đồng bộ nguồn SRS theo R1 của PR308, giữ execution RV304/b315 làm lịch sử. Canonical plan cho #264; owner Tester/DevOps, per-UC/release acceptance còn cần reviewer. QA status phân biệt kết quả đã chạy, lịch sử và các gate còn mở; [rolling QA report](test-reports/2026-11-27-qa-regression.md) là báo cáo kết quả duy nhất.
 
 ## 1. Scope và căn cứ
 
@@ -16,7 +16,7 @@ Nguồn: [quyết định](https://github.com/mongtrucbay02-sys/Convenience-Stor
 - Sau cutoff được phê duyệt: `diem_cong=0`, `so_tien_mot_diem=NULL`, không `TICH_DIEM`/tăng điểm; missing-rule fallback hoặc future active rule không được bật lại accrual. Giữ 31 bảng, quy tắc và lịch sử.
 - Hủy/trả hóa đơn mới không điểm không sinh loyalty movement; lịch sử chỉ reversal hợp lệ, không lặp/âm điểm, stock/cash/refund atomic. Giữ BC-10 và khuyến mãi.
 - KH-08 có evidence code khóa endpoint/service tại **mốc lịch sử** [PR #305](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/305), head `62624297503554bb6e0b8247bccb6d9d8b8a5e41`, [run 46160292820](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46160292820). Scope KH-06 nằm ở dependency [PR #307](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/307). Cả hai cần tích hợp/retest theo RV308-06; không dùng run cũ để chứng minh HEAD dependency hiện hành hoặc develop đã có freeze.
-- LF-01…08 trong [matrix](test-cases/candidate-regression.md) vẫn NOT RUN trên scope cuối tích hợp. D5 privilege narrowing và live rollout cần migration/backup/approval riêng. Không ghi PASS active functionality cho chức năng CUT/DISABLED.
+- LF-01…08 trong matrix vẫn NOT RUN trên scope cuối tích hợp. D5 privilege narrowing và live rollout cần migration/backup/approval riêng. Không ghi PASS active functionality cho chức năng CUT/DISABLED.
 
 ## 2. Chiến lược và môi trường
 
@@ -90,7 +90,7 @@ Defect rubric: test ID, SHA, actor/login, HTTP/SQLSTATE, repro, expected/actual,
 
 ## 6. Official 27 Must traceability
 
-[Matrix 27 dòng](test-cases/candidate-regression.md) dùng `MUST-01…27`/official UC. Tên file giữ để link ổn định. Nguồn PR301 hiện hành `ecc72e4` ghi **27/27 có test liên quan** tại baseline b315 (904/904 và Chromium 1/1 riêng); nguồn ff68536 trước đó ghi 25/27 tại baseline 877. Cả hai là mức liên kết test, không phải số UC đã nghiệm thu. Bốn HTTP gaps NH-02/POS-02/KHO-01/NH-04 đã có test PASS tại 9460e39 và execution b315 được lưu nguyên; vẫn cần evidence/actor/negative/reviewer theo từng UC.
+Matrix 27 dòng dùng `MUST-01…27`/official UC. Tên file giữ để link ổn định. Nguồn PR301 hiện hành `ecc72e4` ghi **27/27 có test liên quan** tại baseline b315 (904/904 và Chromium 1/1 riêng); nguồn ff68536 trước đó ghi 25/27 tại baseline 877. Cả hai là mức liên kết test, không phải số UC đã nghiệm thu. Bốn HTTP gaps NH-02/POS-02/KHO-01/NH-04 đã có test PASS tại 9460e39 và execution b315 được lưu nguyên; vẫn cần evidence/actor/negative/reviewer theo từng UC.
 
 NH-03 chính thức là ngừng hợp tác/xóa NCC; xác nhận nhập kho là NH-06. POS-08 là giữ/gọi đơn; bán đồng thời món cuối thuộc POS-07. Không dùng các nhãn candidate cũ để trace official Must. Bổ sung method, expected, result, SHA/artifact, actor và hai reviewer; row count trùng nhau không chứng minh coverage.
 
@@ -98,7 +98,7 @@ NH-03 chính thức là ngừng hợp tác/xóa NCC; xác nhận nhập kho là 
 
 Tester thực thi/đối soát/report; module owners sửa nghiệp vụ; Yến/Thăng review #264; Trung/Thăng/Hoài chốt source criteria/D1–D7 theo phân công; database/deployment owner phê duyệt thao tác môi trường. Bug dùng [template](../../.github/ISSUE_TEMPLATE/bug_report.md), severity/label/SLA theo #41; không tự coi mục tiêu fix hai ngày là đã đạt.
 
-**Merge PR #304:** sáu yêu cầu RV304-01…06 trong [status](qa-acceptance-status-20261128.md), gồm assertion, trigger, comment, tài liệu, isolation/fault evidence và final-head CI/review. Các correction đã được kiểm thử ở 9460e39; latest-head checks theo PR table và reviewer chấp thuận vẫn là điều kiện riêng.
+**Merge PR #304:** sáu yêu cầu RV304-01…06 trong status, gồm assertion, trigger, comment, tài liệu, isolation/fault evidence và final-head CI/review. Các correction đã được kiểm thử ở 9460e39; latest-head checks theo PR table và reviewer chấp thuận vẫn là điều kiện riêng.
 
 **Release:** HOLD theo SRS/Must, WR-06–10/TO-BE, freeze/LF, browser negative/đổi trả, NFR/UAT, demo recovery, schema adoption/HTTPS và sign-off. Các phụ thuộc ngoài scope QA có owner/issue riêng; merge QA không tự release/migrate/đóng issue.
 

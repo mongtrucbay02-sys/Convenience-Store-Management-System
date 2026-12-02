@@ -42,4 +42,4 @@ Tại source `5325248f028af730008db64c2600cd0fd0c2cc62`, [run 46165517017](https
 
 ## Gate và an toàn môi trường
 
-Xem [QA status](qa-acceptance-status-20261128.md): browser correction đã được chạy tại implementation SHA 9460e39; latest-head checks và reviewer decision được theo dõi ở PR body. Release HOLD vì các gate nghiệp vụ/security/NFR/deploy riêng. Chỉ dùng PG17/disposable server, dữ liệu tổng hợp và endpoint thực tế trong source. Không browser checkout, seed, migration hoặc DML trên shared Supabase; cleanup chỉ DB thuộc fixture.
+Xem QA status: browser correction đã được chạy tại implementation SHA 9460e39; latest-head checks và reviewer decision được theo dõi ở PR body. Release HOLD vì các gate nghiệp vụ/security/NFR/deploy riêng. Chỉ dùng PG17/disposable server, dữ liệu tổng hợp và endpoint thực tế trong source. Không browser checkout, seed, migration hoặc DML trên shared Supabase; cleanup chỉ DB thuộc fixture.

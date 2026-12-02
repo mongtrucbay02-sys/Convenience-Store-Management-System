@@ -8,7 +8,7 @@ namespace ConvenienceStore.Web.Tests.Inventory;
 /// (UT-01 → UT-13, Tài liệu dịch vụ kho 1.2 mục 6).
 /// </summary>
 /// <remarks>
-/// Dữ liệu nền theo mẫu docs/db/kiem_thu_v1.sql: 3 tài khoản (AD, TN, NK) và 1 danh mục.
+/// Dữ liệu nền tối thiểu: 3 tài khoản (AD, TN, NK) và 1 danh mục.
 /// Mật khẩu băm là chuỗi giả vì test kho không đăng nhập; không phụ thuộc Admin đầu tiên (T4-16).
 /// Không xóa dữ liệu giữa các test (trigger chặn xóa thẻ kho, BR-KHO-03): mỗi test tự tạo
 /// sản phẩm riêng bằng <see cref="DuLieuTestKho"/> và chỉ đọc sản phẩm của mình.

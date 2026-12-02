@@ -114,4 +114,4 @@ Nội dung này hoàn thiện phương pháp và tiêu chí báo cáo NFR-TC cho
 
 ## 6. Gate
 
-[QA status](qa-acceptance-status-20261128.md) phân biệt sáu merge requirements RV304 với release HOLD. NFR proxy 139b28dd (artifact 15297359882) là lịch sử; schema v2 có CI riêng tại c4efad30 (artifact 15298463078). Remediation sau review RV308 cần CI ở source mới và owner/retest plan. Latest-head checks tại PR308 chỉ xác nhận tính tái lập của contribution; acceptance NFR-HN/BM/TC và các nhóm còn lại cần phép đo đúng metric, source criteria và reviewer. Không tạo một “final report” khác ngoài rolling report.
+QA status phân biệt sáu merge requirements RV304 với release HOLD. NFR proxy 139b28dd (artifact 15297359882) là lịch sử; schema v2 có CI riêng tại c4efad30 (artifact 15298463078). Remediation sau review RV308 cần CI ở source mới và owner/retest plan. Latest-head checks tại PR308 chỉ xác nhận tính tái lập của contribution; acceptance NFR-HN/BM/TC và các nhóm còn lại cần phép đo đúng metric, source criteria và reviewer. Không tạo một “final report” khác ngoài rolling report.

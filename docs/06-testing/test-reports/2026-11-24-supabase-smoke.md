@@ -4,7 +4,7 @@
 
 - `.github/workflows/supabase-smoke.yml`: job Supabase riêng dùng repository secret `SUPABASE_DB_CONNECTION`; không sửa workflow test MySQL/PostgreSQL dùng một lần.
 - `tools/SupabaseSmoke`: chương trình .NET 10 tham chiếu model của ứng dụng, đọc tối đa một dòng từ mỗi bảng/view trong transaction PostgreSQL bắt buộc chỉ đọc. Không khởi động ứng dụng hoặc gọi initializer AUTH, seed, migration.
-- Cách cấu hình và giới hạn: [Supabase smoke CI](../../07-deployment/supabase-smoke-ci.md).
+- Cách cấu hình và giới hạn: Supabase smoke CI.
 
 ## Kết quả đã thực hiện
 

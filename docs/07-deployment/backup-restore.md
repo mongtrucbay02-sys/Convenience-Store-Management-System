@@ -58,4 +58,4 @@ Không dùng `--clean` hoặc restore/DML/reset/migration lên shared Supabase c
 
 ## 5. Acceptance
 
-[Merge gate RV304](../06-testing/qa-acceptance-status-20261128.md) yêu cầu trigger đúng scope, CI revision cuối và reviewer; **system release HOLD** còn cần demo/full recovery, owner/ACL/runtime role, schema adoption và sign-off. Chấp thuận PR QA không cho phép tự chạy migration/recovery hoặc đóng các issue lịch sử #101/#181.
+Merge gate RV304 yêu cầu trigger đúng scope, CI revision cuối và reviewer; **system release HOLD** còn cần demo/full recovery, owner/ACL/runtime role, schema adoption và sign-off. Chấp thuận PR QA không cho phép tự chạy migration/recovery hoặc đóng các issue lịch sử #101/#181.

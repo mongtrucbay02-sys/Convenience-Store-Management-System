@@ -23,9 +23,11 @@
           href="~/ConvenienceStore.Web.styles.css"
           asp-append-version="true" />
     <link rel="stylesheet" href="~/css/smartmart-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ui-components.css" asp-append-version="true" />
 </head>
 
 <body class="smartmart-app">
+    <a class="visually-hidden-focusable skip-content" href="#main-content">Đến nội dung</a>
     <header>
         <nav class="navbar navbar-expand-sm navbar-dark smartmart-nav shadow-sm mb-3">
 
@@ -114,7 +116,7 @@
 
     <!-- NỘI DUNG TRANG -->
     <div class="container">
-        <main role="main" class="pb-3">
+        <main role="main" class="pb-3" id="main-content" tabindex="-1">
             @RenderBody()
         </main>
     </div>
@@ -126,6 +128,8 @@
         </div>
     </footer>
 
+    <partial name="~/Views/Shared/_UiConfirmDialog.cshtml" />
+
     <!-- JAVASCRIPT -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
@@ -133,6 +137,7 @@
 
     <script src="~/js/site.js"
             asp-append-version="true"></script>
+    <script src="~/js/ui-components.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

@@ -12,7 +12,7 @@
 <div class="pos-flow pos-index-page">
     <div class="pos-flow-header">
         <div>
-            <div class="pos-flow-eyebrow">SMART MART / POS-01 / POS-02</div>
+            <div class="pos-flow-eyebrow">SMART MART / BÁN HÀNG</div>
             <h1 class="pos-flow-title">Quầy bán hàng</h1>
             <p class="pos-flow-description">Tìm kiếm, chọn sản phẩm và chuẩn bị thanh toán.</p>
         </div>
@@ -66,7 +66,7 @@
                   asp-action="Index"
                   class="pos-search">
 
-                <input name="search"
+                <input type="search" name="search"
                        value="@Model.Search"
                        class="form-control"
                        placeholder="Tìm tên hoặc mã sản phẩm"
@@ -144,6 +144,7 @@
 
                             <button class="btn btn-outline-primary btn-sm"
                                     type="submit"
+                                    aria-label="Thêm @product.Name vào giỏ"
                                     disabled="@(product.Stock <= 0)">
                                 + Thêm
                             </button>
@@ -297,7 +298,8 @@
                                    value="@item.ProductId" />
 
                             <button type="submit"
-                                    class="btn btn-outline-danger btn-sm">
+                                    class="btn btn-outline-danger btn-sm"
+                                    aria-label="Xóa @item.Name khỏi giỏ">
                                 Xóa
                             </button>
                         </form>
@@ -351,12 +353,18 @@
         
             <!-- POS-05: CHỈ MỘT NÚT THANH TOÁN -->
             <div class="pos-flow-actions">
-                <a asp-controller="Pos"
-                   asp-action="Checkout"
-                   class="pos-flow-primary @(Model.Cart.Items.Any() ? "" : "disabled")"
-                   aria-disabled="@(!Model.Cart.Items.Any())">
-                    Tiếp tục thanh toán <span aria-hidden="true">→</span>
-                </a>
+                @if (Model.Cart.Items.Any())
+                {
+                    <a asp-controller="Pos" asp-action="Checkout" class="pos-flow-primary">
+                        Tiếp tục thanh toán <span aria-hidden="true">→</span>
+                    </a>
+                }
+                else
+                {
+                    <button type="button" class="pos-flow-primary" disabled>
+                        Thêm sản phẩm để thanh toán
+                    </button>
+                }
                 <p class="text-muted small text-center mb-0">
                     Kiểm tra giỏ hàng trước khi chuyển sang bước chọn phương thức thanh toán.
                 </p>

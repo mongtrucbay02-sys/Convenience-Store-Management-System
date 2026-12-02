@@ -1,0 +1,1289 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-11-29",
+  "repository": "mongtrucbay02-sys/Convenience-Store-Management-System",
+  "baseline_commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+  "implementation_commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+  "proposal_documentation_commit": "c511b491b50ed7f80b4dc391aa58f7697bf94915",
+  "archive_path": "docs/04-system-design/ui/QuickMart_UI.zip",
+  "archive_sha256": "98a67635e3b0117adf4b6ceaa16694805b1362062517148e809920d0034df1f0",
+  "archive_git_blob_sha": "467d9fe752cf0d4c91e89ccbfb35d2bf109bfadc",
+  "archive_permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/04-system-design/ui/QuickMart_UI.zip",
+  "reconstruction_note": "Reconstructed from preserved Git objects and issue sources on 2026-11-29. Not claimed to be byte-identical to an unpublished draft. The repository ZIP is unchanged; issue attachment bytes were not downloaded or compared in this reconstruction.",
+  "interpretation": "Hashes identify file bytes and pinned source snapshots, not authorship, design approval, field validation or human handoff acceptance. Survey is SIMULATED / NOT FIELD VALIDATED. Expiry proposal is NOT IMPLEMENTED / NOT APPROVED; EXP NOT RUN. Source definitions of tests are not test results.",
+  "member_count": 24,
+  "member_type_counts": {
+    "svg": 21,
+    "txt": 2,
+    "xlsx": 1
+  },
+  "member_inspection_scope": {
+    "svg": "XML attributes, inventory, bytes and hashes; not a new visual or runtime acceptance pass.",
+    "txt": "Import/instruction text and limitations read.",
+    "xlsx": "Inventory and bytes/hash only; cell contents not audited."
+  },
+  "members": [
+    {
+      "path": "Figma_UI_Store_Design_Pack/00_Design_System.svg",
+      "size_bytes": 7173,
+      "sha256": "091b6a8516b57d72d2a1edb952d2b654aaa35bef3d6882e3f231407982af451b",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/01_Dashboard.svg",
+      "size_bytes": 11637,
+      "sha256": "b1bbe0831866649463899d81df26cddda6b8dab490bb3245a6639e18c89c1022",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/02_Hang_Hoa.svg",
+      "size_bytes": 10252,
+      "sha256": "e046913d5154ee0f2e4da15c7fb059c6ea682b8cc0651ab716549021d4bc2993",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/03_Nhap_Hang.svg",
+      "size_bytes": 9369,
+      "sha256": "077c44dd6e5b3383c81cc0a2ad7cf74e1360b69e50ac70bd080c3be53a10e8ac",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/04_Khach_Hang.svg",
+      "size_bytes": 9372,
+      "sha256": "7bc471edc44d8bcd53bdae0dec8212260b07ac735e5318de516cfa2dd21051f1",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/05_Khuyen_Mai.svg",
+      "size_bytes": 9385,
+      "sha256": "c99d303db1930d5195d73fe3ea76b68f46427162fa63697f38e3b6e6286c36e5",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/06_Doi_Tra.svg",
+      "size_bytes": 8443,
+      "sha256": "beff93c27aab8ef4730e8761b663f378163ef9019192d9359cd6fb1efa288c5b",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/07_POS.svg",
+      "size_bytes": 11676,
+      "sha256": "9e9edff1c40c5a19aabc0b1eb369f6f79998d1c8bd87acf5fa46d28487e9c9b6",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/08_Bao_Cao.svg",
+      "size_bytes": 8027,
+      "sha256": "8011dbcd0993057e0b90a8ed7f0d19286d77aca81f0de2ae67d66f74d63c7848",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/09_Dang_Nhap.svg",
+      "size_bytes": 2131,
+      "sha256": "46a99fa4c33ab91e7e833dd7ff41ed512e408bd99c7654fc7b4b13509dcd1f41",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/HUONG_DAN_IMPORT_FIGMA.txt",
+      "size_bytes": 1150,
+      "sha256": "adb46767573509eb793d664d0ab618ee7dabae0af3183dfd57f36bf416d90ae7",
+      "media_type": "text/plain"
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/01_Tong_Quan_Nang_Cap.svg",
+      "size_bytes": 15747,
+      "sha256": "8d6bd8a0e3bc3de026ae16e201fafd3c411c77feb2f91ba76aa7a9480b58af4a",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/02_San_Pham_Nang_Cap.svg",
+      "size_bytes": 16286,
+      "sha256": "30ff6135d4456bde9be078fa3c77e94e7bfb2fa055fe8c0a2b9092dbb62d6acb",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/03_Nhap_Hang_Nang_Cap.svg",
+      "size_bytes": 13140,
+      "sha256": "4e2956170a815b5c5a1142a11442dce581cf160c58bc937762c528cae0175402",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/04_Khach_Hang_Nang_Cap.svg",
+      "size_bytes": 10734,
+      "sha256": "1d71acddf917f5a038009f4e48a3a2f94e6a2a2d117c5a3503ba5ba94b5b40c9",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/05_Khuyen_Mai_Nang_Cap.svg",
+      "size_bytes": 13215,
+      "sha256": "3a283f73592a42db324fe178a051ddeaf44b449d3a2bef6ea862fbcf0746a6ed",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/06_Doi_Tra_Nang_Cap.svg",
+      "size_bytes": 13725,
+      "sha256": "c57a66709e75d7d3a7fa68158d6cd98321481ccfcd119bd7856883baca728325",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/07_POS_Nang_Cap.svg",
+      "size_bytes": 18037,
+      "sha256": "1ce3ada00607f49882694458c040d748a2b56fdb977d50a7750d6cb8d2fe7ab2",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/08_Bao_Cao_Nang_Cap.svg",
+      "size_bytes": 13243,
+      "sha256": "da291dba86e2d28718630b7fc2cbc6457a762739607aa951fbb04669da31790f",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/09_Dang_Nhap_Nang_Cap.svg",
+      "size_bytes": 4393,
+      "sha256": "f962de7668ac19892dece2112b0152dd4a42a42aeb28d8a578d921326eaeb18d",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "900",
+        "viewBox": "0 0 1440 900",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/10_Lich_Su.svg",
+      "size_bytes": 13443,
+      "sha256": "66658ca75cf97eb47899af2db925a71cf3da556372166942eb2cae944b743fef",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/11_Gio_Hang.svg",
+      "size_bytes": 12899,
+      "sha256": "808ad9225e0f521e96d7f1fbef163eefbeadd9dc34ef90cd1837b1a3704ffdad",
+      "media_type": "image/svg+xml",
+      "svg": {
+        "width": "1440",
+        "height": "1024",
+        "viewBox": "0 0 1440 1024",
+        "font_families": [
+          "Arial,sans-serif"
+        ]
+      }
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/Bang_Yeu_Cau_Nang_Cap_Quan_Ly_Cua_Hang.xlsx",
+      "size_bytes": 9115,
+      "sha256": "c43e89cca11598981ebef6775ce4399b3184269c4b876a35d6be028a68bf6350",
+      "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "path": "Figma_UI_Store_Design_Pack/Nang_Cap/README.txt",
+      "size_bytes": 682,
+      "sha256": "8659d4b11b0892353d2bd359aaa3de28fb2d7c063b28c4b619857918b0d312ab",
+      "media_type": "text/plain"
+    }
+  ],
+  "referenced_source_count": 80,
+  "referenced_sources": [
+    {
+      "id": "B01",
+      "commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+      "path": "CONTRIBUTING.md",
+      "purpose": "Quy trình schema và CI cô lập",
+      "context": "baseline",
+      "size_bytes": 7248,
+      "sha256": "b2abb155e7e14411504a755f5d049ca234483f047ea5ed06665210a72bcc9cf2",
+      "git_blob_sha": "5e0a44a39c4a9d36dc354aa26bd3d2d101b6e463",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/CONTRIBUTING.md"
+    },
+    {
+      "id": "B02",
+      "commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+      "path": "docs/01-survey/analysis/survey-findings.md",
+      "purpose": "Finding giả lập",
+      "context": "baseline",
+      "size_bytes": 5069,
+      "sha256": "ad437e0f48780d92126814a79f2f14cfe06c5bd279f3e847d2a34329123c1ef8",
+      "git_blob_sha": "b8baca2a68ed0e477cd28fb89347af136123a769",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/01-survey/analysis/survey-findings.md"
+    },
+    {
+      "id": "B03",
+      "commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+      "path": "docs/01-survey/analysis/problem-statement.md",
+      "purpose": "Bài toán giả lập",
+      "context": "baseline",
+      "size_bytes": 7367,
+      "sha256": "be3aff589ba678cf3aa90bfff12df4135d6f9bcce9a71af60f1ef6c2c27caedc",
+      "git_blob_sha": "9b00dadf1f9409563743966e79c87f533e97fbf6",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/01-survey/analysis/problem-statement.md"
+    },
+    {
+      "id": "B04",
+      "commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+      "path": "docs/01-survey/analysis/source-traceability.md",
+      "purpose": "Truy vết khảo sát",
+      "context": "baseline",
+      "size_bytes": 3890,
+      "sha256": "7cd88ef2110506990ca0751b91232d992ebb9d14067ddd830cd0fb9edacbe286",
+      "git_blob_sha": "0cc0785a6cea17ebbbd64b3d7d3c8e90e2f02c26",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/01-survey/analysis/source-traceability.md"
+    },
+    {
+      "id": "B05",
+      "commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+      "path": "docs/01-survey/survey-execution-record.md",
+      "purpose": "Thực hiện khảo sát giả lập",
+      "context": "baseline",
+      "size_bytes": 4164,
+      "sha256": "0db948ce2b4c4fbb909e992efe06fc1dab8917ca15f05b083015076ce03e6d84",
+      "git_blob_sha": "574242eb25924c4cdd4e5eebc5ac0e9ab009115c",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/01-survey/survey-execution-record.md"
+    },
+    {
+      "id": "B06",
+      "commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+      "path": "docs/01-survey/validation/survey-validation.md",
+      "purpose": "Giới hạn kiểm chứng",
+      "context": "baseline",
+      "size_bytes": 2662,
+      "sha256": "6fc8b2dbf75baa081830e33bf5b9e321e5bdf66e1a8e50dc42b4aea35d68befb",
+      "git_blob_sha": "aede50a011b3de3686df54df0f59b65c62ff865f",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/01-survey/validation/survey-validation.md"
+    },
+    {
+      "id": "B07",
+      "commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+      "path": "docs/01-survey/evidence-register.md",
+      "purpose": "Đăng ký bằng chứng",
+      "context": "baseline",
+      "size_bytes": 3002,
+      "sha256": "1935c9de8329c4ae69940399c0b98454c777ecdb82a364cfce592ebf6b06e912",
+      "git_blob_sha": "fcc10e03fac47970a2f5fe9f379d1e649bdb63a5",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/01-survey/evidence-register.md"
+    },
+    {
+      "id": "B08",
+      "commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+      "path": "docs/01-survey/survey-questionnaire.md",
+      "purpose": "Công cụ khảo sát",
+      "context": "baseline",
+      "size_bytes": 5881,
+      "sha256": "a37f5cc0d029a7c11af64a01b9d15ee90c2b148ed1eb6861cd2fa609689b90a4",
+      "git_blob_sha": "4001ef18cf11a4d2133eca404c8f0c715fa20bb3",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/01-survey/survey-questionnaire.md"
+    },
+    {
+      "id": "B09",
+      "commit": "b3159dd817cd17b0a67c9f93a713def62429344a",
+      "path": "docs/04-system-design/ui/QuickMart_UI.zip",
+      "purpose": "Bộ mockup lịch sử",
+      "context": "baseline",
+      "size_bytes": 49040,
+      "sha256": "98a67635e3b0117adf4b6ceaa16694805b1362062517148e809920d0034df1f0",
+      "git_blob_sha": "467d9fe752cf0d4c91e89ccbfb35d2bf109bfadc",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/b3159dd817cd17b0a67c9f93a713def62429344a/docs/04-system-design/ui/QuickMart_UI.zip"
+    },
+    {
+      "id": "I01",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Shared/_AdminLayout.cshtml",
+      "purpose": "Khung quản trị/menu",
+      "context": "implementation",
+      "size_bytes": 6565,
+      "sha256": "4ccf05675dbf85cd81b4bcc7f4b9020ebe73d18114f63c3c73d6a2ee4218de68",
+      "git_blob_sha": "1789e392d8f8c174c37266f0b029ca3556441697",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Shared/_AdminLayout.cshtml"
+    },
+    {
+      "id": "I02",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Shared/_Layout.cshtml",
+      "purpose": "Layout chung",
+      "context": "implementation",
+      "size_bytes": 5035,
+      "sha256": "b14e0cc1b795f30585a1dcdef2d1fe808665b551bb74de66b0214e247a8ac16d",
+      "git_blob_sha": "0a65042c9c160ef11810f4484e16faeeb73b0858",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Shared/_Layout.cshtml"
+    },
+    {
+      "id": "I03",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Shared/_UiNotice.cshtml",
+      "purpose": "Thông báo",
+      "context": "implementation",
+      "size_bytes": 539,
+      "sha256": "967f3d28ecb96e5d2b59a3f00584c10bd9b6d3843f3c5b235be7976a4c9465f1",
+      "git_blob_sha": "61e792f140eef531338d7a1097dab8c70f5d111c",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Shared/_UiNotice.cshtml"
+    },
+    {
+      "id": "I04",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Shared/_UiConfirmDialog.cshtml",
+      "purpose": "Dialog xác nhận",
+      "context": "implementation",
+      "size_bytes": 540,
+      "sha256": "9c37adeffca42a15607b751212f4c129746ba05603e9e9ff5cdf182293a26b29",
+      "git_blob_sha": "060d202d8ff51a420dcfbee3381a07a95b467048",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Shared/_UiConfirmDialog.cshtml"
+    },
+    {
+      "id": "I05",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Shared/_ReceiptPaper.cshtml",
+      "purpose": "Hóa đơn K80",
+      "context": "implementation",
+      "size_bytes": 5846,
+      "sha256": "8c06603857e5e6469eea9040ff84568f5d7ea2aba74a26cae74096e7de548d81",
+      "git_blob_sha": "a5f79945e2c28e6a5bb7b36331f5640fbbd5d5ab",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Shared/_ReceiptPaper.cshtml"
+    },
+    {
+      "id": "I06",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Shared/UI/ResponsiveTableTagHelper.cs",
+      "purpose": "Vùng bảng có nhãn",
+      "context": "implementation",
+      "size_bytes": 1031,
+      "sha256": "88fe4f076b2997fe0b2dda718e0a9bba79be2083ba1aa11fbc18019878a32738",
+      "git_blob_sha": "5df52a21a6043bb6b6fb2c46c3b1e22f1e5a4797",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Shared/UI/ResponsiveTableTagHelper.cs"
+    },
+    {
+      "id": "I07",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Shared/UI/FormFieldTagHelper.cs",
+      "purpose": "Field/nhãn",
+      "context": "implementation",
+      "size_bytes": 1197,
+      "sha256": "4e5bf72445e32c781cbf5e8e3a4524a0018235dc9f52afb54370c13161bfaf0c",
+      "git_blob_sha": "cd6e0c9920c5280d50c7f660f6ba7fc187787906",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Shared/UI/FormFieldTagHelper.cs"
+    },
+    {
+      "id": "I08",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Shared/UI/UiNotice.cs",
+      "purpose": "Model thông báo",
+      "context": "implementation",
+      "size_bytes": 109,
+      "sha256": "ca844a2fef05a07874bbbf8a787dd46f4757f7f4586fd38f54ceca8ac06a5df9",
+      "git_blob_sha": "1d91895ea51cade4b0034dbe8f3eaaa4baa227c4",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Shared/UI/UiNotice.cs"
+    },
+    {
+      "id": "I09",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/js/ui-components.js",
+      "purpose": "Menu/dialog/submit",
+      "context": "implementation",
+      "size_bytes": 3217,
+      "sha256": "659a873fc165e73f8344a775bb1389a14e66c2fef9f57fc1e71f0fd24de3885d",
+      "git_blob_sha": "06938df93c84097d4e879c0356802650e21b01e1",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/js/ui-components.js"
+    },
+    {
+      "id": "I10",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/admin-layout.css",
+      "purpose": "Palette/font quản trị",
+      "context": "implementation",
+      "size_bytes": 7335,
+      "sha256": "9ba6a2168098e4b1966e203502eb1877a98136b109fb13b4028af2458f5a749a",
+      "git_blob_sha": "440c45acc713f7b8a69655675e78852cad9b9bb8",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/admin-layout.css"
+    },
+    {
+      "id": "I11",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/smartmart-theme.css",
+      "purpose": "Theme theo phạm vi",
+      "context": "implementation",
+      "size_bytes": 7773,
+      "sha256": "11c4863adbfcadabd89879fcb8357882144eeb6cc499e42cf921861bb614342f",
+      "git_blob_sha": "7eb8324c0c3b5614844e0d2d08229e23b6b7e365",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/smartmart-theme.css"
+    },
+    {
+      "id": "I12",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/ui-components.css",
+      "purpose": "Shared CSS/responsive",
+      "context": "implementation",
+      "size_bytes": 4924,
+      "sha256": "b9dccdd1e119af61080e1d8af738becf5c4604ccb602329e9242b90d958a5614",
+      "git_blob_sha": "0c68c7bb714bce96756ff2ff87805dc627ae2577",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/ui-components.css"
+    },
+    {
+      "id": "I13",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/pos.css",
+      "purpose": "Bố cục POS",
+      "context": "implementation",
+      "size_bytes": 4352,
+      "sha256": "8a65cb5da4a88580f14591b53f4e2480a5143e69de304e13b2538e9ad5454bb9",
+      "git_blob_sha": "37e711a9cbb3f8e3fd1bbdd72d01dd2fd6b319df",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/pos.css"
+    },
+    {
+      "id": "I14",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/pos-flow.css",
+      "purpose": "Tiến trình POS",
+      "context": "implementation",
+      "size_bytes": 4276,
+      "sha256": "22219ea8f48e9561d03838ec47e8add626a3db648644d22080dbe4480a514dc1",
+      "git_blob_sha": "4501329f3577b6a3f840c3d2ee674cd2fc5f73f0",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/pos-flow.css"
+    },
+    {
+      "id": "I15",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/receipt.css",
+      "purpose": "Chứng từ POS",
+      "context": "implementation",
+      "size_bytes": 7810,
+      "sha256": "d18749207e677c10e154b7d2b71dfddf2933335a3f31e21fb438a314bc420578",
+      "git_blob_sha": "5969a7d387b6a1e201a1ea8a35d5d14ad99319f2",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/receipt.css"
+    },
+    {
+      "id": "I16",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/invoices.css",
+      "purpose": "Hóa đơn",
+      "context": "implementation",
+      "size_bytes": 2649,
+      "sha256": "098eb7ddeaa895bd214a4e77f716382afe4dd37e9d4435ca33c6a21300de27e3",
+      "git_blob_sha": "16ccc5a2c5e06ea654a8597d4108ae5a62a60596",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/invoices.css"
+    },
+    {
+      "id": "I17",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/k80-print.css",
+      "purpose": "In K80",
+      "context": "implementation",
+      "size_bytes": 3550,
+      "sha256": "dde5ff4b647b8459486af2275f1efa1f2419707e1df3c896dc80553e84c87b62",
+      "git_blob_sha": "325a8f501100af5eb877b66d221aed650ca11ed2",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/k80-print.css"
+    },
+    {
+      "id": "I18",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/purchase-receipt.css",
+      "purpose": "Phiếu nhập A4",
+      "context": "implementation",
+      "size_bytes": 3637,
+      "sha256": "efdc853dc97337b6703a0cb37a32f8f86ce490c7925d14d0c58b95c7c2cc31e1",
+      "git_blob_sha": "7c57a5bf78145a605c5ab1d082dfda161cc848bd",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/purchase-receipt.css"
+    },
+    {
+      "id": "I19",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/return-order.css",
+      "purpose": "Bố cục phiếu trả; dùng cùng k80-print.css khi in",
+      "context": "implementation",
+      "size_bytes": 851,
+      "sha256": "6db99916a0f0c09781045ab0ac0702f1174cde628d5462842d42fbacd6b14d54",
+      "git_blob_sha": "66f73e4c570e4fc7bd5da99c6dd5ee93ba079314",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/return-order.css"
+    },
+    {
+      "id": "I20",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/return-lookup.css",
+      "purpose": "Tra cứu đổi trả",
+      "context": "implementation",
+      "size_bytes": 2551,
+      "sha256": "37c011a005d79c6ee1910fe113789af40be4b692955e814c2ce7238ba295a0be",
+      "git_blob_sha": "f4bd0270ba10be9a7fced6d05fc06a8533fdf6e6",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/return-lookup.css"
+    },
+    {
+      "id": "I21",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/auth-rieng.css",
+      "purpose": "Xác thực",
+      "context": "implementation",
+      "size_bytes": 2788,
+      "sha256": "3523f452cedb5d4d3a677eb965ace6998d0192fc6cd9b31b980e38b786ed2ecf",
+      "git_blob_sha": "f08f4b93260ca1cc2215cca2b0a1f682d239375f",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/auth-rieng.css"
+    },
+    {
+      "id": "I22",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/site.css",
+      "purpose": "CSS chung",
+      "context": "implementation",
+      "size_bytes": 662,
+      "sha256": "b9a940b232799f682f9839504a03e7624baf9ab17ab3f5dbb093ab4058ab9893",
+      "git_blob_sha": "b24803f4c2e3e4fb2bfeca19737d1be8b2ca7b35",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/site.css"
+    },
+    {
+      "id": "I23",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/css/storefront.css",
+      "purpose": "Storefront",
+      "context": "implementation",
+      "size_bytes": 8378,
+      "sha256": "3159cc4d636a0afa054ec3fa53c1396f1421ecdcde526fc3d52c8ae8cef43904",
+      "git_blob_sha": "01c5d42b4f34ddea2f9a75bab43c063ce6c46330",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/css/storefront.css"
+    },
+    {
+      "id": "I24",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Pos/Index.cshtml",
+      "purpose": "Giỏ POS",
+      "context": "implementation",
+      "size_bytes": 17842,
+      "sha256": "03b0dd503588f000c80b178ac6ffbb6fe1b5535177648e2b8ab42484e5dfce5b",
+      "git_blob_sha": "87adbeb1b0bc1a031fc4caabb49daee711891023",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Pos/Index.cshtml"
+    },
+    {
+      "id": "I25",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Pos/Checkout.cshtml",
+      "purpose": "Thanh toán POS",
+      "context": "implementation",
+      "size_bytes": 10415,
+      "sha256": "ba4a286ea9794873f594b0e63e5ed9d8e3be3f24853f01795c01548e03e2de48",
+      "git_blob_sha": "d2e801271d1ef1824f8c57c547c07cf158077ef9",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Pos/Checkout.cshtml"
+    },
+    {
+      "id": "I26",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Pos/Cash.cshtml",
+      "purpose": "Tiền mặt",
+      "context": "implementation",
+      "size_bytes": 14242,
+      "sha256": "8bcdf2e47276bfd2dfd82ec4a87b3c7541d1b647ec7571b4690f20deff5edbd8",
+      "git_blob_sha": "c4e6cfd666455acf3c4c42dbd92ad7797ec4e2d5",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Pos/Cash.cshtml"
+    },
+    {
+      "id": "I27",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Pos/Receipt.cshtml",
+      "purpose": "Hoàn tất/lựa chọn in",
+      "context": "implementation",
+      "size_bytes": 5225,
+      "sha256": "86e20da7e3f62b6f84fd1cd83b84754547a9300387ec2121f9524073b731ea19",
+      "git_blob_sha": "1b70212392f61fcda4402722f28a00edb1a51340",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Pos/Receipt.cshtml"
+    },
+    {
+      "id": "I28",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Pos/_PosSteps.cshtml",
+      "purpose": "Các bước POS",
+      "context": "implementation",
+      "size_bytes": 1139,
+      "sha256": "7ff839968e4b793c041b2d0ca29980a2cba46af277eccc11ba38f03cb6a0af55",
+      "git_blob_sha": "a863540d661b6f4dc78925dee9749da1a6f3b04b",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Pos/_PosSteps.cshtml"
+    },
+    {
+      "id": "I29",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Invoices/Index.cshtml",
+      "purpose": "Danh sách hóa đơn",
+      "context": "implementation",
+      "size_bytes": 8354,
+      "sha256": "03acc9dd636121151b2bd7d63beca61cf540b68d4a12395152882d73301f78f2",
+      "git_blob_sha": "f6391464cb7817cb2f7c91bb795cc0264328051f",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Invoices/Index.cshtml"
+    },
+    {
+      "id": "I30",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Invoices/Details.cshtml",
+      "purpose": "Chi tiết/in lại",
+      "context": "implementation",
+      "size_bytes": 6256,
+      "sha256": "1e0a5c8aa0683f6141877c661995f4c7e3ab2b548927507c6ce9aedbbbe61c56",
+      "git_blob_sha": "8d618f45956fe9d32db4e615f7ef33806e23dac3",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Invoices/Details.cshtml"
+    },
+    {
+      "id": "I31",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Purchasing/Index.cshtml",
+      "purpose": "Danh sách nhập",
+      "context": "implementation",
+      "size_bytes": 3316,
+      "sha256": "e367e1f29064ee6e99143f2770f095a09cfad653078f62d5c298eaefe6f0446d",
+      "git_blob_sha": "57af07453e43d660c23b5144866ef3f64a4699b3",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Purchasing/Index.cshtml"
+    },
+    {
+      "id": "I32",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Purchasing/Details.cshtml",
+      "purpose": "Chi tiết nhập",
+      "context": "implementation",
+      "size_bytes": 2046,
+      "sha256": "305ed80e088a4056774a3098701eb481e82f0b487a94ec838056e73f107d24db",
+      "git_blob_sha": "664118d13288123b0cca027de9f1f5db6a55a6a5",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Purchasing/Details.cshtml"
+    },
+    {
+      "id": "I33",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Purchasing/_PurchaseReceipt.cshtml",
+      "purpose": "Nội dung phiếu nhập",
+      "context": "implementation",
+      "size_bytes": 3113,
+      "sha256": "6482d8119503b7f05d84c3057c1557fde45e66090f19dc232323e74cde463fae",
+      "git_blob_sha": "cdbaec4a03520c63480de94728898e4948cd667e",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Purchasing/_PurchaseReceipt.cshtml"
+    },
+    {
+      "id": "I34",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Inventory/Stock.cshtml",
+      "purpose": "Tồn kho",
+      "context": "implementation",
+      "size_bytes": 4080,
+      "sha256": "3208febb92bcbab0af9451f535efda265c505d7ac03d1e9ca2d98669419aa1bf",
+      "git_blob_sha": "496893834e45451e8528c38e936708cf8ce247cc",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Inventory/Stock.cshtml"
+    },
+    {
+      "id": "I35",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Inventory/Alerts.cshtml",
+      "purpose": "Cảnh báo tồn thấp",
+      "context": "implementation",
+      "size_bytes": 1105,
+      "sha256": "5e6d47ea2337ca7da454d867e36a653e38521d4a928d4b406288516e87df88b6",
+      "git_blob_sha": "c6ca92bee5352c53b03060896ae58670f8af7c54",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Inventory/Alerts.cshtml"
+    },
+    {
+      "id": "I36",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Inventory/History.cshtml",
+      "purpose": "Lịch sử kho",
+      "context": "implementation",
+      "size_bytes": 2041,
+      "sha256": "01c0dad34ad36f67d2bd59f752ffd8d8e69fbafb7a9a451a6cfbfb3481c9350e",
+      "git_blob_sha": "c77e2649226e38addf8556a7b2f0748bb2ecde91",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Inventory/History.cshtml"
+    },
+    {
+      "id": "I37",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Inventory/Thresholds.cshtml",
+      "purpose": "Ngưỡng tồn",
+      "context": "implementation",
+      "size_bytes": 2023,
+      "sha256": "4735dba83aa732e59ebce2d5c3c49567ea0b9a40867172732f34bd4b8517c692",
+      "git_blob_sha": "577608b8c43734577261baa96467fbfd887b3790",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Inventory/Thresholds.cshtml"
+    },
+    {
+      "id": "I38",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Products/Index.cshtml",
+      "purpose": "Danh sách sản phẩm",
+      "context": "implementation",
+      "size_bytes": 159,
+      "sha256": "725d3d95c8fde38109a4fbf1022f9cdc06db209ec47abb1610bf9e855be50adb",
+      "git_blob_sha": "5046bafd20ceb311d0b35ac051227bc313e9d147",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Products/Views/Products/Index.cshtml"
+    },
+    {
+      "id": "I39",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/Index.cshtml",
+      "purpose": "Quản trị sản phẩm",
+      "context": "implementation",
+      "size_bytes": 3167,
+      "sha256": "56a5962c2592e284221fe945019da04ae00a160c1496aa7a2aab9784166fc4db",
+      "git_blob_sha": "6b536908761ce1bc2688a8015faf78c5111e46ca",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Products/Views/Management/Index.cshtml"
+    },
+    {
+      "id": "I40",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/Details.cshtml",
+      "purpose": "Chi tiết sản phẩm",
+      "context": "implementation",
+      "size_bytes": 2458,
+      "sha256": "e33516b15c37e73743ebfc8ae4d64a8cb6d976c530ffd243c5b147e5bdbcfd7b",
+      "git_blob_sha": "de7a3c9012ee6461338e43639aa164907f0e4e58",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Products/Views/Management/Details.cshtml"
+    },
+    {
+      "id": "I41",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Categories/Index.cshtml",
+      "purpose": "Nhóm hàng",
+      "context": "implementation",
+      "size_bytes": 2467,
+      "sha256": "7eb5f7f36cad9b07bb65c603c36efa49fb42e55366954f16386e48c9d933785c",
+      "git_blob_sha": "8708c651a91dab8ac54fc06a6823a1d00f3113bc",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Products/Views/Categories/Index.cshtml"
+    },
+    {
+      "id": "I42",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Customers/Views/Customers/Index.cshtml",
+      "purpose": "Danh sách khách hàng",
+      "context": "implementation",
+      "size_bytes": 3861,
+      "sha256": "34ac3ad498dc941d6dea605bc08d1f897fe7187b2877bcbd6ddefef1103d1db8",
+      "git_blob_sha": "73ca8f476013feeca0af99818be827af828ca542",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Customers/Views/Customers/Index.cshtml"
+    },
+    {
+      "id": "I43",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Customers/Views/Customers/History.cshtml",
+      "purpose": "Giữ lịch sử/ẩn KH-08",
+      "context": "implementation",
+      "size_bytes": 1837,
+      "sha256": "89ac96c4d529d2e194aac0365f3970140c77b1a93e76947c121bf3772454af9f",
+      "git_blob_sha": "9fcd89f3c44c57b46e59bea3dafefc8df5e0d38b",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Customers/Views/Customers/History.cshtml"
+    },
+    {
+      "id": "I44",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Customers/Views/Customers/Edit.cshtml",
+      "purpose": "Form khách hàng",
+      "context": "implementation",
+      "size_bytes": 2034,
+      "sha256": "7b3c044d183cd4966b3e2d7ffda7b3d6bd56591b6ea2efa3902d3fcd82dc6e98",
+      "git_blob_sha": "25ed7abb2217c28d2684b68b420c765393e4f613",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Customers/Views/Customers/Edit.cshtml"
+    },
+    {
+      "id": "I45",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Promotions/Views/Promotions/Index.cshtml",
+      "purpose": "Danh sách khuyến mãi",
+      "context": "implementation",
+      "size_bytes": 7911,
+      "sha256": "342b0996652cd426a58229808dfa27dd3392b4b593996cb9736687f00bf47399",
+      "git_blob_sha": "48432b1b20c2ef954545d81753d751e6e36a832e",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Promotions/Views/Promotions/Index.cshtml"
+    },
+    {
+      "id": "I46",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Promotions/Views/Promotions/Form.cshtml",
+      "purpose": "Form khuyến mãi",
+      "context": "implementation",
+      "size_bytes": 12751,
+      "sha256": "b2c5924a829862ee67d2ec1504b10cc359bfa8b84e2cfc3fc14809404e7d2a56",
+      "git_blob_sha": "06902c6149aa68ae22e650986e9863b01919ac91",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Promotions/Views/Promotions/Form.cshtml"
+    },
+    {
+      "id": "I47",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Promotions/Views/Promotions/Usage.cshtml",
+      "purpose": "Sử dụng khuyến mãi",
+      "context": "implementation",
+      "size_bytes": 1330,
+      "sha256": "50c535463498c349a93f060281db6206d66da0820117eb299fc272204e71e3e8",
+      "git_blob_sha": "17a83100d639d177648c59a63c63f370a73f28f0",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Promotions/Views/Promotions/Usage.cshtml"
+    },
+    {
+      "id": "I48",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Promotions/Views/Promotions/Delete.cshtml",
+      "purpose": "Xác nhận tác vụ",
+      "context": "implementation",
+      "size_bytes": 1152,
+      "sha256": "398b1ca0dce725b0e7c583b1abf762d0b03d10c82381e1e057a6ea65f2e95c5c",
+      "git_blob_sha": "68e5199edccfcf81246c4d266762303d8153c743",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Promotions/Views/Promotions/Delete.cshtml"
+    },
+    {
+      "id": "I49",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Reports/Views/Reports/Dashboard.cshtml",
+      "purpose": "Dashboard báo cáo",
+      "context": "implementation",
+      "size_bytes": 4645,
+      "sha256": "c8de34181d20ca04605233901f5870d94e81915e6cad0f12c51babf70562d22d",
+      "git_blob_sha": "b1961eba789b5e1466f4f676f807ee3b0518ab93",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Reports/Views/Reports/Dashboard.cshtml"
+    },
+    {
+      "id": "I50",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Reports/Views/Reports/Report.cshtml",
+      "purpose": "Báo cáo bảng",
+      "context": "implementation",
+      "size_bytes": 16373,
+      "sha256": "e2bbff01afd2fa03844d2ee39e6454a6297f35f7bf97241b4f99e878c6b03a8f",
+      "git_blob_sha": "d1b5b73d67e8451611915be913feb611bcd8e516",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Reports/Views/Reports/Report.cshtml"
+    },
+    {
+      "id": "I51",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Reports/Views/Reports/ReportDetail.cshtml",
+      "purpose": "Chi tiết báo cáo",
+      "context": "implementation",
+      "size_bytes": 2669,
+      "sha256": "63232fa534bd66764198ab1283eb59b03d446eabd6ed9cb0fb0746c3e403fa94",
+      "git_blob_sha": "532a82eebfa776578aaa97c42f9a484c0252c9ae",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Reports/Views/Reports/ReportDetail.cshtml"
+    },
+    {
+      "id": "I52",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/Index.cshtml",
+      "purpose": "Danh sách trả/ẩn CUT",
+      "context": "implementation",
+      "size_bytes": 7509,
+      "sha256": "367c8206407e146d82393cdb8cec2ea1d0bebaa0974f2ad2f2a80197e1fa3d7c",
+      "git_blob_sha": "3ac220354d6e5c7b1d1ba2548218a05bf429fdd5",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/Index.cshtml"
+    },
+    {
+      "id": "I53",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/New.cshtml",
+      "purpose": "Chọn dòng trả",
+      "context": "implementation",
+      "size_bytes": 3637,
+      "sha256": "abe0e993b1ac14f5fb3acced526df089d9a31e9072116a4698acf2b975e274e7",
+      "git_blob_sha": "d1a6be28f521d2b996b4dcc9d78f9e2c6dc8ca14",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/New.cshtml"
+    },
+    {
+      "id": "I54",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/Preview.cshtml",
+      "purpose": "Preview/NeedsApproval",
+      "context": "implementation",
+      "size_bytes": 3620,
+      "sha256": "ed68eeadc0f9745360ecb481e5b34a765d07070d7f236d5b707b9cd35d493ea9",
+      "git_blob_sha": "c0dcf30daafdf4b120887c04af6fd29fcc90a139",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/Preview.cshtml"
+    },
+    {
+      "id": "I55",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/Receipt.cshtml",
+      "purpose": "Chứng từ trả",
+      "context": "implementation",
+      "size_bytes": 2399,
+      "sha256": "5c4e979b77bad1ef466a041ad2ee4752454d2d00b9a1c50a6fb57481124f3365",
+      "git_blob_sha": "3896a96aae3c588d9e95c7cb61dadffd95cbc854",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/Receipt.cshtml"
+    },
+    {
+      "id": "I56",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/RefundReceipt.cshtml",
+      "purpose": "Chứng từ hoàn tiền",
+      "context": "implementation",
+      "size_bytes": 1271,
+      "sha256": "a8d25f476bdb3e93ffb3e26d269e0ec6694b496864b64fc9f68aedfa1176a847",
+      "git_blob_sha": "c379c3eeff88e5b8a60d3ed2a47ba9141665a7de",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/RefundReceipt.cshtml"
+    },
+    {
+      "id": "I57",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/SlipList.cshtml",
+      "purpose": "Danh sách phiếu trả",
+      "context": "implementation",
+      "size_bytes": 5069,
+      "sha256": "a2eaf39f533a704ae2b488a728548bd9e6f06b3f8e9db3661003fa8ffb504cf3",
+      "git_blob_sha": "6d76f5494237b5764f343bee33c70a5badb296b7",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/SlipList.cshtml"
+    },
+    {
+      "id": "I58",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/SlipDetails.cshtml",
+      "purpose": "Chi tiết phiếu trả",
+      "context": "implementation",
+      "size_bytes": 668,
+      "sha256": "4f152e5bec3ba2f8098e01dc3df06054d07fe0a6a5cdb3d5f7ab5ab08d57e266",
+      "git_blob_sha": "3109ddb54ba0bc1d982dcc608bf30f4b52a09a12",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/SlipDetails.cshtml"
+    },
+    {
+      "id": "I59",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/SlipPrint.cshtml",
+      "purpose": "In phiếu trả",
+      "context": "implementation",
+      "size_bytes": 975,
+      "sha256": "966477c97a61450ed4c6d8577577007e8f4bc30d184b25afe6e131ad42e38bd6",
+      "git_blob_sha": "8a6b4205f461c9761fbbf6950c5adba2e79ed772",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/SlipPrint.cshtml"
+    },
+    {
+      "id": "I60",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/_SlipReceipt.cshtml",
+      "purpose": "Nội dung phiếu trả K80",
+      "context": "implementation",
+      "size_bytes": 2494,
+      "sha256": "c9dd703eb3b2644f6099229dc3006033fdee6c7158d669a629e7d5ad0f6b0fa1",
+      "git_blob_sha": "54d94bb18410d05057c28bb308de058de3701856",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/_SlipReceipt.cshtml"
+    },
+    {
+      "id": "I61",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Returns/Views/Exchange.cshtml",
+      "purpose": "View exchange còn tồn tại",
+      "context": "implementation",
+      "size_bytes": 341,
+      "sha256": "531134d2baee9b30d10fe3fea8ba8046860e499097061dcb34244a1dbf2e22ae",
+      "git_blob_sha": "407e50a87c8f23a4cc634d8638ea7398272c90ec",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Returns/Views/Exchange.cshtml"
+    },
+    {
+      "id": "I62",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Views/Dashboard/Index.cshtml",
+      "purpose": "Tổng quan",
+      "context": "implementation",
+      "size_bytes": 1440,
+      "sha256": "183e591261be91d4f205b5a41e4bf9166f69db3d64aa241d00271ed8fdf3579c",
+      "git_blob_sha": "0e8d487df5314299be0fc3f9c054dfa2c1283255",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Views/Dashboard/Index.cshtml"
+    },
+    {
+      "id": "I63",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/wwwroot/login.html",
+      "purpose": "Trang đăng nhập",
+      "context": "implementation",
+      "size_bytes": 2453,
+      "sha256": "bce3a9fc52f04ca477221427624e9422c8d95a7665183e69f90852829b34ec93",
+      "git_blob_sha": "0dd4e774983c58d84970c49489d4aa6603a08625",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/wwwroot/login.html"
+    },
+    {
+      "id": "I64",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Modules/Inventory/Controllers/StockOverviewController.cs",
+      "purpose": "Điều kiện cảnh báo/StockAlertRow",
+      "context": "implementation",
+      "size_bytes": 7690,
+      "sha256": "c5f0d1821d1fb30c16eda0b92e4c4caf322a2fffd3f814f48354e061102be5f1",
+      "git_blob_sha": "c46419de1dc3452f667abadfac9fe800bb14b691",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Modules/Inventory/Controllers/StockOverviewController.cs"
+    },
+    {
+      "id": "I65",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Data/Entities/TonKho.cs",
+      "purpose": "Dữ liệu tồn chưa có lô/HSD",
+      "context": "implementation",
+      "size_bytes": 409,
+      "sha256": "2e4aca4939a46ddbaaced030e49189549d59ca65d63f4386e96f491318006a9d",
+      "git_blob_sha": "04d059c849a025353460b723c1d434db4c6a936a",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Data/Entities/TonKho.cs"
+    },
+    {
+      "id": "I66",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Data/Entities/SanPham.cs",
+      "purpose": "Sản phẩm chưa có HSD",
+      "context": "implementation",
+      "size_bytes": 1586,
+      "sha256": "a7741dc93d5f02d0555dc2688968fd98e83ec31c05461edd8fddd9d69c82c4d8",
+      "git_blob_sha": "5815aff0e7d2c20bd344170cd88061a05cb01ea2",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Data/Entities/SanPham.cs"
+    },
+    {
+      "id": "I67",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "src/ConvenienceStore.Web/Data/Entities/CtPhieuNhap.cs",
+      "purpose": "Dòng nhập chưa có lô/HSD",
+      "context": "implementation",
+      "size_bytes": 563,
+      "sha256": "bc4c7dde8a913009b0635705981b0ccb4908a992bc44b450a893fe2aa640df30",
+      "git_blob_sha": "53fddb2893c22c8d8bec7db536ca44043e78a329",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/src/ConvenienceStore.Web/Data/Entities/CtPhieuNhap.cs"
+    },
+    {
+      "id": "I68",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Frontend.cs",
+      "purpose": "Định nghĩa test, không thay kết quả chạy",
+      "context": "implementation",
+      "size_bytes": 27740,
+      "sha256": "0f960cfab4de8bd8a6245390d706357f36203cee29fa4d5da418a35932b47660",
+      "git_blob_sha": "a5d117c0b72e73770680f4f0a9a521dc2cd3878a",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Frontend.cs"
+    },
+    {
+      "id": "I69",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": ".github/workflows/qa-trang-frontend.yml",
+      "purpose": "Workflow frontend",
+      "context": "implementation",
+      "size_bytes": 3143,
+      "sha256": "cf1b40864672cc90ecd59d297cc73d734046c2b0a3a62030f5eaf30329c45628",
+      "git_blob_sha": "77ce976f1a9fedf9ebd907cc5768e3a322f57da5",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/.github/workflows/qa-trang-frontend.yml"
+    },
+    {
+      "id": "I70",
+      "commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+      "path": "scripts/ci/verify-ui-print.py",
+      "purpose": "Kiểm tra PDF, không thay thử máy in thật",
+      "context": "implementation",
+      "size_bytes": 2483,
+      "sha256": "2399b1836cad8ba98ce79a551e84393302a41c0cc5bd7e5754ff8dccdbc85bb9",
+      "git_blob_sha": "4e4ca3ce601dcb8f3461a4e7b48ca3a4f838ceba",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/scripts/ci/verify-ui-print.py"
+    },
+    {
+      "id": "D01",
+      "commit": "c511b491b50ed7f80b4dc391aa58f7697bf94915",
+      "path": "docs/04-system-design/ui/trang-expiry-alert-dependency.md",
+      "purpose": "Đề xuất expiry chưa triển khai/chưa duyệt, EXP NOT RUN",
+      "context": "documentation_proposal",
+      "size_bytes": 8122,
+      "sha256": "b72aac29aa9646c157dd548ffa455e6117e0b5d03fd0583a2ab4ccb2edb82b09",
+      "git_blob_sha": "6ff520e3f1a6d3b00430cccde01414ea3d13fca6",
+      "permalink": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/c511b491b50ed7f80b4dc391aa58f7697bf94915/docs/04-system-design/ui/trang-expiry-alert-dependency.md"
+    }
+  ],
+  "issue_sources": [
+    {
+      "number": 13,
+      "url": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/13",
+      "purpose": "Original handoff responsibility; closed not_planned, acceptance not established",
+      "comments": [
+        "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/13#issuecomment-7226267172"
+      ]
+    },
+    {
+      "number": 55,
+      "url": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/55",
+      "purpose": "Historical attachment listings; attachment bytes not compared",
+      "comments": [
+        "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/55#issuecomment-6731044229",
+        "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/55#issuecomment-6755720572"
+      ]
+    },
+    {
+      "number": 69,
+      "url": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/69",
+      "reviewers": [
+        "Yến",
+        "Trung"
+      ],
+      "human_acceptance": "NOT VERIFIED"
+    },
+    {
+      "number": 112,
+      "url": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/112",
+      "reviewers": [
+        "Yến",
+        "Hoài"
+      ],
+      "human_acceptance": "NOT VERIFIED"
+    },
+    {
+      "number": 114,
+      "url": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/114",
+      "reviewers": [
+        "Yến",
+        "Hoài"
+      ],
+      "human_acceptance": "NOT VERIFIED"
+    },
+    {
+      "number": 193,
+      "url": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/193",
+      "reviewers": [
+        "Yến",
+        "Trung"
+      ],
+      "human_acceptance": "NOT VERIFIED"
+    },
+    {
+      "number": 254,
+      "url": "https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/254",
+      "reviewers": [
+        "Yến",
+        "Thăng"
+      ],
+      "human_acceptance": "NOT VERIFIED"
+    }
+  ],
+  "proposal_status": "PROPOSED / NOT IMPLEMENTED / NOT APPROVED; EXP NOT RUN",
+  "human_handoff_acceptance": "NOT VERIFIED",
+  "publishing_docs_is_not_acceptance": true
+}

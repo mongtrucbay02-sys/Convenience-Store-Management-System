@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "source_commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+  "source_description": "Evidence from isolated synthetic CI at source f6fa3c5; report reconstructed from pinned source and original recovered figures.",
+  "checked_at": "2026-11-29T11:46:26.7392898+00:00",
+  "test_report": "docs/06-testing/test-reports/2026-11-22-integration-ui-e2e.md#trang-ui-20261129",
+  "screenshots": [
+    {
+      "path": "../06-testing/evidence/2026-11-29/trang-ui/screenshots/inventory-360-viewport.png",
+      "title": "Kho hàng trên màn hình 360 px",
+      "viewport": "360 × 900",
+      "browser": "Chrome 158.0.8127.88",
+      "sha256": "0c03d70ee94575f2b7fbc90bb6e42ed086abd9fba631824ee3c0db6dc319f00b"
+    },
+    {
+      "path": "../06-testing/evidence/2026-11-29/trang-ui/screenshots/report-inventory-360-viewport.png",
+      "title": "Báo cáo tồn kho trên màn hình 360 px",
+      "viewport": "360 × 900",
+      "browser": "Chrome 158.0.8127.88",
+      "sha256": "523d49580a6836e748f78c716f1522c1f601f207f95fa625ef230f1b710e0ffb"
+    },
+    {
+      "path": "../06-testing/evidence/2026-11-29/trang-ui/screenshots/pos-cash-1366-viewport.png",
+      "title": "Thanh toán tiền mặt trên màn hình 1366 px",
+      "viewport": "1366 × 900",
+      "browser": "Chrome 158.0.8127.88",
+      "sha256": "0408e4ab6e30188cef7d7f17dd90386ac0273140866f56a7b20d9b9999a841a5"
+    },
+    {
+      "path": "../06-testing/evidence/2026-11-29/trang-ui/screenshots/pos-completion-prompt-360-viewport.png",
+      "title": "Thông báo hoàn tất bán hàng trên màn hình 360 px",
+      "viewport": "360 × 900",
+      "browser": "Chrome 158.0.8127.88",
+      "sha256": "e4eb2ad75ddca1cbc405dacd7cd39de425ed9d2e7b7b04c7e7144d3aaf5ad70f"
+    },
+    {
+      "path": "../06-testing/evidence/2026-11-29/trang-ui/screenshots/customer-history-1366-viewport.png",
+      "title": "Lịch sử khách hàng với fixture rỗng",
+      "viewport": "1366 × 900",
+      "browser": "Chrome 158.0.8127.88",
+      "sha256": "5446695869f9ed184cdadea59091bee1361edc3b5e234cc8429380e7e7c130f6"
+    },
+    {
+      "path": "../06-testing/evidence/2026-11-29/trang-ui/screenshots/return-preview-unavailable-360-viewport.png",
+      "title": "Thông báo luồng đổi trả không khả dụng",
+      "viewport": "360 × 900",
+      "browser": "Chrome 158.0.8127.88",
+      "sha256": "976467ecb9768a1aecdb8f2748a786e2602d4eadce008b79a8ea12b7413a9fca"
+    },
+    {
+      "path": "../06-testing/evidence/2026-11-29/trang-ui/print-preview/invoice-reprint-k80-1.png",
+      "title": "Trang đầu mẫu in lại hóa đơn K80",
+      "viewport": "PDF K80 một trang",
+      "browser": "Chrome 158.0.8127.88",
+      "sha256": "e6a20f108e92a67c88892b47b97ebf70480b22aa774c02ba95396541a475950a"
+    },
+    {
+      "path": "../06-testing/evidence/2026-11-29/trang-ui/print-preview/purchase-a4-1.png",
+      "title": "Trang đầu trong bốn trang phiếu nhập A4",
+      "viewport": "PDF A4 trang 1 trên 4",
+      "browser": "Chrome 158.0.8127.88",
+      "sha256": "5b343fb5c309bfe609919164380835813de64c94937d12da68440df462bfcec7"
+    }
+  ],
+  "limitations": [
+    "SIMULATED / NOT FIELD VALIDATED",
+    "Physical print and native print dialog NOT VERIFIED",
+    "Customer history image uses an empty fixture",
+    "Expiry data unavailable; proposal NOT IMPLEMENTED / NOT APPROVED",
+    "Human handoff and review remain HOLD"
+  ]
+}

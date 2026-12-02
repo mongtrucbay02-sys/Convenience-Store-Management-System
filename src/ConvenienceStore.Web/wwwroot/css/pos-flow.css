@@ -184,3 +184,21 @@
             font-size: 10px;
         }
 }
+
+/* One ordered, accessible progress component is shared by all four POS screens. */
+.pos-flow-steps { list-style: none; padding-left: 0; }
+.pos-flow-step { min-width: 0; overflow-wrap: anywhere; }
+.pos-flow-step > div { min-width: 0; }
+.pos-flow-primary:focus-visible, .pos-flow-secondary:focus-visible,
+.cash-denomination:focus-visible, .cash-exact:focus-visible, .cash-submit:focus-visible {
+    outline: 3px solid #176db1;
+    outline-offset: 3px;
+}
+.cash-card, .checkout-card, .checkout-heading > div { min-width: 0; }
+.cash-total strong, .cash-preview strong, .cash-row strong,
+.checkout-summary-row strong { overflow-wrap: anywhere; min-width: 0; }
+.cash-input-wrap { min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .pos-flow-primary { transition: none; }
+    .pos-flow-primary:hover { transform: none; }
+}

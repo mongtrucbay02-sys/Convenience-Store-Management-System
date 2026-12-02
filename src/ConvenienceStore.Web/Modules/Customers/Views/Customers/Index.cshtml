@@ -4,8 +4,8 @@
     <h1 class="mb-0">Khách hàng</h1>
     <a class="btn btn-primary" asp-action="Create" asp-route-attachToCart="@attach" asp-route-phone="@ViewData["Search"]">+ Thêm khách mới</a>
 </div>
-@if (TempData["Error"] is string error) { <p role="alert">@error</p> }
-@if (TempData["Success"] is string success) { <p role="status">@success</p> }
+@if (TempData["Error"] is string error) { <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(error, "danger")' /> }
+@if (TempData["Success"] is string success) { <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(success, "success")' /> }
 <form method="get" class="smartmart-filter-row">
     <input type="hidden" name="attachToCart" value="@attach.ToString().ToLowerInvariant()" />
     <label class="flex-grow-1">Tên, số điện thoại hoặc mã <input class="form-control mt-1" name="search" value="@ViewData["Search"]" maxlength="100" /></label>
@@ -15,7 +15,7 @@
 @if (Model.Count == 0) { <p>Không tìm thấy khách hàng. Bạn có thể thêm khách mới.</p> }
 else
 {
-    <div class="table-responsive smartmart-data-table" role="region" aria-label="Danh sách khách hàng" tabindex="0">
+    <sm-table label="Danh sách khách hàng">
         <table class="table table-hover align-middle mb-0">
             <thead><tr>
                 <th scope="col">Mã</th><th scope="col">Họ tên</th><th scope="col">Số điện thoại</th>
@@ -42,7 +42,7 @@ else
                                 <a class="btn btn-outline-secondary btn-sm" asp-action="History" asp-route-id="@row.Id">Lịch sử</a>
                                 @if (User.IsInRole("AD"))
                                 {
-                                    <form asp-action="Delete" method="post" onsubmit="return confirm('Xóa khách chưa có giao dịch, hoặc ẩn và xóa thông tin cá nhân nếu đã có giao dịch. Xác nhận?')">
+                                    <form asp-action="Delete" method="post" data-confirm="Xóa khách chưa có giao dịch, hoặc ẩn và xóa thông tin cá nhân nếu đã có giao dịch. Xác nhận?">
                                         <input type="hidden" name="id" value="@row.Id" /><button class="btn btn-outline-danger btn-sm" type="submit">Xóa / ẩn</button>
                                     </form>
                                 }
@@ -52,5 +52,5 @@ else
                 }
             </tbody>
         </table>
-    </div>
+    </sm-table>
 }

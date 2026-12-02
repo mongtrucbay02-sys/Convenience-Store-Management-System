@@ -217,3 +217,19 @@
         flex-direction: column;
     }
 }
+
+/* Long product names and touch controls must fit the real 360 px cashier screen. */
+.pos-product-details, .pos-product-details > div,
+.pos-cart-row > div, .pos-products, .pos-panel { min-width: 0; }
+.pos-product-details > div, .pos-cart-row > div { overflow-wrap: anywhere; }
+.pos-product > form { flex-shrink: 0; }
+.pos-product button, .pos-actions button { min-height: 40px; min-width: 40px; }
+.pos-actions .pos-qty { min-height: 40px; }
+.pos-product-details { flex: 1; }
+@media (max-width: 480px) {
+    .pos-product { flex-wrap: wrap; gap: 10px; }
+    .pos-product-details { flex-basis: 100%; }
+    .pos-product > form { margin-left: auto; }
+    .pos-index-page .pos-total-row { flex-wrap: wrap; gap: 4px 12px; }
+    .pos-index-page .pos-total-row strong { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+}

@@ -8,15 +8,16 @@
 }
 <h1>Kiểm kê @Model.MaPhieu</h1>
 <p>@Model.TrangThai @Model.LyDoTuChoi</p>
-@if (TempData["Loi"] is string error) { <p class="alert alert-danger">@error</p> }
+@if (TempData["Loi"] is string error) { <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(error, "danger")' /> }
 @if (Model.TrangThai != "DA_DIEU_CHINH" && lines.Any(line => line.TonLucLap != line.SanPham.TonKho?.SoLuongTon))
 {
-    <p class="alert alert-warning">Tồn đã thay đổi từ lúc lập phiếu. Chênh lệch khi duyệt sẽ tính theo tồn tại thời điểm duyệt.</p>
+    <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice("Tồn đã thay đổi từ lúc lập phiếu. Chênh lệch khi duyệt sẽ tính theo tồn tại thời điểm duyệt.", "warning")' />
 }
 <form asp-action="SaveCount" asp-route-id="@Model.Id" method="post">
     <input type="hidden" name="version" value="@Model.PhienBan">
-    <table class="table">
-        <thead><tr><th>Sản phẩm</th><th>Tồn lúc lập</th><th>Tồn hiện tại</th><th>Đếm thực tế</th><th>Chênh lệch</th><th>Lý do</th>@if (showCost) { <th>Giá trị chênh lệch</th> }</tr></thead>
+    <sm-table label="Chi tiết phiếu kiểm kê">
+    <table class="table table-hover align-middle">
+        <thead><tr><th scope="col">Sản phẩm</th><th scope="col">Tồn lúc lập</th><th scope="col">Tồn hiện tại</th><th scope="col">Đếm thực tế</th><th scope="col">Chênh lệch</th><th scope="col">Lý do</th>@if (showCost) { <th scope="col">Giá trị chênh lệch</th> }</tr></thead>
         <tbody>
         @for (var i = 0; i < lines.Length; i++)
         {
@@ -39,6 +40,7 @@
         }
         </tbody>
     </table>
+    </sm-table>
     @if (canEdit)
     {
         <button class="btn btn-outline-secondary" name="submit" value="false">Lưu nháp</button>
@@ -48,7 +50,7 @@
 @if (Model.TrangThai == "CHO_DUYET" && User.HasClaim("quyen", MaQuyen.KiemKeXuatHuyDuyet))
 {
     <form asp-action="ReviewCount" asp-route-id="@Model.Id" method="post" class="mb-3">
-        <button class="btn btn-primary" name="approve" value="true">Duyệt và điều chỉnh tồn</button>
+        <button class="btn btn-primary" name="approve" value="true" data-confirm="Duyệt phiếu kiểm kê và điều chỉnh tồn kho theo kết quả đếm?">Duyệt và điều chỉnh tồn</button>
         <label>Lý do từ chối <input name="reason" maxlength="255"></label>
         <button class="btn btn-outline-danger" name="approve" value="false">Từ chối</button>
     </form>

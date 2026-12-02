@@ -23,12 +23,17 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/admin-layout.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/smartmart-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ui-components.css" asp-append-version="true" />
 </head>
 <body class="smartmart-workspace smartmart-app">
     <a class="visually-hidden-focusable skip-content" href="#main-content">Đến nội dung</a>
     <div class="shell">
         <aside class="sidebar">
-            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">SM</span> Smart Mart</a>
+            <div class="sidebar-brand-row">
+                <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">SM</span> Smart Mart</a>
+                <button id="sm-menu-toggle" class="sm-menu-toggle" type="button" aria-controls="sm-sidebar-content" aria-expanded="true" hidden>Đóng menu</button>
+            </div>
+            <div id="sm-sidebar-content" class="sidebar-nav-content">
             <nav aria-label="Chức năng Smart Mart">
                 @if (admin)
                 {
@@ -47,6 +52,11 @@
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <a asp-area="" asp-controller="Home" asp-action="Workspace">Vận hành cửa hàng</a>
+                }
+                @if (User.HasClaim("quyen", MaQuyen.SanPhamXem))
+                {
+                    <a href="/Products">Sản phẩm</a>
+                    <a href="/Categories">Danh mục</a>
                 }
                 @if (User.HasClaim("quyen", MaQuyen.NhaCungCapQuanLy))
                 {
@@ -93,19 +103,22 @@
                     <a href="/login.html">Đăng nhập</a>
                 }
             </div>
+            </div>
         </aside>
         <div class="main">
             <header class="top">
                 <strong>@ViewData["Title"]</strong>
                 <span class="chip">@roleName</span>
             </header>
-            <main class="content" id="main-content">@RenderBody()</main>
+            <main class="content" id="main-content" tabindex="-1">@RenderBody()</main>
             <footer class="admin-footer">© @DateTime.Now.Year Smart Mart</footer>
         </div>
     </div>
+    <partial name="~/Views/Shared/_UiConfirmDialog.cshtml" />
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/smartmart-logout.js" asp-append-version="true"></script>
+    <script src="~/js/ui-components.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -9,7 +9,7 @@
 }
 <h1>Chứng từ kho</h1>
 <p><a class="btn btn-outline-success" asp-controller="StockOverview" asp-action="Index">Tồn kho hiện tại</a></p>
-@if (TempData["Loi"] is string error) { <p class="alert alert-danger">@error</p> }
+@if (TempData["Loi"] is string error) { <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(error, "danger")' /> }
 <h2>Kiểm kê</h2>
 @if (User.HasClaim("quyen", MaQuyen.KiemKeXuatHuyLap))
 {

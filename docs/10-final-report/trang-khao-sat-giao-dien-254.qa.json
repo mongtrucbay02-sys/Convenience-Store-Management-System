@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "status": "PASS_ASSISTANT_DOCUMENT_QA",
+  "document": "trang-khao-sat-giao-dien-254.docx",
+  "docx_sha256": "df3fe51926fbe1e5b19b101aad25c5ceffc9b3ffbe605ee53cd5753910c39150",
+  "markdown_sha256": "6f71090f181eb30ae324a9403da92f46ebfa34128fd034c80c3e776e3ddd8493",
+  "source_commit": "f6fa3c524677673c6f40ab07519a7d0066032b83",
+  "checked_at": "2026-11-29T12:41:20.695813+00:00",
+  "render_method": "Documents render_docx.py via packaged Python and LibreOffice; PDF and 16 page PNGs",
+  "render_pdf_sha256": "f61db9d01e1567ae54dcee579c93ac467bee4b3af25ac61b97bc923e23cbd165",
+  "page_count": 16,
+  "figures": 8,
+  "all_pages_visual_reviewed": true,
+  "visual_review_method": "Primary assistant reviewed pages1-8; assisting reviewer reviewed9-16. The final adjustment affected only pages6-7, which were re-opened. SHA-256 equality confirmed all other final page PNGs identical to their reviewed version.",
+  "checks": {
+    "five_chapter_structure": true,
+    "all_page_pngs_present": true,
+    "no_clipping_or_overlap": true,
+    "vietnamese_glyphs_readable": true,
+    "captions_with_figures": true,
+    "table_rows_intact_and_headers_repeated": true,
+    "figure_hashes_match_evidence": true,
+    "all_figures_have_alt_text": true,
+    "no_macros_or_embedded_attachments": true,
+    "external_link_domains": [
+      "github.com"
+    ],
+    "markdown_and_generator_hashes_match_manifest": true
+  },
+  "page_pngs": [
+    {
+      "page": 1,
+      "sha256": "fa02711a4371ead60274805bd17b7ef3502573e9d3887c1425c1ba6afe30b625"
+    },
+    {
+      "page": 2,
+      "sha256": "9bfebe6cda9cf8e5a5203cb39ab7700d7616186ed3aa00c564f6e5b17f880820"
+    },
+    {
+      "page": 3,
+      "sha256": "d0479c5f7be47740366117354e5b7369b7c90ba469aedae34381fc05e005ecb3"
+    },
+    {
+      "page": 4,
+      "sha256": "7920dfe03f848a1749d93ed17f3f0e0d60341ebb91a059c280d7884e690cf00c"
+    },
+    {
+      "page": 5,
+      "sha256": "6f5f3dc6297aa219a3b138b9ef53c5e56435ba1fe6c4a3fb49191d0b21cc5bdc"
+    },
+    {
+      "page": 6,
+      "sha256": "2a4425013b68defa213d0805fcf75cdef04ce672fd97842261f467dbc6714ff4"
+    },
+    {
+      "page": 7,
+      "sha256": "e25085b6c30bbcafcbbc4905ac2a1bed3cb5d57b99235de30d0b9771b5bde22f"
+    },
+    {
+      "page": 8,
+      "sha256": "3c686e8ef5266297d72396cc16d14a591454e9c804ad97a6e8d60fd3be7d332c"
+    },
+    {
+      "page": 9,
+      "sha256": "554928181d212529410a53cdf7d158eb60912362cddf232415c9cfe5cc07ec31"
+    },
+    {
+      "page": 10,
+      "sha256": "507eaefea41b4f65c1949be674d14ed57c45a90a07f28651b27d5426e1e8d1a6"
+    },
+    {
+      "page": 11,
+      "sha256": "49aa7e4a1e12b8d7eef7615f69980077505628040f81217465ea71aa8fc1da44"
+    },
+    {
+      "page": 12,
+      "sha256": "a6ca292f780dccf9e8b6db211b829c0cc05b67f36b6bdd0c7da4ce55c0408682"
+    },
+    {
+      "page": 13,
+      "sha256": "b29194aa92f1314a795738f8d38e5617dd4d4013a8db0d9756ea50ba5fa32d90"
+    },
+    {
+      "page": 14,
+      "sha256": "ed8b00d04e411c5d6a5219298664791926ffd9f8d3ee3b86108362801237e7fb"
+    },
+    {
+      "page": 15,
+      "sha256": "3e87ef78db21869ac3ec4f85b56acb772b5ea015bac4d58fa6af79dcf443a342"
+    },
+    {
+      "page": 16,
+      "sha256": "3f548673991ce531c2a3aa0a78f3d5afbfbc6260fdffdcc31c23f6037ddaacbc"
+    }
+  ],
+  "limits": [
+    "Technical document QA by assistants, not human academic acceptance",
+    "Survey SIMULATED / NOT FIELD VALIDATED",
+    "CI evidence belongs to source f6fa3c5; no application test rerun during report recovery",
+    "Physical printing and native print dialog NOT VERIFIED",
+    "Handoff, review and merge remain HOLD"
+  ],
+  "reconstruction": "New report version; no page-count or QA assertion is inherited from the unavailable previous Word file."
+}

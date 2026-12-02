@@ -8,14 +8,16 @@ using ConvenienceStore.Web.Modules.Auth.Services;
 using ConvenienceStore.Web.Modules.Customers.Models;
 using ConvenienceStore.Web.Modules.Customers.Services;
 using ConvenienceStore.Web.Modules.Inventory.Services;
-using ConvenienceStore.Web.Modules.Purchasing;
+using ConvenienceStore.Web.Modules.Purchasing.Controllers;
+using ConvenienceStore.Web.Modules.Purchasing.Models;
+using ConvenienceStore.Web.Modules.Purchasing.Services;
 using ConvenienceStore.Web.Modules.Promotions.Models;
 using ConvenienceStore.Web.Modules.Promotions.Services;
 using ConvenienceStore.Web.Modules.Reports.Models;
 using ConvenienceStore.Web.Modules.Reports.Services;
 using ConvenienceStore.Web.Modules.Returns.Models;
 using ConvenienceStore.Web.Modules.Returns.Services;
-using ConvenienceStore.Web.Services.Pos;
+using ConvenienceStore.Web.Modules.Pos.Services;
 using ConvenienceStore.Web.Shared.Data;
 using ConvenienceStore.Web.Shared.Errors;
 using Microsoft.AspNetCore.Http;
@@ -426,7 +428,7 @@ public sealed partial class PostgreSqlRuntimeTests : IAsyncLifetime
             await reports.GetCategoriesAsync(query,default),await reports.GetGrossProfitAsync(query,default)})
             Assert.Equal(20000,report.Metrics.Single(x=>x.Label=="Doanh thu thuần").Value);
         Assert.Equal(5000,(await reports.GetGrossProfitAsync(query,default)).Metrics.Single(x=>x.Label=="Giá vốn hàng bán").Value);
-        var week=new WeekEightReportsService(new PostgreSqlWeekEightReportDataSource(reportsDb,new PromotionUsageStore(reportsDb)),TimeProvider.System);
+        var week=new CustomerReportsService(new PostgreSqlCustomerReportDataSource(reportsDb,new PromotionUsageStore(reportsDb)),TimeProvider.System);
         var customerReport=await week.GetAsync("BC-10",query,default);
         Assert.Equal(4,customerReport.Metrics.Single(x=>x.Label=="Điểm đã cộng").Value);
         Assert.Equal(2,customerReport.Metrics.Single(x=>x.Label=="Điểm đã thu hồi").Value);
@@ -454,7 +456,7 @@ public sealed partial class PostgreSqlRuntimeTests : IAsyncLifetime
         await service.GetCashiersAsync(query,default);await service.GetInventoryAsync(query,default);
         await service.GetPurchasesAsync(query,default);await service.GetGrossProfitAsync(query,default);
         Assert.Single(await new PromotionUsageStore(db).ReadAsync(null,null,promotion.Id,default));
-        var week=new WeekEightReportsService(new PostgreSqlWeekEightReportDataSource(db,new PromotionUsageStore(db)),TimeProvider.System);
+        var week=new CustomerReportsService(new PostgreSqlCustomerReportDataSource(db,new PromotionUsageStore(db)),TimeProvider.System);
         foreach(var code in new[]{"BC-09","BC-10","BC-11"})await week.GetAsync(code,query,default);
     }
 }

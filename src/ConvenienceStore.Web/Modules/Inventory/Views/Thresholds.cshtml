@@ -1,0 +1,30 @@
+@model IReadOnlyList<ConvenienceStore.Web.Modules.Inventory.Controllers.StockAlertRow>
+@using ConvenienceStore.Web.Data.Entities
+@{
+    ViewData["Title"] = "Thiết lập ngưỡng tồn";
+    var categories = (IReadOnlyList<DanhMuc>)ViewBag.Categories;
+}
+<h1>Thiết lập ngưỡng tồn</h1>
+@if (TempData["Loi"] is string error) { <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(error, "danger")' /> }
+@if (TempData["ThongBao"] is string notice) { <partial name="~/Views/Shared/_UiNotice.cshtml" model='new UiNotice(notice, "success")' /> }
+<form asp-action="SaveThresholds" method="post" class="vstack gap-3" data-confirm="Lưu ngưỡng tồn mới cho phạm vi đã chọn?">
+    <p>Chọn một danh mục hoặc chọn các sản phẩm. Ngưỡng 0 tắt cảnh báo.</p>
+    <sm-field label="Danh mục" input-id="threshold-category">
+    <select id="threshold-category" name="categoryId" class="form-select">
+        <option value="">Không chọn danh mục</option>
+        @foreach (var category in categories) { <option value="@category.Id">@category.Ten</option> }
+    </select></sm-field>
+    <sm-field label="Sản phẩm" input-id="threshold-products">
+    <select id="threshold-products" name="productIds" class="form-select" multiple size="6" aria-describedby="threshold-products-help">
+        @foreach (var item in Model) { <option value="@item.Id">@item.Code · @item.Name (ngưỡng @item.Threshold)</option> }
+    </select>
+    <small id="threshold-products-help" class="text-muted">Trên máy tính, giữ Ctrl hoặc Command để chọn nhiều sản phẩm.</small>
+    </sm-field>
+    <sm-field label="Ngưỡng mới" input-id="threshold-value">
+        <input id="threshold-value" class="form-control" name="threshold" type="number" min="0" required>
+    </sm-field>
+    <div class="smartmart-action-row">
+        <button class="btn btn-primary" type="submit">Lưu ngưỡng</button>
+        <partial name="~/Modules/Inventory/Views/_BackToStock.cshtml" />
+    </div>
+</form>

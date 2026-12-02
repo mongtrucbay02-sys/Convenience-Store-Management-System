@@ -1,4 +1,4 @@
-Current integration update 2026-11-24: Release is now PostgreSQL-only. Run `scripts/ci/verify-postgresql-runtime.ps1` against publish output; MySQL packages and development configuration must be absent. Follow [baseline adoption and runtime-role requirements](../db/POSTGRESQL-MIGRATIONS.md). The evidence below is dated 2026-11-23 and does not certify the current working tree or a deployment.
+Current integration update 2026-11-24: Release is now PostgreSQL-only. Run `scripts/ci/verify-postgresql-runtime.ps1` against publish output; MySQL packages and development configuration must be absent. Follow [baseline adoption and runtime-role requirements](../04-system-design/database/POSTGRESQL-MIGRATIONS.md). The evidence below is dated 2026-11-23 and does not certify the current working tree or a deployment.
 
 ---
 

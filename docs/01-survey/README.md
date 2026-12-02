@@ -1,6 +1,6 @@
 # SMART MART — GIAI ĐOẠN 1: KHẢO SÁT VÀ XÁC ĐỊNH VẤN ĐỀ
 
-> **Trục chính:** **01 Khảo sát** → [02 Định nghĩa sản phẩm](../02-product-definition/) → 03 Yêu cầu → 04 Thiết kế → 05 Hiện thực → 06 Kiểm thử → 07 Triển khai → 08 Nghiệm thu · [Mục lục tài liệu](../README.md) · Ghi nhận AI: [`09-ai-usage/ai-usage-log.md`](../09-ai-usage/ai-usage-log.md) (AI-001)
+> **Trục chính:** **01 Khảo sát** → [02 Định nghĩa sản phẩm](../02-product-definition) → 03 Yêu cầu → 04 Thiết kế → 05 Hiện thực → 06 Kiểm thử → 07 Triển khai → 08 Nghiệm thu · [Mục lục tài liệu](../README.md) · Ghi nhận AI: [`09-ai-usage/ai-usage-log.md`](../09-ai-usage/ai-usage-log.md) (AI-001)
 
 > **SIMULATED / DỮ LIỆU GIẢ LẬP.** Toàn bộ lời phỏng vấn, quan sát và các findings đều được xây dựng cho tình huống học tập; **không phải khảo sát thực tế**. Không đưa vào báo cáo như chứng cứ từ cửa hàng thật. Các file này là bộ hồ sơ mô phỏng được biên tập từ Bước 1–5.
 

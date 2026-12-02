@@ -2,7 +2,7 @@
 
 ## Trạng thái thực thi
 
-**Đã có automation và bằng chứng Chromium thật.** Test `PostgreSqlRuntimeTests.PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation` trong [source Playwright](../../tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Playwright.cs) được chạy riêng bởi [qa-browser-e2e.yml](../../.github/workflows/qa-browser-e2e.yml), category `BrowserE2E`.
+**Đã có automation và bằng chứng Chromium thật.** Test `PostgreSqlRuntimeTests.PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation` trong [source Playwright](../../tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Playwright.cs) được chạy riêng bởi qa-browser-e2e.yml, category `BrowserE2E`.
 
 Lượt xác minh sau sửa RV304: source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`, base `f102268690e5ae22a571c71e9c4a887ab2258ca9`; [run 46174016717](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717), **1/1 PASS**. [Artifact 15275111076](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016717/artifacts/15275111076) đã được tải/đọc và kiểm SHA256 `5db4ea394ab03e6b82c8d771fb5db487d52cefaa53ec30df127d2328037641be`. Bằng chứng này xác nhận implementation SHA đã nêu; kết quả của HEAD tài liệu/PR mới nhất được theo dõi trong [rolling QA report](test-reports/2026-11-27-qa-regression.md) và bảng final-head ở [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304), không suy đoán PASS cho commit về sau.
 
@@ -42,4 +42,4 @@ Tại source `5325248f028af730008db64c2600cd0fd0c2cc62`, [run 46165517017](https
 
 ## Gate và an toàn môi trường
 
-Xem [QA status](qa-acceptance-status-20261128.md): browser correction đã được chạy tại implementation SHA 9460e39; latest-head checks và reviewer decision được theo dõi ở PR body. Release HOLD vì các gate nghiệp vụ/security/NFR/deploy riêng. Chỉ dùng PG17/disposable server, dữ liệu tổng hợp và endpoint thực tế trong source. Không browser checkout, seed, migration hoặc DML trên shared Supabase; cleanup chỉ DB thuộc fixture.
+Xem QA status: browser correction đã được chạy tại implementation SHA 9460e39; latest-head checks và reviewer decision được theo dõi ở PR body. Release HOLD vì các gate nghiệp vụ/security/NFR/deploy riêng. Chỉ dùng PG17/disposable server, dữ liệu tổng hợp và endpoint thực tế trong source. Không browser checkout, seed, migration hoặc DML trên shared Supabase; cleanup chỉ DB thuộc fixture.

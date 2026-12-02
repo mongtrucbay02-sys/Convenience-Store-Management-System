@@ -1,0 +1,27 @@
+name: Release
+
+# Đẩy tag dạng v*.*.* (vd: git tag v1.0.0 && git push origin v1.0.0)
+# -> build bản phát hành, đóng gói và tạo GitHub Release kèm file zip.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish
+        run: dotnet publish src/ConvenienceStore.Web -c Release -o artifacts/smartmart
+      - name: Đóng gói
+        run: cd artifacts && zip -qr "smartmart-${GITHUB_REF_NAME}.zip" smartmart
+      - name: Tạo GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "artifacts/smartmart-${GITHUB_REF_NAME}.zip" --title "SmartMart $GITHUB_REF_NAME" --generate-notes --verify-tag

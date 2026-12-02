@@ -3,7 +3,7 @@
 Soạn 28/11/2026 · #1 Phạm Gia Thăng (phụ trách SRS, use case). Trả lời QA-02 và QA-04 trong review PR #304.
 
 **Nguồn:**
-- **SRS chính thức** v1.0.3, mục 3.2 (bảng MoSCoW) và mục 5 (NFR). Bản Word ở PR #301: `docs/srs/SRS_ban-cuoi_du-thao_02-12-2026.docx`.
+- **SRS chính thức** v1.0.3, mục 3.2 (bảng MoSCoW) và mục 5 (NFR). Bản Word ở PR #301: `docs/03-requirements/srs-final/SRS_ban-cuoi_du-thao_02-12-2026.docx`.
 - Test lấy từ lượt CI tại `develop` `b3159dd` ngày 29/11: **904/904** (run 46219441132) và E2E Chromium 1/1 (run 46219441163). Lượt cũ: 877/877 tại `cc20336` (27/11).
 
 > Các tệp `requirements-traceability.md`, `acceptance-criteria.md`, `non-functional-requirements.md`, `moscow-priority.md`, `srs.md` trong thư mục này mang nhãn **SIMULATED**. Đó là bản giả lập giai đoạn 1–3, **không phải SRS chính thức**: mã NFR-02, NFR-03… và nhãn POS-08, NH-03 ở đó khác nghĩa với SRS. Kiểm thử và báo cáo cuối dùng mã ở tệp này.

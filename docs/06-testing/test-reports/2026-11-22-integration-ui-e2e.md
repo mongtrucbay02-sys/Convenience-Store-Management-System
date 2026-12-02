@@ -1,6 +1,6 @@
 # Tích hợp main/develop — Kiểm thử giao diện và luồng nghiệp vụ
 
-> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
+> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/04-system-design/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
 
 > **Trạng thái:** Đang review
 >
@@ -8,7 +8,7 @@
 >
 > **PR:** [#232](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/232) · **Cập nhật:** 2026-11-22
 >
-> **Căn cứ:** Mã nguồn và migration hiện hành; [hợp đồng API](../../04-system-design/api/API_CONVENTIONS.md); [schema tham chiếu](../../db/schema_v1.sql). Chưa xác nhận nghiệm thu theo toàn bộ SRS.
+> **Căn cứ:** Mã nguồn và migration hiện hành; [hợp đồng API](../../04-system-design/api/API_CONVENTIONS.md); schema tham chiếu. Chưa xác nhận nghiệm thu theo toàn bộ SRS.
 >
 > **Có dùng AI:** Có — OpenAI Codex; xem [AI-TRUNG-001 đến AI-TRUNG-003](../../09-ai-usage/ai-usage-log.md).
 
@@ -69,19 +69,19 @@ Codex đã dùng công cụ để chạy và thu thập kết quả; chưa có t
 | Chọn preset kỳ bị From/To cũ ghi đè | Form chỉ gửi ngày khi chọn Tùy chọn; giữ nguyên cách API xử lý ngày tường minh |
 | BC-06 ghi 250.008đ do làm tròn giá vốn quá sớm | Giữ `decimal` qua phép tính tổng, chỉ làm tròn tiền khi hiển thị; sửa dòng tổng cộng lệch cột |
 
-Test mới tại [PosPageAuthorizationTests.cs](../../../tests/ConvenienceStore.Web.Tests/PosPageAuthorizationTests.cs) và [ReportPromotionMySqlRegressionTests.cs](../../../tests/ConvenienceStore.Web.Tests/ReportPromotionMySqlRegressionTests.cs). Tổng 697 ca bao gồm các test cũ của những module khác.
+Test mới tại [PosPageAuthorizationTests.cs](../../../tests/ConvenienceStore.Web.Tests/Pos/PosPageAuthorizationTests.cs) và ReportPromotionMySqlRegressionTests.cs. Tổng 697 ca bao gồm các test cũ của những module khác.
 
 ## 5. Bằng chứng và cách kiểm tra lại
 
-Xem [manifest bằng chứng](../evidence/2026-11-22/verification.json): số liệu TRX, các ca hồi quy và SHA-256 của log/TRX/ảnh. Raw TRX, log và các ảnh bổ sung được giữ cục bộ trong `outputs/ui-e2e-20261122/`; không đưa database dump, mật khẩu hoặc chuỗi kết nối thật vào repo.
+Xem manifest bằng chứng: số liệu TRX, các ca hồi quy và SHA-256 của log/TRX/ảnh. Raw TRX, log và các ảnh bổ sung được giữ cục bộ trong `outputs/ui-e2e-20261122/`; không đưa database dump, mật khẩu hoặc chuỗi kết nối thật vào repo.
 
 Ảnh chọn lọc, đều dùng dữ liệu tổng hợp:
 
-![Hóa đơn và điểm cộng](../evidence/2026-11-22/hoa-don.jpg)
 
-![Lịch sử cộng và thu hồi điểm](../evidence/2026-11-22/lich-su-diem.jpg)
 
-![BC-06 sau sửa giá trị tồn và dòng tổng](../evidence/2026-11-22/ton-kho-sau-sua.jpg)
+
+
+
 
 Trên môi trường đã có MySQL test riêng và quyền tạo/xóa database, đặt `ConnectionStrings__CuaHangTest` bằng cấu hình test của người chạy rồi thực hiện ở gốc repo:
 
@@ -133,7 +133,7 @@ Các mục 1–7 ở trên giữ nguyên bằng chứng MySQL ngày 22/11. Mục
 | PR | [#309](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/309), đích `develop`; chưa merge |
 | Nguồn ứng dụng đã chạy CI | [`f6fa3c524677673c6f40ab07519a7d0066032b83`](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/tree/f6fa3c524677673c6f40ab07519a7d0066032b83) |
 | Base của các lượt chạy | [`b3159dd817cd17b0a67c9f93a713def62429344a`](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/tree/b3159dd817cd17b0a67c9f93a713def62429344a) |
-| Chỉ mục bằng chứng | [README](../evidence/2026-11-29/trang-ui/README.md), [sổ kiểm chứng](../evidence/2026-11-29/trang-ui/verification.json), [SHA256SUMS](../evidence/2026-11-29/trang-ui/SHA256SUMS.txt) |
+| Chỉ mục bằng chứng | README, sổ kiểm chứng, SHA256SUMS |
 | Ranh giới phiên bản | Commit tài liệu sau `f6fa3c5` không biến các lượt chạy cũ thành kết quả cho HEAD mới; review DOC/Word và review mã ứng dụng có bằng chứng riêng |
 
 | Issue | Phần đã có bằng chứng | Giới hạn còn lại |
@@ -148,7 +148,7 @@ Các điều khiển CUT trong KH/DT được kiểm tra theo phạm vi UI hiệ
 
 ### 8.2. Môi trường và kết quả CI
 
-Ubuntu 24.04, .NET 10, PostgreSQL 17 tạm trên CI; fixture tạo/xóa database riêng qua loopback và dùng dữ liệu tổng hợp. Các lượt này không ghi Supabase dùng chung. Workflow frontend chọn đúng Chrome/Edge đã cài hoặc Firefox; test không tự thay bằng trình duyệt dự phòng. Xem [workflow tại nguồn đã kiểm thử](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/.github/workflows/qa-trang-frontend.yml) và [provenance frontend](../evidence/2026-11-29/trang-ui/chrome/provenance.json).
+Ubuntu 24.04, .NET 10, PostgreSQL 17 tạm trên CI; fixture tạo/xóa database riêng qua loopback và dùng dữ liệu tổng hợp. Các lượt này không ghi Supabase dùng chung. Workflow frontend chọn đúng Chrome/Edge đã cài hoặc Firefox; test không tự thay bằng trình duyệt dự phòng. Xem [workflow tại nguồn đã kiểm thử](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/.github/workflows/qa-trang-frontend.yml) và provenance frontend.
 
 | Hạng mục | Lượt chạy | Kết quả tại nguồn `f6fa3c5` |
 |---|---|---|
@@ -159,7 +159,7 @@ Ubuntu 24.04, .NET 10, PostgreSQL 17 tạm trên CI; fixture tạo/xóa database
 | QA NFR isolated benchmark | [46258695080](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46258695080) | SUCCESS; phạm vi benchmark cô lập của workflow |
 | DB schema and secret guard | [46258694992](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46258694992) | SUCCESS; không thay phê duyệt schema/nghiệp vụ |
 
-**108 quan sát bố cục là 27 trạng thái trang × 4 chiều rộng 360/768/1366/1920 px, cùng cao 900 px; không phải 108 test độc lập.** Mỗi JSON có 122 bản ghi: 108 quan sát bố cục và 14 bản ghi kiểm tra hành vi/in. Ba JSON [Chrome](../evidence/2026-11-29/trang-ui/chrome/frontend-observations.json), [Edge](../evidence/2026-11-29/trang-ui/msedge/frontend-observations.json), [Firefox](../evidence/2026-11-29/trang-ui/firefox/frontend-observations.json) giữ từng quan sát, phiên bản trình duyệt và giới hạn. Không cộng các quan sát vào 904 test regression.
+**108 quan sát bố cục là 27 trạng thái trang × 4 chiều rộng 360/768/1366/1920 px, cùng cao 900 px; không phải 108 test độc lập.** Mỗi JSON có 122 bản ghi: 108 quan sát bố cục và 14 bản ghi kiểm tra hành vi/in. Ba JSON Chrome, Edge, Firefox giữ từng quan sát, phiên bản trình duyệt và giới hạn. Không cộng các quan sát vào 904 test regression.
 
 ### 8.3. Hành vi đã kiểm tra và đối soát
 
@@ -174,7 +174,7 @@ Ubuntu 24.04, .NET 10, PostgreSQL 17 tạm trên CI; fixture tạo/xóa database
 | DT-02 và in phiếu trả | Phiếu đã lưu được tạo bằng service sản xuất, sau đó trình duyệt mở danh sách/phiếu in. Đây chưa phải E2E nhập và submit toàn bộ form trả hàng. |
 | Đối soát fixture | Sản phẩm chính sau nhập tồn 14; bán 1 × 20.000đ đưa tồn về 13, quỹ 1.020.000đ. Sau trả qua service: tồn 14, quỹ 1.000.000đ, đúng một hóa đơn và một phiếu trả. Các preview không ghi phiếu trả/quỹ. |
 
-Các assertion, dữ liệu và thao tác trên nằm trong [PostgreSqlRuntimeTests.Frontend.cs tại `f6fa3c5`](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Frontend.cs). Xem ảnh chọn lọc trong [screenshots](../evidence/2026-11-29/trang-ui/screenshots/); dữ liệu trong ảnh là tổng hợp.
+Các assertion, dữ liệu và thao tác trên nằm trong [PostgreSqlRuntimeTests.Frontend.cs tại `f6fa3c5`](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.Frontend.cs). Xem ảnh chọn lọc trong screenshots; dữ liệu trong ảnh là tổng hợp.
 
 ### 8.4. Mẫu in K80/A4
 
@@ -185,7 +185,7 @@ Các assertion, dữ liệu và thao tác trên nằm trong [PostgreSqlRuntimeTe
 | `return-k80.pdf` | 1 trang; 80,0947 mm | 1 trang; 80,0947 mm | Phiếu trả đã lưu qua service như giới hạn ở mục 8.3 |
 | `purchase-a4.pdf` | 4 trang; 209,88865 mm | 4 trang; 209,88865 mm | 35 dòng, tổng 70 đơn vị/350.000đ; có dòng cuối `UI-035` |
 
-[JSON Chrome](../evidence/2026-11-29/trang-ui/chrome/print-verification.json) và [JSON Edge](../evidence/2026-11-29/trang-ui/msedge/print-verification.json) ghi số trang, khổ và kiểm tra text; [PDF gốc](../evidence/2026-11-29/trang-ui/print/) cho phép review trực tiếp. [Bộ kiểm tra PDF tại nguồn f6](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/scripts/ci/verify-ui-print.py) xác minh có nội dung, đúng khổ, không lọt điều khiển màn hình, hóa đơn một mặt hàng không tách footer sang trang riêng và phiếu nhập dài có dòng cuối. Các giá trị tổng, tiêu đề lặp và vùng ký trên phiếu nhập cần đọc cùng PDF/fixture, không diễn đạt tất cả là assertion của script này.
+JSON Chrome và JSON Edge ghi số trang, khổ và kiểm tra text; PDF gốc cho phép review trực tiếp. [Bộ kiểm tra PDF tại nguồn f6](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/f6fa3c524677673c6f40ab07519a7d0066032b83/scripts/ci/verify-ui-print.py) xác minh có nội dung, đúng khổ, không lọt điều khiển màn hình, hóa đơn một mặt hàng không tách footer sang trang riêng và phiếu nhập dài có dòng cuối. Các giá trị tổng, tiêu đề lặp và vùng ký trên phiếu nhập cần đọc cùng PDF/fixture, không diễn đạt tất cả là assertion của script này.
 
 Đợt sửa trước nguồn f6 đã xử lý footer in lại bị tách trang, ngắt dòng mã hàng/VNĐ và tiêu đề bảng lịch sử khách hàng bị dồn. Việc đọc ảnh/PDF bằng trợ lý là QA kỹ thuật, chưa thay review thiết kế của con người. **Firefox chỉ kiểm tra print media; không có PDF Firefox trong bộ này. Hộp thoại in hệ điều hành và máy in K80/A4 vật lý NOT VERIFIED.**
 
@@ -199,18 +199,18 @@ Các assertion, dữ liệu và thao tác trên nằm trong [PostgreSqlRuntimeTe
 | Frontend Firefox | `15308918412` | `46258695004` |
 | POS browser | `15308549368` | `46258695072` |
 
-[Sổ kiểm chứng](../evidence/2026-11-29/trang-ui/verification.json) phân biệt kết quả xác minh artifact đã ghi nhận trước đó và các bước khôi phục hiện tại. Hồ sơ gốc đối chiếu digest ZIP, manifest payload, đường dẫn an toàn, `source_head_sha`/`checkout_sha`/PR/run, số đếm TRX với từng kết quả và tính toàn vẹn trace. Khi khôi phục, 44 file bằng chứng gốc được đối chiếu Git blob SHA; artifact regression được tải lại và kiểm tra ZIP/TRX. Không coi khôi phục file là chạy lại ứng dụng hoặc test.
+Sổ kiểm chứng phân biệt kết quả xác minh artifact đã ghi nhận trước đó và các bước khôi phục hiện tại. Hồ sơ gốc đối chiếu digest ZIP, manifest payload, đường dẫn an toàn, `source_head_sha`/`checkout_sha`/PR/run, số đếm TRX với từng kết quả và tính toàn vẹn trace. Khi khôi phục, 44 file bằng chứng gốc được đối chiếu Git blob SHA; artifact regression được tải lại và kiểm tra ZIP/TRX. Không coi khôi phục file là chạy lại ứng dụng hoặc test.
 
-Raw TRX regression có SHA-256 `4b3b4fd64ab55b9566ee456152d32046572afb86a33020a95c1ea97f56efc2ee`. Repo giữ [904 kết quả đọc được](../evidence/2026-11-29/trang-ui/regression/results.json), chỉ gồm các trường `test_id`, `class`, `method`, `outcome`, `duration`; không xuất bản raw TRX regression, tham số, stdout, stack trace hoặc dữ liệu môi trường. File `artifact-SHA256SUMS.txt` ở từng thư mục con mô tả artifact CI đầy đủ, có cả payload không được chọn đưa vào Git; [SHA256SUMS.txt cấp bộ bằng chứng](../evidence/2026-11-29/trang-ui/SHA256SUMS.txt) áp dụng cho các file thực sự được xuất bản.
+Raw TRX regression có SHA-256 `4b3b4fd64ab55b9566ee456152d32046572afb86a33020a95c1ea97f56efc2ee`. Repo giữ 904 kết quả đọc được, chỉ gồm các trường `test_id`, `class`, `method`, `outcome`, `duration`; không xuất bản raw TRX regression, tham số, stdout, stack trace hoặc dữ liệu môi trường. File `artifact-SHA256SUMS.txt` ở từng thư mục con mô tả artifact CI đầy đủ, có cả payload không được chọn đưa vào Git; SHA256SUMS.txt cấp bộ bằng chứng áp dụng cho các file thực sự được xuất bản.
 
 Theo metadata của các artifact đã thu thập, regression/POS hết hạn ngày 06/12/2026 UTC, frontend ngày 13/12/2026 UTC. Bản chọn lọc trong Git vẫn có thể review; khi cần chạy lại, dùng workflow tương ứng tại đúng source SHA trên PostgreSQL cô lập và lưu provenance mới. Không đưa connection string, mật khẩu hoặc database dump vào hồ sơ.
 
 ### 8.6. Các gate còn HOLD
 
 - **Human review và bàn giao:** chưa có xác nhận của Trang, người review theo cặp, mockup được duyệt hoặc nghiệm thu bàn giao #13/#254. [Ma trận nghiệm thu](final-acceptance-matrix.md) giữ trạng thái review/merge PENDING.
-- **Hết hạn ở #193:** mô hình hiện hành chưa có dữ liệu lô/HSD. [Đề xuất phụ thuộc](../../04-system-design/ui/trang-expiry-alert-dependency.md) là **PROPOSED / NOT IMPLEMENTED / NOT APPROVED**; EXP-01…06 **NOT RUN**. Ngưỡng ngày, múi giờ và cách xử lý HSD chưa biết chưa được quyết định; cần chủ sở hữu schema/backend theo `CONTRIBUTING.md` §4.1.
+- **Hết hạn ở #193:** mô hình hiện hành chưa có dữ liệu lô/HSD. Đề xuất phụ thuộc là **PROPOSED / NOT IMPLEMENTED / NOT APPROVED**; EXP-01…06 **NOT RUN**. Ngưỡng ngày, múi giờ và cách xử lý HSD chưa biết chưa được quyết định; cần chủ sở hữu schema/backend theo `CONTRIBUTING.md` §4.1.
 - **Guard backend CUT:** PR #305/#307 chưa tích hợp. Sau khi tích hợp phải cập nhật kỳ vọng theo response guard thật và chạy lại test liên quan, đặc biệt preview ngoại lệ; không hạ assertion để giữ kết quả xanh cũ.
 - **In thật:** cần người dùng kiểm tra hộp thoại in và phần cứng K80/A4 trước khi xác nhận phạm vi đó đạt.
-- **Báo cáo #254:** [phần đóng góp khảo sát/giao diện](../../10-final-report/trang-khao-sat-giao-dien-254.md) giữ nhãn SIMULATED, nguồn lịch sử và thiếu xác nhận bàn giao. CI ứng dụng không thay QA tài liệu hoặc nghiệm thu báo cáo cuối.
+- **Báo cáo #254:** [phần đóng góp khảo sát/giao diện](../../10-final-report/drafts/trang-khao-sat-giao-dien-254.md) giữ nhãn SIMULATED, nguồn lịch sử và thiếu xác nhận bàn giao. CI ứng dụng không thay QA tài liệu hoặc nghiệm thu báo cáo cuối.
 
 Theo [phạm vi #254 đã hợp nhất](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/254#issuecomment-7132920291), #113/#111/#72 là nguồn công việc đã gom; #70/#55/#54 chỉ là nguồn thiết kế lịch sử. Không mở lại CUT #189/#253 hoặc slides #162/#268 trong đợt này. **Bộ hồ sơ đã có bằng chứng để review; chưa đủ căn cứ tự xác nhận nghiệm thu, đóng issue, merge hoặc release.**

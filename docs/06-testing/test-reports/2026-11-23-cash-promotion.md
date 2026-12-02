@@ -1,6 +1,6 @@
 # Kiểm thử sửa quỹ, hủy hóa đơn và ảnh khuyến mãi
 
-> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
+> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/04-system-design/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
 
 Ngày 23/11/2026. Trạng thái: **Đã kiểm thử cục bộ, đang review**. Mã được kiểm thử và commit: `ce06dff`, nhánh `fix/integrate-main-develop-20261122`. Chưa push/triển khai trong đợt này; chưa xác nhận CI GitHub, staging hay review độc lập. Bố cục điện thoại **để sau theo yêu cầu người dùng**.
 
@@ -11,7 +11,7 @@ Ngày 23/11/2026. Trạng thái: **Đã kiểm thử cục bộ, đang review**.
 - Thêm unique key chống trùng giao dịch tiền mặt và trigger chặn sửa/xóa lịch sử.
 - Lưu URL ảnh khuyến mãi qua MySQL và ánh xạ EF; ảnh vẫn còn sau khi tạo lại DbContext và tải lại trang.
 
-Thiết kế/migration chờ duyệt: [sổ quỹ và ảnh](../../04-system-design/database/cash-promotion-20261123.md). Đề xuất SRS: [CP-01–04](../../03-requirements/cash-promotion-change-proposal-20261123.md).
+Thiết kế/migration chờ duyệt: [sổ quỹ và ảnh](../../04-system-design/database/cash-promotion-20261123.md). Đề xuất SRS: [CP-01–04](../../03-requirements/changes/cash-promotion-change-proposal-20261123.md).
 
 ## Kết quả thực chạy
 
@@ -34,10 +34,10 @@ Lần chạy đầu gặp kiểm tra baseline còn đếm 10 trigger và kết n
 
 Native MySQL 8.4.13 trên loopback `33592`; mỗi fixture dùng `cuahang_test_<8hex>` được tạo bằng migration và xóa khi kết thúc. Web tạm tại `127.0.0.1:33593`, dùng tài khoản kiểm thử được tạo riêng. Đã dừng web và MySQL test sau khi ghi bằng chứng. Không ghi lên Aiven Dev chung, không thay tài khoản thật.
 
-- [Verification và hash mã nguồn/TRX](../evidence/2026-11-23/cash-promotion/verification.json).
-- [Build](../evidence/2026-11-23/cash-promotion/build.txt), [test](../evidence/2026-11-23/cash-promotion/test.txt), [41 kết quả HTTP](../evidence/2026-11-23/cash-promotion/http-smoke.json).
-- [Metadata schema thực tế](../evidence/2026-11-23/cash-promotion/runtime-schema.json).
-- [Màn hình quỹ](../evidence/2026-11-23/cash-promotion/cash-opening-desktop.png), [ảnh khuyến mãi sau tải lại](../evidence/2026-11-23/cash-promotion/promotion-image-desktop.png).
+- Verification và hash mã nguồn/TRX.
+- Build, test, 41 kết quả HTTP.
+- Metadata schema thực tế.
+- Màn hình quỹ, ảnh khuyến mãi sau tải lại.
 
 TRX đầy đủ lưu tại `outputs/cash-promotion-final-20261123/test-results/tests.trx` của workspace, SHA256 trong verification. Không đưa tệp TRX hơn 1 MB vào Git; GitHub CI sẽ lưu TRX bằng artifact khi được chạy thật. Bộ hỗ trợ HTTP/UI trong `tmp/cash-ui-smoke` ở workspace là harness kiểm chứng cục bộ, chưa phải E2E tự động gắn vào deploy theo #244. Restore của harness có cảnh báo NU1900 vì không lấy được dữ liệu đánh giá lỗ hổng NuGet; build solution và lượt test chính không có cảnh báo/lỗi.
 

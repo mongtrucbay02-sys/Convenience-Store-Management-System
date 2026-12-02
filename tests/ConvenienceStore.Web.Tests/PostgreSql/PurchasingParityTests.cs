@@ -1,7 +1,9 @@
 ﻿using System.Net;
 using System.Text.RegularExpressions;
 using ConvenienceStore.Web.Modules.Inventory;
-using ConvenienceStore.Web.Modules.Purchasing;
+using ConvenienceStore.Web.Modules.Purchasing.Controllers;
+using ConvenienceStore.Web.Modules.Purchasing.Models;
+using ConvenienceStore.Web.Modules.Purchasing.Services;
 using ConvenienceStore.Web.Tests.HaTang;
 using Microsoft.Extensions.DependencyInjection;
 namespace ConvenienceStore.Web.Tests.PostgreSql;

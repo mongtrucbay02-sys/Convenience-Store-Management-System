@@ -31,7 +31,7 @@ public sealed class StockDocumentsController(CuaHangDbContext db, IDichVuKho sto
         ViewBag.Disposals = await db.PhieuXuatHuys.AsNoTracking().OrderByDescending(row => row.Id).Take(100).ToListAsync(ct);
         ViewBag.Categories = await db.DanhMucs.AsNoTracking().OrderBy(row => row.Ten).ToListAsync(ct);
         ViewBag.Products = await db.SanPhams.AsNoTracking().OrderBy(row => row.TenSanPham).ToListAsync(ct);
-        return View("~/Views/Inventory/Documents.cshtml");
+        return View("~/Modules/Inventory/Views/Documents.cshtml");
     }
 
     [HttpPost("KiemKe")]
@@ -66,7 +66,7 @@ public sealed class StockDocumentsController(CuaHangDbContext db, IDichVuKho sto
         var row = await db.PhieuKiemKes.AsNoTracking().Include(p => p.CtKiemKes).ThenInclude(line => line.SanPham)
             .ThenInclude(product => product.TonKho).SingleOrDefaultAsync(p => p.Id == id, ct);
         if (row is null) return NotFound();
-        return View("~/Views/Inventory/Count.cshtml", row);
+        return View("~/Modules/Inventory/Views/Count.cshtml", row);
     }
 
     [HttpPost("KiemKe/{id}/Luu")]
@@ -146,7 +146,7 @@ public sealed class StockDocumentsController(CuaHangDbContext db, IDichVuKho sto
         var products = await db.TonKhos.AsNoTracking().Where(row => row.SoLuongTon > 0)
             .OrderBy(row => row.SanPham.TenSanPham).Select(row => new DisposalProduct(
                 row.SanPhamId, row.SanPham.TenSanPham, row.SoLuongTon, row.GiaVonBinhQuan)).ToListAsync(ct);
-        return View("~/Views/Inventory/NewDisposal.cshtml", products);
+        return View("~/Modules/Inventory/Views/NewDisposal.cshtml", products);
     }
 
     [HttpPost("XuatHuy/Tao")]
@@ -187,7 +187,7 @@ public sealed class StockDocumentsController(CuaHangDbContext db, IDichVuKho sto
         var row = await db.PhieuXuatHuys.AsNoTracking().Include(p => p.CtXuatHuys).ThenInclude(line => line.SanPham)
             .ThenInclude(product => product.TonKho).Include(p => p.NguoiLap).SingleOrDefaultAsync(p => p.Id == id, ct);
         if (row is null) return NotFound();
-        return View("~/Views/Inventory/Disposal.cshtml", row);
+        return View("~/Modules/Inventory/Views/Disposal.cshtml", row);
     }
 
     [HttpPost("XuatHuy/{id}/Gui")]

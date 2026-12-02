@@ -24,15 +24,14 @@ public sealed class ProductsIntegrationHttpTests(CsdlPostgreSqlTam database) : I
     [InlineData("LOCKED", 401)]
     [InlineData("EXPIRED", 401)]
     [InlineData("REVOKED", 401)]
-    [InlineData("AD", 302)]
-    [InlineData("NK", 302)]
-    [InlineData("TN", 302)]
-    public async Task LegacyAreaLandingEnforcesRealSessionAndRedirectsToManagement(string? actor, int status)
+    [InlineData("AD", 200)]
+    [InlineData("NK", 200)]
+    [InlineData("TN", 200)]
+    public async Task ProductListPageEnforcesRealSession(string? actor, int status)
     {
         await using var app = await ListFeatureHost.Start(database, s => { s.AddModuleProducts(); s.AddModuleInventory(); });
         using var client = await ListFeatureHost.Client(app, database, actor);
-        using var response = await client.GetAsync("/Products/Products/Index"); Assert.Equal(status, (int)response.StatusCode);
-        if(status == 302) Assert.Equal("/Products", response.Headers.Location!.OriginalString);
+        using var response = await client.GetAsync("/Products"); Assert.Equal(status, (int)response.StatusCode);
     }
 
     [Fact]

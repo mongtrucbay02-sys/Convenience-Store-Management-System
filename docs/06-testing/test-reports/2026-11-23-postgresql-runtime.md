@@ -37,7 +37,7 @@ Tên các adapter `MySql*` được giữ để tương thích mã gọi/test c�
 
 Workflow `.github/workflows/ci.yml` đã thêm service `postgres:17-alpine` bên cạnh MySQL, truyền biến test riêng và giữ gate TRX không bỏ qua test. Workflow mới chưa được push/chạy trên GitHub; kết quả 759/759 ở trên là chạy Release cục bộ.
 
-DDL `docs/db/schema_postgresql.sql` dựng CSDL rỗng/test từ model cùng 3 hàm/17 trigger/3 view đọc từ Supabase. Không chạy lại lên schema đã có. Script không thay thế quản lý RLS/grant/baseline của nhóm CSDL. Các migration EF lịch sử vẫn dành cho MySQL; guard tiếp tục chặn áp chúng lên Npgsql. Không thêm bảng/cột mới trên Supabase trong đợt này.
+DDL `database/schema_postgresql.sql` dựng CSDL rỗng/test từ model cùng 3 hàm/17 trigger/3 view đọc từ Supabase. Không chạy lại lên schema đã có. Script không thay thế quản lý RLS/grant/baseline của nhóm CSDL. Các migration EF lịch sử vẫn dành cho MySQL; guard tiếp tục chặn áp chúng lên Npgsql. Không thêm bảng/cột mới trên Supabase trong đợt này.
 
 Test PostgreSQL chỉ chấp nhận loopback, tự tạo/xóa smartmart_pgtest_GUID; gói publish cũng được thử trên database localhost riêng. Không chạy INSERT/UPDATE/DELETE, seed, migration hoặc tắt RLS trên Supabase/Aiven của nhóm. Chưa nghiệm thu quyền DB/RLS của role backend ít quyền hoặc staging cloud.
 
@@ -45,5 +45,5 @@ Test PostgreSQL chỉ chấp nhận loopback, tự tạo/xóa smartmart_pgtest_G
 
 - [Cách cấu hình/chạy PostgreSQL](../../05-implementation/setup/postgresql-runtime-setup.md).
 - [Publish và staging](../../07-deployment/postgresql-publish.md).
-- [Bổ sung kỹ thuật SRS](../../03-requirements/postgresql-runtime-change-20261123.md), chờ nhóm review.
+- [Bổ sung kỹ thuật SRS](../../03-requirements/changes/postgresql-runtime-change-20261123.md), chờ nhóm review.
 - Bằng chứng cục bộ: outputs/postgres-runtime-20261123/full-regression/test-results/tests.trx, build-release.log, publish-smoke.json, seedcheck.log, supabase-readiness.json.

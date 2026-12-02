@@ -1,7 +1,7 @@
 using ConvenienceStore.Web.Modules.Customers.Models;
 using ConvenienceStore.Web.Modules.Customers.Services;
 using ConvenienceStore.Web.Modules.Auth.Security;
-using ConvenienceStore.Web.Services.Pos;
+using ConvenienceStore.Web.Modules.Pos.Services;
 using ConvenienceStore.Web.Shared.Errors;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

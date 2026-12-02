@@ -1,6 +1,6 @@
 # Đối chiếu migration, ERD và SRS — 23/11/2026
 
-> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
+> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/04-system-design/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
 
 > **Trạng thái:** Đề xuất / chờ nhóm duyệt. Không phải biên bản phê duyệt CSDL.
 >
@@ -14,17 +14,17 @@
 
 | Nguồn | Vai trò / giới hạn |
 |---|---|
-| [`schema_v1.sql`](../../../db/schema_v1.sql), `SchemaV1.cs`, `InitialCreate` | Baseline vật lý: 28 bảng nghiệp vụ, 3 view, 10 trigger, 53 CHECK |
-| [`Pos12CancelInvoice`](../../../../src/ConvenienceStore.Web/Data/Migrations/20261112160000_Pos12CancelInvoice.cs) | Thêm audit hoàn tiền do hủy hóa đơn, 2 trigger |
-| [`CashLedger`](../../../../src/ConvenienceStore.Web/Data/Migrations/20261112170000_CashLedger.cs) | Thêm số dư quỹ và sổ giao dịch tiền mặt |
+| `schema_v1.sql`, `SchemaV1.cs`, `InitialCreate` | Baseline vật lý: 28 bảng nghiệp vụ, 3 view, 10 trigger, 53 CHECK |
+| `Pos12CancelInvoice` | Thêm audit hoàn tiền do hủy hóa đơn, 2 trigger |
+| `CashLedger` | Thêm số dư quỹ và sổ giao dịch tiền mặt |
 | [`CuaHangDbContext`](../../../../src/ConvenienceStore.Web/Data/CuaHangDbContext.cs), model snapshot | ORM ánh xạ baseline; ba bảng mới hiện do SQL migration/dịch vụ quản lý, chưa có entity tương ứng |
-| [ERD Hóa đơn/Đổi trả](../invoice-returns/), [ERD Sản phẩm/Nhập hàng](../product-purchase/) | Dùng tên mô hình tiếng Anh và một số kiểu khác baseline; chưa có ánh xạ đầy đủ sang tên/cột vật lý Việt Nam |
-| [SRS v1.2 change list](../../../srs/SRS_v1.2_danh-sach-thay-doi.md), [SRS ứng viên mới](../../../03-requirements/srs.md) | Đều chưa phải bằng chứng SRS đã được nhóm duyệt; Word SRS gốc được nhắc đến là ngoài repo |
-| [Nhật ký duyệt CSDL](../../../quan-ly/nhat-ky-duyet-thay-doi-csdl.md) | Có quy trình duyệt; không tự ghi thêm approval cho các migration này |
+| [ERD Hóa đơn/Đổi trả](../invoice-returns), [ERD Sản phẩm/Nhập hàng](../product-purchase) | Dùng tên mô hình tiếng Anh và một số kiểu khác baseline; chưa có ánh xạ đầy đủ sang tên/cột vật lý Việt Nam |
+| [SRS v1.2 change list](../../../03-requirements/srs-final/SRS_v1.2_danh-sach-thay-doi.md), [SRS ứng viên mới](../../../03-requirements/srs.md) | Đều chưa phải bằng chứng SRS đã được nhóm duyệt; Word SRS gốc được nhắc đến là ngoài repo |
+| [Nhật ký duyệt CSDL](../../../00-project-management/decisions/nhat-ky-duyet-thay-doi-csdl.md) | Có quy trình duyệt; không tự ghi thêm approval cho các migration này |
 
 ## 2. Chênh lệch cụ thể
 
-Metadata MySQL 8.4.13 từ database tạm sau khi áp đủ ba migration: **31 bảng nghiệp vụ, 302 cột bảng nghiệp vụ, 3 view, 12 trigger, 56 CHECK, 61 FK**. Không tính `__EFMigrationsHistory` vào bảng nghiệp vụ. EF relational model có 28 bảng; ba bảng chưa ánh xạ đúng là ba bảng mở rộng bên dưới. Xem [runtime-summary.json](runtime-summary.json).
+Metadata MySQL 8.4.13 từ database tạm sau khi áp đủ ba migration: **31 bảng nghiệp vụ, 302 cột bảng nghiệp vụ, 3 view, 12 trigger, 56 CHECK, 61 FK**. Không tính `__EFMigrationsHistory` vào bảng nghiệp vụ. EF relational model có 28 bảng; ba bảng chưa ánh xạ đúng là ba bảng mở rộng bên dưới. Xem runtime-summary.json.
 
 | Mục | Đã có trong runtime | Thiếu/khác ở tài liệu hoặc ORM | Việc cần nhóm duyệt |
 |---|---|---|---|
@@ -55,14 +55,14 @@ Các vấn đề DB-R01/02 chưa được sửa nghiệp vụ trong PR tài li�
 - [ERD bổ sung vật lý](erd-additions.mmd): ba bảng mới và năm FK thực; `quy_tien_mat` đứng riêng vì chưa có FK tới sổ.
 - [Từ điển dữ liệu](data-dictionary.md): 21 cột, index/UNIQUE, CHECK, trigger và giới hạn.
 - [DDL tham chiếu bổ sung](schema-additions.sql): sao đúng sáu câu lệnh `Up()` của hai migration, dùng để review; không phải script triển khai lên DB đã migrate.
-- [Danh sách SRS cần cập nhật](../../../03-requirements/migration-srs-review-2026-11-23.md): nội dung đề xuất và người/quyết định cần chốt.
+- [Danh sách SRS cần cập nhật](../../../03-requirements/changes/migration-srs-review-2026-11-23.md): nội dung đề xuất và người/quyết định cần chốt.
 - `runtime-summary.json`: số liệu metadata lấy từ database tạm dựng bằng migration; được tạo trong lượt kiểm chứng cục bộ, không phải bằng chứng approval.
 
 Không sửa `docs/db/schema_v1.sql` vì các test baseline và migration lịch sử vẫn dùng nó. Bản tham chiếu mở rộng đã được chuẩn bị riêng để người duyệt quyết định cách phát hành, tránh biến chỉnh tài liệu thành thay đổi baseline âm thầm.
 
 ## 5. Kiểm chứng kỹ thuật
 
-Thêm [MigrationExtensionMySqlTests](../../../../tests/ConvenienceStore.Web.Tests/Integration/Database/Schema/MigrationExtensionMySqlTests.cs): kiểm tra ba bảng/FK/CHECK/trigger mới, rollback hai migration về InitialCreate rồi áp lại trên database test riêng, và thử UPDATE/DELETE audit POS-12 bị từ chối.
+Thêm MigrationExtensionMySqlTests: kiểm tra ba bảng/FK/CHECK/trigger mới, rollback hai migration về InitialCreate rồi áp lại trên database test riêng, và thử UPDATE/DELETE audit POS-12 bị từ chối.
 
 Kết quả lượt chạy và hash bằng chứng được ghi trong [báo cáo CI/schema](../../../06-testing/test-reports/2026-11-23-ci-schema.md). Kiểm tra Down chỉ thực hiện trên dữ liệu tạm; Down xóa bảng hoàn tiền/sổ quỹ, không phải kế hoạch rollback an toàn cho dữ liệu nghiệp vụ thật.
 

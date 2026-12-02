@@ -6,7 +6,7 @@
 
 Mốc NFR lịch sử sau sửa RV304: source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`, base `f102268690e5ae22a571c71e9c4a887ab2258ca9`; [run 46174016720](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720), **1/1 PASS chạy benchmark**. [Artifact 15274599301](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016720/artifacts/15274599301) đã được tải/đọc và kiểm SHA256 `5bf1f527d6cb466c1a25bffb53d270dbbed2006120ad57e845552c9e679875c0`. Trạng thái raw JSON vẫn là `MEASURED_HTTP_PROXIES_NOT_FINAL_SRS_ACCEPTANCE`. Bằng chứng thuộc implementation SHA này; latest PR HEAD được theo dõi trong [rolling QA report](test-reports/2026-11-27-qa-regression.md), bảng final-head ở [PR #308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308) và [#264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264). Số đo lịch sử ở mục 3 thuộc đúng run ghi tại đó, không được gán cho run mới.
 
-Bản mở rộng tại **c4efad30** đã có [CI NFR 46232366522 / artifact 15298463078](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46232366522/artifacts/15298463078): **1/1**, schema v2 **740 mẫu đo + 75 warm-up / 33 nhóm actor-operation**, 0 lỗi assertion. [Index bất biến](test-reports/evidence/README.md) và [xác minh raw statistics](test-reports/evidence/pr308-c4efad30-verification.json) giữ source/checkout/base/run/hash. Browser timing tại c4 có artifact riêng, không nằm trong ZIP 139b. Remediation RV308 sau c4 vẫn cần CI mới; không gán các kết quả này cho HEAD chưa chạy. [Đối chiếu nguồn SRS R1](test-cases/srs-reference-review-20261129.json): 9 BM/5 HN/3 TC giữ nguyên từng ô tại ecc72e4, PR301 vẫn open/unmerged.
+Bản mở rộng tại **c4efad30** đã có [CI NFR 46232366522 / artifact 15298463078](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46232366522/artifacts/15298463078): **1/1**, schema v2 **740 mẫu đo + 75 warm-up / 33 nhóm actor-operation**, 0 lỗi assertion. Index bất biến và xác minh raw statistics giữ source/checkout/base/run/hash. Browser timing tại c4 có artifact riêng, không nằm trong ZIP 139b. Remediation RV308 sau c4 vẫn cần CI mới; không gán các kết quả này cho HEAD chưa chạy. Đối chiếu nguồn SRS R1: 9 BM/5 HN/3 TC giữ nguyên từng ô tại ecc72e4, PR301 vẫn open/unmerged.
 
 ## 1. HN: phần đã đo và phần còn thiếu
 
@@ -22,7 +22,7 @@ Bản mở rộng tại **c4efad30** đã có [CI NFR 46232366522 / artifact 152
 
 ## 2. Workload tái lập đã triển khai
 
-Source: [PostgreSqlRuntimeTests.NfrBench.cs](../../tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.NfrBench.cs), workflow [qa-nfr-benchmark.yml](../../.github/workflows/qa-nfr-benchmark.yml), category `NFRBench`.
+Source: [PostgreSqlRuntimeTests.NfrBench.cs](../../tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlRuntimeTests.NfrBench.cs), workflow qa-nfr-benchmark.yml, category `NFRBench`.
 
 - GitHub Actions Ubuntu 24.04, .NET 10, PostgreSQL 17 riêng; 1.000 sản phẩm, 10.000 hóa đơn synthetic trải trên 180 ngày (xấp xỉ sáu tháng), sau đó 30 checkout tạo thêm hóa đơn.
 - Năm phiên hoạt động riêng: 3 cashier, 1 warehouse, 1 admin. Dataset bổ sung 60 tài khoản chỉ phục vụ phân trang (tổng 65 tài khoản) và 101 phiếu nhập nháp; đây không phải 65 người dùng đồng thời. Hai trang có dữ liệu thật, kiểm ID/thứ tự và page size.
@@ -50,7 +50,7 @@ Source `5325248f028af730008db64c2600cd0fd0c2cc62`; [run 46165517092](https://git
 
 ### 3.1 Snapshot c4efad30 — HTTP proxy, không phải staging acceptance
 
-Mỗi endpoint dưới có 5 warm-up + 30 mẫu. BC-02/03 từ **01–31/10/2026** UTC+7; assertion API/HTML khớp **1.736 hóa đơn/số lượng, 34.720.000 đồng doanh thu**, giảm trừ 0. Đã tính lại percentile từ raw samples theo nearest-rank. Nguồn: [NFR artifact và checksum](test-reports/evidence/README.md), [raw verification summary](test-reports/evidence/pr308-c4efad30-verification.json).
+Mỗi endpoint dưới có 5 warm-up + 30 mẫu. BC-02/03 từ **01–31/10/2026** UTC+7; assertion API/HTML khớp **1.736 hóa đơn/số lượng, 34.720.000 đồng doanh thu**, giảm trừ 0. Đã tính lại percentile từ raw samples theo nearest-rank. Nguồn: NFR artifact và checksum, raw verification summary.
 
 | Phép đo tại c4 | p95 (ms) | Max (ms) |
 |---|---:|---:|
@@ -65,11 +65,11 @@ Mỗi endpoint dưới có 5 warm-up + 30 mẫu. BC-02/03 từ **01–31/10/2026
 
 Mixed workload: 10 vòng, 3 TN/1 NK/1 AD, 110 mẫu; 30 mixed checkout + 30 receipt có ID10031–10060. Checkout p95/max theo ba TN: **175,63 / 160,57 / 133,07 ms** (mỗi actor 10 mẫu nên p95 nearest-rank bằng max). Tổng cả phần tuần tự: 60 checkout; assertions cuối xác nhận 10.060 hóa đơn, tồn 960/990/990, 60 cash entries, quỹ 2.200.000 đồng. Đó là assertion của test PASS tại source đã đối chiếu, không phải JSON dump của DB. Môi trường: Ubuntu24.04.5, .NET10.0.15, PG17.12, 4 logical CPU, fixture DB login postgres; process-memory field là test runner, không phải peak memory ứng dụng.
 
-[RV308-05 handoff](pr308-remediation-handoff-20261129.md#3-rv308-05--nfr-và-tương-thích-theo-owner-module) giữ typeahead, browser/staging, BC-01 monthly contract, AUTH-05 UI, concurrent acceptance và thiết bị/in ở trạng thái chưa đủ nghiệm thu.
+RV308-05 handoff giữ typeahead, browser/staging, BC-01 monthly contract, AUTH-05 UI, concurrent acceptance và thiết bị/in ở trạng thái chưa đủ nghiệm thu.
 
 ## 4. Security và các nhóm NFR khác
 
-Đối chiếu đủ NFR-BM-01…09 từ SRS PR #301 với [regression 915/915 tại source 139b28dd](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442100/artifacts/15297933194). Các biến thể bên dưới được đếm từ TRX và đọc assertion; method liên quan Passed chưa đủ để tự nghiệm thu toàn bộ tiêu chí. [Mapping tên đầy đủ](test-cases/nfr-bm-method-evidence.json) giữ đúng source/run/artifact và giới hạn.
+Đối chiếu đủ NFR-BM-01…09 từ SRS PR #301 với [regression 915/915 tại source 139b28dd](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46231442100/artifacts/15297933194). Các biến thể bên dưới được đếm từ TRX và đọc assertion; method liên quan Passed chưa đủ để tự nghiệm thu toàn bộ tiêu chí. Mapping tên đầy đủ giữ đúng source/run/artifact và giới hạn.
 
 Tên class được viết tắt để bảng dễ đọc; tên method giữ nguyên: `TK` = `Auth.DichVuTaiKhoanTests`; `XT` = `Auth.DichVuXacThucTests`; `QT` = `Auth.QuyenVaTokenTests`; `QTTK` = `Auth.DichVuTaiKhoanQuanTriTests`; `PG` = `PostgreSql.PostgreSqlRuntimeTests`; `SP01/02/03` = `Modules.Products.Sp01ProductHttpTests` / `Sp02ProductHttpTests` / `Sp03ProductHttpTests`; `KH` = `CustomerRulesTests`. Tiền tố chung là `ConvenienceStore.Web.Tests`.
 
@@ -98,11 +98,11 @@ HTTPS website (NFR-BM-09 theo crosswalk nguồn) khác PostgreSQL TLS `VerifyFul
 
 ## 5. Tương thích NFR-TC — tiêu chí chính thức và phép kiểm tra
 
-Nguồn trực tiếp: mục 5 trong [SRS dự thảo 29/11 tại PR #301, SHA ecc72e4](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx), tiêu chí TC giữ nguyên từ v1.0.3. SRS vẫn là bản đề nghị đang review; cần phân biệt nội dung “đã chốt” trong tài liệu với phê duyệt bản cuối của nhóm.
+Nguồn trực tiếp: mục 5 trong [SRS dự thảo 29/11 tại PR #301, SHA ecc72e4](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/03-requirements/srs-final/SRS_ban-cuoi_du-thao_29-11-2026.docx), tiêu chí TC giữ nguyên từ v1.0.3. SRS vẫn là bản đề nghị đang review; cần phân biệt nội dung “đã chốt” trong tài liệu với phê duyệt bản cuối của nhóm.
 
 | Mã | Yêu cầu nguồn | Cách kiểm tra và evidence | Trạng thái nghiệm thu |
 |---|---|---|---|
-| NFR-TC-01 | Giao diện responsive, dùng được từ 360px đến 1920px; POS tối ưu từ 1366px. Responsive đã chốt, các kích thước là đề xuất trong SRS. | Browser test mở POS ở 360/1366/1920px; đo document/client width; nút thêm hàng phải hiển thị và nằm trong chiều ngang viewport; lưu screenshot từng kích thước; chạy thanh toán ở 1366px và đối soát PG17. | Đã có 4/4 browser và 12 viewport PASS tại c4efad30; [ledger](test-reports/evidence/pr308-c4efad30.json); 139b là snapshot trước receipt timing. HEAD remediation tiếp theo cần CI riêng. Chưa đại diện mọi màn hình, zoom, thiết bị cảm ứng hoặc khoảng chiều rộng liên tục. |
+| NFR-TC-01 | Giao diện responsive, dùng được từ 360px đến 1920px; POS tối ưu từ 1366px. Responsive đã chốt, các kích thước là đề xuất trong SRS. | Browser test mở POS ở 360/1366/1920px; đo document/client width; nút thêm hàng phải hiển thị và nằm trong chiều ngang viewport; lưu screenshot từng kích thước; chạy thanh toán ở 1366px và đối soát PG17. | Đã có 4/4 browser và 12 viewport PASS tại c4efad30; ledger; 139b là snapshot trước receipt timing. HEAD remediation tiếp theo cần CI riêng. Chưa đại diện mọi màn hình, zoom, thiết bị cảm ứng hoặc khoảng chiều rộng liên tục. |
 | NFR-TC-02 | Chrome, Edge, Firefox bản mới nhất; trạng thái đã chốt trong SRS. | Cùng method browser E2E chạy với Chrome channel `chrome`, Edge channel `msedge`, Firefox của Playwright; Chromium là môi trường đối chiếu thêm. Lưu browserVersion, Playwright version, OS, kiến trúc, ảnh và trace riêng từng engine/channel. | Đã chạy 4 target tại c4efad30; reviewer còn cần đối chiếu phiên bản với browser stable ở ngày chạy. Firefox Playwright là bản tương thích công cụ, không tự tuyên bố bằng Firefox stable mới nhất. Không suy ra Windows/macOS đã thử từ runner Linux. |
 | NFR-TC-03 | Máy trạm không cần cài gì ngoài trình duyệt và driver máy in; trạng thái đã chốt trong SRS. | Chạy tác vụ từ một máy trạm sạch chỉ có browser, xác nhận không yêu cầu .NET/Node/PostgreSQL ở máy trạm; in thử K80 qua driver thực, ghi browser/OS/driver/máy in. Server và CI được phép có SDK/PG vì không phải máy trạm người dùng. | **NOT VERIFIED** đối với máy trạm sạch và máy in thực. Receipt HTML/ảnh/trace không thay evidence driver hoặc bản in giấy. |
 
@@ -114,4 +114,4 @@ Nội dung này hoàn thiện phương pháp và tiêu chí báo cáo NFR-TC cho
 
 ## 6. Gate
 
-[QA status](qa-acceptance-status-20261128.md) phân biệt sáu merge requirements RV304 với release HOLD. NFR proxy 139b28dd (artifact 15297359882) là lịch sử; schema v2 có CI riêng tại c4efad30 (artifact 15298463078). Remediation sau review RV308 cần CI ở source mới và [owner/retest plan](pr308-remediation-handoff-20261129.md). Latest-head checks tại PR308 chỉ xác nhận tính tái lập của contribution; acceptance NFR-HN/BM/TC và các nhóm còn lại cần phép đo đúng metric, source criteria và reviewer. Không tạo một “final report” khác ngoài rolling report.
+QA status phân biệt sáu merge requirements RV304 với release HOLD. NFR proxy 139b28dd (artifact 15297359882) là lịch sử; schema v2 có CI riêng tại c4efad30 (artifact 15298463078). Remediation sau review RV308 cần CI ở source mới và owner/retest plan. Latest-head checks tại PR308 chỉ xác nhận tính tái lập của contribution; acceptance NFR-HN/BM/TC và các nhóm còn lại cần phép đo đúng metric, source criteria và reviewer. Không tạo một “final report” khác ngoài rolling report.

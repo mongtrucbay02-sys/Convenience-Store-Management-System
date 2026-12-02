@@ -1,6 +1,6 @@
 using ConvenienceStore.Web.Modules.Products.DTOs;
 using ConvenienceStore.Web.Modules.Products.Services;
-using ConvenienceStore.Web.Services.Pos;
+using ConvenienceStore.Web.Modules.Pos.Services;
 using ConvenienceStore.Web.Shared.Errors;
 using ConvenienceStore.Web.Tests.HaTang;
 using Microsoft.Extensions.Configuration;

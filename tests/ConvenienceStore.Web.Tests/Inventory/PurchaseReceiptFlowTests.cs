@@ -1,7 +1,9 @@
 using System.Security.Claims;
 using ConvenienceStore.Web.Data;
 using ConvenienceStore.Web.Modules.Inventory.Controllers;
-using ConvenienceStore.Web.Modules.Purchasing;
+using ConvenienceStore.Web.Modules.Purchasing.Controllers;
+using ConvenienceStore.Web.Modules.Purchasing.Models;
+using ConvenienceStore.Web.Modules.Purchasing.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

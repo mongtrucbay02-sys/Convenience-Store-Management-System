@@ -1,6 +1,6 @@
 # PostgreSQL-only runtime setup
 
-Current integration contract (2026-11-24): one .NET 10 MVC/Razor application, one EF Core/Npgsql context, PostgreSQL 17, schema `smartmart`. See [configuration, baseline adoption and safety](../../db/POSTGRESQL-MIGRATIONS.md) and [current verification report](../../06-testing/test-reports/2026-11-24-postgresql-integration.md).
+Current integration contract (2026-11-24): one .NET 10 MVC/Razor application, one EF Core/Npgsql context, PostgreSQL 17, schema `smartmart`. See [configuration, baseline adoption and safety](../../04-system-design/database/POSTGRESQL-MIGRATIONS.md) and [current verification report](../../06-testing/test-reports/2026-11-24-postgresql-integration.md).
 
 Use `src/ConvenienceStore.Web/.env.example` or User Secrets. The runtime role is `smartmart_backend`, NOSUPERUSER/NOBYPASSRLS. Store its password outside Git and use verified TLS. POS shares `ConnectionStrings__CuaHang` with every other module. No provider fallback exists.
 
@@ -14,4 +14,4 @@ Routes remain `/login.html`, `/Dashboard`, `/Products`, `/Categories`, `/Custome
 
 Tests run in CI only: `SmartMart CI / Build and test` starts a disposable PostgreSQL 17 service, passes it through `ConnectionStrings__CuaHangPostgreSqlTest`, runs the entire suite, validates the TRX and verifies the release dependency graph. Team members do not need a local PostgreSQL. Shared Supabase is never a fixture target.
 
-The dated transitional setup is preserved in [archive](../../archive/postgresql-transition-20261123/postgresql-runtime-setup.md).
+The dated transitional setup is preserved in archive.

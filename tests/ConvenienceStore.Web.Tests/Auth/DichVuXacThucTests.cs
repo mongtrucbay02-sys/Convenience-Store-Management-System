@@ -341,7 +341,7 @@ public sealed class DichVuXacThucTests(CsdlXacThucFixture csdl) : IAsyncLifetime
             await using var connection = new Npgsql.NpgsqlConnection(csdl.ChuoiKetNoi);
             await connection.OpenAsync();
             await using var transaction = await connection.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
-            await ConvenienceStore.Web.Services.Pos.HuyGioDangBan.HuyAsync(connection, transaction, tk.Id);
+            await ConvenienceStore.Web.Modules.Pos.Services.HuyGioDangBan.HuyAsync(connection, transaction, tk.Id);
             await transaction.CommitAsync();
         }
         await TaoDichVu().DangXuatAsync(session);

@@ -19,15 +19,15 @@ Giữ nguyên CHECK hiện hữu: số lượng dương; giảm giá không vư�
 
 ## Đối chiếu backend và nhánh liên quan
 
-- [PurchaseReceiptService](../../../src/ConvenienceStore.Web/Modules/Purchasing/PurchaseReceiptService.cs): input quantity int dương, UnitCost không âm (L110–122); tổng checked (L138).
-- [PosCartService](../../../src/ConvenienceStore.Web/Services/Pos/PosCartService.cs): giá dương/bội 100 (L90,206–210); [checkout store](../../../src/ConvenienceStore.Web/Services/Pos/PostgreSqlPosCheckoutStore.cs) kiểm giá và giảm giá (L473–482).
+- [PurchaseReceiptService](../../../src/ConvenienceStore.Web/Modules/Purchasing/Services/PurchaseReceiptService.cs): input quantity int dương, UnitCost không âm (L110–122); tổng checked (L138).
+- [PosCartService](../../../src/ConvenienceStore.Web/Modules/Pos/Services/PosCartService.cs): giá dương/bội 100 (L90,206–210); [checkout store](../../../src/ConvenienceStore.Web/Modules/Pos/Services/PostgreSqlPosCheckoutStore.cs) kiểm giá và giảm giá (L473–482).
 - [ReturnOrderService](../../../src/ConvenienceStore.Web/Modules/Returns/Services/ReturnOrderService.cs): lấy giá thực trả từ snapshot, từ chối `paid < 0` (L389–395). Không mở rộng use case bởi CHECK `>=0`.
 - Đã đọc baseline, helper mapping, model snapshot, factory design-time và migration hiện hữu. Trước sửa, EF CLI báo không pending model changes. Factory cố định localhost, không đọc `.env`.
 - Đã fetch/đọc nhánh remote và worktree remediation. WR-06 là 7 Markdown untracked riêng; PR305/306/307/308 chưa merge. File lists các PR này không trùng các file DB-05 sửa; vẫn cần regression lại khi tích hợp source sau này. Không lấy code PR mở làm develop.
 
 ## Kiểm tra Supabase chỉ đọc
 
-Chạy đúng một SELECT tổng hợp lúc **2026-11-29 12:11:47.545415 UTC (19:11:47 ICT)** trên PostgreSQL 17.12; audit_user=postgres để đếm toàn bộ dữ liệu. Đây là audit dữ liệu/catalog, không là runtime-role write acceptance. [Query và kết quả gốc](evidence/db05-live-readonly-20261129.json) chỉ chứa counts/catalog, không dữ liệu cá nhân.
+Chạy đúng một SELECT tổng hợp lúc **2026-11-29 12:11:47.545415 UTC (19:11:47 ICT)** trên PostgreSQL 17.12; audit_user=postgres để đếm toàn bộ dữ liệu. Đây là audit dữ liệu/catalog, không là runtime-role write acceptance. Query và kết quả gốc chỉ chứa counts/catalog, không dữ liệu cá nhân.
 
 Cả sáu biểu thức có 0 vi phạm (`WHERE (biểu_thức) IS FALSE`, đúng ngữ nghĩa CHECK; các cột là NOT NULL). `ct_gio_hang` và `ct_hoa_don` mỗi bảng 48 dòng: giá bằng 0, giá âm, giá không chia hết 100 và giảm âm đều có 0 trường hợp. Catalog năm bảng chưa có sáu constraint mới. Không DDL/DML/negative test trên Live. Kết quả chỉ đúng thời điểm audit; cần SELECT lại trước triển khai, gặp vi phạm thì dừng constraint tương ứng, không tự sửa/xóa dữ liệu.
 
@@ -54,7 +54,7 @@ Up chỉ 6 AddCheckConstraint; Down chỉ 6 DropCheckConstraint. Designer và sn
 
 Để tái chạy: đặt hai biến ConnectionStrings__CuaHangPostgreSqlTest/ConnectionStrings__CuaHangPostgreSqlRoleTest tới hai PG17 loopback khác port với Password giả không rỗng; PLAYWRIGHT_BROWSERS_PATH trỏ artifacts/db05-browsers chứa revision 1208. Chạy dotnet test tests/ConvenienceStore.Web.Tests/ConvenienceStore.Web.Tests.csproj --configuration Release --no-build --no-restore không filter.
 
-Test dùng hai container PostgreSQL 17.12 riêng, bind 127.0.0.1:35405/35406, tmpfs, fixture CsdlPostgreSqlTam và exact-role hiện hữu. Image `postgres:17-alpine`, digest `sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73`. Không connection string Live trong test. Log/TRX/scripts ở `artifacts/db05-tests/` (local, không commit); [Summary và SHA-256 của toàn bộ lượt chạy](evidence/db05-verification-20261129.json) được lưu cùng báo cáo; các TRX lỗi trước không bị ghi đè. Sau test, cả hai cluster còn 0 database test; role fixture đã dọn role của nó và hai container đã dừng.
+Test dùng hai container PostgreSQL 17.12 riêng, bind 127.0.0.1:35405/35406, tmpfs, fixture CsdlPostgreSqlTam và exact-role hiện hữu. Image `postgres:17-alpine`, digest `sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73`. Không connection string Live trong test. Log/TRX/scripts ở `artifacts/db05-tests/` (local, không commit); Summary và SHA-256 của toàn bộ lượt chạy được lưu cùng báo cáo; các TRX lỗi trước không bị ghi đè. Sau test, cả hai cluster còn 0 database test; role fixture đã dọn role của nó và hai container đã dừng.
 
 Kiểm tra cuối: git diff --check sạch; local links hợp lệ; EF CLI báo không pending model changes trước và sau. Đối chiếu 89 CHECK cũ, baseline Git blob, snapshot và operation types không phát hiện drift ngoài 6 CHECK. Không còn blocker kỹ thuật DB-05; review/triển khai Live thuộc quy trình riêng.
 

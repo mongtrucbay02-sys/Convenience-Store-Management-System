@@ -15,11 +15,11 @@ public class ReportsController : Controller
     private readonly IConfiguration _configuration;
     private readonly ILogger<ReportsController> _logger;
     private readonly ReportFilterService _filters;
-    private readonly WeekEightReportsService _week8;
+    private readonly CustomerReportsService _customerReports;
 
     public ReportsController(IDashboardService dashboardService, IOperationalReportsService reportsService,
         TimeProvider clock, IConfiguration configuration, ILogger<ReportsController> logger,
-        ReportFilterService filters, WeekEightReportsService week8)
+        ReportFilterService filters, CustomerReportsService customerReports)
     {
         _dashboardService = dashboardService;
         _reportsService = reportsService;
@@ -27,7 +27,7 @@ public class ReportsController : Controller
         _configuration = configuration;
         _logger = logger;
         _filters = filters;
-        _week8 = week8;
+        _customerReports = customerReports;
     }
 
     // BC-01: /Reports/Reports/Dashboard
@@ -57,11 +57,11 @@ public class ReportsController : Controller
 
     public Task<IActionResult> Detail(string code, string key, [FromQuery] Models.ReportQuery query,
         CancellationToken ct) => RenderDetail(code.ToUpperInvariant() is "BC-09" or "BC-10" or "BC-11"
-            ? _week8.GetAsync(code,query,ct,key) : _reportsService.GetDetailsAsync(code, key, query, ct));
+            ? _customerReports.GetAsync(code,query,ct,key) : _reportsService.GetDetailsAsync(code, key, query, ct));
 
-    public Task<IActionResult> Returns([FromQuery] Models.ReportQuery query,CancellationToken ct)=>Render(_week8.GetAsync("BC-09",query,ct));
-    public Task<IActionResult> Customers([FromQuery] Models.ReportQuery query,CancellationToken ct)=>Render(_week8.GetAsync("BC-10",query,ct));
-    public Task<IActionResult> Promotions([FromQuery] Models.ReportQuery query,CancellationToken ct)=>Render(_week8.GetAsync("BC-11",query,ct));
+    public Task<IActionResult> Returns([FromQuery] Models.ReportQuery query,CancellationToken ct)=>Render(_customerReports.GetAsync("BC-09",query,ct));
+    public Task<IActionResult> Customers([FromQuery] Models.ReportQuery query,CancellationToken ct)=>Render(_customerReports.GetAsync("BC-10",query,ct));
+    public Task<IActionResult> Promotions([FromQuery] Models.ReportQuery query,CancellationToken ct)=>Render(_customerReports.GetAsync("BC-11",query,ct));
 
     public async Task<IActionResult> Export(string code, [FromQuery] Models.ReportQuery query,
         CancellationToken ct)
@@ -85,7 +85,7 @@ public class ReportsController : Controller
                 "BC-06" => await _reportsService.GetInventoryAsync(query, ct),
                 "BC-07" => await _reportsService.GetPurchasesAsync(query, ct),
                 "BC-08" => await _reportsService.GetGrossProfitAsync(query, ct),
-                "BC-09" or "BC-10" or "BC-11" => await _week8.GetAsync(code,query,ct),
+                "BC-09" or "BC-10" or "BC-11" => await _customerReports.GetAsync(code,query,ct),
                 _ => null
             };
             if (report is null) return NotFound();

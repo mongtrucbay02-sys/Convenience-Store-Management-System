@@ -4,7 +4,7 @@
 
 **Đã chạy rehearsal baseline schema + reference data trên PostgreSQL 17 cô lập sau sửa RV304.** Source = checkout `9460e39fc46033167e9f3d76d4da0ed0a42c3065`, base `f102268690e5ae22a571c71e9c4a887ab2258ca9`; [run 46174016753](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753), PASS. [Full baseline artifact 15274762368](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753/artifacts/15274762368) SHA256 `a2aaf2adee972fe3a81c2c88c191e6136a108ae4a10d3364e66d03a1f52a6539`; [synthetic artifact 15274509410](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46174016753/artifacts/15274509410) SHA256 `6b5a17996e5e0b7d280b7544c5ee797bfd743fdca4c12b1650c416512183ec51`. Cả hai ZIP đã được tải/đối chiếu độc lập. Bằng chứng thuộc implementation SHA này; latest PR HEAD theo [rolling QA report](../06-testing/test-reports/2026-11-27-qa-regression.md) và bảng final-head ở [PR #304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304).
 
-[Workflow qa-backup-rehearsal.yml](../../.github/workflows/qa-backup-rehearsal.yml) có hai phần: synthetic stock drill và Smart Mart baseline/reference drill. Phần thứ hai dùng đúng file [schema_postgresql.sql](../db/schema_postgresql.sql) và [seed_postgresql_reference.sql](../db/seed_postgresql_reference.sql) của checkout, dump schema `smartmart`, kiểm checksum, restore vào DB mới rồi so sánh counts.
+Workflow qa-backup-rehearsal.yml có hai phần: synthetic stock drill và Smart Mart baseline/reference drill. Phần thứ hai dùng đúng file [schema_postgresql.sql](../../database/schema_postgresql.sql) và [seed_postgresql_reference.sql](../../database/seed_postgresql_reference.sql) của checkout, dump schema `smartmart`, kiểm checksum, restore vào DB mới rồi so sánh counts.
 
 | Có bằng chứng từ rehearsal | Chưa được chứng minh |
 |---|---|
@@ -17,7 +17,7 @@
 
 ## 2. Trigger và phạm vi gate
 
-RV304-02 đã sửa path filters ở 9460e39: workflow theo dõi chính file workflow, `docs/db/schema_postgresql.sql`, `docs/db/seed_postgresql_reference.sql`, script evidence và QA reports. Run 46174016753 đã PASS với source checkout trực tiếp và provenance/checksum. Khi input đổi phải chạy lại, không tái sử dụng artifact cũ.
+RV304-02 đã sửa path filters ở 9460e39: workflow theo dõi chính file workflow, `database/schema_postgresql.sql`, `database/seed_postgresql_reference.sql`, script evidence và QA reports. Run 46174016753 đã PASS với source checkout trực tiếp và provenance/checksum. Khi input đổi phải chạy lại, không tái sử dụng artifact cũ.
 
 Quy trình hiện tại không apply EF migration/Up/Down/re-Up và không mô phỏng Supabase schema adoption. Vì vậy không gắn nhãn “migration acceptance”. Nếu sau này dùng làm migration gate, owner phải mở rộng trigger tới migration/contract liên quan và thực thi đúng chuỗi migration, catalog/ACL/role và rollback acceptance; chỉ thêm path filter là chưa đủ.
 
@@ -58,4 +58,4 @@ Không dùng `--clean` hoặc restore/DML/reset/migration lên shared Supabase c
 
 ## 5. Acceptance
 
-[Merge gate RV304](../06-testing/qa-acceptance-status-20261128.md) yêu cầu trigger đúng scope, CI revision cuối và reviewer; **system release HOLD** còn cần demo/full recovery, owner/ACL/runtime role, schema adoption và sign-off. Chấp thuận PR QA không cho phép tự chạy migration/recovery hoặc đóng các issue lịch sử #101/#181.
+Merge gate RV304 yêu cầu trigger đúng scope, CI revision cuối và reviewer; **system release HOLD** còn cần demo/full recovery, owner/ACL/runtime role, schema adoption và sign-off. Chấp thuận PR QA không cho phép tự chạy migration/recovery hoặc đóng các issue lịch sử #101/#181.

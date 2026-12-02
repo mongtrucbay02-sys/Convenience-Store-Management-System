@@ -1,5 +1,7 @@
 # SP-03 automated test cases
 
+> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
+
 Issue disposition: BLOCKED. Executed gates and unexecuted acceptance dependencies are reported separately.
 
 AD/NK standalone creation with optional unique/generated code <=20, name<=200, active category, unit<=20, positive integral VND price divisible by 100, threshold>=0 default5, description<=1000 and optional JPG/PNG <=2MiB. Product + initial effective-now history + zero-stock row must commit/rollback together. NK may only set the initial price, not edit price by overposting.

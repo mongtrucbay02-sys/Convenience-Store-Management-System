@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Dự án** | Hệ thống quản lý cửa hàng tiện lợi – Nhóm 7, học phần INFO2005 |
-| **Trạng thái** | **Đã chấp nhận** – nhóm chốt ngày 23/11/2026. Việc chuyển ứng dụng **đang thực hiện** (xem mục 4) |
+| **Trạng thái** | **Đã chấp nhận** – nhóm chốt ngày 23/11/2026. **Đã chuyển ứng dụng** ngày 24/11/2026 (PR #286); kết quả ở mục 7 |
 | **Ngày** | 23/11/2026 |
 | **Người ghi** | #1 Phạm Gia Thăng |
 | **Người xác nhận** | Các thành viên ghi "Chốt" trong PR đưa ADR này vào repo |
@@ -39,7 +39,7 @@
 | Thời gian | Lưu `timestamptz`; hiển thị theo `Asia/Ho_Chi_Minh` ở ứng dụng (thay `time_zone '+07:00'` của MySQL) |
 | CI | Dịch vụ `postgres:17` tạm trong GitHub Actions; không trỏ CI vào project Supabase thật |
 
-## 3. Hiện trạng tại thời điểm chốt (23/11/2026, nhánh `develop`)
+## 3. Hiện trạng tại thời điểm chốt (23/11/2026, nhánh `develop`; xem mục 7 cho hiện trạng sau khi chuyển)
 
 Ứng dụng **vẫn chạy MySQL**:
 
@@ -89,3 +89,35 @@ Nếu đến hạn đóng băng tính năng (27/11) chưa đạt điều kiện 
 - Các migration MySQL đã duyệt (T8-02) vẫn có giá trị cho bản lùi. Nội dung của chúng (bảng quỹ, hoàn tiền, `anh_url`) đã có trong schema `smartmart`, và sẽ được duyệt lại khi có migration/ánh xạ Npgsql.
 - Gỡ gói `MySql.EntityFrameworkCore` và `docker-compose` MySQL sau khi chuyển xong, không gỡ trước.
 - Rủi ro: thời gian chuyển ngắn trước đóng băng 27/11; bộ test phải viết lại phần hạ tầng. Phương án lùi ở bước 1 mục 4 giảm rủi ro này.
+
+## 7. Kết quả sau khi chuyển (cập nhật 27/11/2026)
+
+| Điều kiện ở mục 4 | Kết quả |
+|---|---|
+| 1. Tag bản lùi MySQL trước khi gộp | **Không thực hiện.** Repo chưa có tag nào. Bản MySQL cuối cùng vẫn truy lại được trong lịch sử `develop` (trước PR #282, #286) |
+| 2. Một nguồn schema | Migration `PostgreSqlBaseline` (#286) là nguồn duy nhất; kiểm tra khớp với schema Supabase bằng `supabase-schema-contract.json` và smoke test |
+| 3. Ánh xạ EF | Đã chuyển sang Npgsql; trong `src/`, `tests/` không còn tham chiếu MySQL |
+| 4. SQL thô | Đã chuyển (#286, 220 tệp) |
+| 5. Kết nối Supabase | Vai trò `smartmart_backend` (RLS, không BYPASSRLS), TLS `VerifyFull` (#298, #299) |
+| 6. Điều kiện hoàn tất | CI trên PostgreSQL 17: **877/877** (lượt `cc20336`, 26/11); #1 chạy lại cục bộ 27/11 cũng 877/877. Smoke **đọc** Supabase đạt. **Ghi** dữ liệu trên Supabase và luồng demo chưa có bằng chứng (#293). Migration `PostgreSqlBaseline` duyệt bổ sung ngày 28/11 (`docs/quan-ly/T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md`); đối chiếu Supabase thật ngày 28/11: cấu trúc, trigger, policy khớp |
+| 7. Trước demo, bảo vệ (04/12) | Còn phải làm: mở project Supabase, Admin chốt số dư mở quỹ |
+
+### 7.1. Nguồn căn cứ CSDL theo loại (cập nhật 30/11, 02/12/2026 – F302-R04, R07, R17 → R19; đối chiếu `develop` `94e59cf`)
+
+Mỗi nguồn dưới đây chứng minh một việc khác nhau. Không dùng nguồn này thay cho nguồn khác.
+
+| Loại | Nguồn | Trạng thái | Không chứng minh |
+|---|---|---|---|
+| Quyết định kiến trúc | ADR này (#281) | Đã chấp nhận 23/11 | Đã triển khai hay nghiệm thu |
+| Migration/baseline | `20261124050401_PostgreSqlBaseline` + `PostgreSqlBaseline.sql` (#286) | Đã gộp vào `develop` 24/11. Biên bản duyệt cấu trúc 28/11 ở `docs/quan-ly/T9-…` (PR #302, chưa duyệt độc lập) | Quyền trên Supabase thật (phần `GRANT` của baseline rộng hơn); việc áp lên Supabase hiện có; phê duyệt phát hành |
+| Migration tăng dần DB-05 | `20261129123820_AddBusinessCheckConstraints` (#310, đã gộp 01/12): 6 CHECK mới, có `Down()` đối ứng; xem `docs/04-system-design/database/db-05-business-check-constraints.md` | Đã gộp vào `develop`. Baseline: 31 PK + 62 FK + 21 UNIQUE + 89 CHECK = 203 ràng buộc; **TO-BE sau DB-05: 95 CHECK, 209 ràng buộc**. Giữ 31 bảng | Đã áp dụng trên Supabase Live (catalog Live chưa có 6 CHECK này) |
+| Áp dụng baseline lên Supabase hiện có (DB-06, theo review F302-R18) | Chưa có thiết kế/diễn tập được duyệt | **PENDING / HOLD.** Còn mở: lịch sử migration EF trên Supabase, quyền thực tế (effective ACL), chủ sở hữu và sequence, sao lưu/khôi phục, rollback. Không chạy baseline hay `dotnet ef database update` trực tiếp lên Supabase hiện có; không dùng vai trò runtime để chạy migration/seed. Chủ CSDL (#2) thiết kế và diễn tập; #1 chỉ đồng bộ tài liệu | Bất kỳ bước áp dụng nào đã xong |
+| Ánh xạ EF | `CuaHangDbContext` + model snapshot | Khớp catalog theo test `Model_MatchesReadOnlySupabaseCatalog` | Hành vi giao tác |
+| Schema quan sát được | `supabase-schema-contract.json` (23/11), `observed-contract.json` (26/11, #300); đối chiếu dashboard 28/11 | 31 bảng, 3 view, 17 trigger, RLS bật 31/31 | Toàn bộ catalog trực tiếp; mọi ràng buộc chạy đúng |
+| ACL/RLS hiện trạng (AS-IS) | Security contract #300 (đã gộp tài liệu ngày 28/11) | 13 phát hiện; D1–D7 là đề xuất | D1–D7 đã áp dụng |
+| ACL/RLS mục tiêu (TO-BE), tích điểm | #306 **đã gộp thiết kế** ngày 01/12 (D5 V2, `D5-07`: PROPOSED / CONDITIONAL DESIGN ACCEPTANCE / HUMAN APPROVAL PENDING / NOT APPLIED). Core A và B2 có điều kiện; B1, B3 HOLD | Thiết kế đã vào repo, **chưa áp dụng**, chưa có phê duyệt của người có thẩm quyền | ACL/RLS đã triển khai; D1–D7 hay WR-06 → 10 đã đạt |
+| Chặn KH-08 ở máy chủ (B02) | #305 **đã gộp** 01/12 | Code backend đã tích hợp vào `develop` | KH-06 đã tắt trên Supabase Live; cutover và nghiệm thu ghi bằng đúng vai trò |
+| Yêu cầu | SRS bản cuối (#301) | Chờ review | Hành vi đã hiện thực |
+| Bằng chứng chạy thực tế | CI PostgreSQL 17 cô lập: **979/979** và E2E Chromium 1/1 tại `develop` `94e59cf` (02/12; lượt trước 904/904 tại `b3159dd`); smoke **đọc** Supabase (#298, #299) | Đạt trong phạm vi tương ứng | Quyền ghi trên Supabase (#293); vai trò triển khai; sao lưu/khôi phục dữ liệu thật |
+
+Baseline **không** phải chuẩn quyền trên Supabase và **không** phải phê duyệt phát hành. Mục 4 (điều kiện hoàn tất) chưa được đánh dấu xong chỉ vì CI xanh hoặc PR tài liệu đã gộp. Release Gate: HOLD.

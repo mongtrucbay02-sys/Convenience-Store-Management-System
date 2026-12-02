@@ -62,3 +62,15 @@ Các quyết định DB-R01 → DB-R05 trong tài liệu đối chiếu của #5
   - Cột `da_chot_so_du_dau`.
   - Cột `anh_url` VARCHAR(2048).
 - Khi có ánh xạ hoặc migration Npgsql, #1 duyệt lại theo 5 tiêu chí; tiêu chí 5 đổi thành "`dotnet test` đạt trên PostgreSQL 17" (xem `nhat-ky-duyet-thay-doi-csdl.md`).
+
+## 7. Cập nhật 27/11/2026
+
+- PR #286 (24/11) thay toàn bộ migration MySQL bằng một migration `20261124050401_PostgreSqlBaseline`. Bốn migration trong biên bản này **không còn chạy** trên bản hiện tại; kết luận "duyệt có điều kiện" chỉ còn giá trị lịch sử.
+- X3, X4 đã chốt ở #257 (không có phản đối trước 25/11). X10 không còn áp dụng.
+- *Ảnh chụp ngày 27/11 (lịch sử):* khi đó `PostgreSqlBaseline` chưa có biên bản duyệt theo 5 tiêu chí; việc cần làm là đối chiếu ERD v1 + phần bổ sung (tiêu chí 3), trigger/CHECK (tiêu chí 4), test trên PostgreSQL 17 (tiêu chí 5: CI `cc20336` 877/877).
+
+### Kết luận hiện hành (cập nhật 30/11/2026, F302-R01)
+
+- Ngày 28/11 đã có [biên bản duyệt **cấu trúc** `PostgreSqlBaseline`](T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md) theo 5 tiêu chí, do #1 lập. Biên bản nằm trong PR #302, **chưa được duyệt độc lập**.
+- Đây **không** phải nghiệm thu CSDL hay phát hành. Còn mở: hành vi ràng buộc/trigger khi chạy, quyền ghi trên Supabase (#293), áp dụng migration lên Supabase, sao lưu/khôi phục, ACL/RLS theo #300/#306. Release Gate: HOLD.
+

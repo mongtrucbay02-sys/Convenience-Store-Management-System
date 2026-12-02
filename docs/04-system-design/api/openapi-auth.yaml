@@ -10,10 +10,15 @@ info:
     **Trạng thái:** Đề xuất – chờ nhóm xác nhận (issue T3-05). Khi code xong, Swagger sinh tự động
     từ controller là bản chính thức; file này phải được cập nhật cho khớp trong cùng PR.
 
+    **Đối chiếu code (`develop` `b3159dd`, cập nhật 30/11/2026):** 12/14 thao tác đã hiện thực đúng đường dẫn
+    và phương thức. `GET /me`, `PUT /me` (AUTH-04, mức Could) không có trong code; **AUTH-04 đã cắt, không thuộc
+    bản nộp** (#5 quyết định chính thức 30/11 tại issue #257, comment 7284174177). Mô tả `/me` bên dưới giữ làm thiết kế. Chi tiết:
+    `DOI-CHIEU-API-CODE_30-11-2026.md`.
+
     **Ưu tiên (Bảng MoSCoW 13/10):**
     - MVP: AUTH-01, 02, 03, 05, 06, 10 (Must); AUTH-08 (Should, được chọn vào MVP)
     - Tầng 2: AUTH-07, AUTH-09 (Should)
-    - Sau MVP: phần *sửa* hồ sơ của AUTH-04 (Could). `GET /me` vẫn thuộc MVP vì giao diện cần biết ai đang đăng nhập.
+    - Sau MVP: phần *sửa* hồ sơ của AUTH-04 (Could). *(Lịch sử 13/10: khi còn định làm SPA, `GET /me` được xếp vào MVP để giao diện biết ai đang đăng nhập.)* **Từ 30/11/2026: AUTH-04 CUT (#257) – cả `GET /me` và `PUT /me` không thuộc bản nộp; giao diện Razor MVC lấy người dùng từ phiên.**
 
     **Xác thực:** cookie phiên HttpOnly (`cs_session`), phiên hết hạn sau 30 phút không thao tác (BR-AUTH-02).
     Mọi yêu cầu POST/PUT/DELETE (trừ đăng nhập) phải gửi header `X-XSRF-TOKEN` lấy từ cookie `XSRF-TOKEN`.
@@ -209,7 +214,7 @@ paths:
     get:
       tags: [AUTH – Hồ sơ cá nhân]
       operationId: xemHoSoCaNhan
-      summary: AUTH-04 Xem hồ sơ cá nhân (người đang đăng nhập)
+      summary: AUTH-04 Xem hồ sơ cá nhân (người đang đăng nhập) – KHÔNG HIỆN THỰC, AUTH-04 đã cắt (30/11)
       description: |
         **Quyền:** AD, TN, NK. **Ưu tiên:** MVP (giao diện gọi khi tải trang để biết ai đang đăng nhập,
         vai trò, danh sách quyền để hiển thị menu). **Căn cứ:** AUTH-04 bước 2.
@@ -226,7 +231,7 @@ paths:
     put:
       tags: [AUTH – Hồ sơ cá nhân]
       operationId: capNhatHoSoCaNhan
-      summary: AUTH-04 Cập nhật hồ sơ cá nhân
+      summary: AUTH-04 Cập nhật hồ sơ cá nhân – KHÔNG HIỆN THỰC, AUTH-04 đã cắt (30/11)
       description: |
         **Quyền:** AD, TN, NK. **Ưu tiên:** Could – Sau MVP (#6). **Căn cứ:** AUTH-04; BR-AUTH-05; PA-AUTH-05.A.
 

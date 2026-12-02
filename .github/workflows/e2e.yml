@@ -1,0 +1,51 @@
+name: E2E POS
+
+# Kiểm thử end-to-end bằng trình duyệt thật cho luồng bán hàng chính:
+# thu ngân đăng nhập -> thêm hàng -> thanh toán tiền mặt -> in hóa đơn (issue #244).
+on:
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pos-browser:
+    name: Browser POS (Chromium, PostgreSQL 17)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_PASSWORD: ci-only-password, POSTGRES_DB: postgres }
+        ports: ['5432/tcp']
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=12
+    env:
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build ConvenienceStoreManagement.slnx -c Release
+      - name: Cài Chromium cho Playwright
+        shell: pwsh
+        run: ./tests/ConvenienceStore.Web.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+      - name: Chạy E2E
+        env:
+          ConnectionStrings__CuaHangPostgreSqlTest: "Host=127.0.0.1;Port=${{ job.services.postgres.ports['5432'] }};Database=postgres;Username=postgres;Password=ci-only-password;Pooling=false;"
+        run: >-
+          dotnet test tests/ConvenienceStore.Web.Tests/ConvenienceStore.Web.Tests.csproj
+          -c Release --no-build --filter "Category=BrowserE2E"
+          --results-directory artifacts/e2e --logger "trx;LogFileName=e2e.trx"
+      - name: Upload kết quả, ảnh hóa đơn, trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-pos-${{ github.run_id }}
+          path: artifacts/**
+          retention-days: 7

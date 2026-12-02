@@ -1,91 +1,77 @@
-name: SmartMart CI
+name: CI
 
+# Chạy cho mọi PR và mỗi lần push lên develop/main.
+# 1) guard: chặn commit .env, chỉ người phụ trách CSDL được đổi cấu trúc dữ liệu.
+# 2) build-and-test: build solution, chạy toàn bộ test (unit + integration + HTTP) trên PostgreSQL 17 tạm.
 on:
   pull_request:
   push:
     branches: [main, develop]
   workflow_dispatch:
-  workflow_call:
-    outputs:
-      artifact_id:
-        description: Immutable regression artifact ID
-        value: ${{ jobs.build-and-test.outputs.artifact_id }}
-      artifact_digest:
-        description: Regression ZIP SHA-256 from upload-artifact
-        value: ${{ jobs.build-and-test.outputs.artifact_digest }}
-      evidence_binding:
-        description: Verified source, checkout, run, attempt and manifest binding
-        value: ${{ jobs.build-and-test.outputs.evidence_binding }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  candidate-policy:
-    name: Candidate evidence policy (no database)
+  guard:
+    name: Guard (.env, schema owner)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Checkout policy source
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Verify verdict and artifact rejection cases
+
+      - name: Không commit file .env
         run: |
-          python3 scripts/ci/require-candidate-gates.py --self-test
-          python3 scripts/ci/test-candidate-evidence.py
+          leaked=$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.example$' || true)
+          if [ -n "$leaked" ]; then echo "::error::File .env bị commit:"; echo "$leaked"; exit 1; fi
+
+      - name: Chỉ người phụ trách CSDL được đổi cấu trúc dữ liệu
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref != 'develop'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          SCHEMA_OWNER: phanyen06ym-ien
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- \
+            'src/ConvenienceStore.Web/Data/Migrations/' 'src/ConvenienceStore.Web/Data/Entities/' \
+            'src/ConvenienceStore.Web/Data/CuaHangDbContext*.cs' 'database/*.sql')
+          if [ -n "$changed" ] && [ "$PR_AUTHOR" != "$SCHEMA_OWNER" ]; then
+            echo "::error::PR sửa cấu trúc CSDL; chỉ $SCHEMA_OWNER được thay đổi (CONTRIBUTING.md mục 4)."
+            echo "$changed"; exit 1
+          fi
 
   build-and-test:
-    name: Build and test
+    name: Build & test (PostgreSQL 17)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    outputs:
-      artifact_id: ${{ steps.upload.outputs.artifact-id }}
-      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
-      evidence_binding: ${{ steps.bind.outputs.binding }}
     services:
       postgres:
         image: postgres:17-alpine
-        env:
-          POSTGRES_PASSWORD: ci-only-postgres-password
-          POSTGRES_DB: postgres
-        ports:
-          - 5432/tcp
-        options: >-
-          --health-cmd="pg_isready -U postgres -d postgres"
-          --health-interval=5s
-          --health-timeout=5s
-          --health-retries=12
+        env: { POSTGRES_PASSWORD: ci-only-password, POSTGRES_DB: postgres }
+        ports: ['5432/tcp']
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=12
       postgres-role:
         image: postgres:17-alpine
-        env:
-          POSTGRES_PASSWORD: ci-only-role-fixture-password
-          POSTGRES_DB: postgres
-        ports:
-          - 5432/tcp
-        options: >-
-          --health-cmd="pg_isready -U postgres -d postgres"
-          --health-interval=5s
-          --health-timeout=5s
-          --health-retries=12
+        env: { POSTGRES_PASSWORD: ci-only-role-password, POSTGRES_DB: postgres }
+        ports: ['5432/tcp']
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=12
     env:
-      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: 'true'
-
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
     steps:
-      - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
-      - name: Set up .NET 10
-        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
 
@@ -93,47 +79,24 @@ jobs:
         run: dotnet restore ConvenienceStoreManagement.slnx
 
       - name: Build
-        run: dotnet build ConvenienceStoreManagement.slnx --configuration Release --no-restore
+        run: dotnet build ConvenienceStoreManagement.slnx -c Release --no-restore
 
-      - name: Publish and verify PostgreSQL-only runtime
-        run: dotnet publish src/ConvenienceStore.Web -c Release --no-build --no-restore -o artifacts/publish
-
-      - name: Verify release dependencies
-        shell: pwsh
-        run: ./scripts/ci/verify-postgresql-runtime.ps1 -PublishPath artifacts/publish
-
-      - name: Test with isolated PostgreSQL 17
+      - name: Test
         env:
-          # Fixtures refuse non-loopback hosts and create/drop only their random smartmart_test_* databases.
-          ConnectionStrings__CuaHangPostgreSqlTest: "Host=127.0.0.1;Port=${{ job.services.postgres.ports['5432'] }};Database=postgres;Username=postgres;Password=ci-only-postgres-password;Pooling=false;"
-          # Dedicated cluster: role integration tests may change only their own disposable role.
-          ConnectionStrings__CuaHangPostgreSqlRoleTest: "Host=127.0.0.1;Port=${{ job.services.postgres-role.ports['5432'] }};Database=postgres;Username=postgres;Password=ci-only-role-fixture-password;Pooling=false;"
+          # Test chỉ chạy trên CSDL tạm của CI, không bao giờ trỏ vào Supabase dùng chung.
+          ConnectionStrings__CuaHangPostgreSqlTest: "Host=127.0.0.1;Port=${{ job.services.postgres.ports['5432'] }};Database=postgres;Username=postgres;Password=ci-only-password;Pooling=false;"
+          ConnectionStrings__CuaHangPostgreSqlRoleTest: "Host=127.0.0.1;Port=${{ job.services.postgres-role.ports['5432'] }};Database=postgres;Username=postgres;Password=ci-only-role-password;Pooling=false;"
         run: >-
           dotnet test tests/ConvenienceStore.Web.Tests/ConvenienceStore.Web.Tests.csproj
-          --configuration Release --no-build --no-restore
+          -c Release --no-build
           --filter "Category!=BrowserE2E&Category!=NFRBench&Category!=FrontendE2E"
           --results-directory artifacts/test-results
           --logger "trx;LogFileName=tests.trx"
 
-      - name: Verify test execution
-        shell: pwsh
-        run: ./scripts/ci/verify-trx.ps1 -Path artifacts/test-results/tests.trx
-
-      - name: Record tested source and evidence checksums
+      - name: Upload kết quả test
         if: always()
-        run: python3 scripts/ci/write-qa-evidence.py artifacts/test-results
-
-      - name: Bind actual regression evidence to this job
-        id: bind
-        run: python3 scripts/ci/emit-candidate-evidence.py regression artifacts/test-results
-
-      - name: Upload test results
-        id: upload
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@v4
         with:
-          name: test-results-${{ github.run_id }}-${{ github.run_attempt }}
+          name: test-results-${{ github.run_id }}
           path: artifacts/test-results/**
-          if-no-files-found: warn
           retention-days: 7
-

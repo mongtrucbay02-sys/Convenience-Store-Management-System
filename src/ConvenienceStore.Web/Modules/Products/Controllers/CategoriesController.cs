@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace ConvenienceStore.Web.Modules.Products.Controllers;
 
 /// <summary>Trang quản lý danh mục (Razor MVC) cho SP-07 → SP-09.</summary>
+[Authorize(Policy = MaQuyen.SanPhamXem)] // mức tối thiểu; action ghi/đổi giá yêu cầu thêm quyền riêng
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class CategoriesController(
     ICategoryService categories,
@@ -22,7 +23,7 @@ public sealed class CategoriesController(
 
     // ---------- SP-07: danh sách ----------
 
-    [HttpGet("/Categories"), Authorize(Policy = MaQuyen.SanPhamXem)]
+    [HttpGet("/Categories")]
     public async Task<IActionResult> Index([FromQuery] CategoryListQuery query, CancellationToken ct)
     {
         if (User.DangPhaiDoiMatKhau()) return Forbid();

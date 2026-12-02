@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace ConvenienceStore.Web.Modules.Products.Controllers;
 
 /// <summary>REST API danh mục (SP-07 xem, SP-08 thêm/sửa, SP-09 xóa/ẩn), tài nguyên <c>/api/v1/categories</c>.</summary>
+[Authorize(Policy = MaQuyen.SanPhamXem)] // mức tối thiểu; action ghi/đổi giá yêu cầu thêm quyền riêng
 [ApiController]
 [Route("api/v1/categories")]
 [Tags("SP")]
@@ -19,7 +20,7 @@ public sealed class CategoriesApiController(
 {
     // ---------- SP-07 ----------
 
-    [HttpGet, Authorize(Policy = MaQuyen.SanPhamXem)]
+    [HttpGet]
     public async Task<ActionResult<PagedResultDto<CategoryListItemDto>>> GetCategories(
         [FromQuery] CategoryListQuery query, CancellationToken cancellationToken)
     {

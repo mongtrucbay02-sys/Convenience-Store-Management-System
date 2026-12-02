@@ -13,6 +13,7 @@ namespace ConvenienceStore.Web.Modules.Products.Controllers;
 /// Trang quản lý sản phẩm (Razor MVC) cho SP-01 → SP-06.
 /// Dùng chung service với <see cref="ProductsApiController"/>; chỉ khác ở cách trả kết quả (View thay vì JSON).
 /// </summary>
+[Authorize(Policy = MaQuyen.SanPhamXem)] // mức tối thiểu; action ghi/đổi giá yêu cầu thêm quyền riêng
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class ProductsController(
     ProductReadService reader,
@@ -29,7 +30,7 @@ public sealed class ProductsController(
 
     // ---------- SP-01: danh sách ----------
 
-    [HttpGet("/Products"), Authorize(Policy = MaQuyen.SanPhamXem)]
+    [HttpGet("/Products")]
     public async Task<IActionResult> Index([FromQuery] ProductListQuery query, CancellationToken ct)
     {
         if (User.DangPhaiDoiMatKhau()) return Forbid();
@@ -52,7 +53,7 @@ public sealed class ProductsController(
 
     // ---------- SP-02: chi tiết, bảng giá ----------
 
-    [HttpGet("/Products/{id}"), Authorize(Policy = MaQuyen.SanPhamXem)]
+    [HttpGet("/Products/{id}")]
     public async Task<IActionResult> Details(long id, CancellationToken ct)
     {
         if (User.DangPhaiDoiMatKhau()) return Forbid();
@@ -66,7 +67,7 @@ public sealed class ProductsController(
         return View(ViewRoot + "Details.cshtml");
     }
 
-    [HttpGet("/Products/{id}/Prices"), Authorize(Policy = MaQuyen.SanPhamXem)]
+    [HttpGet("/Products/{id}/Prices")]
     public async Task<IActionResult> Prices(long id, [FromQuery] ProductPricesQuery query, CancellationToken ct)
     {
         if (User.DangPhaiDoiMatKhau()) return Forbid();

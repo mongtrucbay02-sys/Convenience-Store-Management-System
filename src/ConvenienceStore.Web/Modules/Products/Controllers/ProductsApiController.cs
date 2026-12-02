@@ -12,6 +12,7 @@ namespace ConvenienceStore.Web.Modules.Products.Controllers;
 /// Mỗi action khai báo quyền riêng: xem (SanPhamXem), sửa (SanPhamSua), giá & vòng đời (SanPhamGiaDanhMuc).
 /// Controller chỉ nhận/trả HTTP; toàn bộ quy tắc nghiệp vụ nằm ở các service.
 /// </summary>
+[Authorize(Policy = MaQuyen.SanPhamXem)] // mức tối thiểu; action ghi/đổi giá yêu cầu thêm quyền riêng
 [ApiController]
 [Route("api/v1/products")]
 [Tags("SP")]
@@ -27,7 +28,7 @@ public sealed class ProductsApiController(
 {
     // ---------- SP-01: danh sách, tìm kiếm, lọc ----------
 
-    [HttpGet, Authorize(Policy = MaQuyen.SanPhamXem)]
+    [HttpGet]
     public async Task<IActionResult> List([FromQuery] ProductListQuery query, CancellationToken ct)
     {
         ValidateKeys(Request.Query.Keys);
@@ -44,11 +45,11 @@ public sealed class ProductsApiController(
 
     // ---------- SP-02: chi tiết & lịch sử giá ----------
 
-    [HttpGet("{id}"), Authorize(Policy = MaQuyen.SanPhamXem)]
+    [HttpGet("{id}")]
     public async Task<IActionResult> Get(long id, CancellationToken ct) =>
         Ok(await details.FindAsync(id, User.LayMaVaiTro(), ct));
 
-    [HttpGet("{id}/prices"), Authorize(Policy = MaQuyen.SanPhamXem)]
+    [HttpGet("{id}/prices")]
     public async Task<IActionResult> Prices(long id, [FromQuery] ProductPricesQuery query, CancellationToken ct)
     {
         if (Request.Query.Keys.Any(x => !new[] { "page", "size", "daLenLich" }.Contains(x, StringComparer.OrdinalIgnoreCase)))

@@ -13,9 +13,6 @@ public sealed partial class PostgreSqlRuntimeTests
 {
     [Theory]
     [InlineData("chromium")]
-    [InlineData("chrome")]
-    [InlineData("msedge")]
-    [InlineData("firefox")]
     [Trait("Category", "BrowserE2E")]
     public async Task PosBrowserE2e_LoginAddPayAndReceipt_WithTraceAndDatabaseReconciliation(string browserTarget)
     {

@@ -3,7 +3,7 @@
 Soạn 28/11/2026 · #1 Phạm Gia Thăng (phụ trách SRS, use case). Trả lời QA-02 và QA-04 trong review PR #304.
 
 **Nguồn:**
-- **SRS chính thức** v1.0.3, mục 3.2 (bảng MoSCoW) và mục 5 (NFR). Bản Word ở PR #301: `docs/srs/SRS_ban-cuoi_du-thao_30-11-2026.docx`.
+- **SRS chính thức** v1.0.3, mục 3.2 (bảng MoSCoW) và mục 5 (NFR). Bản Word ở PR #301: `docs/srs/SRS_ban-cuoi_du-thao_02-12-2026.docx`.
 - Test lấy từ lượt CI tại `develop` `b3159dd` ngày 29/11: **904/904** (run 46219441132) và E2E Chromium 1/1 (run 46219441163). Lượt cũ: 877/877 tại `cc20336` (27/11).
 
 > Các tệp `requirements-traceability.md`, `acceptance-criteria.md`, `non-functional-requirements.md`, `moscow-priority.md`, `srs.md` trong thư mục này mang nhãn **SIMULATED**. Đó là bản giả lập giai đoạn 1–3, **không phải SRS chính thức**: mã NFR-02, NFR-03… và nhãn POS-08, NH-03 ở đó khác nghĩa với SRS. Kiểm thử và báo cáo cuối dùng mã ở tệp này.
@@ -48,12 +48,12 @@ Cách đọc (sửa 28/11 theo SRS-R04):
 | 27 | BC-03 Doanh thu theo sản phẩm, bán chạy | #106 | `OperationalReportsServiceTests`; `ReportSnapshotPostgreSqlTests` (6) | Unit, tích hợp PG | CI tổng PASS; test riêng chưa đối chiếu TRX | |
 
 **Tổng hợp:**
-- **27/27** use case Must có test tự động liên quan (#4 bổ sung NH-02, POS-02, KHO-01, NH-04 ngày 28/11), **CI tổng thể đạt 904/904** tại `b3159dd`; chưa kiểm từng test result theo ma trận; POS-07 có thêm E2E Chromium 1/1. Đây là kết quả test tự động, chưa phải nghiệm thu.
+- **27/27** use case Must có test tự động liên quan (#4 bổ sung NH-02, POS-02, KHO-01, NH-04 ngày 28/11), **CI tổng thể đạt 904/904** tại `b3159dd` và **979/979** tại `94e59cf` (02/12); chưa kiểm từng test result theo ma trận; POS-07 có thêm E2E Chromium 1/1. Đây là kết quả test tự động: **27/27 SOURCE-MAPPED, không đồng nghĩa ACCEPTED** – chưa xác minh từng TRX, actor và tiêu chí; CI tổng không suy ra từng use case đạt.
 - Cả 27 issue đều đã đóng.
 
 ## 1a. Truy vết tiêu chí trọng yếu đến phương thức test (SRS-R12)
 
-Baseline source: `b3159dd817cd17b0a67c9f93a713def62429344a`. Các phương thức dưới đây được đối chiếu tên khai báo test trong source tại baseline; mô tả tiêu chí là tóm tắt hành vi cần kiểm tra, **không phải trích nguyên văn hoặc thay thế các bước/E… trong Word SRS**. Cột vai trò là actor nghiệp vụ dự kiến theo phạm vi, không mặc nhiên chứng minh test đã kiểm đủ mọi role. SOURCE-MAPPED = tìm thấy phương thức liên quan trong source; chưa kiểm từng kết quả TRX hoặc đầy đủ assertion/tiêu chí SRS. Loại test là nhóm tham khảo theo lớp/fixture; không suy ra effective ACL Supabase.
+Baseline source: `b3159dd817cd17b0a67c9f93a713def62429344a`; kiểm lại ngày 02/12 tại `94e59cf`: cả 61 phương thức trong bảng vẫn tồn tại (SRS-R22). Các phương thức dưới đây được đối chiếu tên khai báo test trong source; mô tả tiêu chí là tóm tắt hành vi cần kiểm tra, **không phải trích nguyên văn hoặc thay thế các bước/E… trong Word SRS**. Cột vai trò là actor nghiệp vụ dự kiến theo phạm vi, không mặc nhiên chứng minh test đã kiểm đủ mọi role. SOURCE-MAPPED = tìm thấy phương thức liên quan trong source; chưa kiểm từng kết quả TRX hoặc đầy đủ assertion/tiêu chí SRS. Loại test là nhóm tham khảo theo lớp/fixture; không suy ra effective ACL Supabase.
 
 | Use case | Issue | Actor nghiệp vụ | Tiêu chí trọng yếu/ngoại lệ liên quan | Phương thức test đầy đủ (lớp.method) | Nhóm test | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -155,4 +155,4 @@ Nguồn: [nfr-verification.md tại develop b3159dd](https://github.com/mongtruc
 
 Các nhóm NFR khác trong SRS mục 5: bảo mật NFR-BM-01 → 09, toàn vẹn NFR-TV-01 → 08, tính toán NFR-TT-01 → 04, dễ dùng NFR-SD, tương thích NFR-TC, bảo trì NFR-BT, giới hạn NFR-GH, pháp lý NFR-PL. #4 lấy đúng các mã này thay cho NFR-02 → NFR-07 trong `docs/06-testing/nfr-verification.md` (PR #304).
 
-**Lưu ý NFR-BM-09 (HTTPS trực tuyến):** chưa có bản triển khai web trực tuyến HTTPS. Issue #242 đang mở (reopened); #5 quyết định ngày 30/11 triển khai web để sau; NFR-BM-09 chưa được kiểm chứng hoặc nghiệm thu. HTTPS giữa trình duyệt và ứng dụng web khác với TLS `VerifyFull` giữa backend và Supabase. Đối chiếu mục C2 và NFR-BM-09 trong SRS bản cuối.
+**Lưu ý NFR-BM-09 (HTTPS trực tuyến):** chưa có bản triển khai web trực tuyến HTTPS. Issue #242 đang mở (reopened); #5 quyết định chính thức ngày 30/11 tại [#257](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7284174177): hoãn sang sau buổi bảo vệ 04/12; NFR-BM-09 chưa được kiểm chứng hoặc nghiệm thu. HTTPS giữa trình duyệt và ứng dụng web khác với TLS `VerifyFull` giữa backend và Supabase. Đối chiếu mục C2 và NFR-BM-09 trong SRS bản cuối.

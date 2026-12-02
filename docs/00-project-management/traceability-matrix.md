@@ -9,7 +9,7 @@ Mỗi dòng là một chức năng/yêu cầu. Điền đường dẫn tương �
 |---|---|---|---|---|---|---|---|---|---|
 | SP-01…SP-09 | Sản phẩm / Danh mục | | | | `04-system-design/database/product-purchase/` | `src/ConvenienceStore.Web/Modules/Products/` | | | |
 | NH-01…NH-09 | Nhập hàng / Nhà cung cấp | | | | `04-system-design/database/product-purchase/` | | | | |
-| POS-01…POS-04 | Bán hàng tại quầy | | | | `04-system-design/api/pos-dt.openapi.yaml`, `04-system-design/api/PHOI_HOP_AUTH_POS03_POS04.md` | `src/ConvenienceStore.Web/Controllers/PosController.cs` | | | |
+| POS-01…POS-04 | Bán hàng tại quầy | | | | `04-system-design/api/pos-dt.openapi.yaml`, `04-system-design/api/PHOI_HOP_AUTH_POS03_POS04.md` | `src/ConvenienceStore.Web/Modules/Pos/Controllers/PosController.cs` | | | |
 | DT-01…DT-08 | Đổi trả | | | | `04-system-design/api/returns.md`, `04-system-design/database/invoice-returns/` | `src/ConvenienceStore.Web/Controllers/ReturnsController.cs` | | | |
 | KM-01…KM-04 | Khuyến mãi | | | | `04-system-design/api/openapi-report-customer-promotion.yaml` | `src/ConvenienceStore.Web/Modules/Promotions/` | `tests/ConvenienceStore.Web.Tests/PromotionServiceTests.cs`, `PromotionManagementTests.cs` | | |
 | BC-01…BC-12 | Báo cáo / Dashboard | | | | `04-system-design/api/openapi-report-customer-promotion.yaml` | `src/ConvenienceStore.Web/Modules/Reports/` | `tests/ConvenienceStore.Web.Tests/DashboardServiceTests.cs`, `OperationalReportsServiceTests.cs`, `ReportExcelExporterTests.cs` | | |

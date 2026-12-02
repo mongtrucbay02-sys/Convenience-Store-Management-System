@@ -5,7 +5,7 @@
 | Người duyệt | #1 Phạm Gia Thăng (người duyệt CSDL theo Kế hoạch v3 mục 1.4) |
 | Ngày rà | 23/11/2026 |
 | Phạm vi | PR #232 (`fix/integrate-main-develop-20261122` → `develop`, #5 Trung) và PR #270 (sửa lỗi review, nhắm vào nhánh của #232) |
-| Tiêu chí | 5 tiêu chí trong `docs/quan-ly/nhat-ky-duyet-thay-doi-csdl.md` |
+| Tiêu chí | 5 tiêu chí trong `docs/00-project-management/decisions/nhat-ky-duyet-thay-doi-csdl.md` |
 | Trạng thái | Kết luận đề xuất "duyệt có điều kiện"; điều kiện X3, X4 đang chờ nhóm xác nhận ở issue #257 (hạn 25/11). X5 thay bằng ADR-003 (chuyển sang PostgreSQL/Supabase, chốt 23/11) – xem mục 6 |
 
 ## 1. Migration trong phạm vi

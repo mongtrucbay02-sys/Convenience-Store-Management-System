@@ -98,7 +98,7 @@ HTTPS website (NFR-BM-09 theo crosswalk nguồn) khác PostgreSQL TLS `VerifyFul
 
 ## 5. Tương thích NFR-TC — tiêu chí chính thức và phép kiểm tra
 
-Nguồn trực tiếp: mục 5 trong [SRS dự thảo 29/11 tại PR #301, SHA ecc72e4](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx), tiêu chí TC giữ nguyên từ v1.0.3. SRS vẫn là bản đề nghị đang review; cần phân biệt nội dung “đã chốt” trong tài liệu với phê duyệt bản cuối của nhóm.
+Nguồn trực tiếp: mục 5 trong [SRS dự thảo 29/11 tại PR #301, SHA ecc72e4](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/03-requirements/srs-final/SRS_ban-cuoi_du-thao_29-11-2026.docx), tiêu chí TC giữ nguyên từ v1.0.3. SRS vẫn là bản đề nghị đang review; cần phân biệt nội dung “đã chốt” trong tài liệu với phê duyệt bản cuối của nhóm.
 
 | Mã | Yêu cầu nguồn | Cách kiểm tra và evidence | Trạng thái nghiệm thu |
 |---|---|---|---|

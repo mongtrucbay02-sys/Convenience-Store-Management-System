@@ -1,6 +1,6 @@
 # Chương 3. Phân tích và thiết kế hệ thống (bản nháp)
 
-> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
+> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/04-system-design/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
 
 Bản nháp cho báo cáo cuối kỳ (T7-01, issue #170). Người viết: #1 Phạm Gia Thăng, 02/11/2026. Các thành viên bổ sung phần của mình ở chỗ ghi **[Bổ sung – tên]**. Số liệu lấy từ SRS v1.0.3, Đặc tả Use Case 18/10, Bảng MoSCoW 13/10, ERD v1 và repo ngày 02/11/2026.
 
@@ -51,7 +51,7 @@ Chín yêu cầu phi chức năng đã chốt thuộc 5 nhóm: hiệu năng (NFR
 
 Sơ đồ use case tổng quan và sơ đồ của từng module nằm trong SRS mục 3.3 và 3.4–3.12. **[Bổ sung – #1]** chèn sơ đồ tổng quan và sơ đồ module Bán hàng làm ví dụ.
 
-Năm luồng chính được vẽ thêm sơ đồ hoạt động (tài liệu "Activity Diagram 5 luồng chính"): đăng nhập, nhập hàng, bán hàng tại quầy, kiểm kê và điều chỉnh tồn, trả hàng. Luồng hoàn tất đơn POS-07 có sơ đồ tuần tự trong `docs/diagrams/pos/POS-07-sequence.md`.
+Năm luồng chính được vẽ thêm sơ đồ hoạt động (tài liệu "Activity Diagram 5 luồng chính"): đăng nhập, nhập hàng, bán hàng tại quầy, kiểm kê và điều chỉnh tồn, trả hàng. Luồng hoàn tất đơn POS-07 có sơ đồ tuần tự trong `docs/04-system-design/sequences/pos/POS-07-sequence.md`.
 
 ## 3.3. Thiết kế kiến trúc
 

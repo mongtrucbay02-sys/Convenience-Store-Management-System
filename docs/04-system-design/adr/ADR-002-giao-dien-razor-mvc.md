@@ -7,7 +7,7 @@
 | **Ngày** | 22/11/2026 |
 | **Người soạn** | #1 Phạm Gia Thăng |
 | **Thay thế** | ADR-001 mục 2 (dòng "Giao diện", "Biểu đồ") và mục 3.4 |
-| **Liên quan** | `docs/srs/SRS_v1.2_danh-sach-thay-doi.md` mục C1 và mục 3 (vấn đề mở 3); issue #11; PR #119 |
+| **Liên quan** | `docs/03-requirements/srs-final/SRS_v1.2_danh-sach-thay-doi.md` mục C1 và mục 3 (vấn đề mở 3); issue #11; PR #119 |
 
 ## 1. Bối cảnh
 

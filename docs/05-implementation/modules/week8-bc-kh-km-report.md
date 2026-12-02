@@ -12,7 +12,7 @@ Controller kiểm tra quyền máy chủ bằng AUTH của repo. Trang quản l�
 |---|---|
 | `Modules/Customers` | Tìm/thêm/sửa, lịch sử, ẩn/xóa và điều chỉnh điểm; `CustomerPoints` là cổng ghi điểm dùng chung cho POS/DT |
 | `Modules/Promotions` | Quản lý KM-01..04 hiện có; tuần 8 bổ sung `PromotionUsageStore`, lịch sử và xóa có bảo vệ tham chiếu |
-| `Modules/Reports` | Dashboard và khung kỳ/bộ lọc/detail/Excel; `WeekEightReportsService`, nguồn PostgreSQL và BC-09..11 |
+| `Modules/Reports` | Dashboard và khung kỳ/bộ lọc/detail/Excel; `CustomerReportsService`, nguồn PostgreSQL và BC-09..11 |
 | Bản sao giao dịch | Dòng hóa đơn lưu tên, giá, giảm và giá vốn; lịch sử điểm bất biến; báo cáo không lấy giá hiện tại để tính lại giao dịch cũ |
 
 ## 2. Thiết kế dữ liệu và luồng chính

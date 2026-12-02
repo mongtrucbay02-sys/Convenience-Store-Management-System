@@ -1,6 +1,6 @@
 # SRS v1.2: danh sách thay đổi so với v1.0.3 (T7-01)
 
-> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
+> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/04-system-design/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
 
 | | |
 | --- | --- |
@@ -53,9 +53,9 @@ Tài liệu đó liệt kê 42 mục do #1 điền thay và chờ người phụ
 ## 5. Việc còn lại để ra SRS v1.2
 
 1. #1 sửa tệp Word theo mục 1–3, đổi số phiên bản thành 1.2 và thêm dòng lịch sử phiên bản.
-2. Viết ADR-002 (C1) và đưa vào `docs/adr/`.
+2. Viết ADR-002 (C1) và đưa vào `docs/04-system-design/adr/`.
 3. #3, #5 xác nhận C4, C6 và mục 2 trên PR này.
-4. Xuất SRS v1.2 sang PDF, đưa vào `docs/srs/` qua PR.
+4. Xuất SRS v1.2 sang PDF, đưa vào `docs/03-requirements/srs-final/` qua PR.
 
 ## Bổ sung ngày 23/11/2026 — chờ duyệt
 

@@ -12,7 +12,7 @@
 | OD-06 | Trạng thái chuyển khoản xác minh bởi ai và phương pháp nào? | PS-05 | POS/BC; không mặc định API ngân hàng | OPEN |
 | OD-07 | Quyền thao tác khi người kiêm nhiều vai trò, retention audit? | FR-13 | Auth/security | PENDING |
 | OD-08 | Thiết bị, Internet, tốc độ, locale/timezone, ngân sách? | NFR-01…10 | Target/NFR | UNKNOWN |
-| OD-09 | Đưa vào/đối chiếu SRS v1.0.1, 81 UC v1.1, MoSCoW, NFR gốc ngoài repo? Lưu ý: nhánh `develop` đã có `docs/srs/SRS_v1.2_danh-sach-thay-doi.md` (thay đổi từ SRS v1.0.3 lên v1.2) và `docs/dac-ta/T6-02_ra-soat-dac-ta-KH-KM-DT.md` — cần xác định phiên bản SRS hiện hành (v1.0.1, v1.0.3 hay v1.2) | docs/03 README trước; nhánh `develop` | Tránh trùng mã/yêu cầu, lệch phiên bản | OPEN |
+| OD-09 | Đưa vào/đối chiếu SRS v1.0.1, 81 UC v1.1, MoSCoW, NFR gốc ngoài repo? Lưu ý: nhánh `develop` đã có `docs/03-requirements/srs-final/SRS_v1.2_danh-sach-thay-doi.md` (thay đổi từ SRS v1.0.3 lên v1.2) và `docs/dac-ta/T6-02_ra-soat-dac-ta-KH-KM-DT.md` — cần xác định phiên bản SRS hiện hành (v1.0.1, v1.0.3 hay v1.2) | docs/03 README trước; nhánh `develop` | Tránh trùng mã/yêu cầu, lệch phiên bản | OPEN |
 | OD-10 | KH/KM/DT trong repo có requirement source/decision nào? | 02/feature-candidates | Scope change | OPEN |
 
 Khi quyết định: ghi người, ngày, evidence và PR; **không đánh Approved** từ suy luận hay từ việc code tồn tại.

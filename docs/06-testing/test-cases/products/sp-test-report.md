@@ -1,6 +1,6 @@
 # SP module test report
 
-> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
+> **Tài liệu lịch sử.** Nội dung ghi lại thời điểm hệ thống còn dùng MySQL (trước 24/11/2026). Từ PR #286 ứng dụng chạy PostgreSQL 17 (`docs/04-system-design/adr/ADR-003-chuyen-csdl-postgresql-supabase.md`); số liệu test, kiểu dữ liệu và câu lệnh MySQL trong tệp này không áp dụng cho bản hiện tại. *(Bổ sung 30/11/2026, F302-R03)* Ghi chú này chỉ áp dụng cho **kết quả chạy và chi tiết schema MySQL**. Yêu cầu nghiệp vụ và ca kiểm thử trong tệp vẫn có thể còn hiệu lực; muốn dùng làm bằng chứng phải chạy lại trên PostgreSQL 17. Phần nào trong tệp đã có bằng chứng PostgreSQL thì ghi rõ commit/run tại phần đó.
 
 Tested source worktree at `06f70abceb7a9991537b98bcda6eb8219bf46edc`; manifest in evidence/final/source-manifest.json. Target baseline develop `babfe1edae507e5d94a95c422a76ffa344a23c00`, initial executable SP-07 tree `86fa911`. Current fetched develop `a024757b73e696b5f4285f070c642db0c3a467cd`. Isolation B only; original dirty worktrees/NH work preserved. Local commits only; no push/PR/merge/issue closure.
 
@@ -45,7 +45,7 @@ Commit `86fa91117f1233ddc31e8c8f9af07176cce05a89` — feat(sp-07): complete cate
 Production files:
 
 - [src/ConvenienceStore.Web/Modules/Products/Controllers/CategoriesController.cs](../../../../src/ConvenienceStore.Web/Modules/Products/Controllers/CategoriesController.cs)
-- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoryPagesController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoriesController.cs
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/CategoryListItemDto.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/CategoryListItemDto.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/CategoryListQuery.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/CategoryListQuery.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/PagedResultDto.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/PagedResultDto.cs)
@@ -66,8 +66,8 @@ Commit `1a9d32b9be469a97d29f350021a883738d6aff78` — feat(sp-08): implement cat
 
 Production files:
 
-- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoryEditorController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoryMutationsController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoriesController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoriesApiController.cs
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/CategoryMutationDtos.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/CategoryMutationDtos.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DangKyModuleProducts.cs](../../../../src/ConvenienceStore.Web/Modules/Products/ProductsModule.cs)
 - [src/ConvenienceStore.Web/Modules/Products/Models/CategoryEditModel.cs](../../../../src/ConvenienceStore.Web/Modules/Products/Models/CategoryEditModel.cs)
@@ -85,8 +85,8 @@ Commit `438c2c342e03e2a9c7600c6beb37d256c8a1206d` — feat(sp-01): implement pro
 
 Production files:
 
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductListController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductPagesController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsApiController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsController.cs
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/ProductListItemDto.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/ProductListItemDto.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/ProductListQuery.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/ProductListQuery.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DangKyModuleProducts.cs](../../../../src/ConvenienceStore.Web/Modules/Products/ProductsModule.cs)
@@ -104,9 +104,9 @@ Commit `bac65e8a7bda0c47c077209b08d8f4f00cf473d4` — feat(sp-02): implement pro
 
 Production files:
 
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductDetailsController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductDetailsPageController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductPricePagesController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsApiController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsController.cs
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/ProductDetailsDto.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/ProductDetailsDto.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/ProductListItemDto.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/ProductListItemDto.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DangKyModuleProducts.cs](../../../../src/ConvenienceStore.Web/Modules/Products/ProductsModule.cs)
@@ -125,9 +125,9 @@ Commit `5831f2aab04ca45c200166c1055c6bdfff3fcb29` — wip(sp-03): preserve stand
 
 Production files:
 
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductCreationController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductCreationPageController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductImagesController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsApiController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsApiController.cs
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/ProductCreateDto.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/ProductCreateDto.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DangKyModuleProducts.cs](../../../../src/ConvenienceStore.Web/Modules/Products/ProductsModule.cs)
 - [src/ConvenienceStore.Web/Modules/Products/Models/ProductCreateModel.cs](../../../../src/ConvenienceStore.Web/Modules/Products/Models/ProductCreateModel.cs)
@@ -148,8 +148,8 @@ Commit `e910d262f8674310c1f4b1955f8fc0a87ce39239` — feat(sp-04): implement pro
 
 Production files:
 
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductEditingController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductEditingPageController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsApiController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsController.cs
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/ProductEditDto.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/ProductEditDto.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DangKyModuleProducts.cs](../../../../src/ConvenienceStore.Web/Modules/Products/ProductsModule.cs)
 - [src/ConvenienceStore.Web/Modules/Products/Models/ProductEditModel.cs](../../../../src/ConvenienceStore.Web/Modules/Products/Models/ProductEditModel.cs)
@@ -167,8 +167,8 @@ Commit `628aed5c56017b16b693464406357fcdb9ce8d2e` — feat(sp-05): implement pri
 
 Production files:
 
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductPricingController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductPricingPageController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsApiController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsController.cs
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/ProductPricingDtos.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/ProductPricingDtos.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DangKyModuleProducts.cs](../../../../src/ConvenienceStore.Web/Modules/Products/ProductsModule.cs)
 - [src/ConvenienceStore.Web/Modules/Products/Models/ProductPriceModel.cs](../../../../src/ConvenienceStore.Web/Modules/Products/Models/ProductPriceModel.cs)
@@ -179,7 +179,7 @@ Production files:
 - [src/ConvenienceStore.Web/Modules/Products/Views/Management/Details.cshtml](../../../../src/ConvenienceStore.Web/Modules/Products/Views/Management/Details.cshtml)
 - [src/ConvenienceStore.Web/Modules/Products/Views/Management/Price.cshtml](../../../../src/ConvenienceStore.Web/Modules/Products/Views/Management/Price.cshtml)
 - [src/ConvenienceStore.Web/Modules/Products/Views/Management/Prices.cshtml](../../../../src/ConvenienceStore.Web/Modules/Products/Views/Management/Prices.cshtml)
-- src/ConvenienceStore.Web/Services/Pos/MySqlPosCatalog.cs
+- src/ConvenienceStore.Web/Modules/Pos/Services/MySqlPosCatalog.cs
 
 Executed cases and exact scenarios: [SP-05](sp-05-test-cases.md).
 
@@ -189,8 +189,8 @@ Commit `27e4b7c45cffcf70bbbdf62ed1020a1fc42ae79b` — feat(sp-06): implement gua
 
 Production files:
 
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductLifecycleController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductLifecyclePageController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsApiController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/ProductsController.cs
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/ProductLifecycleDtos.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/ProductLifecycleDtos.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DangKyModuleProducts.cs](../../../../src/ConvenienceStore.Web/Modules/Products/ProductsModule.cs)
 - [src/ConvenienceStore.Web/Modules/Products/Services/EfProductLifecycleRepository.cs](../../../../src/ConvenienceStore.Web/Modules/Products/Services/EfProductLifecycleRepository.cs)
@@ -207,8 +207,8 @@ Commit `96e5af478d7209887c3349b5168b765e57b94c2d` — feat(sp-09): implement cat
 
 Production files:
 
-- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoryRemovalController.cs
-- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoryRemovalPageController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoriesApiController.cs
+- src/ConvenienceStore.Web/Modules/Products/Controllers/CategoriesController.cs
 - [src/ConvenienceStore.Web/Modules/Products/DTOs/CategoryRemovalResult.cs](../../../../src/ConvenienceStore.Web/Modules/Products/DTOs/CategoryRemovalResult.cs)
 - [src/ConvenienceStore.Web/Modules/Products/DangKyModuleProducts.cs](../../../../src/ConvenienceStore.Web/Modules/Products/ProductsModule.cs)
 - [src/ConvenienceStore.Web/Modules/Products/Services/CategoryRemovalService.cs](../../../../src/ConvenienceStore.Web/Modules/Products/Services/CategoryRemovalService.cs)

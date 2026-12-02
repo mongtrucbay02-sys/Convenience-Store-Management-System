@@ -17,7 +17,7 @@ Workflow qa-backup-rehearsal.yml có hai phần: synthetic stock drill và Smart
 
 ## 2. Trigger và phạm vi gate
 
-RV304-02 đã sửa path filters ở 9460e39: workflow theo dõi chính file workflow, `docs/db/schema_postgresql.sql`, `docs/db/seed_postgresql_reference.sql`, script evidence và QA reports. Run 46174016753 đã PASS với source checkout trực tiếp và provenance/checksum. Khi input đổi phải chạy lại, không tái sử dụng artifact cũ.
+RV304-02 đã sửa path filters ở 9460e39: workflow theo dõi chính file workflow, `database/schema_postgresql.sql`, `database/seed_postgresql_reference.sql`, script evidence và QA reports. Run 46174016753 đã PASS với source checkout trực tiếp và provenance/checksum. Khi input đổi phải chạy lại, không tái sử dụng artifact cũ.
 
 Quy trình hiện tại không apply EF migration/Up/Down/re-Up và không mô phỏng Supabase schema adoption. Vì vậy không gắn nhãn “migration acceptance”. Nếu sau này dùng làm migration gate, owner phải mở rộng trigger tới migration/contract liên quan và thực thi đúng chuỗi migration, catalog/ACL/role và rollback acceptance; chỉ thêm path filter là chưa đủ.
 

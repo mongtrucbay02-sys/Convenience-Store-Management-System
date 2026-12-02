@@ -8,7 +8,7 @@
 | **Người ghi** | #1 Phạm Gia Thăng |
 | **Người xác nhận** | Các thành viên ghi "Chốt" trong PR đưa ADR này vào repo |
 | **Thay thế** | ADR-001 mục 2 (dòng CSDL, triển khai), 3.3 và phần Aiven của mục 3.10; đề xuất X5 "chốt MySQL 8.4" ở issue #257 |
-| **Liên quan** | Báo cáo kiểm kê CSDL Supabase 31 bảng của #2 Phan Hải Yến (23/11/2026); biên bản duyệt CSDL tuần 8 `docs/quan-ly/T8-02_duyet-csdl-tuan-8.md` |
+| **Liên quan** | Báo cáo kiểm kê CSDL Supabase 31 bảng của #2 Phan Hải Yến (23/11/2026); biên bản duyệt CSDL tuần 8 `docs/00-project-management/decisions/T8-02_duyet-csdl-tuan-8.md` |
 
 ## 1. Bối cảnh
 
@@ -99,7 +99,7 @@ Nếu đến hạn đóng băng tính năng (27/11) chưa đạt điều kiện 
 | 3. Ánh xạ EF | Đã chuyển sang Npgsql; trong `src/`, `tests/` không còn tham chiếu MySQL |
 | 4. SQL thô | Đã chuyển (#286, 220 tệp) |
 | 5. Kết nối Supabase | Vai trò `smartmart_backend` (RLS, không BYPASSRLS), TLS `VerifyFull` (#298, #299) |
-| 6. Điều kiện hoàn tất | CI trên PostgreSQL 17: **877/877** (lượt `cc20336`, 26/11); #1 chạy lại cục bộ 27/11 cũng 877/877. Smoke **đọc** Supabase đạt. **Ghi** dữ liệu trên Supabase và luồng demo chưa có bằng chứng (#293). Migration `PostgreSqlBaseline` duyệt bổ sung ngày 28/11 (`docs/quan-ly/T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md`); đối chiếu Supabase thật ngày 28/11: cấu trúc, trigger, policy khớp |
+| 6. Điều kiện hoàn tất | CI trên PostgreSQL 17: **877/877** (lượt `cc20336`, 26/11); #1 chạy lại cục bộ 27/11 cũng 877/877. Smoke **đọc** Supabase đạt. **Ghi** dữ liệu trên Supabase và luồng demo chưa có bằng chứng (#293). Migration `PostgreSqlBaseline` duyệt bổ sung ngày 28/11 (`docs/00-project-management/decisions/T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md`); đối chiếu Supabase thật ngày 28/11: cấu trúc, trigger, policy khớp |
 | 7. Trước demo, bảo vệ (04/12) | Còn phải làm: mở project Supabase, Admin chốt số dư mở quỹ |
 
 ### 7.1. Nguồn căn cứ CSDL theo loại (cập nhật 30/11, 02/12/2026 – F302-R04, R07, R17 → R19; đối chiếu `develop` `94e59cf`)
@@ -109,7 +109,7 @@ Mỗi nguồn dưới đây chứng minh một việc khác nhau. Không dùng n
 | Loại | Nguồn | Trạng thái | Không chứng minh |
 |---|---|---|---|
 | Quyết định kiến trúc | ADR này (#281) | Đã chấp nhận 23/11 | Đã triển khai hay nghiệm thu |
-| Migration/baseline | `20261124050401_PostgreSqlBaseline` + `PostgreSqlBaseline.sql` (#286) | Đã gộp vào `develop` 24/11. Biên bản duyệt cấu trúc 28/11 ở `docs/quan-ly/T9-…` (PR #302, chưa duyệt độc lập) | Quyền trên Supabase thật (phần `GRANT` của baseline rộng hơn); việc áp lên Supabase hiện có; phê duyệt phát hành |
+| Migration/baseline | `20261124050401_PostgreSqlBaseline` + `PostgreSqlBaseline.sql` (#286) | Đã gộp vào `develop` 24/11. Biên bản duyệt cấu trúc 28/11 ở `docs/00-project-management/decisions/T9-…` (PR #302, chưa duyệt độc lập) | Quyền trên Supabase thật (phần `GRANT` của baseline rộng hơn); việc áp lên Supabase hiện có; phê duyệt phát hành |
 | Migration tăng dần DB-05 | `20261129123820_AddBusinessCheckConstraints` (#310, đã gộp 01/12): 6 CHECK mới, có `Down()` đối ứng; xem `docs/04-system-design/database/db-05-business-check-constraints.md` | Đã gộp vào `develop`. Baseline: 31 PK + 62 FK + 21 UNIQUE + 89 CHECK = 203 ràng buộc; **TO-BE sau DB-05: 95 CHECK, 209 ràng buộc**. Giữ 31 bảng | Đã áp dụng trên Supabase Live (catalog Live chưa có 6 CHECK này) |
 | Áp dụng baseline lên Supabase hiện có (DB-06, theo review F302-R18) | Chưa có thiết kế/diễn tập được duyệt | **PENDING / HOLD.** Còn mở: lịch sử migration EF trên Supabase, quyền thực tế (effective ACL), chủ sở hữu và sequence, sao lưu/khôi phục, rollback. Không chạy baseline hay `dotnet ef database update` trực tiếp lên Supabase hiện có; không dùng vai trò runtime để chạy migration/seed. Chủ CSDL (#2) thiết kế và diễn tập; #1 chỉ đồng bộ tài liệu | Bất kỳ bước áp dụng nào đã xong |
 | Ánh xạ EF | `CuaHangDbContext` + model snapshot | Khớp catalog theo test `Model_MatchesReadOnlySupabaseCatalog` | Hành vi giao tác |

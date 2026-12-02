@@ -152,7 +152,7 @@ Không điền thay tự đánh giá, thời lượng hay cam kết cá nhân c�
 
 Mốc bằng chứng: source/checkout b3159dd817cd17b0a67c9f93a713def62429344a. Trạng thái tài liệu: bản bàn giao để review, 29/11/2026. Tham chiếu [S1]–[S14] là nguồn được dẫn trong nội dung.
 
-[S1] [SRS bản cuối dự thảo29/11, PR #301, ecc72e4; mục5 kế thừa tiêu chí v1.0.3](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/srs/SRS_ban-cuoi_du-thao_29-11-2026.docx)
+[S1] [SRS bản cuối dự thảo29/11, PR #301, ecc72e4; mục5 kế thừa tiêu chí v1.0.3](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/ecc72e43b37bd02a49f1105783c2d6a07a65c26b/docs/03-requirements/srs-final/SRS_ban-cuoi_du-thao_29-11-2026.docx)
 
 [S2] [PR #304; phê duyệt của Yến và lịch sử merge](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304)
 

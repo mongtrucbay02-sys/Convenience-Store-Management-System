@@ -3,7 +3,7 @@
 Soạn 23/11/2026, cập nhật phạm vi 28/11/2026, remediation Markdown 29/11/2026, AUTH-04/C2 và Word/PDF 30/11/2026, SRS-R17 → R23 ngày 02/12/2026 · #1 Phạm Gia Thăng. Gộp mọi thay đổi đã ghi trong repo để sửa **một lần** tệp Word SRS v1.0.3 (thư mục tài liệu chung của nhóm, tuần 3) thành SRS bản cuối.
 
 Nguồn:
-- `docs/srs/SRS_v1.1_danh-sach-thay-doi.md` (PR #231) và `docs/srs/SRS_v1.2_danh-sach-thay-doi.md`.
+- `docs/03-requirements/srs-final/SRS_v1.1_danh-sach-thay-doi.md` (PR #231) và `docs/03-requirements/srs-final/SRS_v1.2_danh-sach-thay-doi.md`.
 - `docs/03-requirements/cash-promotion-change-proposal-20261123.md` (PR #232).
 - ADR-002 (PR #231) và ADR-003 (PR #281).
 - Kết quả X1 → X10 đăng ở issue #257 ngày 27/11.
@@ -61,7 +61,7 @@ Sửa ngày 28/11 theo review của #2 ở PR #301 (SRS-R01 → R10). Mục nào
 | --- | --- | --- |
 | Quyết định PostgreSQL 17/Supabase, EF Core + Npgsql | ACCEPTED — quyết định kiến trúc, không phải nghiệm thu triển khai | [ADR-003](../../04-system-design/adr/ADR-003-chuyen-csdl-postgresql-supabase.md), [#281](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/281) đã merge |
 | Runtime PostgreSQL và migration `20261124050401_PostgreSqlBaseline` | INTEGRATED — #286 đã merge vào develop; 31 bảng/3 view theo baseline và evidence hiện có | [#286](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/286) |
-| Biên bản duyệt cấu trúc theo 5 tiêu chí | DOCUMENTED / REVIEW PENDING — #1 đã lập biên bản ngày 28/11, kết luận duyệt bổ sung về cấu trúc có ghi chú; #302 OPEN/unmerged, chưa xác nhận phê duyệt độc lập. T8-02 mục 7 còn câu mâu thuẫn cần #302 đồng bộ | [Biên bản tại HEAD #302](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/6cf0f937bb4848392416d60d03a457f35fa78da2/docs/quan-ly/T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md), [#302](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/302) |
+| Biên bản duyệt cấu trúc theo 5 tiêu chí | DOCUMENTED / REVIEW PENDING — #1 đã lập biên bản ngày 28/11, kết luận duyệt bổ sung về cấu trúc có ghi chú; #302 OPEN/unmerged, chưa xác nhận phê duyệt độc lập. T8-02 mục 7 còn câu mâu thuẫn cần #302 đồng bộ | [Biên bản tại HEAD #302](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/6cf0f937bb4848392416d60d03a457f35fa78da2/docs/00-project-management/decisions/T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md), [#302](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/302) |
 | ERD/Data Dictionary, PK/FK/CHECK/trigger | Có baseline và hồ sơ đối chiếu; chốt tài liệu 31 bảng, rà constraint nghiệp vụ và đồng bộ EF migration còn cần xác nhận. Không suy ra catalog live đầy đủ từ smoke đọc | #286, #302, #293 |
 | CI PostgreSQL 17 cô lập | PASS tổng thể **979/979** tại develop `94e59cf` (02/12); 904/904 tại `b3159dd` là lịch sử; không thay thế nghiệm thu ghi bằng đúng vai trò | [Run 46729830591](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46729830591) |
 | Live smoke, mapping | Có evidence đọc 31 bảng/3 view, TLS VerifyFull, role smartmart_backend, writes=0; không phải bằng chứng ghi | [#293](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/293) |
@@ -115,7 +115,7 @@ Tham khảo: [báo cáo module tuần 8](../../05-implementation/modules/week8-b
 
 Chi tiết p50/p95/max theo đúng snapshot 5325248f và c4efad30, source SHA/run/artifact và ngưỡng nằm tại [ma trận 27 Must, mục 2](../ma-tran-truy-vet-27-must_SRS-chinh-thuc.md). #304 final HEAD 045d9f7: run 46174763297, 1/1 benchmark; #308 HEAD `cb1ed502f48042aacb64915bfeb08c283b21532f`: [run 46257583423](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/actions/runs/46257583423) SUCCESS, QA báo 1/1, 740 mẫu + 75 warm-up / 33 nhóm, chưa merge. Không gán số đo snapshot cũ cho SHA mới. Dataset 1.000 sản phẩm/10.000 hóa đơn synthetic trên PG17 cô lập (fixture login postgres), không đại diện runtime role/mạng/thiết bị staging. Theo [nfr-verification.md](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/blob/cb1ed502f48042aacb64915bfeb08c283b21532f/docs/06-testing/nfr-verification.md) và [#264](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/264), cả 5 HN vẫn NOT FINAL SRS ACCEPTANCE; Release Gate HOLD. Số liệu dẫn báo cáo QA, chưa rehash raw artifact trong lượt này.
 
-## 5. Ba điểm AUTH từ issue #5 (đã chốt 23/11, `docs/quan-ly/quyet-dinh-AUTH-01-06-09.md`, PR #271)
+## 5. Ba điểm AUTH từ issue #5 (đã chốt 23/11, `docs/00-project-management/decisions/quyet-dinh-AUTH-01-06-09.md`, PR #271)
 
 | Vấn đề | Trạng thái |
 | --- | --- |
@@ -153,4 +153,4 @@ Các thay đổi R11–R15 được thực hiện với hỗ trợ ChatGPT; đâ
 1. ~~Đọc phản hồi X1 → X10 sau 20:00 25/11~~: không có phản đối; kết quả đã đăng ở #257 ngày 27/11.
 2. ~~Chờ #5 chốt phạm vi~~: #5 chốt ngày 28/11 ở #257 – giữ NH-09, BC-09/10/11, KM-05/06; cắt DT-03, DT-06, KH-07; KH-06 tạm tắt, KH-08 khóa (chưa nghiệm thu). ~~Còn chờ AUTH-04 và C2~~: #5 quyết định chính thức 30/11 tại [#257](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257#issuecomment-7284174177) – **AUTH-04 cắt**, **C2 hoãn sang sau 04/12**. Ngày 01/12 gộp #305 (KH-08 khóa), #306 (thiết kế D5 V2), #310 (DB-05). Giữ KH-01 → 05.
 2a. Ma trận 27 use case Must, issue, test và ngưỡng NFR chính thức: `docs/03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md`.
-3. #1 sửa tệp Word theo mục 1–5 (bật theo dõi thay đổi), kèm bản PDF hiển thị các thay đổi để review: `docs/srs/SRS_ban-cuoi_du-thao_02-12-2026.docx` và `.pdf`. Sau khi #5 chốt: chấp nhận thay đổi, xuất PDF bản cuối.
+3. #1 sửa tệp Word theo mục 1–5 (bật theo dõi thay đổi), kèm bản PDF hiển thị các thay đổi để review: `docs/03-requirements/srs-final/SRS_ban-cuoi_du-thao_02-12-2026.docx` và `.pdf`. Sau khi #5 chốt: chấp nhận thay đổi, xuất PDF bản cuối.

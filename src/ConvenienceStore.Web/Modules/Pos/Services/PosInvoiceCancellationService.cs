@@ -89,7 +89,7 @@ public sealed class PosInvoiceCancellationService(
             WHERE t.id = @actor
               AND t.trang_thai = 'HOAT_DONG'
               AND t.bat_buoc_doi_mk = FALSE
-            FOR UPDATE
+            FOR UPDATE OF t
             """,
             ct,
             ("@actor", actor));

@@ -113,7 +113,7 @@ public sealed class PosHeldOrderService(
                       AND v.ma = 'TN'
                       AND t.trang_thai = 'HOAT_DONG'
                       AND t.bat_buoc_doi_mk = FALSE
-                    FOR UPDATE
+                    FOR UPDATE OF t
                     """,
                     ("@t", accountId));
 

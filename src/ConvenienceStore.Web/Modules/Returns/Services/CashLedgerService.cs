@@ -46,7 +46,7 @@ public sealed class CashLedgerService
         await using var tx = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted, ct);
         var role = await db.DocMotGiaTriAsync("""
             SELECT v.ma FROM tai_khoan t JOIN vai_tro v ON v.id=t.vai_tro_id
-            WHERE t.id=@actor AND t.trang_thai='HOAT_DONG' AND t.bat_buoc_doi_mk=FALSE FOR UPDATE
+            WHERE t.id=@actor AND t.trang_thai='HOAT_DONG' AND t.bat_buoc_doi_mk=FALSE FOR UPDATE OF t
             """, ct, ("@actor", actor));
         if (!string.Equals(Convert.ToString(role), "AD", StringComparison.Ordinal))
             throw new LoiNghiepVu("KHONG_DU_QUYEN", 403, "Chỉ Admin được chốt số dư mở quỹ.");

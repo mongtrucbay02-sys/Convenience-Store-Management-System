@@ -1,0 +1,11 @@
+{
+  "baseHead": "8f582506e67d659d7d6fbd5432678cb8df59d25d",
+  "snapshot": "uncommitted local follow-up; not GitHub CI",
+  "date": "2026-12-03",
+  "database": "isolated PostgreSQL 17.12 on localhost",
+  "browser": "Installed Microsoft Edge through QA_CHROMIUM_EXECUTABLE; not CI bundled Chromium",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "trxSha256": "54df8780b8cfbb8c442e547bd4e59af78649377f826b8e0ec9e21e118bba94c3"
+}

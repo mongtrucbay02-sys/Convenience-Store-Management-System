@@ -107,6 +107,7 @@
             notice.textContent = 'Chưa xác nhận được kết quả. Tải lại trang để kiểm tra giỏ trước khi thao tác tiếp.';
             const reload = document.createElement('a');
             reload.href = '/Pos';
+            reload.setAttribute('data-full-navigation', '');
             reload.className = 'btn btn-outline-primary ms-2';
             reload.textContent = 'Kiểm tra giỏ hàng';
             notice.append(reload);

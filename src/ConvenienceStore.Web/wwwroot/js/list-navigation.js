@@ -62,7 +62,7 @@
     document.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         const link = event.target.closest('a[href]');
-        if (!link?.closest('#main-content') || link.target || link.hasAttribute('download')) return;
+        if (!link?.closest('#main-content') || link.target || link.hasAttribute('download') || link.hasAttribute('data-full-navigation')) return;
         const url = new URL(link.href, location.href);
         if (!supported(url) || canonicalPath(url.pathname) !== canonicalPath(location.pathname) || url.hash || url.href === location.href) return;
         event.preventDefault();

@@ -1,0 +1,172 @@
+{
+  "baseline_sha": "b3159dd817cd17b0a67c9f93a713def62429344a",
+  "checks_before": 89,
+  "checks_after": 95,
+  "added_checks": {
+    "ck_ctpn_gia_nhap": [
+      "ct_phieu_nhap",
+      "(gia_nhap >= 0)"
+    ],
+    "ck_ctpn_so_luong_max": [
+      "ct_phieu_nhap",
+      "(so_luong <= 2147483647)"
+    ],
+    "ck_pn_tong_tien": [
+      "phieu_nhap",
+      "(tong_tien >= 0)"
+    ],
+    "ck_ctgh_gia_hop_le": [
+      "ct_gio_hang",
+      "(don_gia > 0 AND don_gia % 100 = 0 AND giam_don_vi >= 0)"
+    ],
+    "ck_cthd_gia_hop_le": [
+      "ct_hoa_don",
+      "(don_gia > 0 AND don_gia % 100 = 0 AND giam_don_vi >= 0)"
+    ],
+    "ck_ctdt_don_gia_thuc_tra": [
+      "ct_phieu_doi_tra",
+      "(don_gia_thuc_tra >= 0)"
+    ]
+  },
+  "old_checks_unchanged": true,
+  "baseline_unchanged": true,
+  "snapshot_no_other_semantic_changes": true,
+  "migration_operations": [
+    "AddCheckConstraint",
+    "AddCheckConstraint",
+    "AddCheckConstraint",
+    "AddCheckConstraint",
+    "AddCheckConstraint",
+    "AddCheckConstraint",
+    "DropCheckConstraint",
+    "DropCheckConstraint",
+    "DropCheckConstraint",
+    "DropCheckConstraint",
+    "DropCheckConstraint",
+    "DropCheckConstraint"
+  ],
+  "scripts": {
+    "up.sql": {
+      "ddl_count": 6,
+      "sha256": "bbc88376ec8358dde82d6575e98d43cdd4603d48573c9a33cb86e668b2320e85"
+    },
+    "down.sql": {
+      "ddl_count": 6,
+      "sha256": "14c1306b5787367eaf078080f93c0d695680ecd1fee0233c491512c47c128f35"
+    }
+  },
+  "tests": {
+    "db05-all-verified.trx": {
+      "counters": {
+        "total": "939",
+        "executed": "939",
+        "passed": "939",
+        "failed": "0",
+        "notExecuted": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0"
+      },
+      "sha256": "755efb93e009bf5aa427ddc7be6a1e8931151a7796ed41227103ce3e5a4e5c54",
+      "bytes": 1553623
+    },
+    "db05-browser-retest.trx": {
+      "counters": {
+        "total": "1",
+        "executed": "1",
+        "passed": "1",
+        "failed": "0",
+        "notExecuted": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0"
+      },
+      "sha256": "3223b3a558c6a8d363f54e5e0f30b3ff48576686ad92116971256e595c662da5",
+      "bytes": 3323
+    },
+    "db05-environment-retest.trx": {
+      "counters": {
+        "total": "1",
+        "executed": "1",
+        "passed": "1",
+        "failed": "0",
+        "notExecuted": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0"
+      },
+      "sha256": "b7de76f811be2aeede5346780503e972837f83d1292f67b71ac6fa4536a51c27",
+      "bytes": 3290
+    },
+    "db05-full-final.trx": {
+      "counters": {
+        "total": "939",
+        "executed": "939",
+        "passed": "938",
+        "failed": "1",
+        "notExecuted": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0"
+      },
+      "sha256": "f31073e44f7d8561a6b9968dbb621036beca475552c8ef7bf98811ac366fc35f",
+      "bytes": 1558171
+    },
+    "db05-regression.trx": {
+      "counters": {
+        "total": "937",
+        "executed": "937",
+        "passed": "936",
+        "failed": "1",
+        "notExecuted": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0"
+      },
+      "sha256": "4feb7939edb66cd000d39d5586d6412eab976e8c550558be3e571e1a59e8c3df",
+      "bytes": 1552579
+    },
+    "db05-targeted.trx": {
+      "counters": {
+        "total": "39",
+        "executed": "39",
+        "passed": "39",
+        "failed": "0",
+        "notExecuted": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0"
+      },
+      "sha256": "0367c9cb984b12b89df16a10a1f0f1d36a7e02da95cdf9dc0d21ce59bf74a0f9",
+      "bytes": 68033
+    }
+  },
+  "validation_utc": "2026-11-29T16:57:32.469511+00:00",
+  "migration": "20261129123820_AddBusinessCheckConstraints",
+  "environment": {
+    "postgres": "17.12",
+    "image": "postgres:17-alpine",
+    "image_digest": "sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+    "ef_cli": "10.0.13",
+    "ef_core": "10.0.12",
+    "npgsql_ef": "10.0.3",
+    "browser": "Chromium headless shell145.0.7632.6 revision1208, artifacts-local"
+  },
+  "source_sha256": {
+    "src/ConvenienceStore.Web/Data/CuaHangDbContext.PostgreSql.Constraints.cs": "d900121c5b567cdde060567c681dc826382a3d658b5e02fe7bc806d808ac4715",
+    "src/ConvenienceStore.Web/Data/Migrations/CuaHangDbContextModelSnapshot.cs": "3806865c62b2acd75babc12b88e6c3207e89e90b4c4d2744798839587bfe5e16",
+    "src/ConvenienceStore.Web/Data/Migrations/20261129123820_AddBusinessCheckConstraints.cs": "fee2f0c79995e1d57e29d619b9148bb69bd67246d870b6776531919ac2892054",
+    "src/ConvenienceStore.Web/Data/Migrations/20261129123820_AddBusinessCheckConstraints.Designer.cs": "434408862b32f81b469d3280391ddbb66e1fd62821bf64920ca788353e4e4616",
+    "tests/ConvenienceStore.Web.Tests/PostgreSql/BusinessCheckConstraintsTests.cs": "7522cdbb8a3b8c1a17cacaf9ec161c8f605fb9604118b38141970ba6ba7959d2",
+    "tests/ConvenienceStore.Web.Tests/PostgreSql/PostgreSqlSchemaTests.cs": "84af7eef518be5474837495d3d0a3bb827d32d0ea1f2e8e0783c4d933cc457aa",
+    "tests/ConvenienceStore.Web.Tests/PostgreSql/SupabaseModelMappingTests.cs": "7080386db7677cc26a372617d20a573523f39499d96a16b95c4909f6c4a59ede"
+  },
+  "execution_notes": {
+    "db05-targeted.trx": "39 pass;33 new DB-05 +6 mapping/schema. Subset repeated in full, do not add totals.",
+    "db05-regression.trx": "936 pass/1 fail: fixture Password null under local trust auth; no business constraint regression.",
+    "db05-environment-retest.trx": "1 pass after nonempty fake local Password; source unchanged.",
+    "db05-full-final.trx": "938 pass/1 fail: Playwright required revision1208 absent from default cache.",
+    "db05-browser-retest.trx": "1 pass with revision1208 in artifacts; source unchanged.",
+    "db05-all-verified.trx": "939 pass,0 fail,0 skip; no filter, includes33 DB-05, Chromium and NFR proxy. Not production/NFR staging acceptance."
+  }
+}

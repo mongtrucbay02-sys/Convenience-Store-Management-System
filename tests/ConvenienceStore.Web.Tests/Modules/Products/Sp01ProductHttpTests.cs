@@ -51,8 +51,13 @@ public sealed class Sp01ProductHttpTests(CsdlPostgreSqlTam db) : IClassFixture<C
         Assert.Equal(100, bounded.RootElement.GetProperty("size").GetInt32());
         var html = await client.GetStringAsync($"/Products?danhMucId={ids.Category}");
         Assert.Contains("name=\"keyword\"", html);
-        Assert.Contains("<datalist id=\"product-categories\">", html);
-        Assert.Contains($"value=\"{ids.Category}\"", html);
+        var categorySelect = System.Text.RegularExpressions.Regex.Match(html,
+            "<select name=\"danhMucId\">(?<options>[\\s\\S]*?)</select>");
+        Assert.True(categorySelect.Success, "The named category selector must submit the existing category filter.");
+        Assert.Contains($"<option value=\"{ids.Category}\" selected", categorySelect.Groups["options"].Value);
+        Assert.Contains("10.000", html);
+        Assert.DoesNotContain(">DANG_KINH_DOANH</td>", html);
+        Assert.DoesNotContain(">tenSanPham</option>", html);
         Assert.Contains("&lt;script&gt;", html);
         Assert.DoesNotContain("<script>alert", html);
         Assert.Equal(seesCost, html.Contains("data-cost"));

@@ -1,12 +1,16 @@
 @model ConvenienceStore.Web.Modules.Products.Models.ProductEditModel
 @using ConvenienceStore.Web.Modules.Products.DTOs
 @{Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Title"] = "Sửa thông tin sản phẩm";}
-<h1>Sửa thông tin sản phẩm</h1>@Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
-<form method="post" action="/Products/@Model.Id/Edit" enctype="multipart/form-data">
+<h1>Sửa thông tin sản phẩm</h1>@if (!ViewData.ModelState.IsValid) { @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" }) }
+<form class="sm-product-form" method="post" action="/Products/@Model.Id/Edit" enctype="multipart/form-data">
 @Html.AntiForgeryToken()<input name="PhienBan" type="hidden" value="@Model.PhienBan" />
 <label>Tên sản phẩm<input name="TenSanPham" value="@Model.TenSanPham" maxlength="200" required /></label>@Html.ValidationMessage("tenSanPham")
-<label>Danh mục<input name="DanhMucId" type="number" min="1" list="edit-categories" value="@Model.DanhMucId" required /></label>@Html.ValidationMessage("danhMucId")
-<datalist id="edit-categories">@foreach(var c in ViewData["Categories"] as IReadOnlyList<CategoryListItemDto> ?? []){<option value="@c.Id">@c.Ten (@c.TrangThai)</option>}</datalist><a class="btn btn-outline-primary btn-sm" href="/Categories">Tra danh mục khác để nhập ID</a>
+<label>Danh mục<select name="DanhMucId" required>
+    <option value="">Chọn danh mục</option>
+    @if (Model.DanhMucId > 0 && !(ViewData["Categories"] as IReadOnlyList<CategoryListItemDto> ?? []).Any(c => c.Id == Model.DanhMucId))
+    { <option value="@Model.DanhMucId" selected>Danh mục #@Model.DanhMucId (ngoài danh sách hiện tại)</option> }
+    @foreach(var c in ViewData["Categories"] as IReadOnlyList<CategoryListItemDto> ?? []){<option value="@c.Id" selected="@(Model.DanhMucId == c.Id)">@c.Ten@(c.TrangThai == "DA_AN" ? " (Đã ẩn)" : "")</option>}
+</select></label>@Html.ValidationMessage("danhMucId")
 <label>Đơn vị tính<input name="DonViTinh" value="@Model.DonViTinh" maxlength="20" required /></label>@Html.ValidationMessage("donViTinh")
 <p>Không đổi đơn vị tính khi đã có tồn hoặc giao dịch.</p>
 <label>Ngưỡng tối thiểu<input name="NguongToiThieu" type="number" min="0" value="@Model.NguongToiThieu" /></label>@Html.ValidationMessage("nguongToiThieu")

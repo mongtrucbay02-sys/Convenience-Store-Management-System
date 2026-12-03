@@ -1,0 +1,89 @@
+{
+  "testedBase": "bff8092532cca50e0101221c6548aa6fd9a27b10",
+  "snapshot": "uncommitted working tree; file hashes identify source",
+  "date": "2026-12-03",
+  "environment": "PostgreSQL 17 localhost; Microsoft Edge via Playwright; desktop 1366x900",
+  "browserObservations": 127,
+  "pageErrors": [],
+  "targetedAssertions": [
+    {
+      "check": "product filter and formatting",
+      "height": 251.15625,
+      "status": "PASS"
+    },
+    {
+      "check": "product server validation and category retention",
+      "status": "PASS"
+    },
+    {
+      "check": "Excel export",
+      "SuggestedFilename": "BC-06_2026-12-01_2026-12-03.xlsx",
+      "bytes": 2284
+    },
+    {
+      "check": "cash checkout and receipt print",
+      "Url": "http://127.0.0.1:5301/Pos/Receipt?invoiceId=5",
+      "printCalls": 1,
+      "textLength": 556,
+      "pdfBytes": 84714
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/CancelPrice.cshtml",
+      "sha256": "49107DA21820235071D49E7B8EAF1CC1FF73B3FC856BBE5DCE3A4B7E208E499F"
+    },
+    {
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/Create.cshtml",
+      "sha256": "FACF1EC674BB440CA6AA92F5FF18EF6AC9CEB9476EE528933D709BF9617E8C70"
+    },
+    {
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/Details.cshtml",
+      "sha256": "42EA269FE7D1C84706AA512E547A1192FC1F64302D041CEF2F3997B7374770DD"
+    },
+    {
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/Edit.cshtml",
+      "sha256": "86B0434920D2507E72BDB6538D708CD4F2F175A422D085737BE50B49E460690E"
+    },
+    {
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/Index.cshtml",
+      "sha256": "0C2EDD3233A62F2EFB749102321C7C8C37332B23F0B38D1E4B7C099BEC28812B"
+    },
+    {
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/Lifecycle.cshtml",
+      "sha256": "3DEE94A6193172B2C46488FE54C2D8CC4AE0546B0DA9203997B567A62C97EE0E"
+    },
+    {
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/Price.cshtml",
+      "sha256": "BE86C5C31C0C5C1A110DD8844627DC9E8E642AD3F576968C8834E92289FF9678"
+    },
+    {
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/Prices.cshtml",
+      "sha256": "35E674B36C7F2B9BA9AA99A0E4CB038E3B4915582D0A49E8FF6AC74B3B056E01"
+    },
+    {
+      "path": "src/ConvenienceStore.Web/Modules/Products/Views/Management/_ProductFields.cshtml",
+      "sha256": "C7ACAC2FD945A1E93769AEB835A309917DE9E83E8F7E7DB086E0DB06BE405889"
+    },
+    {
+      "path": "src/ConvenienceStore.Web/wwwroot/css/ui-components.css",
+      "sha256": "38AD69B2CD67A7E065EDD792AAA57C5520827FD3F51405C1DBA0E0959BC96F46"
+    },
+    {
+      "path": "tests/ConvenienceStore.Web.Tests/Modules/Products/Sp01ProductHttpTests.cs",
+      "sha256": "FE449E49CB45F23FFB862F78423A6FEC4BE6D8CF96E8D699C01EA48880028DE9"
+    }
+  ],
+  "limits": [
+    "Local evidence only; new GitHub CI pending commit/push.",
+    "Physical printing, staging, shared Supabase and exhaustive write/delete flows not verified."
+  ],
+  "httpRegression": {
+    "total": 66,
+    "passed": 66,
+    "failed": 0,
+    "notExecuted": 0,
+    "trx": "products-http.trx",
+    "sha256": "457CB3A8C8F41F70EA8E35118A1573686832798E21DF55EA729EC7971BCDED16"
+  }
+}

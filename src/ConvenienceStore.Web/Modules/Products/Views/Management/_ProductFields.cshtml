@@ -2,9 +2,13 @@
 @using ConvenienceStore.Web.Modules.Products.DTOs
 <label>Mã (để trống để tự sinh)<input name="Ma" value="@Model.Ma" maxlength="20" /></label>@Html.ValidationMessage("ma")
 <label>Tên sản phẩm<input name="TenSanPham" value="@Model.TenSanPham" maxlength="200" required /></label>@Html.ValidationMessage("tenSanPham")
-<label>Danh mục hoạt động<input name="DanhMucId" type="number" min="1" list="active-categories" value="@(Model.DanhMucId == 0 ? null : Model.DanhMucId)" required /></label>@Html.ValidationMessage("danhMucId")
-<datalist id="active-categories">@foreach(var c in ViewData["Categories"] as IReadOnlyList<CategoryListItemDto> ?? []){<option value="@c.Id">@c.Ten</option>}</datalist>
-<p>Chỉ chọn danh mục hoạt động. <a class="btn btn-outline-primary btn-sm" href="/Categories">Tra danh mục khác để nhập ID</a>. Nếu chưa có, hãy nhờ AD thêm danh mục.</p>
+<label>Danh mục hoạt động<select name="DanhMucId" required>
+    <option value="">Chọn danh mục</option>
+    @if (Model.DanhMucId > 0 && !(ViewData["Categories"] as IReadOnlyList<CategoryListItemDto> ?? []).Any(c => c.Id == Model.DanhMucId))
+    { <option value="@Model.DanhMucId" selected>Danh mục #@Model.DanhMucId (ngoài danh sách hiện tại)</option> }
+    @foreach(var c in ViewData["Categories"] as IReadOnlyList<CategoryListItemDto> ?? []){<option value="@c.Id" selected="@(Model.DanhMucId == c.Id)">@c.Ten</option>}
+</select></label>@Html.ValidationMessage("danhMucId")
+<p class="sm-product-help">Chỉ chọn danh mục hoạt động. Nếu chưa có, hãy nhờ Admin <a href="/Categories">thêm danh mục</a>.</p>
 <label>Đơn vị tính<input name="DonViTinh" value="@Model.DonViTinh" maxlength="20" required /></label>@Html.ValidationMessage("donViTinh")
 <label>Giá bán ban đầu (VND, đã gồm GTGT)<input name="GiaBan" type="number" min="100" step="100" value="@Model.GiaBan" required /></label>@Html.ValidationMessage("giaBan")
 <label>Ngưỡng tối thiểu<input name="NguongToiThieu" type="number" min="0" value="@Model.NguongToiThieu" /></label>@Html.ValidationMessage("nguongToiThieu")

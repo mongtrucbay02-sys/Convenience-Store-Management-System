@@ -1,7 +1,7 @@
 @model ConvenienceStore.Web.Modules.Products.Models.ProductCreateModel
 @{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Title"] = "Thêm sản phẩm"; }
-<h1>Thêm sản phẩm</h1>@Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
-<form method="post" action="/Products/Create" enctype="multipart/form-data">
+<h1>Thêm sản phẩm</h1>@if (!ViewData.ModelState.IsValid) { @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" }) }
+<form class="sm-product-form" method="post" action="/Products/Create" enctype="multipart/form-data">
 @Html.AntiForgeryToken()<input name="Compact" type="hidden" value="@Model.Compact.ToString().ToLowerInvariant()" />
 @await Html.PartialAsync("~/Modules/Products/Views/Management/_ProductFields.cshtml", Model)
 <button type="submit" class="btn btn-primary">Lưu sản phẩm</button><a class="btn btn-outline-primary btn-sm" href="/Products">Quay lại</a>

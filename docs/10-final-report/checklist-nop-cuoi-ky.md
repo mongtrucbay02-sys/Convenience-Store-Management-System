@@ -40,7 +40,7 @@ Trạng thái: ✅ xong · ⏳ đang làm/chờ review · ❌ chưa có.
 | Test report cuối | #4 | PR #304 (#264), #308 | ⏳ #304 đã gộp 29/11; #308 (OPEN, bị yêu cầu sửa) – số liệu của nhánh, chưa phải `develop` |
 | Mã nguồn theo tag | #5 | Release | ❌ |
 | HDSD | #6 | #255 | ❌ issue đóng "not planned" – báo cáo mục 5.1 thay thế |
-| Slide | #6 ghép | #268 | ⏳ issue đóng "not planned" nhưng lịch giao #6 ngày 29/11; 10 slide của #1 ở `docs/10-final-report/slides/` |
+| Slide | #6 ghép | #268 | ✅ bộ slide bảo vệ 32 slide do #1 tổng hợp (03/12) ở `docs/10-final-report/slides/`; phần 2–6 chờ người trình bày kiểm tra |
 | Video demo dự phòng | #6 | #269 (đóng "completed") | ❌ chưa thấy tệp trong repo hoặc thư mục chung |
 | Nhật ký AI mọi thành viên | Mỗi người | `docs/09-ai-usage/ai-usage-log.md` | ⏳ chỉ có #1 (AI-001 → 007) và #5 (AI-TRUNG-001 → 005); thiếu #2, #3, #4, #6 |
 

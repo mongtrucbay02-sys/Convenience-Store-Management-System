@@ -2,7 +2,7 @@
 
 Học phần INFO2005 – Công nghệ phần mềm · Nhóm 7 · Kho mã nguồn: <https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System>
 
-> Bản Markdown này là **khung nội dung thống nhất** của báo cáo, bám đúng 5 mục gợi ý của giảng viên. Mỗi mục trỏ tới tài liệu gốc trong `docs/00`–`09` và minh chứng trên GitHub (issue, PR, release). Bản Word nộp cuối được dàn trang từ khung này. Các chỗ `[ẢNH: …]` là vị trí chèn ảnh chụp màn hình.
+> Bản Markdown này là nội dung báo cáo dạng văn bản, bám đúng 5 mục gợi ý của giảng viên. Mỗi mục trỏ tới tài liệu gốc trong `docs/00`–`09` và minh chứng trên GitHub (issue, PR, release). Bản này dùng để **lưu và truy vết nội dung** trong repo. **Bản nộp** là Google Docs của nhóm do #1 tổng hợp theo phân công ([#257](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257)), cập nhật đến 02/12/2026 và xuất Word/PDF: [Bao-cao-cuoi-ky_Nhom7_ban-tong-hop_PhamGiaThang_02-12-2026.docx](Bao-cao-cuoi-ky_Nhom7_ban-tong-hop_PhamGiaThang_02-12-2026.docx) và tệp `.pdf` cùng tên (quyết định của #5 ngày 02/12). Markdown không thay thế bản nộp khi chưa có quyết định chung. Số liệu chốt theo tag `v1.0.0` (`main` `d2b02a7`); thay đổi sau tag ghi riêng ở cuối tệp. Ảnh nằm trong `assets/github` (repo) và `assets/ui` (giao diện).
 
 ---
 
@@ -62,7 +62,7 @@ Chi tiết: [architecture.md](../04-system-design/architecture.md).
 
 | Module | Use case | Thiết kế | Mã nguồn |
 |---|---|---|---|
-| Sản phẩm | SP-01 → 09 | [API products](../04-system-design/api/products.md), [ERD sản phẩm – nhập hàng](../04-system-design/database/product-purchase/) | `Modules/Products` |
+| Sản phẩm | SP-01 → 09 | [API products](../04-system-design/api/products.md), [ERD sản phẩm – nhập hàng](../04-system-design/database/product-purchase/); chi tiết: [phần SP/NH/KHO](drafts/bao-cao-sp-nh-kho-236.md) | `Modules/Products` |
 | Nhập hàng, Kho | NH-01 → 09, KHO-01 → 08 | [sequence NH-06](../04-system-design/sequences/nh-06/), [sequence KHO-04](../04-system-design/sequences/kho-04/) | `Modules/Purchasing`, `Modules/Inventory` |
 | Bán hàng, Đổi trả | POS-01 → 12, DT-01 → 08 | [API sales](../04-system-design/api/sales.md), [API returns](../04-system-design/api/returns.md), [sequence POS-07](../04-system-design/sequences/pos/POS-07-sequence.md) | `Modules/Pos`, `Modules/Returns` |
 | Khách hàng, Khuyến mãi, Báo cáo | KH-01 → 08, KM-01 → 06, BC-01 → 12 | [OpenAPI báo cáo – KH – KM](../04-system-design/api/openapi-report-customer-promotion.yaml), [sequence KH-06/BC-08](../04-system-design/sequences/kh06-bc08.md) | `Modules/Customers`, `Modules/Promotions`, `Modules/Reports` |
@@ -76,7 +76,7 @@ Giao diện: mockup và hướng dẫn trong [04-system-design/ui](../04-system-
 |---|---|
 | Bảo mật | Cookie phiên HttpOnly + SameSite=Strict, chống CSRF, mật khẩu băm (ASP.NET Identity PasswordHasher), phân quyền theo mã quyền ở server, RLS ở CSDL, `.env` không commit ([security-audit](../06-testing/security-audit-20261129.md)) |
 | Lập trình tin cậy | Lỗi nghiệp vụ thống nhất `LoiNghiepVu`; khóa lạc quan; `SELECT … FOR UPDATE` khi trừ tồn; ràng buộc CHECK ở CSDL (PR #310) |
-| Kiểm thử | ~590 test (unit, integration trên PostgreSQL 17 tạm, HTTP, E2E Playwright); test plan và báo cáo ở [06-testing](../06-testing/README.md) |
+| Kiểm thử | 1014 test tự động tại tag `v1.0.0` (unit, integration trên PostgreSQL 17 tạm, HTTP) và E2E Playwright cho POS; test plan và báo cáo ở [06-testing](../06-testing/README.md) |
 | Code review | Mọi thay đổi qua PR vào `develop`, CODEOWNERS theo module, CSDL chỉ #2 duyệt |
 | Quản lý mã nguồn | Git flow rút gọn `main ← develop ← feature/*`; commit theo quy ước `feat/fix/docs/test/ci/refactor` |
 | DevOps | GitHub Actions: `ci.yml` (guard + build + test), `e2e.yml` (POS trên trình duyệt thật), `release.yml` (tag → Release) |
@@ -87,10 +87,28 @@ Giao diện: mockup và hướng dẫn trong [04-system-design/ui](../04-system-
 
 ### 3.1. Cách nhóm dùng Issues, Commits, Milestones, Releases, README
 
-- **Issues:** mỗi use case/task là một issue, có người được gán, milestone, nhãn module (`SP`, `POS`, …) và loại việc (`code`, `tài liệu`, `kiểm thử`…). Lỗi dùng mẫu Bug report. `[ẢNH: danh sách issue lọc theo milestone]`
-- **Milestones:** mỗi tuần một sprint (Tuần 3 → Tuần 10), cuối sprint có issue biên bản demo (#32, #68, #100, #192, #241). `[ẢNH: trang Milestones]`
-- **Pull Request & review:** nhánh `feature/*`, `fix/*` → PR vào `develop` → review + CI xanh → merge (ví dụ #207, #286, #294, #305, #310). `[ẢNH: một PR có review và checks]`
-- **Releases:** tag `v1.0.0` trên `main` sinh GitHub Release kèm gói chạy được. `[ẢNH: trang Releases]`
+- **Issues:** mỗi use case/task là một issue, có người được gán, milestone, nhãn module (`SP`, `POS`, …) và loại việc (`code`, `tài liệu`, `kiểm thử`…). Lỗi dùng mẫu Bug report.
+
+  ![Danh sách issue của milestone Tuần 8, có nhãn loại việc và module](assets/github/01-issues-milestone-tuan8.png)
+
+- **Milestones:** mỗi tuần một sprint (Tuần 3 → Tuần 10), cuối sprint có issue biên bản demo (#32, #68, #100, #192, #241).
+
+  ![Các milestone sprint đã hoàn thành 100%](assets/github/02-milestones.png)
+
+- **Pull Request & review:** nhánh `feature/*`, `fix/*` → PR vào `develop` → review + CI xanh → merge (ví dụ #207, #286, #294, #305, #310, #312). PR #312 (tái cấu trúc) được trưởng nhóm approve; commit sửa lỗi phát hiện khi chạy thử được thêm vào cùng PR trước khi merge:
+
+  ![PR #312: review approve và các commit](assets/github/03-pr312-review.png)
+
+  CI chạy tự động trên PR: `Guard`, `Build & test (PostgreSQL 17)` và `E2E POS` đều đạt:
+
+  ![PR #312: 3 job CI/E2E đều đạt](assets/github/04-pr312-checks.png)
+
+- **Releases:** đẩy tag `v1.0.0` trên `main` → workflow `release.yml` build, đóng gói và tạo Release kèm `smartmart-v1.0.0.zip`.
+
+  ![Release SmartMart v1.0.0](assets/github/05-release-v1.0.0.png)
+
+  ![Gói phát hành và người đóng góp](assets/github/06-release-assets.png)
+
 - **README:** giới thiệu, kiến trúc, cách chạy, kiểm thử, quy trình và thành viên ([README](../../README.md)).
 
 Chi tiết quy trình: [00-project-management](../00-project-management/README.md#3-quy-trình-trên-github).
@@ -103,7 +121,7 @@ Nhóm ghi mỗi lần dùng AI theo cấu trúc **AI gợi ý → thành viên k
 
 | Thành viên | Module / vai trò | Issue tiêu biểu | PR tiêu biểu |
 |---|---|---|---|
-| #1 Phạm Gia Thăng | SRS, Auth, dịch vụ kho | #7, #23 → #29, #83 → #85, #257 | #198, #230, #271, #281, #301 → #303 |
+| #1 Phạm Gia Thăng | **Chủ trì:** tổng hợp và viết báo cáo cuối kỳ cho cả nhóm theo phân công, slide tổng quan; [SRS bản cuối](../03-requirements/srs-final/SRS_ban-cuoi_tong-hop-thay-doi.md) và [ma trận 27 Must](../03-requirements/ma-tran-truy-vet-27-must_SRS-chinh-thuc.md); Auth (AUTH-01 → 03, 05 → 10); dịch vụ ghi nhận biến động kho; [ADR-001/002/003](../04-system-design/adr/), quy ước API; nhật ký duyệt CSDL, [biên bản duyệt cấu trúc `PostgreSqlBaseline`](../00-project-management/decisions/T9-duyet-csdl-PostgreSqlBaseline_28-11-2026.md), [đối chiếu API với code](../04-system-design/api/DOI-CHIEU-API-CODE_30-11-2026.md). **Phối hợp:** review PR của Yến (security contract) và Huy (kiểm thử, hồ sơ QA); duyệt code KM-01 → 04 của Trung | [#7](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/7), #23 → #29, #83 → #85, [#257](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/issues/257) | **Chủ trì:** báo cáo, slide [#303](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/303), [#317](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/317); SRS [#231](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/231), [#301](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/301); Auth [#135](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/135), [#137](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/137), [#271](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/271); kho [#136](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/136), [#198](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/198); ADR, API [#133](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/133), [#281](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/281); duyệt CSDL, đối chiếu API [#302](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/302); thay đổi yêu cầu [#230](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/230). **Phối hợp (review):** [#300](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/300), [#304](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/304), [#308](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/308); [#123](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/123) → [#126](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/126) |
 | #2 Phan Hải Yến | SP, NH, KHO; CSDL | #56 → #67, #89 → #96, #143 → #147, #173, #174, #293 | #204, #207, #221, #227 → #229, #286, #294, #306, #310 |
 | #3 Nguyễn Thị Thu Hoài | POS, DT | #33 → #38, #97 → #99, #148 → #150, #177 → #180, #237 → #239 | #206, #209 → #217, #284, #285, #287, #307 |
 | #4 Tạ Quang Huy | Kiểm thử, CI/CD | #14 → #17, #40 → #43, #102, #104, #183, #243, #244, #264 | #304, #308 |
@@ -127,7 +145,7 @@ Nhóm ghi mỗi lần dùng AI theo cấu trúc **AI gợi ý → thành viên k
 | 7 | RESTful service (Ch.6) | API `/api/v1/<tài-nguyên>`, JSON, mã lỗi HTTP chuẩn, OpenAPI | Issue #4, #5, #10, #21, #50; `docs/04-system-design/api` | Phù hợp: trang Razor và API dùng chung service; API sẵn cho client khác (mobile) sau này |
 | 8 | Security & privacy (Ch.7) | Phiên cookie, phân quyền server, RLS, không commit bí mật, role DB tối thiểu | Issue #44, #183, #293; PR #298 → #300, #306; `ci.yml` guard | Phù hợp. Hạn chế: chưa có HTTPS công khai, chưa kiểm thử xâm nhập |
 | 9 | Reliable programming (Ch.8) | Khóa lạc quan, khóa dòng khi trừ tồn, ràng buộc CHECK, lỗi nghiệp vụ thống nhất | PR #204, #207, #310; dịch vụ kho #29 | Phù hợp: bán đồng thời không làm tồn âm. Một số service còn dài (POS > 500 dòng) – nợ kỹ thuật |
-| 10 | Testing (Ch.9) | Unit + integration trên PostgreSQL tạm + HTTP + E2E Playwright; test plan, test report | Issue #15, #16, #42, #43, #104, #243, #244, #264; PR #304, #308 | Phù hợp: ~590 test chạy mỗi PR. Chưa có UAT với người dùng thật đủ lớn |
+| 10 | Testing (Ch.9) | Unit + integration trên PostgreSQL tạm + HTTP + E2E Playwright; test plan, test report | Issue #15, #16, #42, #43, #104, #243, #244, #264; PR #304, #308 | Phù hợp: 1014 test chạy mỗi PR (tại tag `v1.0.0`). Chưa có UAT với người dùng thật đủ lớn |
 | 11 | DevOps & code management (Ch.10) | Git flow rút gọn, PR + review, CODEOWNERS, CI/CD 3 workflow, Release theo tag | Issue #14, #18, #40; `.github/workflows`; Release `v1.0.0` | Phù hợp ở mức CI và Release. Không có continuous deployment vì chưa có môi trường production |
 
 ---
@@ -136,7 +154,11 @@ Nhóm ghi mỗi lần dùng AI theo cấu trúc **AI gợi ý → thành viên k
 
 ### 5.1. Sản phẩm / MVP
 
-`[ẢNH: màn hình POS – assets/ui/pos-cash-1366-viewport.png]` `[ẢNH: hóa đơn K80 – assets/ui/invoice-reprint-1366-viewport.png]` `[ẢNH: báo cáo tồn kho – assets/ui/report-inventory-1366-viewport.png]`
+![Màn hình thanh toán POS](assets/ui/pos-cash-1366-viewport.png)
+
+![In lại hóa đơn K80](assets/ui/invoice-reprint-1366-viewport.png)
+
+![Báo cáo tồn kho](assets/ui/report-inventory-1366-viewport.png)
 
 Kịch bản demo: đăng nhập NK → nhập hàng (NH-04 → 06) → xem tồn và thẻ kho → đăng nhập TN → bán hàng có khuyến mãi, gắn khách tích điểm (POS-01 → 07) → in hóa đơn → trả hàng (DT-02) → đăng nhập AD → xem báo cáo doanh thu, lợi nhuận, tồn kho.
 
@@ -147,7 +169,7 @@ Kịch bản demo: đăng nhập NK → nhập hàng (NH-04 → 06) → xem tồ
 | Chức năng | 9 module chạy trên Supabase; trạng thái từng use case: [final-acceptance-matrix](../06-testing/test-reports/final-acceptance-matrix.md) |
 | CSDL | 31 bảng, 3 view, RLS, ràng buộc CHECK; dữ liệu demo bằng `tools/DemoData` |
 | Kiến trúc | Modular monolith, 9 module + Shared, API REST song song trang Razor |
-| Kiểm thử | CI xanh trên `develop` (979/979 test tại 02/12), E2E POS đạt |
+| Kiểm thử | CI xanh tại tag `v1.0.0` (`main` `d2b02a7`): 1014/1014 test; E2E POS đạt trên `6c6bd1c` (cùng tree với tag). Mốc trước: 979/979 tại `94e59cf`, 904/904 tại `b3159dd` |
 
 ### 5.3. Hạn chế
 
@@ -169,3 +191,16 @@ Triển khai lên cloud có HTTPS và CD; thanh toán chuyển khoản/QR; ứng
 3. R. S. Pressman, B. R. Maxim, *Software Engineering: A Practitioner's Approach*, 9th Edition, McGraw-Hill, 2020.
 4. Microsoft, *ASP.NET Core documentation*, <https://learn.microsoft.com/aspnet/core>.
 5. Supabase, *Documentation*, <https://supabase.com/docs>.
+
+---
+
+## Thay đổi sau tag `v1.0.0`
+
+Số liệu trong báo cáo chốt tại tag `v1.0.0` (`main` `d2b02a7`, 02/12/2026). Các thay đổi dưới đây vào sau tag, ghi riêng và không tính vào số liệu:
+
+| PR | Nội dung | Trạng thái (02/12) |
+|---|---|---|
+| [#314](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/314) | Phần báo cáo SP/NH/KHO (#2) | Đã gộp vào `main` |
+| [#315](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/315) | Sửa khởi tạo Admin đầu tiên (advisory lock), vào `develop` | Mở |
+| [#316](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/316) | #2 ghi nhận DB-05 và `__EFMigrationsHistory` trên Supabase; chưa kiểm chứng độc lập | Mở |
+| [#317](https://github.com/mongtrucbay02-sys/Convenience-Store-Management-System/pull/317) | Báo cáo cuối kỳ bản tổng hợp (Word/PDF) của #1 | Mở |

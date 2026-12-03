@@ -80,6 +80,13 @@ AI soạn và kiểm tra theo yêu cầu của #1 trong cùng một phiên Claud
 
 Các dòng trên ghi công việc kỹ thuật và soạn thảo do trợ lý hỗ trợ theo yêu cầu, không thay chữ ký nghiệm thu, phê duyệt SRS/schema, quyết định đóng issue/merge hoặc triển khai thực tế. Nguồn ứng dụng đã kiểm thử, bằng chứng CI được khôi phục và phiên bản tài liệu đóng gói được ghi riêng để không gán kết quả cũ cho một lần chạy mới.
 
+## Bổ sung 02/12/2026 — Tái cấu trúc mã nguồn, CI, tài liệu và phát hành v1.0.0 (#311, #312)
+
+| Mã | Ngày | Thành viên | Giai đoạn (00–10) | Công cụ | Mục đích | Sản phẩm bị ảnh hưởng (file/PR) | Mức độ | Người kiểm chứng | Ghi chú |
+|---|---|---|---|---|---|---|---|---|---|
+| AI-YEN-REFACTOR-001 | 2026-12-02 | Phan Hải Yến (#2) | 00, 04, 05, 06, 07, 10 | Trợ lý AI (agent lập trình) | Phân tích repo theo rubric; đề xuất và soạn bản tái cấu trúc: gom code vào `Modules/<Tên>`, gộp 21 controller SP còn 4, rút CI còn 3 workflow, sắp tài liệu 00–10, README, `architecture.md`, khung báo cáo; soạn script dọn issue/milestone/nhãn và phát hành | PR #312, issue #311, Release v1.0.0 | Tạo phần lớn; Yến chọn phương án (giữ nghiệp vụ, gộp PR nhóm trước), duyệt từng bước | Yến chạy build, chạy thử trên Supabase bằng tài khoản AD/TN; CI + E2E xanh; Trung approve #312, Huy approve #277 | AI không build được trong môi trường của nó nên CI là lần biên dịch đầu; khi chạy thử phát hiện `/Pos` lỗi 42501 (`FOR UPDATE` khóa cả `vai_tro`, role runtime không có quyền UPDATE) – lỗi có từ trước, CI không bắt vì test chạy bằng `postgres`; đã sửa `FOR UPDATE OF t` và kiểm lại |
+| AI-YEN-236-001 | 2026-12-02 | Phan Hải Yến (#2) | 10 | Trợ lý AI | Soạn bản nháp phần báo cáo SP/NH/KHO từ mã nguồn và issue/PR; chụp ảnh repo cho mục 3.1 | `docs/10-final-report/drafts/bao-cao-sp-nh-kho-236.md`, `docs/10-final-report/assets/github/` | Tạo bản nháp | Yến đối chiếu với code và sửa trước khi ghép vào báo cáo Word | — |
+
 ## Bổ sung 03/12/2026 — PR #321
 
 | Mã | Ngày | Thành viên | Giai đoạn (00–10) | Công cụ | Mục đích | Sản phẩm bị ảnh hưởng | Mức độ | Người kiểm chứng | Ghi chú |

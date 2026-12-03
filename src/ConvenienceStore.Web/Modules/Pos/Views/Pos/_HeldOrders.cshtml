@@ -5,7 +5,7 @@
         <form asp-action="Hold" asp-controller="Pos" method="post" class="pos-hold-form">
             <label for="hold-note">Ghi chú (không bắt buộc)</label>
             <input id="hold-note" name="note" maxlength="100" class="form-control" placeholder="Ví dụ: khách quay lại lấy thêm đồ" />
-            <button type="submit" class="btn btn-primary" disabled="@(Model.Cart.Items.Count == 0 || Model.HeldOrders.Count >= 5)">Tạm giữ đơn</button>
+            <button type="submit" class="btn btn-primary" data-held-count="@Model.HeldOrders.Count" disabled="@(Model.Cart.Items.Count == 0 || Model.HeldOrders.Count >= 5)">Tạm giữ đơn</button>
         </form>
         @if (Model.HeldOrders.Count == 0)
         {

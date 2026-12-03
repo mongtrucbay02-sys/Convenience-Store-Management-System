@@ -202,8 +202,6 @@
 @section Scripts {
     <script>
         // Đổi ngày, thu ngân hoặc trạng thái là tự cập nhật danh sách và tổng cộng.
-        document.querySelectorAll('[data-auto-submit]').forEach(function (el) {
-            el.addEventListener('change', function () { el.form.submit(); });
-        });
+        // Delegated handling in list-navigation.js also covers refreshed filter controls.
     </script>
 }

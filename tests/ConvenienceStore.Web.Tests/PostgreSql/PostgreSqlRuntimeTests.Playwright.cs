@@ -84,9 +84,12 @@ public sealed partial class PostgreSqlRuntimeTests
             await page.SetViewportSizeAsync(1366, 900);
             await page.GotoAsync("/Pos");
             Assert.Contains("Quầy bán hàng", await page.TitleAsync());
-            await page.Locator(".pos-product form[action*='/Pos/Add'] button[type=submit]").First.ClickAsync();
-            await page.WaitForURLAsync("**/Pos");
-            Assert.Contains("Giỏ hàng: 1 sản phẩm", await page.Locator(".pos-cart-badge").InnerTextAsync());
+            var added = await page.RunAndWaitForResponseAsync(
+                () => page.Locator(".pos-product form[action*='/Pos/Add'] button[type=submit]").First.ClickAsync(),
+                response => response.Request.Method == "POST" && new Uri(response.Url).AbsolutePath == "/Pos/Add");
+            Assert.Equal(200, added.Status);
+            Assert.Contains("text/html", added.Headers["content-type"]);
+            await Assertions.Expect(page.Locator(".pos-cart-badge")).ToHaveTextAsync("Giỏ hàng: 1 sản phẩm");
 
             await page.GotoAsync("/Pos/Checkout");
             Assert.Contains("Thanh toán", await page.TitleAsync());

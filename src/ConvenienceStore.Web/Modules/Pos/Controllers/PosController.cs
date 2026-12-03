@@ -95,6 +95,13 @@ public sealed class PosController : Controller
     // POS-01: THÊM SẢN PHẨM
     // ==========================================
 
+    private async Task<IActionResult> CartResponseAsync()
+    {
+        if (Request.Headers["X-Pos-Cart"] != "1") return RedirectToAction(nameof(Index));
+        ViewData["CartMessage"] = TempData["Error"] ?? TempData["Success"];
+        Response.Headers.CacheControl = "no-store";
+        return PartialView("~/Modules/Pos/Views/Pos/_Cart.cshtml", await _cart.GetCartAsync());
+    }
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = BangQuyen.ThuNgan)]
@@ -103,7 +110,7 @@ public sealed class PosController : Controller
         if (productId <= 0)
         {
             TempData["Error"] = "Sản phẩm không hợp lệ.";
-            return RedirectToAction(nameof(Index));
+            return await CartResponseAsync();
         }
 
         var error = await _cart.AddAsync(productId);
@@ -111,7 +118,7 @@ public sealed class PosController : Controller
         TempData[error == null ? "Success" : "Error"] =
             error ?? "Đã thêm sản phẩm vào giỏ.";
 
-        return RedirectToAction(nameof(Index));
+        return await CartResponseAsync();
     }
 
     // ==========================================
@@ -128,7 +135,7 @@ public sealed class PosController : Controller
         if (productId <= 0)
         {
             TempData["Error"] = "Sản phẩm không hợp lệ.";
-            return RedirectToAction(nameof(Index));
+            return await CartResponseAsync();
         }
 
         if (!int.TryParse(
@@ -140,7 +147,7 @@ public sealed class PosController : Controller
             TempData["Error"] =
                 "Số lượng phải là số nguyên không âm.";
 
-            return RedirectToAction(nameof(Index));
+            return await CartResponseAsync();
         }
 
         var error = await _cart.UpdateAsync(
@@ -157,7 +164,7 @@ public sealed class PosController : Controller
                 : "Đã cập nhật số lượng sản phẩm.";
         }
 
-        return RedirectToAction(nameof(Index));
+        return await CartResponseAsync();
     }
 
     // ==========================================
@@ -172,7 +179,7 @@ public sealed class PosController : Controller
         if (productId <= 0)
         {
             TempData["Error"] = "Sản phẩm không hợp lệ.";
-            return RedirectToAction(nameof(Index));
+            return await CartResponseAsync();
         }
 
         var error = await _cart.UpdateAsync(productId, 0);
@@ -180,7 +187,7 @@ public sealed class PosController : Controller
         TempData[error == null ? "Success" : "Error"] =
             error ?? "Đã xóa sản phẩm khỏi giỏ.";
 
-        return RedirectToAction(nameof(Index));
+        return await CartResponseAsync();
     }
 
     // ==========================================

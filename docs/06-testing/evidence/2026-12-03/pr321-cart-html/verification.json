@@ -1,0 +1,8 @@
+{
+  "source": "local uncommitted changes on e4a5419; HTML replaces JSON",
+  "passed": 2,
+  "failed": 0,
+  "environment": "PostgreSQL 17.12 localhost, installed Edge via Playwright",
+  "trxSha256": "c4147193bcd2dc952c2942d58c7be069b542fd29407a9835aa07fa1c51238281",
+  "githubCi": "not run on new snapshot"
+}
